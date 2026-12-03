@@ -1,0 +1,99 @@
+// Contenu de l'appli. Mis à jour par Claude.
+// Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
+window.CONTENT = {
+  updated: "2026-12-03",
+
+  home: [
+    { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
+      title: "Data migration : les 3 contrôles qui sauvent un go-live",
+      teaser: "Compter, sommer, échantillonner.",
+      items: [
+        { h: "Les 3 contrôles de réconciliation", p: "1) Comptages par entité et par statut, source vs cible. 2) Sommes de contrôle sur les montants (primes, sinistres). 3) Échantillon ligne à ligne sur des cas tordus. Les deux premiers attrapent le gros, le troisième attrape le vrai bug." },
+        { h: "Les 6 dimensions de la data quality", p: "Complétude, exactitude, cohérence, validité, unicité, fraîcheur. Une règle de qualité = une dimension + un seuil + un responsable." },
+        { h: "Veille", p: "Les actus data migration, data quality et IA arriveront ici à chaque mise à jour." }
+      ]},
+    { id: "psy", label: "Psycho", sfx: "ピカッ", icon: "心", color: "--psy",
+      title: "Externaliser sa mémoire de travail",
+      teaser: "TDAH et HPI : des trucs concrets, pas de la théorie.",
+      items: [
+        { h: "Sortir les idées de la tête", p: "Une idée qui tourne prend de la place. Tu la notes dans un seul endroit (toujours le même) et tu reprends ce que tu faisais. Le cerveau lâche prise quand il sait que c'est stocké." },
+        { h: "Démarrer par 2 minutes", p: "Pour un mail ou une tâche admin que tu repousses : t'engager sur 2 minutes seulement. Le plus dur, c'est l'entrée ; une fois dedans, tu continues souvent." },
+        { h: "Utiliser l'hyperfocus, pas le subir", p: "Tu perds la notion du temps quand tu codes : mets une alarme avant de plonger, pas après." },
+        { h: "Ennui rapide", p: "Quand tu maîtrises vite, ajoute une contrainte (plus rapide, plus propre, automatiser) au lieu de bâcler." }
+      ],
+      note: "Infos générales, pas un avis médical." },
+    { id: "kiz", label: "Kizuna", sfx: "ガチャ", icon: "絆", color: "--kiz",
+      title: "Solidité d'une pièce : l'orientation compte plus que le remplissage",
+      teaser: "Astuces 3D pour la P2S.",
+      items: [
+        { h: "Orientation", p: "Une pièce casse le plus souvent entre deux couches. Oriente-la pour que l'effort principal suive les couches, pas les traverse." },
+        { h: "Parois avant remplissage", p: "Passer de 2 à 4 parois renforce souvent plus que monter le remplissage, pour moins de temps d'impression." },
+        { h: "Filament humide", p: "Fils, bulles, surface rugueuse : le filament a pris l'humidité. Le PETG et le TPU y sont sensibles, un séchage règle souvent le problème." },
+        { h: "Idée de la semaine", p: "Un support de manette ou de téléphone personnalisé avec un mot japonais gravé : simple, utile, vendable." }
+      ]},
+    { id: "aiki", label: "Aïkido", sfx: "シュッ", icon: "合", color: "--aiki",
+      title: "Le système des armes de Saito Sensei",
+      teaser: "Le répertoire arrive avec les vidéos.",
+      items: [
+        { h: "Ken (bokken)", p: "7 suburi, ki musubi no tachi, 5 kumitachi avec leurs variantes." },
+        { h: "Jo", p: "20 suburi, 31 no jo kata, 13 no jo kata, 10 kumijo." },
+        { h: "Riai", p: "L'idée centrale d'Iwama : les armes et le taijutsu s'expliquent l'un par l'autre. Un mouvement de jo te montre souvent le bon placement à mains nues." },
+        { h: "Bientôt", p: "Le catalogue complet avec vidéos est dans l'onglet Entraînement (étape 4)." }
+      ]},
+    { id: "fin", label: "Finance", sfx: "チャリン", icon: "金", color: "--fin",
+      title: "ETF capitalisant ou distribuant ?",
+      teaser: "Comprendre avant d'agir.",
+      items: [
+        { h: "Capitalisant vs distribuant", p: "Un ETF distribuant te verse les dividendes. Un capitalisant les réinvestit tout seul. En Belgique, les deux n'ont pas la même fiscalité ni la même taxe boursière : vérifie le type avant d'acheter." },
+        { h: "Les frais qui comptent", p: "Frais annuels de l'ETF (TER), frais de courtage à chaque achat, taxe boursière. Sur un petit versement mensuel, les frais de courtage pèsent lourd : regarde-les en %." },
+        { h: "Ton plan", p: "Si tu définis ton propre rythme (ex. un versement par mois), je mettrai un rappel ici. La décision reste la tienne." }
+      ],
+      note: "Infos éducatives, pas un conseil financier." },
+    { id: "fun", label: "Fun fact", sfx: "ワクワク", icon: "楽", color: "--fun",
+      title: "« Karaoké » veut dire « orchestre vide »",
+      teaser: "Kara = vide, oke = orchestre.",
+      items: [
+        { h: "Karaoké", p: "空 (kara) = vide, オケ (oke) = abréviation d'orchestre. Un orchestre sans chanteur." },
+        { h: "Le premier « bug »", p: "En 1947, l'équipe de Grace Hopper a trouvé une vraie mite coincée dans un relais du Mark II, et l'a collée dans le journal de bord." },
+        { h: "Fender Mustang", p: "La Mustang est sortie en 1964, pensée comme une guitare d'étudiant. Elle est devenue culte dans le rock alternatif." },
+        { h: "Shinkansen", p: "Le premier train à grande vitesse japonais a été inauguré en 1964, juste avant les JO de Tokyo." }
+      ]}
+  ],
+
+  // Training IA du jour : une leçon Claude Academy (5-10 min), du lundi au vendredi
+  training: {
+    1: { t: "Claude 101", d: "Les bases : bien formuler une demande.", url: "https://academy.claude.com/courses/claude-101" },
+    2: { t: "AI Fluency for builders", d: "Travailler avec l'IA pour construire.", url: "https://academy.claude.com/courses/ai-fluency-for-builders" },
+    3: { t: "Introduction to agent skills", d: "Comprendre les skills (ceux que tu utilises déjà).", url: "https://academy.claude.com/courses/introduction-to-agent-skills" },
+    4: { t: "Claude Code 101", d: "Coder avec un agent, comme pour tes applis.", url: "https://academy.claude.com/courses/claude-code-101" },
+    5: { t: "AI capabilities and limitations", d: "Savoir quand faire confiance à l'IA.", url: "https://academy.claude.com/courses/ai-capabilities-and-limitations" }
+  },
+
+  jp: [
+    { w: "お願いします", r: "onegaishimasu", f: "s'il vous plaît (avant de pratiquer)" },
+    { w: "ありがとうございました", r: "arigatō gozaimashita", f: "merci (après la pratique)" },
+    { w: "道場", r: "dōjō", f: "le lieu de la voie" },
+    { w: "受け", r: "uke", f: "celui qui reçoit" },
+    { w: "入身", r: "irimi", f: "entrer" },
+    { w: "転換", r: "tenkan", f: "tourner" },
+    { w: "表 / 裏", r: "omote / ura", f: "devant / derrière" },
+    { w: "先生", r: "sensei", f: "professeur" }
+  ],
+
+  nl: [
+    { w: "Goedemorgen", f: "Bonjour (le matin)" },
+    { w: "Hoe gaat het?", f: "Comment ça va ?" },
+    { w: "Dank je wel", f: "Merci" },
+    { w: "Ik begrijp het niet", f: "Je ne comprends pas" },
+    { w: "Kunt u dat herhalen, alstublieft?", f: "Pouvez-vous répéter, s'il vous plaît ?" },
+    { w: "Ik werk in de verzekeringen", f: "Je travaille dans les assurances" },
+    { w: "de gegevens", f: "les données" },
+    { w: "Tot morgen!", f: "À demain !" }
+  ],
+
+  radar: [
+    { h: "Ton mois en 3 lignes", p: "Chaque fin de mois : une mission, un outil, un résultat chiffré. C'est la matière brute de ton CV." },
+    { h: "Prouver plutôt que raconter", p: "Ce que tu construis (cette appli, Mes Monstres) montre que tu sais livrer avec l'IA. Garde une capture et une phrase de résultat pour chaque projet." },
+    { h: "Signal à suivre", p: "Le nombre de propositions reçues sans chercher. Note-les ici quand elles arrivent." }
+  ]
+};

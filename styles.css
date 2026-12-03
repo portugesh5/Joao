@@ -1,0 +1,104 @@
+/*
+VOICE: shōnen manga, énergique et joueur, mais lisible au quotidien
+IDEA: chaque écran est une page de manga : cases à bord épais, trames, onomatopées
+PICTURE: lignes de vitesse derrière le titre, cases inclinées, tampons hanko rouges
+COLOUR: papier crème, encre noire, orange énergie, rouge tampon ; une teinte par univers en accent
+TYPE: Bangers pour les titres, M PLUS Rounded 1c pour le texte et les kanji
+*/
+:root{
+  --paper:#fbf6ec; --ink:#141414; --mute:#5c5750; --tone:#e9e1d1;
+  --energy:#ff6a00; --stamp:#d7263d;
+  --work:#2b6cff; --psy:#8a3ffc; --kiz:#ff6a00; --aiki:#d7263d;
+  --fin:#0f9d58; --fun:#f2b705; --jp:#e8336d; --nl:#ff8c1a; --ai:#0fa3b1;
+  --b:3px solid var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--paper);color:var(--ink);font-family:"M PLUS Rounded 1c",system-ui,sans-serif}
+body{min-height:100vh;overflow-x:clip;
+  background-image:radial-gradient(rgba(20,20,20,.07) 1px,transparent 1.2px);background-size:7px 7px}
+#app{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(100px + env(safe-area-inset-bottom))}
+.display{font-family:"Bangers","Impact",sans-serif;letter-spacing:.04em;font-weight:400}
+
+/* ---- En-tête : titre sur lignes de vitesse ---- */
+.top{position:relative;border:var(--b);background:#fff;padding:16px 16px 14px;margin-bottom:16px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);
+  clip-path:polygon(0 0,100% 0,100% 88%,97% 100%,0 100%)}
+.top::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 80% 40%,rgba(20,20,20,.09) 0 1.2deg,transparent 1.2deg 6deg)}
+.top>*{position:relative}
+.top .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hello{font-family:"Bangers",Impact,sans-serif;font-size:clamp(34px,10vw,48px);line-height:.95;letter-spacing:.03em;color:var(--ink);
+  text-shadow:3px 3px 0 var(--energy)}
+.kata{font-size:13px;font-weight:800;color:var(--energy);letter-spacing:.2em;margin-top:4px}
+.date{color:var(--mute);font-size:13px;font-weight:700;margin-top:6px;text-transform:capitalize}
+.streak{flex:none;text-align:center;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;transform:rotate(3deg);box-shadow:3px 3px 0 var(--energy)}
+.streak b{display:block;font-family:"Bangers",Impact,sans-serif;font-size:30px;line-height:1;color:var(--energy)}
+.streak small{font-size:10px;font-weight:800;letter-spacing:.08em}
+
+h2.section{font-family:"Bangers",Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.05em;margin:22px 2px 10px;display:flex;align-items:center;gap:10px}
+h2.section::after{content:"";flex:1;height:3px;background:var(--ink)}
+h2.section span{font-family:"M PLUS Rounded 1c";font-size:13px;font-weight:800;color:var(--energy)}
+
+/* ---- Planche de cases ---- */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tile{position:relative;background:#fff;border:var(--b);padding:14px 14px 30px;min-height:150px;cursor:pointer;overflow:hidden;transition:transform .12s}
+.tile:active{transform:scale(.97) rotate(-.5deg)}
+.tile.wide{grid-column:span 2}
+.tile:nth-child(2){clip-path:polygon(0 0,100% 0,100% 100%,0 94%)}
+.tile:nth-child(3){clip-path:polygon(0 0,100% 6%,100% 100%,0 100%)}
+.tile:nth-child(4){clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
+.tile:nth-child(5){clip-path:polygon(4% 0,100% 0,100% 100%,0 100%)}
+.tile::before{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(var(--c) 1.6px,transparent 2px) 0 0/8px 8px;opacity:.45;
+  -webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent)}
+.kanji{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--c);color:#fff;font-weight:900;font-size:20px;border:2.5px solid var(--ink);border-radius:8px;box-shadow:2px 2px 0 var(--ink);position:relative}
+.tile .label{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-left:8px;vertical-align:middle;position:relative}
+.tile h3{font-size:16px;font-weight:800;margin-top:12px;line-height:1.3;position:relative}
+.tile p{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.45;position:relative;font-weight:500}
+.sfx{position:absolute;right:10px;bottom:6px;font-weight:900;font-size:20px;color:var(--c);transform:rotate(-8deg);
+  -webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;letter-spacing:-.02em}
+.tile.wide .sfx{font-size:30px}
+
+/* ---- Missions du jour ---- */
+.daily{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#fff;border:var(--b);padding:14px 8px;box-shadow:5px 5px 0 var(--ink)}
+.ring{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:800;cursor:pointer;position:relative}
+.ring .dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;border:3px solid var(--ink);background:var(--paper);color:var(--c)}
+.ring.done .dot{background:var(--c);color:#fff}
+.ring.done::after{content:"済";position:absolute;top:-6px;right:2px;width:28px;height:28px;display:grid;place-items:center;font-size:15px;font-weight:900;color:var(--stamp);
+  border:2.5px solid var(--stamp);border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-14deg)}
+
+/* ---- Lignes ---- */
+.row{display:flex;gap:12px;align-items:center;background:#fff;border:var(--b);padding:12px;margin-bottom:10px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.row:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.row .kanji{flex:none;width:44px;height:44px;font-size:22px}
+.row h4{font-size:15px;font-weight:800}
+.row p{font-size:13px;color:var(--mute);margin-top:2px;font-weight:500}
+.row .chev{margin-left:auto;font-family:"Bangers",Impact;font-size:22px}
+.soon{font-size:11px;font-weight:800;color:#fff;background:var(--ink);padding:3px 8px;margin-left:auto;white-space:nowrap;transform:rotate(3deg)}
+
+/* ---- Barre d'onglets ---- */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:4px;background:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:5px;box-shadow:4px 4px 0 var(--energy);z-index:10}
+.tabbar button{background:none;border:0;color:#fff;font-family:"Bangers",Impact,sans-serif;font-size:19px;letter-spacing:.06em;padding:8px 16px;border-radius:9px;cursor:pointer;min-height:44px}
+.tabbar button.active{background:var(--energy);color:var(--ink)}
+.tabbar .ico{font-family:"M PLUS Rounded 1c";font-weight:900;font-size:14px;margin-right:4px}
+
+/* ---- Feuille de détail ---- */
+.sheet{position:fixed;inset:0;z-index:20}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(20,20,20,.55)}
+.sheet-panel{position:absolute;left:8px;right:8px;bottom:8px;max-width:704px;margin:0 auto;max-height:86vh;overflow:auto;background:#fff;border:var(--b);box-shadow:6px 6px 0 var(--energy);padding:16px 18px calc(24px + env(safe-area-inset-bottom));animation:pop .22s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.9) rotate(-1deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sheet-panel{animation:none}}
+.sheet-grip{display:none}
+.sheet-close{position:absolute;right:10px;top:10px;background:var(--ink);border:0;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-weight:900}
+#sheet-body .tagline{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding-right:40px}
+#sheet-body h3{font-family:"Bangers",Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.03em;line-height:1.05;margin:12px 0 10px}
+#sheet-body p,#sheet-body li{font-size:15px;line-height:1.6;font-weight:500}
+#sheet-body .item{position:relative;border:2.5px solid var(--ink);border-radius:16px;padding:12px 14px;margin-top:12px;background:var(--paper)}
+#sheet-body .item h4{font-size:15px;font-weight:800;margin-bottom:4px}
+#sheet-body a{color:var(--work)}
+.note{font-size:12px!important;color:var(--mute)!important;margin-top:14px}
+.btn{display:inline-block;margin-top:14px;background:var(--c,var(--energy));color:#fff;border:var(--b);border-radius:10px;padding:10px 18px;font-family:"Bangers",Impact,sans-serif;font-size:20px;letter-spacing:.06em;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-decoration:none;min-height:44px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.word{font-size:40px;font-weight:900;line-height:1.15;margin-top:8px}
+textarea{width:100%;background:var(--paper);border:2.5px solid var(--ink);border-radius:10px;color:var(--ink);padding:12px;font:16px "M PLUS Rounded 1c",sans-serif;resize:vertical}
+textarea:focus,button:focus-visible{outline:3px solid var(--energy);outline-offset:2px}
+.foot{margin:18px 4px;color:var(--mute);font-size:12px;font-weight:700}
