@@ -38,6 +38,8 @@ Claude construit et entretient cette appli pour João. Elle doit le surprendre c
 - Dans la revue du dimanche, proposer au moins une amélioration de l'appli sur ces axes.
 
 - Onglet 己 João (`portrait.js`) : fiche de personnage. Le portrait (classe, stats RPG, heatmap 0-5 par domaine avec une note par case, forces, faiblesses, passifs, combo, boss, quête) est PRIVÉ, dans `status.json` → `portrait` de joao-data ; le fichier public n'a que l'affichage et une ligne « En direct de l'appli » calculée depuis le Dojo, les langues et l'aïkido. Revu chaque dimanche : ajuster les niveaux selon ses progrès réels et ce qu'il a dit, sans flatterie, chaque faiblesse avec un « contre ».
+- Actu du jour (accueil, `newsBox` dans app.js) : `status.json` → `news` {updated, sections:[{id:"local"|"ia"|"3d", label, k, items:[{d, tag, t, s, why, src, u}]}]}. Mise à jour CHAQUE matin par le passage quotidien : 3 actus par volet, vérifiées et sourcées, résumées avec tes mots. local = ce qui se passe autour de lui en Belgique et dans le Brabant wallon (politique, fiscalité, mobilité, grèves, emploi) ; ia = actu IA reliée à son marché (data migration, data quality, IA en assurance/banque, AI Act) ; 3d = Bambu Lab, P2S, MakerWorld, business de l'impression 3D. Privé car lié à sa région.
+- Fun facts : chaque surprise `fact` et chaque item de la tuile Fun fact a un développement (`more`), 2 à 4 paragraphes courts, le dernier relié à João, avec `src` {n, u} pour les surprises.
 - `vitrine.html` (public, en anglais) : portfolio de ce que João construit avec l'IA, lié depuis le Radar. Aucune info privée (pas d'employeur actuel, client, salaire).
 
 ## Règles

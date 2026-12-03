@@ -60,6 +60,22 @@
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 
   // ---------- Vues ----------
+  function newsBox() {
+    const N = store.status && store.status.news;
+    if (!N || !N.sections || !N.sections.length) return `<h2 class="section">L'actu du jour <span>報</span></h2><div class="cvweek"><p class="fsub">Chaque matin, je te prépare 3 volets : ce qui se passe autour de toi, l'IA côté marché data, et l'impression 3D. Connecte la synchro dans le Radar pour les recevoir.</p></div>`;
+    const cur = N.sections.find(x => x.id === store.newsTab) || N.sections[0];
+    const fresh = N.updated === today;
+    return `<h2 class="section">L'actu du jour <span>報</span></h2>
+      <div class="ntabs">${N.sections.map(x => `<button data-ntab="${esc(x.id)}" class="${x.id === cur.id ? "on" : ""}"><b>${esc(x.k || "")}</b>${esc(x.label)}</button>`).join("")}</div>
+      <div class="nlist">${(cur.items || []).map(i => `<div class="nitem">
+        <p class="ndate">${esc(i.d || "")}${i.tag ? " · " + esc(i.tag) : ""}</p>
+        <h4>${esc(i.t)}</h4>
+        <p class="nsum">${esc(i.s)}</p>
+        <div class="ndet">${i.why ? `<p class="nwhy"><b>Pour toi :</b> ${esc(i.why)}</p>` : ""}${i.u ? `<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.src || "Source")} ›</a>` : ""}</div>
+      </div>`).join("")}</div>
+      <p class="foot">${fresh ? "Mis à jour ce matin" : "Dernière mise à jour le " + esc((N.updated || "").split("-").reverse().join("/"))} · touche une actu pour le détail</p>`;
+  }
+
   function home() {
     const [first, ...rest] = C.home;
     const tile = (t, wide) => `
@@ -71,15 +87,18 @@
       </div>`;
     view.innerHTML = `
       <div class="dayref" id="dayref"><span class="kanji" style="--c:var(--accent)">驚</span><div><p class="fsub">Surprise du jour</p><h4>Touche pour la revoir</h4></div><span class="chev">›</span></div>
+      ${newsBox()}
       <h2 class="section">Aujourd'hui <span>今日</span></h2>
       <div class="grid">${tile(first, true)}${rest.map((t, i) => tile(t, rest.length % 2 && i === rest.length - 1)).join("")}</div>
       <p class="foot">Mis à jour le ${C.updated}</p>`;
     view.querySelector("#dayref").onclick = () => surprise(true);
+    view.querySelectorAll("[data-ntab]").forEach(b => b.onclick = () => { store.newsTab = b.dataset.ntab; saveLocal(); track("news:" + b.dataset.ntab); home(); });
+    view.querySelectorAll(".nitem").forEach(el => el.onclick = e => { if (e.target.closest("a")) return; el.classList.toggle("open"); if (el.classList.contains("open")) track("news:open"); });
     view.querySelectorAll("[data-home]").forEach(el => el.onclick = () => {
       const t = C.home.find(x => x.id === el.dataset.home);
       track("tile:" + t.id);
       open(`<div class="tagline"><span class="kanji">${t.icon}</span>${t.label}</div><h3>${esc(t.title)}</h3>
-        ${t.items.map(i => `<div class="item"><h4>${esc(i.h)}</h4><p>${esc(i.p)}</p></div>`).join("")}
+        ${t.items.map(i => `<div class="item"><h4>${esc(i.h)}</h4><p>${esc(i.p)}</p>${i.more ? `<details class="more"><summary>Développe</summary><p>${esc(i.more)}</p></details>` : ""}</div>`).join("")}
         ${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}`, t.color);
     });
   }
@@ -278,9 +297,11 @@
         <p class="stype">${TYPES[item.type] || "Surprise"} · ${esc(today.split("-").reverse().join("/"))}</p>
         <h3>${esc(item.title)}</h3>
         <p>${esc(item.text)}</p>
+        ${item.more ? `<button class="btn ghost" id="more">Développe ▾</button><div id="morebox" class="morebox" hidden>${item.more.map(m => `<p>${esc(m)}</p>`).join("")}${item.src ? `<p class="note">Source : <a href="${esc(item.src.u)}" target="_blank" rel="noopener">${esc(item.src.n)}</a></p>` : ""}</div>` : ""}
         ${item.reveal ? `<p id="rv" class="reveal">${esc(item.reveal)}</p><p class="note">Touche le flou pour voir la réponse.</p>` : ""}
         ${item.tokens ? `<button class="btn" id="go">Vers l'Arène</button>` : `<button class="btn" data-close>À demain !</button>`}
       </div>`, item.type === "ref" ? "--accent" : item.type === "bonus" ? "--fun" : item.type === "defi" ? "--psy" : "--ai");
+    const mb = body.querySelector("#more"); if (mb) mb.onclick = () => { body.querySelector("#morebox").hidden = false; mb.remove(); track("surprise:more"); };
     const rv = body.querySelector("#rv"); if (rv) rv.onclick = () => rv.classList.add("on");
     const go = body.querySelector("#go"); if (go) go.onclick = () => goTab("arena");
   }

@@ -53,10 +53,10 @@ window.CONTENT = {
       title: "« Karaoké » veut dire « orchestre vide »",
       teaser: "Kara = vide, oke = orchestre.",
       items: [
-        { h: "Karaoké", p: "空 (kara) = vide, オケ (oke) = abréviation d'orchestre. Un orchestre sans chanteur." },
-        { h: "Le premier « bug »", p: "En 1947, l'équipe de Grace Hopper a trouvé une vraie mite coincée dans un relais du Mark II, et l'a collée dans le journal de bord." },
-        { h: "Fender Mustang", p: "La Mustang est sortie en 1964, pensée comme une guitare d'étudiant. Elle est devenue culte dans le rock alternatif." },
-        { h: "Shinkansen", p: "Le premier train à grande vitesse japonais a été inauguré en 1964, juste avant les JO de Tokyo." }
+        { h: "Karaoké", p: "空 (kara) = vide, オケ (oke) = abréviation d'orchestre. Un orchestre sans chanteur.", more: "Le musicien Daisuke Inoue a fabriqué en 1971 à Kobe une machine pour accompagner les clients des bars quand il n'était pas là. Il ne l'a jamais brevetée, et n'a donc presque rien touché sur un marché mondial." },
+        { h: "Le premier « bug »", p: "En 1947, l'équipe de Grace Hopper a trouvé une vraie mite coincée dans un relais du Mark II, et l'a collée dans le journal de bord.", more: "La note dit « First actual case of bug being found » : le mot « bug » existait déjà chez les ingénieurs, l'équipe a trouvé drôle d'en avoir un vrai. La page du journal est conservée au musée Smithsonian. Grace Hopper a ensuite inspiré COBOL, le langage de beaucoup de systèmes d'assurance que l'on migre encore aujourd'hui." },
+        { h: "Fender Mustang", p: "La Mustang est sortie en 1964, pensée comme une guitare d'étudiant. Elle est devenue culte dans le rock alternatif.", more: "Petit manche, prix bas : parfaite pour débuter. Dans les années 90, Kurt Cobain en joue une dans le clip de « Smells Like Teen Spirit », et la guitare d'étudiant devient une icône grunge. Même nom que ton ampli : Fender recycle ses noms cultes." },
+        { h: "Shinkansen", p: "Le premier train à grande vitesse japonais a été inauguré en 1964, juste avant les JO de Tokyo.", more: "Ouverture le 1er octobre 1964 entre Tokyo et Osaka, à 210 km/h, neuf jours avant les Jeux. Son surnom à l'étranger, « bullet train », vient de son nez arrondi. Le réseau est célèbre pour ses retards moyens comptés en secondes." }
       ]}
   ],
 
