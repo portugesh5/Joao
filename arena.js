@@ -8,6 +8,7 @@
   const A = () => {
     const s = window.APP.store;
     s.arena = s.arena || { xp: { data: 0, build: 0, ia: 0 }, done: {}, tokens: 1, wins: 0, losses: 0, lastFree: "" };
+    s.arena.skills = s.arena.skills || []; s.arena.name = s.arena.name || "Mosho";
     return s.arena;
   };
   const save = () => window.APP.save();
@@ -20,33 +21,72 @@
   const belt = lv => BELTS[Math.min(BELTS.length - 1, Math.floor((lv - 1) / 2))];
   const stats = a => {
     const lv = level(a);
-    return { lv, hp: 60 + lv * 10, atk: 6 + a.xp.data / 10, spd: 3 + a.xp.build / 10, wis: 2 + a.xp.ia / 10 };
+    return { lv, hp: 60 + lv * 10 + (has(a, "vitalite") ? 25 : 0), atk: (6 + a.xp.data / 10) * (has(a, "poing") ? 1.2 : 1), spd: 3 + a.xp.build / 10, wis: 2 + a.xp.ia / 10 };
   };
 
-  // ---------- Avatar (original : petit João en keikogi, hakama à partir du niv. 8) ----------
+  // ---------- Mosho : petite boule de ki qui grandit (création originale) ----------
+  const STAGES = ["Bébé Mosho", "Mosho à bras", "Mosho costaud", "Mosho guerrier", "Mosho maître"];
+  const stage = lv => lv >= 11 ? 4 : lv >= 8 ? 3 : lv >= 5 ? 2 : lv >= 3 ? 1 : 0;
   function avatar(lv, size = 150) {
-    const [bc] = belt(lv);
-    const aura = lv >= 4 ? `<ellipse cx="80" cy="92" rx="${58 + Math.min(lv, 12)}" ry="${78 + Math.min(lv, 12)}" fill="url(#aura)" class="aura"/>` : "";
-    const band = lv >= 3 ? `<path d="M48 52 Q80 44 112 52 L112 60 Q80 52 48 60Z" fill="#e5484d"/><path d="M112 55 l14 -6 l-4 10 l10 2" stroke="#e5484d" stroke-width="5" fill="none" stroke-linecap="round"/>` : "";
-    const sword = lv >= 6 ? `<rect x="122" y="70" width="6" height="70" rx="3" fill="#c9a26b" transform="rotate(25 125 105)"/>` : "";
-    return `<svg viewBox="0 0 160 190" width="${size}" height="${size * 190 / 160}" aria-label="Ton combattant">
+    const st = stage(lv), [bc] = belt(lv);
+    const k = [0.72, 0.82, 0.92, 1, 1.06][st];
+    const body = "#ff9a4d", belly = "#ffd3a8", line = "#7a3d12";
+    const arm = (side) => {
+      const x = side < 0 ? 40 : 120, f = side;
+      if (st === 1) return `<ellipse cx="${x - 4 * f}" cy="120" rx="10" ry="8" fill="${body}" stroke="${line}" stroke-width="2.5" transform="rotate(${-25 * f} ${x - 4 * f} 120)"/>`;
+      if (st === 2) return `<path d="M${x} 104 q${16 * f} -2 ${20 * f} 14 q2 14 -10 16" fill="${body}" stroke="${line}" stroke-width="2.5"/><circle cx="${x + 12 * f}" cy="134" r="9" fill="${body}" stroke="${line}" stroke-width="2.5"/>`;
+      if (st >= 3) return `<path d="M${x} 98 q${26 * f} -10 ${30 * f} 10 q4 18 -12 26" fill="${body}" stroke="${line}" stroke-width="3"/><path d="M${x + 14 * f} 104 q${8 * f} 4 ${6 * f} 12" stroke="${line}" stroke-width="2" fill="none"/>
+        <rect x="${x + (f > 0 ? 8 : -24)}" y="128" width="16" height="7" rx="2" fill="#2f6fe0"/><circle cx="${x + 16 * f}" cy="142" r="12" fill="${body}" stroke="${line}" stroke-width="3"/>`;
+      return "";
+    };
+    const aura = st >= 3 ? `<ellipse cx="80" cy="104" rx="${70 + st * 4}" ry="${86 + st * 4}" fill="url(#aura)" class="aura"/>` : "";
+    const flame = `<path d="M80 ${44 - st * 2} q-10 -14 2 -28 q2 12 10 16 q-2 -10 6 -16 q8 18 -6 28 z" fill="${st >= 3 ? "#ffcf3c" : "#ffb347"}" stroke="${line}" stroke-width="2.5"/>`;
+    const abs = st >= 2 ? `<path d="M72 112 h16 M72 122 h16 M80 106 v24" stroke="${line}" stroke-width="2" opacity=".45"/>` : "";
+    const beltEl = st >= 2 ? `<rect x="46" y="136" width="68" height="9" rx="4" fill="${bc}" stroke="#555" stroke-width="1.5"/><path d="M74 145 l-5 12 M86 145 l5 12" stroke="${bc}" stroke-width="6" stroke-linecap="round"/>` : "";
+    const band = st >= 3 ? `<path d="M46 72 Q80 62 114 72 L114 80 Q80 70 46 80Z" fill="#e5484d"/><path d="M114 75 l14 -6 l-4 10 l10 2" stroke="#e5484d" stroke-width="5" fill="none" stroke-linecap="round"/>` : "";
+    const brows = st >= 3 ? `<path d="M62 80 l12 4 M98 80 l-12 4" stroke="${line}" stroke-width="3.5" stroke-linecap="round"/>` : "";
+    const sword = st >= 4 ? `<rect x="132" y="60" width="6" height="80" rx="3" fill="#c9a26b" stroke="${line}" stroke-width="1.5" transform="rotate(20 135 100)"/>` : "";
+    const mouth = st >= 2 ? `<path d="M72 98 q8 6 16 0" stroke="${line}" stroke-width="3" fill="none" stroke-linecap="round"/>` : `<ellipse cx="80" cy="98" rx="4" ry="3" fill="${line}"/>`;
+    return `<svg viewBox="0 0 160 190" width="${size}" height="${size * 190 / 160}" aria-label="${STAGES[st]}">
       <defs><radialGradient id="aura"><stop offset="55%" stop-color="#ffb347" stop-opacity="0"/><stop offset="85%" stop-color="#ffb347" stop-opacity=".45"/><stop offset="100%" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient></defs>
       ${aura}
-      <ellipse cx="80" cy="180" rx="40" ry="6" fill="#000" opacity=".35"/>
-      ${sword}
-      ${lv >= 8 ? `<path d="M42 140 L34 176 Q80 184 126 176 L118 140Z" fill="#1d2440"/><path d="M80 146 L80 178" stroke="#0e1222" stroke-width="2"/>` : ""}
-      <path d="M44 110 Q80 92 116 110 L118 ${lv >= 8 ? 146 : 170} Q80 ${lv >= 8 ? 152 : 178} 42 ${lv >= 8 ? 146 : 170}Z" fill="#f4f1ea" stroke="#c9c3b6" stroke-width="2"/>
-      <path d="M64 102 L80 132 L96 102" fill="none" stroke="#c9c3b6" stroke-width="3"/>
-      <rect x="42" y="136" width="76" height="10" rx="4" fill="${bc}" stroke="#555" stroke-width="1.5"/>
-      <path d="M70 146 l-6 16 M90 146 l6 16" stroke="${bc}" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="30" cy="124" r="12" fill="#f2c9a0"/><circle cx="130" cy="124" r="12" fill="#f2c9a0"/>
-      <circle cx="80" cy="64" r="36" fill="#f2c9a0"/>
-      <path d="M44 60 Q46 26 80 26 Q114 26 116 60 Q104 44 90 48 Q80 38 68 48 Q54 44 44 60Z" fill="#3a2a20"/>
-      ${band}
-      <circle cx="67" cy="68" r="4.5" fill="#1b1b1f"/><circle cx="93" cy="68" r="4.5" fill="#1b1b1f"/>
-      <circle cx="68.5" cy="66.5" r="1.5" fill="#fff"/><circle cx="94.5" cy="66.5" r="1.5" fill="#fff"/>
-      <path d="M72 82 Q80 88 88 82" stroke="#1b1b1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="80" cy="180" rx="${44 * k}" ry="6" fill="#000" opacity=".35"/>
+      <g transform="translate(80 178) scale(${k}) translate(-80 -178)">
+        ${sword}
+        <ellipse cx="64" cy="170" rx="13" ry="8" fill="${body}" stroke="${line}" stroke-width="2.5"/><ellipse cx="96" cy="170" rx="13" ry="8" fill="${body}" stroke="${line}" stroke-width="2.5"/>
+        <path d="M80 44 C122 44 132 96 128 132 C124 162 104 170 80 170 C56 170 36 162 32 132 C28 96 38 44 80 44Z" fill="${body}" stroke="${line}" stroke-width="3"/>
+        <ellipse cx="80" cy="128" rx="30" ry="${st >= 2 ? 30 : 26}" fill="${belly}"/>
+        ${arm(-1)}${arm(1)}
+        ${abs}${beltEl}${flame}${band}${brows}
+        <circle cx="66" cy="88" r="6" fill="#1b1b1f"/><circle cx="94" cy="88" r="6" fill="#1b1b1f"/>
+        <circle cx="68" cy="86" r="2" fill="#fff"/><circle cx="96" cy="86" r="2" fill="#fff"/>
+        <ellipse cx="56" cy="99" rx="6" ry="3.5" fill="#ff6b6b" opacity=".45"/><ellipse cx="104" cy="99" rx="6" ry="3.5" fill="#ff6b6b" opacity=".45"/>
+        ${mouth}
+      </g>
     </svg>`;
+  }
+
+  // ---------- Compétences (une à choisir parmi deux à chaque niveau) ----------
+  const SKILLS = {
+    poing: { n: "Poing de requête", k: "拳", d: "+20 % de dégâts" },
+    bouclier: { n: "Bouclier try/catch", k: "盾", d: "Bloque 25 % des dégâts reçus" },
+    esquive: { n: "Esquive async", k: "避", d: "+12 % d'esquive" },
+    ki: { n: "Ki du prompt", k: "気", d: "+12 % de coups critiques" },
+    regen: { n: "Cache régénérant", k: "癒", d: "Récupère 3 PV à chaque tour" },
+    combo: { n: "Double jointure", k: "連", d: "+15 % d'enchaînements" },
+    irimi: { n: "Irimi", k: "入", d: "Frappe toujours en premier" },
+    vitalite: { n: "Index de vitalité", k: "命", d: "+25 PV max" },
+    contre: { n: "Kote gaeshi", k: "返", d: "20 % de chances de contrer" },
+    fureur: { n: "Mode debug", k: "怒", d: "+30 % de dégâts sous 30 % de PV" }
+  };
+  const has = (a, id) => (a.skills || []).includes(id);
+  const pendingChoices = a => Math.max(0, level(a) - 1 - (a.skills || []).length);
+  function offer(a) {
+    const free = Object.keys(SKILLS).filter(id => !has(a, id));
+    if (free.length <= 2) return free;
+    const n = (a.skills || []).length;
+    const i1 = (n * 7 + 3) % free.length, i2 = (n * 7 + 3 + 1 + (n % (free.length - 1))) % free.length;
+    return [free[i1], free[i2 === i1 ? (i1 + 1) % free.length : i2]];
   }
 
   // ---------- Bestiaire ----------
@@ -87,12 +127,13 @@
     const bar = (lab, v, c) => `<div class="stat"><span>${lab}</span><div class="sbar"><i style="width:${Math.min(100, v * 2)}%;background:var(${c})"></i></div><b>${v}</b></div>`;
     const f = foe(a);
     root.innerHTML = `
-      <h2 class="section">Ton combattant <span>戦士</span></h2>
+      <h2 class="section">Ton Mosho <span>戦士</span></h2>
       <div class="fighter">
         <div class="fav">${avatar(lv)}</div>
         <div class="finfo">
+          <button class="fname" id="rename" title="Renommer">${esc(a.name)} ✎</button>
           <p class="flv">Niv. ${lv}</p>
-          <p class="fbelt">${bname}</p>
+          <p class="fbelt">${STAGES[stage(lv)]} · ${bname}</p>
           <div class="xpbar"><i style="width:${pct}%"></i></div>
           <p class="fsub">${total(a)} / ${nx} XP</p>
           ${bar("Data", Math.round(a.xp.data / 10), "--work")}
@@ -100,6 +141,14 @@
           ${bar("IA", Math.round(a.xp.ia / 10), "--ai")}
         </div>
       </div>
+
+      ${(() => {
+        const n = pendingChoices(a);
+        if (!n) return "";
+        return `<div class="levelup"><p class="lutitle">Niveau gagné ! Choisis une compétence${n > 1 ? ` (${n} en attente)` : ""}</p>
+          <div class="luopts">${offer(a).map(id => `<button class="skillpick" data-skill="${id}"><span class="kanji" style="--c:var(--accent)">${SKILLS[id].k}</span><b>${SKILLS[id].n}</b><small>${SKILLS[id].d}</small></button>`).join("")}</div></div>`;
+      })()}
+      ${a.skills.length ? `<div class="skills">${a.skills.map(id => `<span class="skill" title="${esc(SKILLS[id].d)}"><i>${SKILLS[id].k}</i>${esc(SKILLS[id].n)}</span>`).join("")}</div>` : `<p class="note">À chaque niveau, ton Mosho apprend une compétence au choix. Il grandit, gagne des bras, des muscles, puis devient guerrier.</p>`}
 
       <div class="foecard">
         <div>${foeSvg(f, 76)}</div>
@@ -122,6 +171,15 @@
           <span class="chev">›</span></div>`;
       }).join("")}`;
     root.querySelector("#fight").onclick = () => fight(root);
+    root.querySelectorAll("[data-skill]").forEach(b => b.onclick = () => { a.skills.push(b.dataset.skill); save(); view(root); });
+    root.querySelector("#rename").onclick = () => {
+      window.APP.open(`<div class="tagline"><span class="kanji">名</span>Nom de ton Mosho</div><h3>Comment s'appelle-t-il ?</h3>
+        <input id="nm" class="nameinput" maxlength="16" value="${esc(a.name)}"><button class="btn" id="nmok">Valider</button>`, "--accent");
+      document.querySelector("#sheet-body #nmok").onclick = () => {
+        const v = document.querySelector("#sheet-body #nm").value.trim(); if (v) { a.name = v; save(); }
+        window.APP.close(); view(root);
+      };
+    };
     root.querySelectorAll("[data-track]").forEach(el => el.onclick = () => openTrack(el.dataset.track, root));
   }
 
@@ -135,18 +193,25 @@
     let hp1 = me.hp, hp2 = f.hp;
     const log = [];
     const rnd = () => Math.random();
-    let turn = me.spd + rnd() * 3 >= f.spd + rnd() * 3 ? 0 : 1;
+    let turn = has(a, "irimi") || me.spd + rnd() * 3 >= f.spd + rnd() * 3 ? 0 : 1;
+    const critP = Math.min(.45, me.wis / 40 + (has(a, "ki") ? .12 : 0));
+    const comboP = Math.min(.4, me.spd / 60 + (has(a, "combo") ? .15 : 0));
+    const dodgeP = Math.min(.4, me.wis / 50 + (has(a, "esquive") ? .12 : 0));
     const moves = ["coup de poing", "balayage", "projection irimi nage", "kote gaeshi", "frappe de bokken", "rafale de ki"];
     for (let i = 0; i < 40 && hp1 > 0 && hp2 > 0; i++) {
       if (turn === 0) {
-        const crit = rnd() < Math.min(.35, me.wis / 40);
-        const d = Math.max(1, Math.round(me.atk * (0.8 + rnd() * 0.5) * (crit ? 1.8 : 1)));
+        if (has(a, "regen") && hp1 < me.hp) { hp1 = Math.min(me.hp, hp1 + 3); }
+        const crit = rnd() < critP;
+        const rage = has(a, "fureur") && hp1 < me.hp * .3 ? 1.3 : 1;
+        const d = Math.max(1, Math.round(me.atk * rage * (0.8 + rnd() * 0.5) * (crit ? 1.8 : 1)));
         hp2 -= d; log.push({ who: 0, d, hp1, hp2: Math.max(0, hp2), txt: crit ? `Attaque spéciale ! −${d}` : `${moves[Math.floor(rnd() * moves.length)]} −${d}` });
-        if (rnd() < Math.min(.25, me.spd / 60) && hp2 > 0) { const d2 = Math.round(me.atk * .6); hp2 -= d2; log.push({ who: 0, d: d2, hp1, hp2: Math.max(0, hp2), txt: `Enchaînement ! −${d2}` }); }
+        if (rnd() < comboP && hp2 > 0) { const d2 = Math.round(me.atk * .6); hp2 -= d2; log.push({ who: 0, d: d2, hp1, hp2: Math.max(0, hp2), txt: `Enchaînement ! −${d2}` }); }
       } else {
-        const dodge = rnd() < Math.min(.3, me.wis / 50);
-        const d = dodge ? 0 : Math.max(1, Math.round(f.atk * (0.8 + rnd() * 0.5)));
-        hp1 -= d; log.push({ who: 1, d, hp1: Math.max(0, hp1), hp2, txt: dodge ? "Esquive !" : `${f.n} attaque −${d}` });
+        const dodge = rnd() < dodgeP;
+        let d = dodge ? 0 : Math.max(1, Math.round(f.atk * (0.8 + rnd() * 0.5)));
+        if (d && has(a, "bouclier")) d = Math.round(d * .75);
+        hp1 -= d; log.push({ who: 1, d, hp1: Math.max(0, hp1), hp2, txt: dodge ? "Esquive async !" : `${f.n} attaque −${d}` });
+        if (!dodge && hp1 > 0 && has(a, "contre") && rnd() < .2) { const c = Math.round(me.atk * .7); hp2 -= c; log.push({ who: 0, d: c, hp1: Math.max(0, hp1), hp2: Math.max(0, hp2), txt: `Kote gaeshi, contre ! −${c}` }); }
       }
       turn = 1 - turn;
     }
@@ -154,7 +219,7 @@
     root.innerHTML = `
       <h2 class="section">Combat <span>勝負</span></h2>
       <div class="arena">
-        <div class="side"><div id="p1" class="fighterbox">${avatar(me.lv, 110)}</div><div class="hp"><i id="h1" style="width:100%"></i></div><p class="fsub">Toi · niv. ${me.lv}</p></div>
+        <div class="side"><div id="p1" class="fighterbox">${avatar(me.lv, 110)}</div><div class="hp"><i id="h1" style="width:100%"></i></div><p class="fsub">${esc(a.name)} · niv. ${me.lv}</p></div>
         <div class="vs">VS</div>
         <div class="side"><div id="p2" class="fighterbox">${foeSvg(f, 92)}</div><div class="hp foe"><i id="h2" style="width:100%"></i></div><p class="fsub">${esc(f.n)}</p></div>
       </div>

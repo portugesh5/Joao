@@ -179,3 +179,18 @@ table.res i{color:var(--mute)}
 .prop{margin-top:10px;padding:12px;border-radius:12px;border:1px dashed var(--line)}
 .prop p{margin:0}
 .pbtn{display:flex;gap:6px;margin-top:8px}.pbtn .opt{padding:8px 12px;min-height:40px;font-size:14px}
+
+/* Mosho */
+.fname{background:none;border:0;color:var(--txt);font:800 15px "M PLUS Rounded 1c",sans-serif;padding:0;margin-bottom:4px;cursor:pointer}
+.levelup{margin-top:12px;padding:14px;border-radius:var(--r);border:1px solid var(--accent);background:linear-gradient(120deg,rgba(255,138,30,.18),rgba(47,111,224,.10));animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 22px rgba(255,138,30,.35)}}
+@media (prefers-reduced-motion:reduce){.levelup{animation:none}}
+.lutitle{font-weight:800;font-size:15px}
+.luopts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.skillpick{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;font-family:"M PLUS Rounded 1c",sans-serif}
+.skillpick b{font-size:14px}.skillpick small{font-size:12px;color:var(--mute);font-weight:600}
+.skillpick:active{transform:scale(.97)}
+.skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.skill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px}
+.skill i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 25%,transparent);color:var(--accent);font-weight:900}
+.nameinput{width:100%;margin-top:8px;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font:16px "M PLUS Rounded 1c",sans-serif}
