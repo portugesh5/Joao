@@ -427,7 +427,19 @@
           };
           const view = table(got);
           if (norm(got) === norm(exp)) { success(); out.insertAdjacentHTML("afterbegin", view); }
-          else { fail(got ? "Le résultat ne correspond pas encore à ce qui est demandé." : "Ta requête ne renvoie rien."); out.insertAdjacentHTML("beforeend", view); }
+          else {
+            let msg = "Ta requête ne renvoie rien.";
+            if (got) {
+              const rows = r => (r ? r.values : []).map(row => JSON.stringify(row.map(v => typeof v === "number" ? Math.round(v * 100) / 100 : v)));
+              const g = rows(got), e = rows(exp);
+              const extra = g.filter(x => !e.includes(x)).length, missing = e.filter(x => !g.includes(x)).length;
+              const ncol = got.columns.length, ecol = exp ? exp.columns.length : 0;
+              if (ncol !== ecol) msg = `Tu affiches ${ncol} colonne${ncol > 1 ? "s" : ""}, il en faut ${ecol}.`;
+              else if (!extra && !missing && g.length === e.length) msg = "Les bonnes lignes, mais pas dans le bon ordre.";
+              else msg = `Tu as ${g.length} ligne${g.length > 1 ? "s" : ""}, il en faut ${e.length}.` + (extra ? ` ${extra} en trop : relis bien la condition (strictement ? égal ?).` : "") + (missing ? ` ${missing} manquante${missing > 1 ? "s" : ""}.` : "");
+            }
+            fail(msg); out.insertAdjacentHTML("beforeend", view);
+          }
         } else if (lang === "py") {
           const py = await pyodide();
           let printed = "";
