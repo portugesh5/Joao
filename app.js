@@ -229,6 +229,7 @@
   $("#streak").onclick = () => surprise(true);
 
   renderStreak(); home();
+  if (window.__bootDone) window.__bootDone();
   setTimeout(() => surprise(false), 600);
-  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();

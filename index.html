@@ -13,9 +13,39 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
+<div id="boot">
+  <div class="bootin">
+    <svg viewBox="0 0 512 512" width="88" height="88" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a1e"/><stop offset="1" stop-color="#2f6fe0"/></linearGradient></defs><circle cx="256" cy="256" r="150" fill="none" stroke="url(#bg1)" stroke-width="36"/><text x="256" y="300" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="140" font-weight="700" fill="#f4f2ee">J</text></svg>
+    <div class="bootbar"><i id="bootfill"></i></div>
+    <p id="bootmsg">Chargement…</p>
+    <button id="bootfix" hidden>Ça bloque ? Réparer et recharger</button>
+  </div>
+</div>
+<script>
+(function () {
+  var f = document.getElementById("bootfill"), p = 8;
+  var t = setInterval(function () { p = Math.min(92, p + (95 - p) * 0.12); f.style.width = p + "%"; }, 120);
+  window.__bootDone = function () {
+    clearInterval(t); f.style.width = "100%";
+    setTimeout(function () { var b = document.getElementById("boot"); if (b) { b.classList.add("out"); setTimeout(function () { b.remove(); }, 400); } }, 150);
+  };
+  setTimeout(function () {
+    if (!document.getElementById("boot")) return;
+    document.getElementById("bootmsg").textContent = "C'est plus long que prévu…";
+    var btn = document.getElementById("bootfix"); btn.hidden = false;
+    btn.onclick = function () {
+      btn.textContent = "Réparation…";
+      var jobs = [];
+      if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+      if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+      Promise.all(jobs).catch(function () {}).then(function () { location.reload(); });
+    };
+  }, 7000);
+})();
+</script>
 <div id="app">
   <header class="top">
     <div class="row1">
@@ -47,11 +77,11 @@
   </div>
 </div>
 
-<script src="data/content.js?v=6"></script>
-<script src="data/surprises.js?v=6"></script>
-<script src="data/lessons.js?v=6"></script>
-<script src="app.js?v=6"></script>
-<script src="arena.js?v=6"></script>
-<script src="sync.js?v=6"></script>
+<script src="data/content.js?v=7"></script>
+<script src="data/surprises.js?v=7"></script>
+<script src="data/lessons.js?v=7"></script>
+<script src="app.js?v=7"></script>
+<script src="arena.js?v=7"></script>
+<script src="sync.js?v=7"></script>
 </body>
 </html>
