@@ -127,6 +127,7 @@
 
   // ---------- Combat ----------
   function fight(root) {
+    window.APP.track("fight");
     const a = A();
     if (!a.tokens) return;
     a.tokens--; save();
@@ -204,6 +205,7 @@
 
   function openLesson(k, i, root) {
     const t = L[k], l = t.lessons[i];
+    window.APP.track("lesson:" + l.id);
     let fails = 0;
     const success = () => {
       const a = A();

@@ -4,7 +4,14 @@
   const view = $("#view");
   const KEY = "joao-app-v1";
   const store = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} };
+  const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} };
+  const save = () => { store._ts = Date.now(); saveLocal(); if (window.SYNC) window.SYNC.schedule(); };
+  // Ce que tu utilises, pour que Claude améliore l'appli selon tes habitudes
+  const track = key => {
+    store.usage = store.usage || {};
+    const d = store.usage[dayKey(new Date())] = store.usage[dayKey(new Date())] || {};
+    d[key] = (d[key] || 0) + 1; save();
+  };
 
   const now = new Date();
   const pad = n => String(n).padStart(2, "0");
@@ -47,7 +54,9 @@
   }
   sheet.addEventListener("click", e => { if (e.target.closest("[data-close]")) sheet.hidden = true; });
   const close = () => { sheet.hidden = true; };
-  window.APP = { store, save, today, markDone, open, close };
+  let current = "home";
+  const refresh = () => { if (sheet.hidden && tabs[current]) tabs[current](); renderStreak(); };
+  window.APP = { store, save, saveLocal, today, markDone, open, close, track, refresh };
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 
   // ---------- Vues ----------
@@ -68,6 +77,7 @@
     view.querySelector("#dayref").onclick = () => surprise(true);
     view.querySelectorAll("[data-home]").forEach(el => el.onclick = () => {
       const t = C.home.find(x => x.id === el.dataset.home);
+      track("tile:" + t.id);
       open(`<div class="tagline"><span class="kanji">${t.icon}</span>${t.label}</div><h3>${esc(t.title)}</h3>
         ${t.items.map(i => `<div class="item"><h4>${esc(i.h)}</h4><p>${esc(i.p)}</p></div>`).join("")}
         ${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}`, t.color);
@@ -116,6 +126,7 @@
   }
 
   function openHabit(id) {
+    track("habit:" + id);
     if (id === "ai") {
       const tr = C.training[now.getDay()];
       if (!tr) return open(`<div class="tagline"><span class="kanji">知</span>Training IA</div><h3>Week-end : repos</h3><p>Reviens lundi pour la suite.</p>`, "--ai");
@@ -145,11 +156,13 @@
   function radar() {
     store.notes = store.notes || [];
     view.innerHTML = `
+      <h2 class="section">Claude & toi <span>話</span></h2>
+      <div id="claude"></div>
       <h2 class="section">Pour mon CV <span>履歴書</span></h2>
       <div class="row" style="--c:var(--fin);cursor:default;flex-direction:column;align-items:stretch">
         <textarea id="note" rows="3" placeholder="Une mission, une formation, un résultat, une proposition reçue…"></textarea>
         <button class="btn" id="add" style="background:var(--fin);margin-top:10px">Ajouter</button>
-        <p class="note">Reste sur ton téléphone. Quand tu veux mettre ton CV à jour, copie-les-moi.</p>
+        <p class="note">${window.SYNC && window.SYNC.connected() ? "Envoyé à Claude (dépôt privé). Je mets ton CV à jour avec." : "Pour l'instant sur cet appareil seulement : connecte l'appli à Claude ci-dessus."}</p>
       </div>
       ${store.notes.slice().reverse().map((n, i) => `
         <div class="row" style="--c:var(--fin);cursor:default">
@@ -160,6 +173,7 @@
       <h2 class="section">Conseils <span>助言</span></h2>
       ${C.radar.map(r => `<div class="row" style="--c:var(--fin);cursor:default"><span class="kanji">星</span><div><h4>${esc(r.h)}</h4><p>${esc(r.p)}</p></div></div>`).join("")}`;
 
+    if (window.SYNC) window.SYNC.panel($("#claude"));
     $("#add").onclick = () => {
       const t = $("#note").value.trim(); if (!t) return;
       store.notes.push({ d: today, t }); save(); radar();
@@ -178,7 +192,10 @@
   function goTab(name) {
     sheet.hidden = true;
     document.querySelectorAll(".tabbar button").forEach(x => x.classList.toggle("active", x.dataset.tab === name));
-    tabs[name](); window.scrollTo(0, 0);
+    current = name; track("tab:" + name);
+    try { tabs[name](); }
+    catch (e) { view.innerHTML = `<div class="result"><h3>Oups, un bug</h3><p>Ferme et rouvre l'appli. Si ça persiste, envoie-moi ce message à Claude :</p><pre class="mono">${esc(name + " : " + (e && e.message))}</pre></div>`; }
+    window.scrollTo(0, 0);
   }
   document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => goTab(b.dataset.tab));
 
@@ -197,7 +214,7 @@
       store.seen.push(idx); store.surpriseIdx = idx;
       if (item.tokens && window.APP.store) { const a = store.arena || (store.arena = { xp: { data: 0, build: 0, ia: 0 }, done: {}, tokens: 1, wins: 0, losses: 0, lastFree: "" }); a.tokens += item.tokens; }
     }
-    store.surpriseDay = today; save();
+    store.surpriseDay = today; save(); track("surprise");
     open(`<div class="surprise">
         <div class="burst"><span>${esc(item.k)}</span></div>
         <p class="stype">${TYPES[item.type] || "Surprise"} · ${esc(today.split("-").reverse().join("/"))}</p>
