@@ -270,3 +270,6 @@ h3.lvl span{color:var(--mute);font-size:13px}
 .chip.on{background:color-mix(in srgb,var(--aiki) 30%,transparent);border-color:var(--aiki)}
 .feel{display:flex;gap:6px;margin-top:8px}.feel .chip{flex:1;font-size:18px}
 .logrow{padding:10px 0;border-top:1px solid var(--line);font-size:13px}.logrow b{font-size:14px}
+
+.codeblk{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b0d12;border:1px solid var(--line);font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe3ff;white-space:pre-wrap;overflow-x:auto}
+.lockedtrack{opacity:.55}

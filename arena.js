@@ -263,12 +263,12 @@
         <div style="flex:1"><p class="fsub">Quête du jour · XP ×2 · ta stat la plus faible : ${q.statName}</p><h4>${esc(q.label)}</h4></div><span class="chev">›</span></div>`; })()}
       <button class="btn ghost rnd" id="rnd">🎲 Défi SQL aléatoire</button>
       ${Object.entries(L).map(([k, t]) => {
-        const done = t.lessons.filter(l => a.done[l.id]).length;
-        return `<div class="row" style="--c:var(${t.color})" data-track="${k}">
+        const done = t.lessons.filter(l => a.done[l.id]).length, lk = locked(a, t);
+        return `<div class="row ${lk ? "lockedtrack" : ""}" style="--c:var(${t.color})" data-track="${k}">
           <span class="kanji">${t.kanji}</span>
-          <div style="flex:1"><h4>${t.name}</h4><p>${t.stat === "data" ? "Data" : t.stat === "build" ? "Build" : "IA"} · ${done}/${t.lessons.length} réussies</p>
+          <div style="flex:1"><h4>${t.name}</h4><p>${lk ? `🔒 Se débloque après « ${L[t.requires].name} »` : `${t.stat === "data" ? "Data" : t.stat === "build" ? "Build" : "IA"} · ${done}/${t.lessons.length} réussies`}</p>
           <div class="mini"><i style="width:${done / t.lessons.length * 100}%"></i></div></div>
-          <span class="chev">›</span></div>`;
+          <span class="chev">${lk ? "🔒" : "›"}</span></div>`;
       }).join("")}
 
       <h2 class="section">Boutique et entraînement <span>店</span></h2>
@@ -396,6 +396,8 @@
   }
 
   // ---------- Leçons ----------
+  const locked = (a, t) => !!(t.requires && L[t.requires].lessons.some(l => !a.done[l.id]));
+
   // ---------- Quête du jour : la stat la plus faible, XP ×2 ----------
   function quest(a) {
     const today = window.APP.today;
@@ -404,7 +406,7 @@
     const done = !!(a.quest && a.quest.day === today && a.quest.done);
     for (const st of order) {
       for (const [k, t] of Object.entries(L)) {
-        if (t.stat !== st) continue;
+        if (t.stat !== st || locked(a, t)) continue;
         const i = t.lessons.findIndex(l => !a.done[l.id]);
         if (i >= 0) return { k, i, id: t.lessons[i].id, label: `${t.name} : ${t.lessons[i].title}`, statName: names[order[0]], done };
       }
@@ -438,6 +440,9 @@
 
   function openTrack(k, root) {
     const t = L[k], a = A();
+    if (locked(a, t)) return window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${t.name}</div><h3>Pas encore</h3>
+      <p>Ici, tu écris le code toi-même. Commence par « ${esc(L[t.requires].name)} » : tu y apprends à lire le code, pas à pas, avec des ponts vers le SQL. Ce parcours se débloque juste après.</p>
+      <button class="btn" id="gobase">Aller à ${esc(L[t.requires].name)}</button>`, t.color), document.querySelector("#sheet-body #gobase").onclick = () => openTrack(t.requires, root);
     window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${t.name}</div>
       <h3>${t.name}</h3><p>${esc(t.intro)}</p>
       ${t.lessons.map((l, i) => {
@@ -489,13 +494,19 @@
     };
 
     if (l.quiz) {
+      const order = l.options.map((_, j) => j).sort(() => Math.random() - .5);
       window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${t.name} · ${i + 1}/${t.lessons.length}</div>
-        <h3>${esc(l.title)}</h3><p>${esc(l.q)}</p>
-        <div class="opts">${l.options.map((o, j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join("")}</div><div id="out"></div>`, t.color);
+        <h3>${esc(l.title)}</h3>
+        ${l.base ? `<div class="base">${esc(l.base)}</div>` : ""}
+        ${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        <p class="task">${esc(l.q)}</p>
+        <div class="opts">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div><div id="out"></div>`, t.color);
       var out = document.querySelector("#sheet-body #out");
       document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => {
+        if (b.parentElement.dataset.done) return;
         const ok = +b.dataset.o === l.answer;
         b.classList.add(ok ? "ok" : "ko");
+        if (ok) b.parentElement.dataset.done = 1;
         if (ok) { success(); out.insertAdjacentHTML("afterbegin", `<p style="margin-top:12px">${esc(l.explain)}</p>`); }
         else fail("Relis bien les options.");
       });

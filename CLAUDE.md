@@ -17,7 +17,8 @@ Claude construit et entretient cette appli pour João. Elle doit le surprendre c
 - Compétences : une au choix parmi deux à chaque niveau.
 - Combats adaptatifs : `foe()` simule des combats contre une référence (le Mosho sans entraînement ni objets, humeur neutre) pour viser ~70 % de victoires au début et ~45 % aux rangs élevés. Rang d'arène (`rp`) : victoire +25, défaite −15, 100 points par rang (10e kyu → 5e dan).
 - Quête du jour : la prochaine leçon dans la stat la plus faible, XP ×2. Défis SQL aléatoires infinis (`randomSql`, ajoute des modèles si besoin), 3 jetons max par jour via les défis.
-- Dojo du code : parcours sql (11 leçons), py, js, proj (mini-projets guidés en JS : nettoyeur de données, mini-agent), ia. Le passage quotidien peut ajouter UNE leçon par jour au parcours le moins fourni, en vérifiant la solution (SQL contre SQL_SEED, JS avec node).
+- Dojo du code : sql (écrire des requêtes, il maîtrise), puis dans `data/lessons-base.js` : pybase « Python pas à pas » et jsbase « JavaScript pas à pas » (João part de ZÉRO en Python et JS : on LIT du code et on devine ce qu'il fait, QCM avec `code`, ponts vers le SQL), migration « Cas de migration » (décisions de BA data), iacode « Construire avec l'IA » (prompter, relire, tester le code généré), ia. Les parcours où il écrit lui-même (py, js, proj) sont verrouillés (`requires`) tant que pybase/jsbase ne sont pas finis.
+- Ajout de leçons : en Python et JS, rester au niveau débutant, format lecture/QCM, une seule notion à la fois. En SQL, exercices à écrire. Vérifier chaque solution (SQL contre SQL_SEED, JS avec node). Une leçon par jour au maximum.
 - L'XP vient UNIQUEMENT du Dojo du code (data et build avec l'IA) : c'est le moteur pédagogique, ne pas le contourner.
 
 ## Dépôt privé portugesh5/joao-data
