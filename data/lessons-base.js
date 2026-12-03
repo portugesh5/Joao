@@ -64,6 +64,51 @@
         explain: "groupby = GROUP BY, count = COUNT. Ton SQL est un énorme avantage pour apprendre pandas." }
     ]};
 
+  const pyguide = { name: "Python guidé", stat: "data", kanji: "導", color: "--fin", runner: "py",
+    intro: "La marche entre lire et écrire : le code marche déjà, tu modifies UNE ligne et tu vois le résultat. Le premier lancement télécharge Python (~10 s).",
+    lessons: [
+      { id: "pg1", title: "Change le message",
+        base: "Le code fonctionne déjà. Ton seul travail : modifier la première ligne.",
+        task: "Fais afficher Konnichiwa au lieu de Bonjour.",
+        starter: 'message = "Bonjour"\nprint(message)\n',
+        tests: 'assert message == "Konnichiwa"', hint: 'message = "Konnichiwa"' },
+      { id: "pg2", title: "Change un nombre",
+        base: "Les variables se calculent entre elles : change une valeur, le résultat suit.",
+        task: "Change la quantité pour obtenir un total de 50.",
+        starter: "prix = 10\nquantite = 3\ntotal = prix * quantite\nprint(total)\n",
+        tests: "assert total == 50", hint: "quantite = 5" },
+      { id: "pg3", title: "Ajoute à une liste",
+        base: "liste.append(x) ajoute x à la fin de la liste. C'est ton INSERT.",
+        task: "Sur la ligne vide, ajoute \"Liège\" à la liste.",
+        starter: 'villes = ["Bruxelles", "Gand"]\n\nprint(villes)\n',
+        tests: 'assert villes == ["Bruxelles", "Gand", "Liège"]', hint: 'villes.append("Liège")' },
+      { id: "pg4", title: "Ton WHERE en Python",
+        base: "La condition après « if » filtre la liste, exactement comme un WHERE.",
+        task: "Change la condition pour garder les notes à partir de 8.5, 8.5 compris.",
+        starter: "notes = [9.1, 8.5, 9.3, 7.9]\ngarde = [n for n in notes if n > 9]\nprint(garde)\n",
+        tests: "assert garde == [9.1, 8.5, 9.3]", hint: "if n >= 8.5" },
+      { id: "pg5", title: "Additionner dans la boucle",
+        base: "Dans une boucle, total = total + p ajoute chaque valeur. C'est ton SUM().",
+        task: "Complète la ligne de la boucle pour que total vaille 31.",
+        starter: "total = 0\nfor p in [4, 15, 12]:\n    total = total\nprint(total)\n",
+        tests: "assert total == 31", hint: "    total = total + p" },
+      { id: "pg6", title: "Si, sinon",
+        base: "if teste une condition, else gère tous les autres cas. C'est ton CASE WHEN.",
+        task: "Remplis le else pour que avis vaille \"bon\" quand la note est sous 9.",
+        starter: 'note = 8.2\nif note >= 9:\n    avis = "culte"\nelse:\n    avis = ""\nprint(avis)\n',
+        tests: 'assert avis == "bon"', hint: '    avis = "bon"' },
+      { id: "pg7", title: "Corrige la fonction",
+        base: "Une fonction reçoit une valeur et renvoie un résultat avec return.",
+        task: "Corrige le return pour que double(21) renvoie 42.",
+        starter: "def double(x):\n    return x\n\nprint(double(21))\n",
+        tests: "assert double(21) == 42 and double(5) == 10", hint: "    return x * 2" },
+      { id: "pg8", title: "Nettoie un email",
+        base: ".strip() enlève les espaces autour, .lower() met en minuscules. On peut les enchaîner.",
+        task: "Complète la 2e ligne pour que l'email devienne a@x.be.",
+        starter: 'client = {"id": 1, "email": "  A@X.be "}\nclient["email"] = client["email"]\nprint(client)\n',
+        tests: 'assert client["email"] == "a@x.be"', hint: 'client["email"] = client["email"].strip().lower()' }
+    ]};
+
   const migration = { name: "Cas de migration", stat: "data", kanji: "移", color: "--work",
     intro: "Ton terrain : des situations réelles de migration et de data quality. Choisis la meilleure décision.",
     lessons: [
@@ -159,8 +204,9 @@
     ]};
 
   // Les parcours « écrire » se débloquent après les « pas à pas ».
-  L.py.requires = "pybase"; L.py.name = "Python : écrire du code";
+  L.py.requires = "pyguide"; L.py.name = "Python : écrire du code";
   L.js.requires = "jsbase"; L.js.name = "JavaScript : écrire du code";
   L.proj.requires = "jsbase";
-  window.LESSONS = { sql: L.sql, pybase, migration, iacode, jsbase, ia: L.ia, py: L.py, js: L.js, proj: L.proj };
+  pyguide.requires = "pybase";
+  window.LESSONS = { sql: L.sql, pybase, pyguide, migration, iacode, jsbase, ia: L.ia, py: L.py, js: L.js, proj: L.proj };
 })();

@@ -273,3 +273,43 @@ h3.lvl span{color:var(--mute);font-size:13px}
 
 .codeblk{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b0d12;border:1px solid var(--line);font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe3ff;white-space:pre-wrap;overflow-x:auto}
 .lockedtrack{opacity:.55}
+
+.rndrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rndrow .rnd{margin:0 0 12px;font-size:14px;padding:12px 8px}
+.revbtn{background:linear-gradient(90deg,#4cd48a,#2f6fe0)!important;color:#08110c!important}
+
+/* Mosho : décor, garde-robe, effets manga */
+.fav{position:relative;width:150px;height:178px;border-radius:16px;overflow:hidden;display:grid;place-items:end center;flex:none}
+.fav>svg:not(.decor){position:relative;z-index:1}
+.decor{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.fav .heart{z-index:2}
+.arena{position:relative;overflow:hidden}.arena>.decor{opacity:.55}.arena>.side,.arena>.vs{position:relative;z-index:1}
+.wardbtn{margin-top:12px;background:linear-gradient(90deg,#2f6fe0,#7fd1ff)!important;color:#06142e!important}
+.wprev{position:relative;height:190px;border-radius:16px;overflow:hidden;margin-top:12px;display:grid;place-items:end center}
+.wprev>svg:not(.decor){position:relative;z-index:1}
+.wtabs{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:4px}.wtabs .chip{flex:none}.wtabs .chip.on{background:var(--accent);color:#1a0d05;border-color:var(--accent)}
+.wlist{margin-top:8px}
+.witem{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.witem.on b{color:var(--accent)}
+.wthumb{width:64px;height:42px;border-radius:8px;overflow:hidden;position:relative;flex:none}
+.wbtn{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:800 13px "M PLUS Rounded 1c",sans-serif;cursor:pointer;min-height:40px;flex:none}
+.wbtn.buy{background:#ffcf3c;color:#1a1200;border-color:#ffcf3c}.wbtn.on{background:#4cd48a22;border-color:#4cd48a;color:#4cd48a}.wbtn:disabled{opacity:.4}
+.wst{font-size:12px;color:var(--mute);font-weight:700;flex:none;text-align:right;max-width:120px}
+.petal{animation:fall 3s ease-in-out infinite}@keyframes fall{50%{transform:translateY(6px) rotate(20deg)}}
+.zap{animation:zap 1.2s steps(2) infinite}@keyframes zap{50%{opacity:.2}}
+.glow{filter:drop-shadow(0 0 4px #7fd1ff)}.glowc{animation:pulse 1.6s infinite}
+.mfx{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:auto;background:rgba(10,12,20,.55);animation:mfxin .18s ease-out}
+.mfx.out{opacity:0;transition:opacity .45s}
+.mfx-lines{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.16) 0 1.4deg,transparent 1.4deg 7deg);animation:spin 6s linear infinite;-webkit-mask:radial-gradient(circle,transparent 18%,#000 46%);mask:radial-gradient(circle,transparent 18%,#000 46%)}
+.mfx-in{position:relative;text-align:center;animation:mfxpop .5s cubic-bezier(.2,1.6,.4,1)}
+.mfx-sfx{font-size:64px;font-weight:900;color:#ffcf3c;-webkit-text-stroke:3px #1b1b1f;paint-order:stroke fill;transform:rotate(-8deg);line-height:1}
+.mfx-title{font-family:"Outfit",system-ui,sans-serif;font-size:38px;font-weight:700;color:#fff;text-shadow:0 3px 0 #ff8a1e,0 0 24px rgba(255,138,30,.6);margin-top:6px}
+.mfx-sub{font-size:15px;color:#e8e6e1;font-weight:700;margin-top:8px;padding:0 24px}
+.mfx.evolve .mfx-sfx{color:#7fd1ff}.mfx.evolve{background:rgba(255,255,255,.25);animation:flash .6s ease-out}
+.mfx.equip{background:transparent;pointer-events:none}.mfx.equip .mfx-lines{display:none}.mfx.equip .mfx-sfx{font-size:40px}.mfx.equip .mfx-title{font-size:22px}
+.mfx.boss .mfx-sfx{color:#ff6b6b}
+@keyframes mfxin{from{opacity:0}}@keyframes mfxpop{from{transform:scale(.3) rotate(-10deg);opacity:0}}
+@keyframes flash{0%{background:#fff}100%{background:rgba(255,255,255,.25)}}
+.fighterbox{position:relative}
+.hitfx{position:absolute;left:50%;top:10%;transform:translateX(-50%) rotate(-10deg);font-size:24px;font-weight:900;color:#ffcf3c;-webkit-text-stroke:2px #1b1b1f;paint-order:stroke fill;animation:hitpop .7s ease-out forwards;pointer-events:none;white-space:nowrap}
+@keyframes hitpop{0%{transform:translateX(-50%) scale(.4) rotate(-10deg);opacity:0}30%{transform:translateX(-50%) scale(1.25) rotate(-10deg);opacity:1}100%{transform:translateX(-50%) translateY(-18px) scale(1) rotate(-10deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mfx-lines,.petal,.zap{animation:none}}

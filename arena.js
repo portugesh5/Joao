@@ -10,15 +10,23 @@
     s.arena = s.arena || { xp: { data: 0, build: 0, ia: 0 }, done: {}, tokens: 1, wins: 0, losses: 0, lastFree: "" };
     const a = s.arena;
     a.skills = a.skills || []; a.name = a.name || "Mosho";
+    a.rev = a.rev || {};
+    if (!a.revSeeded) { Object.keys(a.done || {}).forEach((id, n) => { if (!a.rev[id]) a.rev[id] = { due: addDays(window.APP.today, 1 + (n % 3)), step: 0 }; }); a.revSeeded = true; }
     if (a.stage == null) a.stage = 0;
     if (a.ryo == null) a.ryo = 30;
     if (a.food == null) a.food = 3;
     a.care = a.care || { f: 80, p: 80, b: 80, t: Date.now() };
     a.tr = a.tr || { atk: 0, spd: 0, wis: 0, day: "", n: 0 };
     a.items = a.items || [];
+    if (window.MOSHO) window.MOSHO.init(a);
     return a;
   };
   const save = () => window.APP.save();
+  const pad2 = n => String(n).padStart(2, "0");
+  function addDays(day, n) { const [y, m, d] = day.split("-").map(Number); const x = new Date(y, m - 1, d + n); return `${x.getFullYear()}-${pad2(x.getMonth() + 1)}-${pad2(x.getDate())}`; }
+  const REV_STEPS = [1, 3, 7];
+  function findLesson(id) { for (const [k, t] of Object.entries(L)) { const i = t.lessons.findIndex(l => l.id === id); if (i >= 0) return { k, i }; } return null; }
+  function dueList(a) { const today = window.APP.today; return Object.entries(a.rev || {}).filter(([id, r]) => r.due <= today && findLesson(id)).map(([id]) => id).slice(0, 10); }
 
   // ---------- Progression ----------
   const total = a => a.xp.data + a.xp.build + a.xp.ia;
@@ -28,11 +36,11 @@
   const belt = lv => BELTS[Math.min(BELTS.length - 1, Math.floor((lv - 1) / 2))];
   const stats = a => {
     const lv = level(a);
-    const m = mood(a), it = id => a.items.includes(id);
+    const m = mood(a), eb = window.MOSHO ? window.MOSHO.bonus(a) : { atk: 0, hp: 0, spd: 0, wis: 0 };
     return { lv, mood: m,
-      hp: Math.round((60 + lv * 10 + a.stage * 15 + (has(a, "vitalite") ? 25 : 0) + (it("kimono") ? 12 : 0)) * m),
-      atk: (6 + Math.sqrt(a.xp.data) * .9 + a.tr.atk * .4) * (has(a, "poing") ? 1.2 : 1) * (it("gants") ? 1.05 : 1) * m * (1 + a.stage * .08),
-      spd: 3 + Math.sqrt(a.xp.build) * .5 + a.tr.spd * .4, wis: 2 + Math.sqrt(a.xp.ia) * .5 + a.tr.wis * .4 + (it("bandeau") ? 1 : 0) };
+      hp: Math.round((60 + lv * 10 + a.stage * 15 + (has(a, "vitalite") ? 25 : 0) + eb.hp) * m),
+      atk: (6 + Math.sqrt(a.xp.data) * .9 + a.tr.atk * .4) * (has(a, "poing") ? 1.2 : 1) * (1 + eb.atk) * m * (1 + a.stage * .08),
+      spd: 3 + Math.sqrt(a.xp.build) * .5 + a.tr.spd * .4 + eb.spd, wis: 2 + Math.sqrt(a.xp.ia) * .5 + a.tr.wis * .4 + eb.wis };
   };
 
   // ---------- Soins (façon élevage) : faim, propreté, bonheur ----------
@@ -44,17 +52,17 @@
   const mood = a => { const c = a.care, v = (c.f + c.p + c.b) / 300; return v < .35 ? .9 : v > .75 ? 1.04 : 1; };
   const SHOP = {
     onigiri: { n: "Onigiri", k: "飯", d: "Nourrit ton Mosho (+35 faim)", price: 5 },
-    gants: { n: "Gants de ki", k: "手", d: "+5 % de dégâts", price: 120, item: true },
-    bandeau: { n: "Bandeau de concentration", k: "集", d: "+1 en Esprit (critiques, esquive)", price: 100, item: true },
-    kimono: { n: "Keikogi renforcé", k: "衣", d: "+12 PV", price: 150, item: true }
+    // Les équipements sont dans la garde-robe (mosho.js)
   };
   const TRAIN_PRICE = 25, TRAIN_MAX = 3;
-  const EVOLVE_AT = [3, 5, 8, 11];
+  const EVOLVE_AT = [3, 5, 8, 11, 15, 20];
   const BOSSES = [
     { n: "Gardien du Schéma", s: "DDL", c: "#6b9bff", k: "knight", t: "Il refuse toute donnée mal typée." },
     { n: "Hydre des Doublons", s: "×∞", c: "#b58cff", k: "hydra", t: "Coupe une tête, deux doublons repoussent." },
     { n: "Golem Legacy", s: "COBOL", c: "#ffd166", k: "mainframe", t: "40 ans de code que personne n'ose toucher." },
-    { n: "Dragon du Code Spaghetti", s: "{{{", c: "#ff6b6b", k: "dragon", t: "Le boss ultime. Personne ne sait où il commence." }
+    { n: "Dragon du Code Spaghetti", s: "{{{", c: "#ff6b6b", k: "dragon", t: "Personne ne sait où il commence." },
+    { n: "Shogun du Big Data", s: "PB", c: "#9b1d2a", k: "shogun", t: "Il règne sur des pétaoctets de données non documentées." },
+    { n: "Titan de l'IA Rebelle", s: "AI", c: "#7fd1ff", k: "titan", t: "Le boss ultime : une IA sans garde-fous. Toi seul peux la recadrer." }
   ];
   function bossFoe(a) {
     const b = BOSSES[a.stage], lv = EVOLVE_AT[a.stage];
@@ -62,7 +70,7 @@
   }
 
   // ---------- Mosho : petite boule de ki qui grandit (création originale) ----------
-  const STAGES = ["Bébé Mosho", "Mosho à bras", "Mosho costaud", "Mosho guerrier", "Mosho maître"];
+  const STAGES = ["Bébé Mosho", "Mosho à bras", "Mosho costaud", "Mosho guerrier", "Mosho maître", "Mosho sage", "Mosho légendaire"];
   const stage = lv => lv >= 11 ? 4 : lv >= 8 ? 3 : lv >= 5 ? 2 : lv >= 3 ? 1 : 0;
   function avatar(lv, size = 150, stOverride) {
     const st = stOverride ?? stage(lv), [bc] = belt(lv);
@@ -152,7 +160,7 @@
     const b = BEASTS[n % BEASTS.length];
     // Référence : ton Mosho sans entraînement, sans objets et d'humeur neutre.
     // Résultat : l'entraînement, l'équipement et les soins te donnent un vrai avantage.
-    const ref = { ...a, items: [], tr: { atk: 0, spd: 0, wis: 0 }, care: { f: 60, p: 60, b: 60, t: Date.now() } };
+    const ref = { ...a, items: [], eq: {}, tr: { atk: 0, spd: 0, wis: 0 }, care: { f: 60, p: 60, b: 60, t: Date.now() } };
     const me = stats(ref), r = rankIdx(a);
     const key = [n, a.rp || 0, total(a), a.skills.join(","), a.stage].join("|");
     const make = d => ({ ...b, lv: Math.max(1, me.lv + r - 2), hp: Math.round(me.hp * d), atk: me.atk * d, spd: me.spd * Math.min(d, 1.3), wis: me.wis * Math.min(d, 1.3) * .9 });
@@ -188,6 +196,8 @@
       mainframe: () => `<rect x="20" y="20" width="80" height="96" rx="6" fill="${c}" ${L}/><circle cx="42" cy="44" r="12" fill="#fff" ${L}/><circle cx="78" cy="44" r="12" fill="#fff" ${L}/><circle cx="42" cy="44" r="4" fill="${ink}"/><circle cx="78" cy="44" r="4" fill="${ink}"/><path d="M30 26 l16 8 M90 26 l-16 8" stroke="${ink}" stroke-width="4" stroke-linecap="round"/><rect x="30" y="64" width="60" height="16" rx="3" fill="${ink}"/><text x="60" y="76" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#4cd48a">${esc(f.s)}</text><circle cx="34" cy="96" r="3" fill="#ff6b6b"/><circle cx="44" cy="96" r="3" fill="#4cd48a"/><circle cx="54" cy="96" r="3" fill="#ffd166"/><path d="M68 92 h22 M68 100 h22" stroke="${ink}" stroke-width="3"/>`,
       knight: () => `<path d="M26 40 L60 24 L94 40 V76 Q94 104 60 118 Q26 104 26 76Z" fill="${c}" ${L}/><path d="M38 52 h44 M38 68 h44 M38 84 h44 M60 40 V112" stroke="${ink}" stroke-width="2.5" opacity=".55"/><rect x="40" y="36" width="40" height="12" rx="3" fill="${ink}"/><circle cx="51" cy="42" r="3" fill="#ffd166"/><circle cx="69" cy="42" r="3" fill="#ffd166"/>${label(104, 15)}`,
       hydra: () => `<path d="M40 100 Q20 70 28 40 M60 98 Q60 60 60 26 M80 100 Q100 70 92 40" stroke="${c}" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="28" cy="36" r="13" fill="${c}" ${L}/><circle cx="60" cy="22" r="14" fill="${c}" ${L}/><circle cx="92" cy="36" r="13" fill="${c}" ${L}/><circle cx="24" cy="34" r="3" fill="${ink}"/><circle cx="32" cy="34" r="3" fill="${ink}"/><circle cx="56" cy="20" r="3.5" fill="${ink}"/><circle cx="64" cy="20" r="3.5" fill="${ink}"/><circle cx="88" cy="34" r="3" fill="${ink}"/><circle cx="96" cy="34" r="3" fill="${ink}"/><ellipse cx="60" cy="104" rx="36" ry="16" fill="${c}" ${L}/>${label(110, 14)}`,
+      shogun: () => `<path d="M24 120 L30 64 Q60 48 90 64 L96 120Z" fill="${c}" ${L}/>${[76, 88, 100].map(y => `<path d="M30 ${y} Q60 ${y - 6} 90 ${y}" stroke="#ffd166" stroke-width="2" fill="none"/>`).join("")}<path d="M32 50 Q60 10 88 50 Q60 42 32 50Z" fill="#2a2f3d" ${L}/><path d="M60 40 L36 8 M60 40 L84 8" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/><rect x="40" y="48" width="40" height="18" rx="4" fill="#1b1b1f"/><circle cx="50" cy="57" r="3.5" fill="#ff6b6b"/><circle cx="70" cy="57" r="3.5" fill="#ff6b6b"/><rect x="96" y="30" width="6" height="90" fill="#c9ccd6" transform="rotate(15 99 75)"/>${label(112, 14)}`,
+      titan: () => `<ellipse cx="60" cy="70" rx="56" ry="60" fill="${c}" opacity=".25"/><rect x="26" y="24" width="68" height="92" rx="10" fill="#1b2340" ${L}/><circle cx="60" cy="52" r="18" fill="${c}" class="glowc"/><circle cx="60" cy="52" r="8" fill="#fff"/>${[78, 88, 98].map(y => `<rect x="34" y="${y}" width="52" height="5" rx="2" fill="${c}" opacity=".6"/>`).join("")}<path d="M10 40 l12 10 l-6 4 l12 12 M110 40 l-12 10 l6 4 l-12 12" stroke="${c}" stroke-width="3" fill="none"/>${label(124, 14)}`,
       dragon: () => `<path d="M14 104 Q30 70 50 96 Q70 122 84 86 Q96 56 72 50" stroke="${ink}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M14 104 Q30 70 50 96 Q70 122 84 86 Q96 56 72 50" stroke="${c}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M20 98 q8 -6 14 2 M44 92 q8 8 16 4 M76 96 q8 -4 6 -14" stroke="#ffd1a3" stroke-width="3" fill="none"/><path d="M58 52 Q66 22 92 26 Q112 30 106 48 Q96 60 72 58Z" fill="${c}" ${L}/><path d="M72 28 l-6 -14 l12 10 M88 26 l2 -14 l6 14" fill="${c}" ${L}/><circle cx="90" cy="40" r="4" fill="${ink}"/><path d="M84 32 l12 4" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><path d="M104 50 q8 4 10 -2" stroke="#ff9a52" stroke-width="4" fill="none"/><text x="44" y="70" font-family="monospace" font-weight="800" font-size="16" fill="${c}">{{{</text>`
     };
     const draw = B[f.k] || B.ghost;
@@ -202,7 +212,13 @@
     if (a.lastFree !== today) { a.tokens += 1; a.lastFree = today; save(); }
     const st = stats(a), lv = st.lv, [, bname] = belt(lv);
     const c = careNow(a); save();
-    const ready = a.stage < 4 && lv >= EVOLVE_AT[a.stage];
+    const ready = a.stage < EVOLVE_AT.length && lv >= EVOLVE_AT[a.stage];
+    if (a.lastLv && lv > a.lastLv) {
+      const news = window.MOSHO ? window.MOSHO.unlockedAt(a).filter(n => !(a.seenUnlocks || []).includes(n)) : [];
+      a.seenUnlocks = [...(a.seenUnlocks || []), ...news];
+      setTimeout(() => window.MOSHO && window.MOSHO.fx("levelup", `Niveau ${lv} !`, news.length ? "Nouveau dans la garde-robe : " + news.slice(0, 2).join(", ") : ready ? "Un boss t'attend pour évoluer !" : ""), 250);
+    } else if (!a.lastLv && window.MOSHO) a.seenUnlocks = window.MOSHO.unlockedAt(a);
+    a.lastLv = lv;
     const gauge = (lab, v, col) => `<div class="stat"><span>${lab}</span><div class="sbar"><i style="width:${Math.round(v)}%;background:${col}"></i></div><b>${Math.round(v)}</b></div>`;
     const trained = a.tr.day === today ? a.tr.n : 0;
     const prevXp = 15 * (lv - 1) * (lv - 1), nx = nextLevelXp(lv);
@@ -212,7 +228,7 @@
     root.innerHTML = `
       <h2 class="section">Ton Mosho <span>戦士</span></h2>
       <div class="fighter">
-        <div class="fav" id="pet" title="Caresse-le">${avatar(lv, 150, a.stage)}<span class="heart" id="heart">♥</span></div>
+        <div class="fav" id="pet" title="Caresse-le">${window.MOSHO.decor(a.decor)}${window.MOSHO.draw(a, lv, 150)}<span class="heart" id="heart">♥</span></div>
         <div class="finfo">
           <button class="fname" id="rename" title="Renommer">${esc(a.name)} ✎</button>
           <p class="flv">Niv. ${lv}</p>
@@ -225,6 +241,7 @@
         </div>
       </div>
 
+      <button class="btn big wardbtn" id="ward">衣 Garde-robe et décors · 両 ${a.ryo}</button>
       <div class="care">
         <div class="cg">${gauge("Faim", c.f, "#ffb347")}${gauge("Propre", c.p, "#4fd1d9")}${gauge("Joie", c.b, "#ff7aa8")}</div>
         <div class="cbtns">
@@ -235,7 +252,7 @@
       </div>
       ${ready ? `<div class="evolve"><p class="lutitle">Ton Mosho est prêt à évoluer !</p>
         <p class="fsub">Bats ${esc(BOSSES[a.stage].n)} pour devenir ${STAGES[a.stage + 1]}.</p>
-        <button class="btn big" id="boss" ${a.tokens ? "" : "disabled"}>Affronter le boss · 1 jeton</button></div>` : a.stage < 4 ? `<p class="note">Prochaine évolution : niveau ${EVOLVE_AT[a.stage]}, puis un boss à battre.</p>` : ""}
+        <button class="btn big" id="boss" ${a.tokens ? "" : "disabled"}>Affronter le boss · 1 jeton</button></div>` : a.stage < EVOLVE_AT.length ? `<p class="note">Prochaine évolution : niveau ${EVOLVE_AT[a.stage]}, puis un boss à battre.</p>` : ""}
       ${(() => {
         const n = pendingChoices(a);
         if (!n) return "";
@@ -261,7 +278,8 @@
       <h2 class="section">Dojo du code <span>修行</span></h2>
       ${(() => { const q = quest(a); return `<div class="quest ${q.done ? "done" : ""}" id="quest"><span class="kanji" style="--c:var(--accent)">${q.done ? "済" : "任"}</span>
         <div style="flex:1"><p class="fsub">Quête du jour · XP ×2 · ta stat la plus faible : ${q.statName}</p><h4>${esc(q.label)}</h4></div><span class="chev">›</span></div>`; })()}
-      <button class="btn ghost rnd" id="rnd">🎲 Défi SQL aléatoire</button>
+      ${(() => { const d = dueList(a); return d.length ? `<button class="btn rnd revbtn" id="rev">🔁 Révisions du jour · ${d.length}</button>` : `<p class="note" style="margin:0 4px 10px">🔁 Aucune révision due aujourd'hui. Les leçons réussies reviennent après 1, 3 puis 7 jours.</p>`; })()}
+      <div class="rndrow"><button class="btn ghost rnd" id="rnd">🎲 Défi SQL</button><button class="btn ghost rnd" id="rndpy">🎲 Lecture Python</button></div>
       ${Object.entries(L).map(([k, t]) => {
         const done = t.lessons.filter(l => a.done[l.id]).length, lk = locked(a, t);
         return `<div class="row ${lk ? "lockedtrack" : ""}" style="--c:var(${t.color})" data-track="${k}">
@@ -278,13 +296,16 @@
         <button class="shopit" data-train="spd" ${a.ryo >= TRAIN_PRICE && trained < TRAIN_MAX ? "" : "disabled"}><span class="kanji" style="--c:var(--kiz)">速</span><b>Entraîner l'agilité</b><small>+1 vitesse · ${TRAIN_PRICE} ryō</small></button>
         <button class="shopit" data-train="wis" ${a.ryo >= TRAIN_PRICE && trained < TRAIN_MAX ? "" : "disabled"}><span class="kanji" style="--c:var(--ai)">心</span><b>Méditer</b><small>+1 esprit · ${TRAIN_PRICE} ryō</small></button>
         ${Object.entries(SHOP).map(([id, x]) => {
-          const owned = x.item && a.items.includes(id);
+          const owned = false;
           return `<button class="shopit" data-buy="${id}" ${owned || a.ryo < x.price ? "disabled" : ""}><span class="kanji" style="--c:var(--accent)">${x.k}</span><b>${x.n}</b><small>${owned ? "Équipé ✓" : `${x.d} · ${x.price} ryō`}</small></button>`;
         }).join("")}
       </div>
       <p class="note">Entraînements aujourd'hui : ${trained}/${TRAIN_MAX}</p>`;
     root.querySelector("#fight").onclick = () => fight(root);
+    root.querySelector("#ward").onclick = () => window.MOSHO.wardrobe(a, lv, () => view(root));
     root.querySelector("#rnd").onclick = () => openLesson("sql", -1, root, randomSql());
+    root.querySelector("#rndpy").onclick = () => openLesson("pybase", -1, root, randomPy());
+    const rv = root.querySelector("#rev"); if (rv) rv.onclick = () => { const q = dueList(a); const f = findLesson(q[0]); openLesson(f.k, f.i, root, null, { review: true }); };
     root.querySelector("#quest").onclick = () => { const q = quest(a); if (q.done) return; if (q.random) openLesson("sql", -1, root, randomSql()); else openLesson(q.k, q.i, root); };
     const bb = root.querySelector("#boss"); if (bb) bb.onclick = () => fight(root, true);
     root.querySelector("#pet").onclick = () => {
@@ -301,7 +322,7 @@
     root.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => {
       const x = SHOP[b.dataset.buy]; if (a.ryo < x.price) return;
       a.ryo -= x.price;
-      if (x.item) a.items.push(b.dataset.buy); else a.food++;
+      a.food++;
       save(); view(root);
     });
     root.querySelectorAll("[data-skill]").forEach(b => b.onclick = () => { a.skills.push(b.dataset.skill); save(); view(root); });
@@ -356,8 +377,8 @@
 
     root.innerHTML = `
       <h2 class="section">Combat <span>勝負</span></h2>
-      <div class="arena">
-        <div class="side"><div id="p1" class="fighterbox">${avatar(me.lv, 110, a.stage)}</div><div class="hp"><i id="h1" style="width:100%"></i></div><p class="fsub">${esc(a.name)} · niv. ${me.lv}</p></div>
+      <div class="arena">${window.MOSHO.decor(a.decor)}
+        <div class="side"><div id="p1" class="fighterbox">${window.MOSHO.draw(a, me.lv, 110)}</div><div class="hp"><i id="h1" style="width:100%"></i></div><p class="fsub">${esc(a.name)} · niv. ${me.lv}</p></div>
         <div class="vs">VS</div>
         <div class="side"><div id="p2" class="fighterbox">${foeSvg(f, 92)}</div><div class="hp foe"><i id="h2" style="width:100%"></i></div><p class="fsub">${esc(f.n)}</p></div>
       </div>
@@ -374,8 +395,14 @@
       const target = root.querySelector(e.who === 0 ? "#p2" : "#p1");
       if (!reduce && e.d) { target.classList.remove("hit"); void target.offsetWidth; target.classList.add("hit"); }
       logEl.insertAdjacentHTML("afterbegin", `<p class="${e.who ? "bad" : "good"}">${esc(e.txt)}</p>`);
+      if (!reduce && e.d && (/spéciale|contre|Enchaînement/.test(e.txt))) {
+        const sfx = /spéciale/.test(e.txt) ? "バキッ！" : /contre/.test(e.txt) ? "カウンター！" : "ドドッ！";
+        target.insertAdjacentHTML("beforeend", `<span class="hitfx">${sfx}</span>`);
+        setTimeout(() => { const h = target.querySelector(".hitfx"); if (h) h.remove(); }, 700);
+      }
       setTimeout(step, reduce ? 120 : 650);
     };
+    if (isBoss && window.MOSHO) window.MOSHO.fx("boss", f.n, "Combat de boss !");
     const finish = () => {
       let evolved = false;
       if (win) {
@@ -383,8 +410,9 @@
         if (isBoss) { a.stage++; a.ryo += 30; evolved = true; } else { a.wins++; a.ryo += 10; a.rp = (a.rp || 0) + 25; }
       } else { a.losses++; if (!isBoss) a.rp = Math.max(0, (a.rp || 0) - 15); }
       save();
+      if (window.MOSHO) { if (evolved) window.MOSHO.fx("evolve", "Évolution !", `${a.name} devient ${STAGES[a.stage]}`); else if (win) window.MOSHO.fx("win", "Victoire !", `+25 points de rang`); }
       root.querySelector("#end").innerHTML = evolved ? `
-        <div class="result win evo"><div class="evoimg">${avatar(me.lv, 130, a.stage)}</div>
+        <div class="result win evo"><div class="evoimg">${window.MOSHO.draw(a, me.lv, 130)}</div>
         <h3>Évolution !</h3><p>${esc(a.name)} devient <b>${STAGES[a.stage]}</b>. +30 ryō.</p></div>
         <button class="btn" id="back">Retour</button>` : `
         <div class="result ${win ? "win" : ""}"><h3>${win ? "Victoire !" : "Défaite…"}</h3>
@@ -435,7 +463,27 @@
       () => ({ task: "Nombre d'anime par décennie de sortie (2000, 2010, 2020), triés par décennie.", solution: "SELECT (annee / 10) * 10 AS decennie, COUNT(*) FROM anime GROUP BY decennie ORDER BY decennie;", ordered: true, starter: "SELECT (annee / 10) * 10 AS decennie, COUNT(*)\nFROM anime\n", hint: "GROUP BY decennie ORDER BY decennie" })
     ];
     const c = pickOne(T)();
-    return { id: "rnd", title: "Défi aléatoire", base: "Un défi tiré au hasard sur les tables d'exemple. Touche « Voir les tables » si tu as un doute.", ...c };
+    return { id: "rnd", gen: "sql", title: "Défi aléatoire", base: "Un défi tiré au hasard sur les tables d'exemple. Touche « Voir les tables » si tu as un doute.", ...c };
+  }
+
+  // ---------- Lecture Python infinie : « que va afficher ce code ? » ----------
+  const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pyList = arr => "[" + arr.map(x => typeof x === "string" ? `'${x}'` : x).join(", ") + "]";
+  function randomPy() {
+    const T = [
+      () => { const a = ri(2, 9), b = ri(2, 9); return { code: `a = ${a}\nb = ${b}\nprint(a + b * 2)`, good: a + b * 2, bad: [(a + b) * 2, a + b], explain: "Comme en maths et en SQL : la multiplication passe avant l'addition." }; },
+      () => { const m = ["Gand", "Liège", "Namur", "Mons", "Bruges"].sort(() => Math.random() - .5).slice(0, 4), i = ri(0, 3); return { code: `villes = ${pyList(m)}\nprint(villes[${i}])`, good: m[i], bad: [m[(i + 1) % 4], m[(i + 3) % 4]], explain: `Python compte à partir de 0 : villes[0] est ${m[0]}.` }; },
+      () => { const n = ri(2, 5), l = Array.from({ length: n }, () => ri(1, 9)); return { code: `notes = ${pyList(l)}\nnotes.append(${ri(1, 9)})\nprint(len(notes))`, good: n + 1, bad: [n, n + 2], explain: "append ajoute un élément, len compte : comme un COUNT(*) après un INSERT." }; },
+      () => { const l = Array.from({ length: 5 }, () => ri(1, 20)), t = ri(5, 15); const f = x => pyList(l.filter(x)); return { code: `nums = ${pyList(l)}\nprint([n for n in nums if n > ${t}])`, good: f(n => n > t), bad: [f(n => n <= t), f(n => n >= t + 3)], explain: `On garde les nombres strictement plus grands que ${t} : ton WHERE.` }; },
+      () => { const w = ["ki", "do", "ha"][ri(0, 2)], k = ri(2, 4); return { code: `print("${w}" * ${k})`, good: w.repeat(k), bad: [w + k, w.repeat(k + 1)], explain: "Un texte multiplié par un nombre est répété." }; },
+      () => { const l = Array.from({ length: 4 }, () => ri(1, 15)), s = l.reduce((x, y) => x + y, 0); return { code: `total = 0\nfor n in ${pyList(l)}:\n    total += n\nprint(total)`, good: s, bad: [s - l[3], l[3]], explain: "La boucle additionne chaque valeur : c'est un SUM()." }; },
+      () => { const v = ["Hélécine", "Iwama", "Tokyo"][ri(0, 2)], n = ["Mosho", "Uke", "Tori"][ri(0, 2)]; return { code: `c = {"nom": "${n}", "ville": "${v}"}\nprint(c["ville"])`, good: v, bad: [n, "ville"], explain: "On lit la valeur de la clé \"ville\", comme une colonne d'une ligne." }; },
+      () => { const x = ri(1, 20), t = ri(5, 15); return { code: `x = ${x}\nif x > ${t}:\n    print("grand")\nelse:\n    print("petit")`, good: x > t ? "grand" : "petit", bad: [x > t ? "petit" : "grand", "grand petit"], explain: `${x} > ${t} est ${x > t ? "vrai" : "faux"}, donc on passe dans le ${x > t ? "if" : "else"}.` }; },
+      () => { const s = ["  Data ", " AIKIDO", "Sql  "][ri(0, 2)]; return { code: `txt = "${s}"\nprint(txt.strip().lower())`, good: s.trim().toLowerCase(), bad: [s.trim(), s.toLowerCase()], explain: "strip enlève les espaces autour, lower met en minuscules : un nettoyage de données classique." }; }
+    ];
+    let c, opts;
+    do { c = pickOne(T)(); opts = [String(c.good), ...c.bad.map(String)]; } while (new Set(opts).size < 3);
+    return { id: "rndpy", gen: "py", quiz: true, title: "Lecture Python", base: "Lis le code et devine ce qu'il affiche.", code: c.code, q: "Qu'affiche ce code ?", options: opts, answer: 0, explain: c.explain };
   }
 
   function openTrack(k, root) {
@@ -458,8 +506,8 @@
     });
   }
 
-  function openLesson(k, i, root, custom) {
-    const t = L[k], l = custom || t.lessons[i];
+  function openLesson(k, i, root, custom, mode) {
+    const t = L[k], l = custom || t.lessons[i], review = !!(mode && mode.review);
     window.APP.track("lesson:" + l.id);
     let fails = 0;
     const success = () => {
@@ -468,7 +516,12 @@
       const q = quest(a);
       const isQuest = !q.done && (custom ? q.random : q.id === l.id);
       let msg;
-      if (custom) {
+      if (review) {
+        const r = a.rev[l.id] || { step: 0 }, step = (r.step || 0) + 1;
+        if (step >= REV_STEPS.length) { delete a.rev[l.id]; msg = "Révision réussie : notion ancrée pour de bon ! +5 XP, +5 ryō."; }
+        else { a.rev[l.id] = { due: addDays(today, REV_STEPS[step]), step }; msg = `Révision réussie : elle reviendra dans ${REV_STEPS[step]} jours. +5 XP, +5 ryō.`; }
+        a.xp[t.stat] += 5; a.ryo += 5;
+      } else if (custom) {
         a.rnd = a.rnd && a.rnd.day === today ? a.rnd : { day: today, n: 0 };
         const xp = 10 * (isQuest ? 2 : 1);
         a.xp[t.stat] += xp; a.ryo += 10;
@@ -476,26 +529,29 @@
         msg = `+${xp} XP ${statName}, +10 ryō${tok ? ", +1 jeton" : " (jetons des défis : 3 par jour max)"}.`;
       } else {
         const first = !a.done[l.id];
-        if (first) { a.done[l.id] = true; a.xp[t.stat] += 30 * (isQuest ? 2 : 1); a.tokens += 1; a.ryo += 20; a.food += 1; }
+        if (first) { a.done[l.id] = true; a.xp[t.stat] += 30 * (isQuest ? 2 : 1); a.tokens += 1; a.ryo += 20; a.food += 1; a.rev[l.id] = { due: addDays(today, 1), step: 0 }; }
         msg = first ? `+${30 * (isQuest ? 2 : 1)} XP ${statName}, +1 jeton de combat, +20 ryō et 1 onigiri.` : "Déjà validée : c'est de l'entraînement pur.";
       }
-      if (isQuest) { a.quest = { day: today, done: true }; msg = "Quête du jour accomplie, XP doublée ! " + msg; }
+      if (isQuest && !review) { a.quest = { day: today, done: true }; msg = "Quête du jour accomplie, XP doublée ! " + msg; }
       save(); window.APP.markDone("code");
       out.innerHTML = `<div class="result win"><h3>Réussi !</h3><p>${msg}</p></div>
-        ${custom ? `<button class="btn" id="again">Nouveau défi</button>` : t.lessons[i + 1] ? `<button class="btn" id="next">Leçon suivante</button>` : ""}<button class="btn ghost" id="toArena">Vers l'arène</button>`;
+        ${review ? (dueList(a).length ? `<button class="btn" id="nextrev">Révision suivante · ${dueList(a).length}</button>` : `<p class="note">Révisions du jour terminées.</p>`)
+          : custom ? `<button class="btn" id="again">Nouveau défi</button>` : t.lessons[i + 1] ? `<button class="btn" id="next">Leçon suivante</button>` : ""}<button class="btn ghost" id="toArena">Vers l'arène</button>`;
       const n = out.querySelector("#next"); if (n) n.onclick = () => openLesson(k, i + 1, root);
-      const ag = out.querySelector("#again"); if (ag) ag.onclick = () => openLesson("sql", -1, root, randomSql());
+      const ag = out.querySelector("#again"); if (ag) ag.onclick = () => custom.gen === "py" ? openLesson("pybase", -1, root, randomPy()) : openLesson("sql", -1, root, randomSql());
+      const nr = out.querySelector("#nextrev"); if (nr) nr.onclick = () => { const f = findLesson(dueList(a)[0]); openLesson(f.k, f.i, root, null, { review: true }); };
       out.querySelector("#toArena").onclick = () => { window.APP.close(); view(root); };
     };
     const fail = msg => {
       fails++;
+      if (review && fails === 1) { const a = A(); a.rev[l.id] = { due: addDays(window.APP.today, 1), step: 0 }; save(); msg += " (Cette notion reviendra demain.)"; }
       out.innerHTML = `<div class="result"><h3>Pas encore</h3><p class="mono">${esc(msg)}</p>
         ${fails >= 1 && l.hint ? `<details><summary>Indice</summary><p class="mono">${esc(l.hint)}</p></details>` : ""}</div>`;
     };
 
     if (l.quiz) {
       const order = l.options.map((_, j) => j).sort(() => Math.random() - .5);
-      window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${t.name} · ${i + 1}/${t.lessons.length}</div>
+      window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${review ? "🔁 Révision · " + esc(t.name) : custom ? "Défi aléatoire" : `${t.name} · ${i + 1}/${t.lessons.length}`}</div>
         <h3>${esc(l.title)}</h3>
         ${l.base ? `<div class="base">${esc(l.base)}</div>` : ""}
         ${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
@@ -514,7 +570,7 @@
     }
 
     const lang = t.runner || k;
-    window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${custom ? "Défi aléatoire" : `${t.name} · ${i + 1}/${t.lessons.length}`}</div>
+    window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${review ? "🔁 Révision · " + esc(t.name) : custom ? "Défi aléatoire" : `${t.name} · ${i + 1}/${t.lessons.length}`}</div>
       <h3>${esc(l.title)}</h3>
       <div class="base">${esc(l.base).replace(/\n/g, "<br>")}</div>
       <p class="task"><b>Mission :</b> ${esc(l.task)}</p>
@@ -602,5 +658,5 @@
     return window._py;
   }
 
-  window.ARENA = { view, randomSql, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
+  window.ARENA = { view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
 })();
