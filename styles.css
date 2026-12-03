@@ -222,3 +222,24 @@ table.res i{color:var(--mute)}
 .bootbar i{display:block;height:100%;width:8%;border-radius:6px;background:linear-gradient(90deg,var(--accent),#2f6fe0);transition:width .25s ease}
 #bootmsg{color:var(--mute);font-size:13px;font-weight:600}
 #bootfix{background:var(--accent);color:#1a0d05;border:0;border-radius:12px;padding:12px 16px;font:800 14px "M PLUS Rounded 1c",sans-serif;cursor:pointer;min-height:44px}
+
+/* Aïkido */
+.back{background:none;border:0;color:var(--accent);font:800 15px "M PLUS Rounded 1c",sans-serif;padding:6px 0;cursor:pointer;min-height:44px}
+.aikiprog{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+h3.lvl{font-family:"Outfit",system-ui,sans-serif;font-size:16px;font-weight:600;margin:22px 4px 10px;display:flex;justify-content:space-between}
+h3.lvl span{color:var(--mute);font-size:13px}
+.tech{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.trow{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.trow h4{font-size:15px;font-weight:800}
+.pill{flex:none;border:1px solid var(--line);background:var(--card2);color:var(--mute);border-radius:999px;padding:6px 10px;font:800 12px "M PLUS Rounded 1c",sans-serif;cursor:pointer;min-height:36px}
+.pill.s1{color:#ffcf3c;border-color:#ffcf3c66}.pill.s2{color:#4cd48a;border-color:#4cd48a88;background:rgba(76,212,138,.12)}
+.tbody{padding:0 14px 14px;border-top:1px solid var(--line)}
+.tbody>p:first-child{margin-top:12px;font-size:14px;line-height:1.55;color:#dcd9d3}
+.thumb{position:relative;display:block;width:100%;margin-top:12px;border:0;padding:0;border-radius:12px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:16/9}
+.thumb img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.thumb span{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;color:#fff;text-shadow:0 2px 10px #000}
+.vid{position:relative;margin-top:12px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.mark{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--mute);margin-top:16px}
+.mark input{width:80px;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px;font:16px "M PLUS Rounded 1c",sans-serif}

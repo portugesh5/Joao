@@ -1,5 +1,5 @@
 // Réseau d'abord (pour voir les mises à jour), cache en secours hors ligne.
-const CACHE = "joao-v7";
+const CACHE = "joao-v8";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())

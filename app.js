@@ -101,8 +101,8 @@
       ${row("code", "技", "--work", "Dojo du code", "SQL, Python, JavaScript, IA · fais progresser ton combattant")}
 
       <h2 class="section">Aïkido <span>合気道</span></h2>
-      ${row("tech", "合", "--aiki", "Techniques", "Basique, intermédiaire, avancé", true)}
-      ${row("arms", "杖", "--aiki", "Armes (Saito)", "Suburi, kumitachi, kumijo, katas", true)}`;
+      ${row("tech", "合", "--aiki", "Techniques", "3 niveaux, vidéos, suivi de maîtrise")}
+      ${row("arms", "杖", "--aiki", "Armes (Saito)", "Suburi, kumitachi, kumijo, katas en vidéo")}`;
 
     view.querySelectorAll("[data-h]").forEach(el => el.onclick = () => openHabit(el.dataset.h));
     view.querySelectorAll("[data-row]").forEach(el => el.onclick = () => openHabit(el.dataset.row));
@@ -148,6 +148,7 @@
       return wireDone();
     }
     if (id === "code") return goTab("arena");
+    if (id === "tech" || id === "arms") { sheet.hidden = true; window.AIKI.view(view, id === "tech" ? "taijutsu" : "armes"); return window.scrollTo(0, 0); }
     const soon = { tech: ["合 Techniques", "--aiki", "Le catalogue arrive à l'étape 4, avec vidéos et 3 niveaux. Envoie-moi le programme de grades de ton dojo pour qu'il colle à ta réalité."],
       arms: ["杖 Armes", "--aiki", "Suburi, kumitachi, kumijo et katas de Saito, avec vidéos : étape 4."] }[id];
     if (soon) open(`<div class="tagline">${soon[0]}</div><h3>Bientôt…</h3><p>${soon[2]}</p>`, soon[1]);
@@ -198,6 +199,7 @@
     window.scrollTo(0, 0);
   }
   document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => goTab(b.dataset.tab));
+  window.APP.goTab = goTab;
 
   // ---------- Surprise du jour ----------
   const TYPES = { ref: "Réf d'enfance", fact: "Le savais-tu ?", defi: "Mini-défi", bonus: "Cadeau" };

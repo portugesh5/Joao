@@ -4,7 +4,7 @@ Claude construit et entretient cette appli pour João. Elle doit le surprendre c
 
 ## Architecture
 - PWA statique servie par GitHub Pages depuis `main` (dépôt PUBLIC portugesh5/Joao). Aucun build.
-- `index.html`, `styles.css`, `app.js` (accueil, Dojo, Radar, surprise du jour), `arena.js` (combattant, combats, Dojo du code), `sync.js` (lien avec le dépôt privé), `sw.js` (cache réseau d'abord).
+- `index.html`, `styles.css`, `app.js` (accueil, Dojo, Radar, surprise du jour), `arena.js` (combattant, combats, Dojo du code), `sync.js` (lien avec le dépôt privé), `aikido.js` + `data/aikido.js` (catalogue techniques et armes, vidéos YouTube, repères, suivi de maîtrise), `sw.js` (cache réseau d'abord).
 - Contenu : `data/content.js` (tuiles, training, mots jp/nl, conseils radar), `data/surprises.js` (surprise du jour), `data/lessons.js` (leçons SQL, Python, JS, IA + base SQL d'exemple).
 - Moteurs : sql.js 1.13.0 et Pyodide 0.29.5 depuis cdn.jsdelivr.net, chargés à la demande.
 - Après toute modification d'un fichier JS ou CSS, incrémente le `?v=N` de TOUS les liens de `index.html` et le nom `CACHE` de `sw.js`, sinon le téléphone garde l'ancienne version.
