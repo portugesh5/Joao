@@ -15,10 +15,14 @@ Claude construit et entretient cette appli pour João. Elle doit le surprendre c
 - Élevage : faim, propreté, joie qui baissent avec le temps ; nourrir (onigiri), laver, caresser. Humeur = bonus ou malus en combat.
 - Monnaie : ryō (exercices +20, combats +10, boss +30). Boutique : onigiri, entraînements (3 par jour), équipements.
 - Compétences : une au choix parmi deux à chaque niveau.
+- Combats adaptatifs : `foe()` simule des combats contre une référence (le Mosho sans entraînement ni objets, humeur neutre) pour viser ~70 % de victoires au début et ~45 % aux rangs élevés. Rang d'arène (`rp`) : victoire +25, défaite −15, 100 points par rang (10e kyu → 5e dan).
+- Quête du jour : la prochaine leçon dans la stat la plus faible, XP ×2. Défis SQL aléatoires infinis (`randomSql`, ajoute des modèles si besoin), 3 jetons max par jour via les défis.
+- Dojo du code : parcours sql (11 leçons), py, js, proj (mini-projets guidés en JS : nettoyeur de données, mini-agent), ia. Le passage quotidien peut ajouter UNE leçon par jour au parcours le moins fourni, en vérifiant la solution (SQL contre SQL_SEED, JS avec node).
 - L'XP vient UNIQUEMENT du Dojo du code (data et build avec l'IA) : c'est le moteur pédagogique, ne pas le contourner.
 
 ## Dépôt privé portugesh5/joao-data
 - `journal.json` : écrit par l'appli UNIQUEMENT (ne jamais le modifier). Contient notes CV (`notes`), habitudes (`days`), usage par jour (`usage` : tab:*, tile:*, habit:*, lesson:*, fight, surprise), progression (`arena`), réponses aux propositions (`answers`).
+- Autres champs de journal.json : `aiki.log` (carnet d'aïkido : date, techniques, ressenti 0-4, remarque), `langs` (niveaux des mots), `cvweek` (bilan CV hebdo fait).
 - `status.json` : écrit par Claude, affiché dans l'onglet Radar. Format :
   `{"updated":"AAAA-MM-JJ","topo":"texte court","cv":{"state":"ok|todo","msg":"..."},"proposals":[{"id":"p-AAAAMMJJ-1","text":"..."}]}`
 - `cv.md` : le CV de João tenu à jour par Claude à partir des notes (en anglais).

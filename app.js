@@ -94,6 +94,8 @@
           <div class="dot">${x.icon}</div><span>${x.label}</span></div>`).join("")}
       </div>
 
+      ${(() => { try { const q = window.ARENA.questInfo(); return `<div class="quest ${q.done ? "done" : ""}" id="pquest" style="margin-top:12px"><span class="kanji" style="--c:var(--accent)">${q.done ? "済" : "任"}</span>
+        <div style="flex:1"><p class="fsub">Quête du jour · XP ×2</p><h4>${esc(q.label)}</h4></div><span class="chev">›</span></div>`; } catch { return ""; } })()}
       <h2 class="section">Entraînement <span>修行</span></h2>
       ${row("ai", "知", "--ai", "Training IA du jour", tr ? tr.t : "Repos le week-end")}
       ${row("jp", "日", "--jp", "Japonais", "Sessions de 5 cartes, autant que tu veux")}
@@ -105,6 +107,7 @@
       ${row("arms", "杖", "--aiki", "Armes (Saito)", "Suburi, kumitachi, kumijo, katas en vidéo")}`;
 
     view.querySelectorAll("[data-h]").forEach(el => el.onclick = () => openHabit(el.dataset.h));
+    const pq = view.querySelector("#pquest"); if (pq) pq.onclick = () => goTab("arena");
     view.querySelectorAll("[data-row]").forEach(el => el.onclick = () => openHabit(el.dataset.row));
   }
   function row(id, icon, c, title, sub, soon) {
@@ -155,11 +158,26 @@
     if (soon) open(`<div class="tagline">${soon[0]}</div><h3>Bientôt…</h3><p>${soon[2]}</p>`, soon[1]);
   }
 
+  // Semaine ISO (lundi) pour la carte CV hebdomadaire
+  const weekId = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return dayKey(x); };
+  function cvWeekCard() {
+    if (store.cvweek === weekId(now)) return `<div class="cvweek ok"><b>済 Bilan CV de la semaine fait.</b> Prochain bilan lundi.</div>`;
+    const fri = now.getDay() === 5;
+    return `<div class="cvweek ${fri ? "hot" : ""}">
+      <p class="lutitle">${fri ? "C'est vendredi : ton bilan CV de la semaine" : "Ton bilan CV de la semaine (1 min)"}</p>
+      <p class="fsub">Réponds à ce que tu peux, même en deux mots. Je l'intègre à ton CV.</p>
+      <label class="cvq">Une mission ou une tâche marquante ?<textarea id="cvw-m" rows="2" placeholder="Ex. migration des contrats vie, analyse des données clients…"></textarea></label>
+      <label class="cvq">Un résultat chiffré ?<textarea id="cvw-r" rows="2" placeholder="Ex. 1,2 M de lignes réconciliées, 0 écart au go-live…"></textarea></label>
+      <label class="cvq">Qu'as-tu appris ou utilisé de nouveau ?<textarea id="cvw-a" rows="2" placeholder="Ex. fonctions de fenêtre SQL, agent IA pour les contrôles…"></textarea></label>
+      <button class="btn" id="cvwsave" style="background:var(--fin)">Enregistrer le bilan</button></div>`;
+  }
+
   function radar() {
     store.notes = store.notes || [];
     view.innerHTML = `
       <h2 class="section">Claude & toi <span>話</span></h2>
       <div id="claude"></div>
+      ${cvWeekCard()}
       <h2 class="section">Pour mon CV <span>履歴書</span></h2>
       <div class="row" style="--c:var(--fin);cursor:default;flex-direction:column;align-items:stretch">
         <textarea id="note" rows="3" placeholder="Une mission, une formation, un résultat, une proposition reçue…"></textarea>
@@ -176,6 +194,14 @@
       ${C.radar.map(r => `<div class="row" style="--c:var(--fin);cursor:default"><span class="kanji">星</span><div><h4>${esc(r.h)}</h4><p>${esc(r.p)}</p></div></div>`).join("")}`;
 
     if (window.SYNC) window.SYNC.panel($("#claude"));
+    const cvw = $("#cvwsave");
+    if (cvw) cvw.onclick = () => {
+      const lab = { m: "Mission", r: "Résultat", a: "Appris" };
+      let n = 0;
+      ["m", "r", "a"].forEach(k => { const v = $("#cvw-" + k).value.trim(); if (v) { store.notes.push({ d: today, t: `${lab[k]} : ${v}` }); n++; } });
+      if (!n) return;
+      store.cvweek = weekId(new Date()); save(); track("cvweek"); radar();
+    };
     $("#add").onclick = () => {
       const t = $("#note").value.trim(); if (!t) return;
       store.notes.push({ d: today, t }); save(); radar();

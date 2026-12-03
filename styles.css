@@ -252,3 +252,21 @@ h3.lvl span{color:var(--mute);font-size:13px}
 .lrow b{font-size:15px}.lrow p{margin:0!important}
 .lvdots{color:var(--c);font-size:10px;letter-spacing:1px;flex:none}
 #sheet-body .word{font-size:34px;font-weight:700;line-height:1.2;color:var(--txt);margin-top:14px}
+
+/* Quête, rang, CV hebdo, carnet */
+.quest{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;cursor:pointer;margin-bottom:10px;
+  background:linear-gradient(100deg,rgba(255,138,30,.18),rgba(47,111,224,.10));border:1px solid rgba(255,138,30,.45)}
+.quest h4{font-size:15px;font-weight:800}.quest.done{opacity:.6;cursor:default}
+.rnd{width:100%;justify-content:center;margin:0 0 12px}
+.rank{display:flex;gap:12px;align-items:center;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.rank b{font-size:14px}
+.cvweek{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:12px}
+.cvweek.hot{border-color:var(--fin);box-shadow:0 0 18px rgba(76,212,138,.2)}
+.cvweek.ok{font-size:13px;color:var(--mute)}.cvweek.ok b{color:#4cd48a}
+.cvq{display:block;font-size:13px;font-weight:800;margin-top:10px}.cvq textarea{margin-top:6px}
+.carnet{display:flex;gap:10px;align-items:center;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:700 13px "M PLUS Rounded 1c",sans-serif;cursor:pointer;min-height:36px}
+.chip.on{background:color-mix(in srgb,var(--aiki) 30%,transparent);border-color:var(--aiki)}
+.feel{display:flex;gap:6px;margin-top:8px}.feel .chip{flex:1;font-size:18px}
+.logrow{padding:10px 0;border-top:1px solid var(--line);font-size:13px}.logrow b{font-size:14px}

@@ -30,9 +30,9 @@
     const lv = level(a);
     const m = mood(a), it = id => a.items.includes(id);
     return { lv, mood: m,
-      hp: Math.round((60 + lv * 10 + a.stage * 15 + (has(a, "vitalite") ? 25 : 0) + (it("kimono") ? 20 : 0)) * m),
-      atk: (6 + Math.sqrt(a.xp.data) * .9 + a.tr.atk) * (has(a, "poing") ? 1.2 : 1) * (it("gants") ? 1.1 : 1) * m * (1 + a.stage * .08),
-      spd: 3 + Math.sqrt(a.xp.build) * .5 + a.tr.spd, wis: 2 + Math.sqrt(a.xp.ia) * .5 + a.tr.wis + (it("bandeau") ? 2 : 0) };
+      hp: Math.round((60 + lv * 10 + a.stage * 15 + (has(a, "vitalite") ? 25 : 0) + (it("kimono") ? 12 : 0)) * m),
+      atk: (6 + Math.sqrt(a.xp.data) * .9 + a.tr.atk * .4) * (has(a, "poing") ? 1.2 : 1) * (it("gants") ? 1.05 : 1) * m * (1 + a.stage * .08),
+      spd: 3 + Math.sqrt(a.xp.build) * .5 + a.tr.spd * .4, wis: 2 + Math.sqrt(a.xp.ia) * .5 + a.tr.wis * .4 + (it("bandeau") ? 1 : 0) };
   };
 
   // ---------- Soins (façon élevage) : faim, propreté, bonheur ----------
@@ -41,12 +41,12 @@
     c.f = Math.max(0, c.f - 2 * h); c.p = Math.max(0, c.p - 1.2 * h); c.b = Math.max(0, c.b - 1.5 * h); c.t = Date.now();
     return c;
   }
-  const mood = a => { const c = a.care, v = (c.f + c.p + c.b) / 300; return v < .35 ? .85 : v > .75 ? 1.1 : 1; };
+  const mood = a => { const c = a.care, v = (c.f + c.p + c.b) / 300; return v < .35 ? .9 : v > .75 ? 1.04 : 1; };
   const SHOP = {
     onigiri: { n: "Onigiri", k: "飯", d: "Nourrit ton Mosho (+35 faim)", price: 5 },
-    gants: { n: "Gants de ki", k: "手", d: "+10 % de dégâts", price: 120, item: true },
-    bandeau: { n: "Bandeau de concentration", k: "集", d: "+2 en Esprit (critiques, esquive)", price: 100, item: true },
-    kimono: { n: "Keikogi renforcé", k: "衣", d: "+20 PV", price: 150, item: true }
+    gants: { n: "Gants de ki", k: "手", d: "+5 % de dégâts", price: 120, item: true },
+    bandeau: { n: "Bandeau de concentration", k: "集", d: "+1 en Esprit (critiques, esquive)", price: 100, item: true },
+    kimono: { n: "Keikogi renforcé", k: "衣", d: "+12 PV", price: 150, item: true }
   };
   const TRAIN_PRICE = 25, TRAIN_MAX = 3;
   const EVOLVE_AT = [3, 5, 8, 11];
@@ -141,13 +141,34 @@
     { n: "Verrou Deadlock", s: "🔒", c: "#9ad1ff", k: "lock", t: "Il attend l'autre, qui l'attend." },
     { n: "Legacy Mainframe", s: "COBOL", c: "#ffd166", k: "mainframe", t: "Mini-boss. Il était là avant toi." }
   ];
+  const RANKS = ["10e kyu", "9e kyu", "8e kyu", "7e kyu", "6e kyu", "5e kyu", "4e kyu", "3e kyu", "2e kyu", "1er kyu", "1er dan", "2e dan", "3e dan", "4e dan", "5e dan"];
+  const rankIdx = a => Math.min(RANKS.length - 1, Math.floor((a.rp || 0) / 100));
+  // Adversaire calé sur la vraie force de ton Mosho (stats + compétences + objets) :
+  // on simule des combats pour viser ~70 % de victoires au début, ~45 % aux rangs élevés.
+  const targetWin = a => Math.max(.45, .7 - rankIdx(a) * .02);
+  const foeCache = {};
   function foe(a) {
-    const b = BEASTS[a.wins % BEASTS.length];
-    const tier = Math.floor(a.wins / BEASTS.length);
-    const lv = 1 + Math.floor(a.wins * 0.8);
-    const boss = b.k === "mainframe" ? 1.3 : 1;
-    return { ...b, lv, hp: Math.round((55 + lv * 9) * boss), atk: (5 + lv * 1.4) * boss, spd: 3 + lv * .6, wis: 2 + lv * .4, tier };
+    const n = (a.wins || 0) + (a.losses || 0);
+    const b = BEASTS[n % BEASTS.length];
+    // Référence : ton Mosho sans entraînement, sans objets et d'humeur neutre.
+    // Résultat : l'entraînement, l'équipement et les soins te donnent un vrai avantage.
+    const ref = { ...a, items: [], tr: { atk: 0, spd: 0, wis: 0 }, care: { f: 60, p: 60, b: 60, t: Date.now() } };
+    const me = stats(ref), r = rankIdx(a);
+    const key = [n, a.rp || 0, total(a), a.skills.join(","), a.stage].join("|");
+    const make = d => ({ ...b, lv: Math.max(1, me.lv + r - 2), hp: Math.round(me.hp * d), atk: me.atk * d, spd: me.spd * Math.min(d, 1.3), wis: me.wis * Math.min(d, 1.3) * .9 });
+    if (!foeCache[key]) {
+      const goal = targetWin(a) - (b.k === "mainframe" ? .1 : 0);
+      let lo = .4, hi = 4;
+      for (let it = 0; it < 9; it++) {
+        const mid = (lo + hi) / 2, f = make(mid);
+        let w = 0; for (let k = 0; k < 160; k++) if (simulate(ref, me, f).win) w++;
+        if (w / 160 > goal) lo = mid; else hi = mid;
+      }
+      foeCache[key] = (lo + hi) / 2;
+    }
+    return make(foeCache[key]);
   }
+
   function foeSvg(f, size = 120) {
     const c = f.c, ink = "#1b1b1f", L = `stroke="${ink}" stroke-width="3" stroke-linejoin="round"`;
     const eyes = (x1, x2, y, r = 6, angry = true) => `${angry ? `<path d="M${x1 - 8} ${y - 12} l14 5 M${x2 + 8} ${y - 12} l-14 5" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>` : ""}<circle cx="${x1}" cy="${y}" r="${r}" fill="${ink}"/><circle cx="${x2}" cy="${y}" r="${r}" fill="${ink}"/><circle cx="${x1 + 2}" cy="${y - 2}" r="${r / 3}" fill="#fff"/><circle cx="${x2 + 2}" cy="${y - 2}" r="${r / 3}" fill="#fff"/>`;
@@ -210,7 +231,7 @@
           <button class="opt" id="feed" ${a.food ? "" : "disabled"}>飯 Nourrir (${a.food})</button>
           <button class="opt" id="wash">洗 Laver</button>
         </div>
-        <p class="note">${st.mood > 1 ? "Ton Mosho est en pleine forme : +10 % en combat." : st.mood < 1 ? "Ton Mosho est négligé : −15 % en combat. Nourris-le et lave-le." : "Caresse-le, nourris-le, lave-le : un Mosho heureux se bat mieux."}</p>
+        <p class="note">${st.mood > 1 ? "Ton Mosho est en pleine forme : +4 % en combat." : st.mood < 1 ? "Ton Mosho est négligé : −10 % en combat. Nourris-le et lave-le." : "Caresse-le, nourris-le, lave-le : un Mosho heureux se bat mieux."}</p>
       </div>
       ${ready ? `<div class="evolve"><p class="lutitle">Ton Mosho est prêt à évoluer !</p>
         <p class="fsub">Bats ${esc(BOSSES[a.stage].n)} pour devenir ${STAGES[a.stage + 1]}.</p>
@@ -232,7 +253,23 @@
         </div>
       </div>
       <button class="btn big" id="fight" ${a.tokens ? "" : "disabled"}>${a.tokens ? `Combattre · ${a.tokens} jeton${a.tokens > 1 ? "s" : ""}` : "Plus de jeton : réussis un exercice"}</button>
-      <p class="note" style="text-align:center">${a.wins} victoires · ${a.losses} défaites · 1 jeton offert par jour, +1 par exercice réussi</p>
+      <div class="rank"><span class="kanji" style="--c:var(--accent)">段</span><div style="flex:1"><b>Rang d'arène : ${RANKS[rankIdx(a)]}</b>
+        <div class="mini"><i style="width:${(a.rp || 0) % 100}%;background:var(--accent)"></i></div>
+        <p class="fsub">${a.wins} victoires · ${a.losses} défaites · victoire +25, défaite −15 · 100 points = rang suivant</p></div></div>
+      <p class="note" style="text-align:center">1 jeton offert par jour, +1 par exercice réussi. Plus ton rang monte, plus les adversaires sont coriaces.</p>
+
+      <h2 class="section">Dojo du code <span>修行</span></h2>
+      ${(() => { const q = quest(a); return `<div class="quest ${q.done ? "done" : ""}" id="quest"><span class="kanji" style="--c:var(--accent)">${q.done ? "済" : "任"}</span>
+        <div style="flex:1"><p class="fsub">Quête du jour · XP ×2 · ta stat la plus faible : ${q.statName}</p><h4>${esc(q.label)}</h4></div><span class="chev">›</span></div>`; })()}
+      <button class="btn ghost rnd" id="rnd">🎲 Défi SQL aléatoire</button>
+      ${Object.entries(L).map(([k, t]) => {
+        const done = t.lessons.filter(l => a.done[l.id]).length;
+        return `<div class="row" style="--c:var(${t.color})" data-track="${k}">
+          <span class="kanji">${t.kanji}</span>
+          <div style="flex:1"><h4>${t.name}</h4><p>${t.stat === "data" ? "Data" : t.stat === "build" ? "Build" : "IA"} · ${done}/${t.lessons.length} réussies</p>
+          <div class="mini"><i style="width:${done / t.lessons.length * 100}%"></i></div></div>
+          <span class="chev">›</span></div>`;
+      }).join("")}
 
       <h2 class="section">Boutique et entraînement <span>店</span></h2>
       <p class="ryo">両 <b>${a.ryo}</b> ryō · gagnés en réussissant des exercices (+20) et des combats (+10)</p>
@@ -245,18 +282,10 @@
           return `<button class="shopit" data-buy="${id}" ${owned || a.ryo < x.price ? "disabled" : ""}><span class="kanji" style="--c:var(--accent)">${x.k}</span><b>${x.n}</b><small>${owned ? "Équipé ✓" : `${x.d} · ${x.price} ryō`}</small></button>`;
         }).join("")}
       </div>
-      <p class="note">Entraînements aujourd'hui : ${trained}/${TRAIN_MAX}</p>
-
-      <h2 class="section">Dojo du code <span>修行</span></h2>
-      ${Object.entries(L).map(([k, t]) => {
-        const done = t.lessons.filter(l => a.done[l.id]).length;
-        return `<div class="row" style="--c:var(${t.color})" data-track="${k}">
-          <span class="kanji">${t.kanji}</span>
-          <div style="flex:1"><h4>${t.name}</h4><p>${t.stat === "data" ? "Data" : t.stat === "build" ? "Build" : "IA"} · ${done}/${t.lessons.length} réussies</p>
-          <div class="mini"><i style="width:${done / t.lessons.length * 100}%"></i></div></div>
-          <span class="chev">›</span></div>`;
-      }).join("")}`;
+      <p class="note">Entraînements aujourd'hui : ${trained}/${TRAIN_MAX}</p>`;
     root.querySelector("#fight").onclick = () => fight(root);
+    root.querySelector("#rnd").onclick = () => openLesson("sql", -1, root, randomSql());
+    root.querySelector("#quest").onclick = () => { const q = quest(a); if (q.done) return; if (q.random) openLesson("sql", -1, root, randomSql()); else openLesson(q.k, q.i, root); };
     const bb = root.querySelector("#boss"); if (bb) bb.onclick = () => fight(root, true);
     root.querySelector("#pet").onclick = () => {
       careNow(a); a.care.b = Math.min(100, a.care.b + 4); save();
@@ -287,13 +316,7 @@
     root.querySelectorAll("[data-track]").forEach(el => el.onclick = () => openTrack(el.dataset.track, root));
   }
 
-  // ---------- Combat ----------
-  function fight(root, isBoss) {
-    window.APP.track(isBoss ? "boss" : "fight");
-    const a = A();
-    if (!a.tokens) return;
-    a.tokens--; careNow(a); a.care.f = Math.max(0, a.care.f - 6); a.care.p = Math.max(0, a.care.p - 10); save();
-    const me = stats(a), f = isBoss ? bossFoe(a) : foe(a);
+  function simulate(a, me, f) {
     let hp1 = me.hp, hp2 = f.hp;
     const log = [];
     const rnd = () => Math.random();
@@ -319,7 +342,18 @@
       }
       turn = 1 - turn;
     }
-    const win = hp1 > 0 && hp2 <= 0;
+    return { log, win: hp1 > 0 && hp2 <= 0 };
+  }
+
+  // ---------- Combat ----------
+  function fight(root, isBoss) {
+    window.APP.track(isBoss ? "boss" : "fight");
+    const a = A();
+    if (!a.tokens) return;
+    a.tokens--; careNow(a); a.care.f = Math.max(0, a.care.f - 6); a.care.p = Math.max(0, a.care.p - 10); save();
+    const me = stats(a), f = isBoss ? bossFoe(a) : foe(a);
+    const { log, win } = simulate(a, me, f);
+
     root.innerHTML = `
       <h2 class="section">Combat <span>勝負</span></h2>
       <div class="arena">
@@ -346,8 +380,8 @@
       let evolved = false;
       if (win) {
         a.xp.data += 2; a.xp.build += 2; a.xp.ia += 2; a.care.b = Math.min(100, a.care.b + 10);
-        if (isBoss) { a.stage++; a.ryo += 30; evolved = true; } else { a.wins++; a.ryo += 10; }
-      } else a.losses++;
+        if (isBoss) { a.stage++; a.ryo += 30; evolved = true; } else { a.wins++; a.ryo += 10; a.rp = (a.rp || 0) + 25; }
+      } else { a.losses++; if (!isBoss) a.rp = Math.max(0, (a.rp || 0) - 15); }
       save();
       root.querySelector("#end").innerHTML = evolved ? `
         <div class="result win evo"><div class="evoimg">${avatar(me.lv, 130, a.stage)}</div>
@@ -362,6 +396,46 @@
   }
 
   // ---------- Leçons ----------
+  // ---------- Quête du jour : la stat la plus faible, XP ×2 ----------
+  function quest(a) {
+    const today = window.APP.today;
+    const order = ["data", "build", "ia"].sort((x, y) => a.xp[x] - a.xp[y]);
+    const names = { data: "Data", build: "Build", ia: "IA" };
+    const done = !!(a.quest && a.quest.day === today && a.quest.done);
+    for (const st of order) {
+      for (const [k, t] of Object.entries(L)) {
+        if (t.stat !== st) continue;
+        const i = t.lessons.findIndex(l => !a.done[l.id]);
+        if (i >= 0) return { k, i, id: t.lessons[i].id, label: `${t.name} : ${t.lessons[i].title}`, statName: names[order[0]], done };
+      }
+    }
+    return { random: true, label: "Un défi SQL aléatoire", statName: names[order[0]], done };
+  }
+
+  // ---------- Défis SQL aléatoires (infinis) ----------
+  const pickOne = arr => arr[Math.floor(Math.random() * arr.length)];
+  function randomSql() {
+    const T = [
+      () => { const x = pickOne([8.2, 8.4, 8.5, 8.6, 9]); const op = pickOne([[">", "strictement au-dessus de"], [">=", "à partir de"], ["<", "en dessous de"]]);
+        return { task: `Combien d'anime ont une note ${op[1]} ${x} ? (une seule valeur)`, solution: `SELECT COUNT(*) FROM anime WHERE note ${op[0]} ${x};`, starter: "SELECT COUNT(*)\nFROM anime\nWHERE \n", hint: `WHERE note ${op[0]} ${x}` }; },
+      () => { const st = pickOne(["Bones", "Madhouse", "White Fox"]), y = pickOne([2008, 2010, 2012, 2015]);
+        return { task: `Titre et année des anime du studio ${st} sortis après ${y} (strictement), du plus récent au plus ancien.`, solution: `SELECT titre, annee FROM anime WHERE studio = '${st}' AND annee > ${y} ORDER BY annee DESC;`, ordered: true, starter: "SELECT titre, annee\nFROM anime\n", hint: `WHERE studio = '${st}' AND annee > ${y} ORDER BY annee DESC` }; },
+      () => { const f = pickOne(["PLA", "PETG", "TPU"]);
+        return { task: `Total de grammes et total de minutes pour le filament ${f}.`, solution: `SELECT SUM(grammes), SUM(minutes) FROM impressions WHERE filament = '${f}';`, starter: "SELECT \nFROM impressions\n", hint: `SELECT SUM(grammes), SUM(minutes) ... WHERE filament = '${f}'` }; },
+      () => ({ task: "Note moyenne par studio, de la meilleure moyenne à la moins bonne.", solution: "SELECT studio, AVG(note) FROM anime GROUP BY studio ORDER BY AVG(note) DESC;", ordered: true, starter: "SELECT studio, \nFROM anime\n", hint: "AVG(note) ... GROUP BY studio ORDER BY AVG(note) DESC" }),
+      () => { const n = pickOne([2, 3]);
+        return { task: `Les ${n} impressions les plus longues : objet et minutes, de la plus longue à la plus courte.`, solution: `SELECT objet, minutes FROM impressions ORDER BY minutes DESC LIMIT ${n};`, ordered: true, starter: "SELECT objet, minutes\nFROM impressions\n", hint: `ORDER BY minutes DESC LIMIT ${n}` }; },
+      () => ({ task: "Chiffre d'affaires total des impressions vendues (vendu = 1).", solution: "SELECT SUM(prix) FROM impressions WHERE vendu = 1;", starter: "SELECT \nFROM impressions\n", hint: "SELECT SUM(prix) ... WHERE vendu = 1" }),
+      () => ({ task: "Les ids de clients_cible absents de clients_src (lignes « en trop » dans la cible).", solution: "SELECT c.id FROM clients_cible c LEFT JOIN clients_src s ON c.id = s.id WHERE s.id IS NULL;", starter: "SELECT c.id\nFROM clients_cible c\nLEFT JOIN clients_src s ON \n", hint: "ON c.id = s.id WHERE s.id IS NULL (ici : aucune ligne, c'est aussi une réponse !)" }),
+      () => ({ task: "Pour chaque nom de clients_src, le nombre de clients, uniquement les noms présents plus d'une fois.", solution: "SELECT nom, COUNT(*) FROM clients_src GROUP BY nom HAVING COUNT(*) > 1;", starter: "SELECT nom, COUNT(*)\nFROM clients_src\n", hint: "GROUP BY nom HAVING COUNT(*) > 1" }),
+      () => { const g = pickOne([20, 30, 40]);
+        return { task: `Objet et prix des impressions de plus de ${g} grammes qui ont un prix (pas NULL).`, solution: `SELECT objet, prix FROM impressions WHERE grammes > ${g} AND prix IS NOT NULL;`, starter: "SELECT objet, prix\nFROM impressions\nWHERE \n", hint: `grammes > ${g} AND prix IS NOT NULL` }; },
+      () => ({ task: "Nombre d'anime par décennie de sortie (2000, 2010, 2020), triés par décennie.", solution: "SELECT (annee / 10) * 10 AS decennie, COUNT(*) FROM anime GROUP BY decennie ORDER BY decennie;", ordered: true, starter: "SELECT (annee / 10) * 10 AS decennie, COUNT(*)\nFROM anime\n", hint: "GROUP BY decennie ORDER BY decennie" })
+    ];
+    const c = pickOne(T)();
+    return { id: "rnd", title: "Défi aléatoire", base: "Un défi tiré au hasard sur les tables d'exemple. Touche « Voir les tables » si tu as un doute.", ...c };
+  }
+
   function openTrack(k, root) {
     const t = L[k], a = A();
     window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${t.name}</div>
@@ -379,18 +453,33 @@
     });
   }
 
-  function openLesson(k, i, root) {
-    const t = L[k], l = t.lessons[i];
+  function openLesson(k, i, root, custom) {
+    const t = L[k], l = custom || t.lessons[i];
     window.APP.track("lesson:" + l.id);
     let fails = 0;
     const success = () => {
-      const a = A();
-      const first = !a.done[l.id];
-      if (first) { a.done[l.id] = true; a.xp[t.stat] += 30; a.tokens += 1; a.ryo += 20; a.food += 1; }
+      const a = A(), today = window.APP.today;
+      const statName = t.stat === "data" ? "Data" : t.stat === "build" ? "Build" : "IA";
+      const q = quest(a);
+      const isQuest = !q.done && (custom ? q.random : q.id === l.id);
+      let msg;
+      if (custom) {
+        a.rnd = a.rnd && a.rnd.day === today ? a.rnd : { day: today, n: 0 };
+        const xp = 10 * (isQuest ? 2 : 1);
+        a.xp[t.stat] += xp; a.ryo += 10;
+        const tok = a.rnd.n < 3; if (tok) { a.tokens += 1; a.rnd.n++; }
+        msg = `+${xp} XP ${statName}, +10 ryō${tok ? ", +1 jeton" : " (jetons des défis : 3 par jour max)"}.`;
+      } else {
+        const first = !a.done[l.id];
+        if (first) { a.done[l.id] = true; a.xp[t.stat] += 30 * (isQuest ? 2 : 1); a.tokens += 1; a.ryo += 20; a.food += 1; }
+        msg = first ? `+${30 * (isQuest ? 2 : 1)} XP ${statName}, +1 jeton de combat, +20 ryō et 1 onigiri.` : "Déjà validée : c'est de l'entraînement pur.";
+      }
+      if (isQuest) { a.quest = { day: today, done: true }; msg = "Quête du jour accomplie, XP doublée ! " + msg; }
       save(); window.APP.markDone("code");
-      out.innerHTML = `<div class="result win"><h3>Réussi !</h3><p>${first ? `+30 XP ${t.stat === "data" ? "Data" : t.stat === "build" ? "Build" : "IA"}, +1 jeton de combat, +20 ryō et 1 onigiri.` : "Déjà validée : c'est de l'entraînement pur."}</p></div>
-        ${t.lessons[i + 1] ? `<button class="btn" id="next">Leçon suivante</button>` : ""}<button class="btn ghost" id="toArena">Vers l'arène</button>`;
+      out.innerHTML = `<div class="result win"><h3>Réussi !</h3><p>${msg}</p></div>
+        ${custom ? `<button class="btn" id="again">Nouveau défi</button>` : t.lessons[i + 1] ? `<button class="btn" id="next">Leçon suivante</button>` : ""}<button class="btn ghost" id="toArena">Vers l'arène</button>`;
       const n = out.querySelector("#next"); if (n) n.onclick = () => openLesson(k, i + 1, root);
+      const ag = out.querySelector("#again"); if (ag) ag.onclick = () => openLesson("sql", -1, root, randomSql());
       out.querySelector("#toArena").onclick = () => { window.APP.close(); view(root); };
     };
     const fail = msg => {
@@ -413,8 +502,8 @@
       return;
     }
 
-    const lang = k;
-    window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${t.name} · ${i + 1}/${t.lessons.length}</div>
+    const lang = t.runner || k;
+    window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${custom ? "Défi aléatoire" : `${t.name} · ${i + 1}/${t.lessons.length}`}</div>
       <h3>${esc(l.title)}</h3>
       <div class="base">${esc(l.base).replace(/\n/g, "<br>")}</div>
       <p class="task"><b>Mission :</b> ${esc(l.task)}</p>
@@ -502,5 +591,5 @@
     return window._py;
   }
 
-  window.ARENA = { view, bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
+  window.ARENA = { view, randomSql, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
 })();

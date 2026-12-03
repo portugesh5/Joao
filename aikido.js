@@ -14,6 +14,7 @@
     root.innerHTML = `
       <button class="back" id="back">‹ Dojo</button>
       <h2 class="section">${kind === "armes" ? "Armes · Saito Sensei" : "Techniques"} <span>${kind === "armes" ? "武器" : "体術"}</span></h2>
+      ${carnetBox()}
       <div class="aikiprog"><div class="xpbar"><i style="width:${all.length ? done / all.length * 100 : 0}%"></i></div>
         <p class="fsub">${done} / ${all.length} maîtrisées · chaque technique maîtrisée rapporte 10 ryō à ton Mosho</p></div>
       ${groups.map(g => {
@@ -29,6 +30,7 @@
       }).join("")}
       <p class="note">Programme indicatif inspiré d'Iwama. Envoie-moi le programme de grades de ton dojo et je l'aligne. Vidéos trouvées par recherche web : je ne peux pas les regarder, alors ajoute tes repères (ex. 4:31) pour aller droit au passage utile.</p>`;
     root.querySelector("#back").onclick = () => window.APP.goTab("play");
+    root.querySelector("#carnet").onclick = () => carnet(root, kind);
     root.querySelectorAll("[data-cycle]").forEach(b => b.onclick = e => {
       e.stopPropagation();
       const id = b.dataset.cycle, A2 = S(), prev = A2.st[id] || 0, next = (prev + 1) % 3;
@@ -39,6 +41,39 @@
       const y = window.scrollY; view(root, kind); window.scrollTo(0, y);
     });
     root.querySelectorAll(".tech .trow").forEach(r => r.onclick = () => toggle(r.parentElement, all, kind));
+  }
+
+  // ---------- Carnet : après le cours ----------
+  const FEEL = ["😣", "😕", "🙂", "😃", "🔥"];
+  function carnetBox() {
+    const log = S().log || [];
+    const last = log[log.length - 1];
+    return `<div class="carnet" id="carnet" style="cursor:pointer"><span class="kanji" style="--c:var(--aiki)">記</span>
+      <div style="flex:1"><h4>Carnet : après le cours</h4><p class="fsub">${log.length ? `${log.length} cours notés · dernier le ${last.d.split("-").reverse().join("/")} ${FEEL[last.r] || ""}` : "Note ton cours en 20 secondes"}</p></div><span class="chev">›</span></div>`;
+  }
+  function carnet(root, kind) {
+    const A = S(); A.log = A.log || [];
+    const picked = new Set(); let feel = 3;
+    const all = [...D.taijutsu, ...D.armes];
+    window.APP.open(`<div class="tagline"><span class="kanji">記</span>Carnet d'aïkido</div>
+      <h3>Le cours d'aujourd'hui</h3>
+      <p class="fsub">Touche les techniques travaillées.</p>
+      ${all.map(g => `<p class="ltheme" style="--c:var(--aiki)">${esc(g.title)}</p><div class="chips">${g.items.map(i => `<button class="chip" data-t="${i.id}">${esc(i.n)}</button>`).join("")}</div>`).join("")}
+      <p class="ltheme" style="--c:var(--aiki)">Ressenti</p>
+      <div class="feel">${FEEL.map((f, i) => `<button class="chip ${i === feel ? "on" : ""}" data-f="${i}">${f}</button>`).join("")}</div>
+      <p class="ltheme" style="--c:var(--aiki)">Une remarque du sensei, un point à travailler ?</p>
+      <textarea id="cnote" rows="3" placeholder="Ex. garder le centre bas sur shiho nage…"></textarea>
+      <button class="btn" id="csave" style="background:var(--aiki)">Enregistrer le cours</button>
+      ${A.log.length ? `<p class="ltheme" style="--c:var(--aiki)">Derniers cours</p>${A.log.slice(-5).reverse().map(e => `<div class="logrow"><b>${e.d.split("-").reverse().join("/")} ${FEEL[e.r] || ""}</b> · ${e.ids.length} technique${e.ids.length > 1 ? "s" : ""}<br><span class="fsub">${esc(e.ids.map(id => (all.flatMap(g => g.items).find(x => x.id === id) || {}).n).filter(Boolean).join(", "))}</span>${e.n ? `<br>${esc(e.n)}` : ""}</div>`).join("")}` : ""}`, "--aiki");
+    const body = document.querySelector("#sheet-body");
+    body.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { b.classList.toggle("on"); b.classList.contains("on") ? picked.add(b.dataset.t) : picked.delete(b.dataset.t); });
+    body.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { feel = +b.dataset.f; body.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("on", x === b)); });
+    body.querySelector("#csave").onclick = () => {
+      if (!picked.size) { body.querySelector("#csave").textContent = "Choisis au moins une technique"; return; }
+      A.log.push({ d: window.APP.today, ids: [...picked], r: feel, n: body.querySelector("#cnote").value.trim() });
+      picked.forEach(id => { if (!A.st[id]) A.st[id] = 1; });
+      window.APP.track("aiki-log"); window.APP.save(); window.APP.close(); view(root, kind);
+    };
   }
 
   function toggle(el, all, kind) {
