@@ -138,6 +138,64 @@
         explain: "Ton rôle : rendre le risque visible et faire prendre la décision par la bonne personne, par écrit." }
     ]};
 
+  const secu = { name: "Sécurité des données", stat: "data", kanji: "守", color: "--aiki",
+    intro: "RGPD, NIS2, AI Act et sécurité en migration, en cas concrets. Un vrai plus pour ton profil, surtout sur des projets réglementés. Contenu vérifié, mais ce n'est pas un avis juridique.",
+    lessons: [
+      { id: "se1", title: "Des données de test", quiz: true,
+        q: "Tu dois tester une migration en recette. Tu utilises quoi comme données clients ?",
+        options: ["Une copie complète de la production, c'est plus réaliste", "Des données pseudonymisées ou masquées (noms, emails, numéros remplacés) qui gardent la structure et les cas tordus", "Des données inventées au hasard, sans lien avec la réalité"], answer: 1,
+        explain: "RGPD : minimisation et protection dès la conception. Le masquage garde des tests réalistes sans exposer de vraies personnes." },
+      { id: "se2", title: "Fuite de données personnelles", quiz: true,
+        q: "Un fichier d'extraction clients a été envoyé par erreur à un tiers. Sous le RGPD, combien de temps a l'entreprise pour notifier l'autorité de protection des données (si la fuite présente un risque) ?",
+        options: ["72 heures après en avoir pris connaissance", "30 jours", "Aucune obligation si c'est une erreur"], answer: 0,
+        explain: "Article 33 du RGPD : 72 heures. Ton réflexe : prévenir tout de suite le DPO ou la sécurité, sans essayer de régler ça seul." },
+      { id: "se3", title: "NIS2 : le chrono d'un incident", quiz: true,
+        q: "Une entité soumise à NIS2 subit un incident important. Quel est l'enchaînement des notifications ?",
+        options: ["Alerte précoce sous 24 h, notification sous 72 h, rapport final sous 1 mois", "Un seul rapport sous 30 jours", "Rapport sous 72 h uniquement"], answer: 0,
+        explain: "C'est le schéma 24 h, 72 h, 1 mois, repris par le Centre pour la Cybersécurité Belgique (CCB) dans la loi belge NIS2." },
+      { id: "se4", title: "Les accès", quiz: true,
+        q: "Pendant la migration, qui doit avoir accès en écriture à la base cible de production ?",
+        options: ["Toute l'équipe projet, c'est plus simple", "Uniquement les comptes techniques et personnes nécessaires, avec des accès tracés et retirés après le go-live", "Les consultants externes en priorité"], answer: 1,
+        explain: "Principe du moindre privilège. Les accès « temporaires » oubliés après un projet sont un classique des incidents." },
+      { id: "se5", title: "AI Act : les niveaux de risque", quiz: true,
+        q: "Selon l'AI Act européen, un outil d'IA qui trie automatiquement des CV de candidats est classé comment ?",
+        options: ["Risque minimal, comme un filtre anti-spam", "Haut risque : obligations strictes (qualité des données, supervision humaine, documentation)", "Interdit"], answer: 1,
+        explain: "L'AI Act a 4 niveaux : inacceptable (interdit), haut risque, risque limité (obligations de transparence, comme les chatbots) et minimal. Le recrutement automatisé fait partie des usages à haut risque." },
+      { id: "se6", title: "Coller des données dans une IA", quiz: true,
+        q: "Un collègue colle un export clients complet dans un chatbot IA grand public pour « gagner du temps ». Le bon réflexe ?",
+        options: ["C'est OK si le chatbot est connu", "L'arrêter : utiliser uniquement les outils IA approuvés par l'entreprise, et des données anonymisées", "Supprimer la conversation après, ça suffit"], answer: 1,
+        explain: "Les données sortent du périmètre de l'entreprise dès qu'elles sont collées. Outil approuvé et données minimisées, sinon rien." }
+    ]};
+
+  const iawork = { name: "IA au travail (data)", stat: "ia", kanji: "働", color: "--ai",
+    intro: "Ta couche IA de Lead Data : où l'IA aide vraiment en migration et en qualité de données, et où elle doit rester sous contrôle.",
+    lessons: [
+      { id: "iw1", title: "Mapping assisté", quiz: true,
+        q: "Tu demandes à une IA de proposer le mapping entre 300 colonnes source et cible. Comment l'utilises-tu ?",
+        options: ["J'applique sa proposition directement, elle est rapide", "C'est un premier jet : je fais valider chaque règle par le métier et je teste sur des données réelles", "Je ne l'utilise pas, l'IA se trompe toujours"], answer: 1,
+        explain: "L'IA te fait gagner des jours sur le premier jet. La validation et les tests restent ton travail, et ta valeur." },
+      { id: "iw2", title: "Comprendre du vieux code", quiz: true,
+        q: "Personne ne comprend plus un programme legacy qui calcule les primes. Que peut faire l'IA ?",
+        options: ["Rien, c'est trop vieux", "Expliquer la logique en langage clair et en tirer des règles de gestion à faire confirmer", "Le réécrire et le mettre en production directement"], answer: 1,
+        explain: "La rétro-documentation par l'IA est un des usages les plus rentables en migration, à condition de faire confirmer les règles." },
+      { id: "iw3", title: "Des règles de qualité", quiz: true,
+        q: "Tu veux des règles de data quality sur une table contrats. Meilleure approche avec l'IA ?",
+        options: ["Lui donner le profil de la table (colonnes, types, % de null, exemples anonymisés) et lui demander des règles par dimension (complétude, validité, unicité…)", "Lui demander « fais-moi des règles de qualité »", "Lui envoyer toute la table de production"], answer: 0,
+        explain: "Le profil de la table suffit et ne contient pas de données personnelles. Plus le contexte est précis, plus les règles sont utiles." },
+      { id: "iw4", title: "Le piège de l'hallucination", quiz: true,
+        q: "L'IA te cite une « règle de la FSMA » pour justifier un mapping. Que fais-tu ?",
+        options: ["Je la reprends dans la spec", "Je vérifie la source officielle avant de l'utiliser, et je ne la cite pas sans référence", "Je demande à l'IA si elle est sûre"], answer: 1,
+        explain: "Une IA peut inventer une référence plausible. Demander « tu es sûre ? » ne prouve rien : seule la source compte." },
+      { id: "iw5", title: "Humain dans la boucle", quiz: true,
+        q: "Un agent IA corrige automatiquement des adresses pendant la migration. Le bon garde-fou ?",
+        options: ["Aucun, il est plus rapide que nous", "Il corrige les cas sûrs, journalise chaque changement, et envoie les cas douteux en revue humaine", "On le désactive en production"], answer: 1,
+        explain: "Automatiser le sûr, tracer tout, escalader le douteux : le schéma de base d'une IA de confiance en data." },
+      { id: "iw6", title: "Ta valeur face à l'IA", quiz: true,
+        q: "Qu'est-ce qui rend un Data Migration Lead difficile à remplacer par l'IA ?",
+        options: ["Taper du SQL plus vite qu'elle", "Comprendre le métier, arbitrer les règles avec les bonnes personnes, porter la responsabilité du go-live, et savoir piloter l'IA", "Connaître un seul outil par cœur"], answer: 1,
+        explain: "L'IA accélère l'exécution. Le jugement, l'arbitrage et la responsabilité restent humains : c'est là que ton profil prend de la valeur." }
+    ]};
+
   const jsbase = { name: "JavaScript pas à pas", stat: "build", kanji: "築", color: "--kiz",
     intro: "Zéro prérequis. Le JavaScript fait tourner ton appli. Tu lis, tu devines, tu comprends. Le parcours où tu écris toi-même se débloque ensuite.",
     lessons: [
@@ -208,5 +266,5 @@
   L.js.requires = "jsbase"; L.js.name = "JavaScript : écrire du code";
   L.proj.requires = "jsbase";
   pyguide.requires = "pybase";
-  window.LESSONS = { sql: L.sql, pybase, pyguide, migration, iacode, jsbase, ia: L.ia, py: L.py, js: L.js, proj: L.proj };
+  window.LESSONS = { sql: L.sql, pybase, pyguide, migration, secu, iacode, iawork, jsbase, ia: L.ia, py: L.py, js: L.js, proj: L.proj };
 })();

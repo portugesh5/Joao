@@ -38,9 +38,9 @@
     const lv = level(a);
     const m = mood(a), eb = window.MOSHO ? window.MOSHO.bonus(a) : { atk: 0, hp: 0, spd: 0, wis: 0 };
     return { lv, mood: m,
-      hp: Math.round((60 + lv * 10 + a.stage * 15 + (has(a, "vitalite") ? 25 : 0) + eb.hp) * m),
-      atk: (6 + Math.sqrt(a.xp.data) * .9 + a.tr.atk * .4) * (has(a, "poing") ? 1.2 : 1) * (1 + eb.atk) * m * (1 + a.stage * .08),
-      spd: 3 + Math.sqrt(a.xp.build) * .5 + a.tr.spd * .4 + eb.spd, wis: 2 + Math.sqrt(a.xp.ia) * .5 + a.tr.wis * .4 + eb.wis };
+      hp: Math.round((60 + lv * 10 + a.stage * 15 + (has(a, "vitalite") ? 25 : 0) + eb.hp) * m * (1 + (P(a).hp || 0))),
+      atk: (6 + Math.sqrt(a.xp.data) * .9 + a.tr.atk * .4) * (has(a, "poing") ? 1.2 : 1) * (1 + eb.atk + (P(a).atk || 0)) * m * (1 + a.stage * .08),
+      spd: 3 + Math.sqrt(a.xp.build) * .5 + a.tr.spd * .4 + eb.spd + (P(a).spd || 0), wis: 2 + Math.sqrt(a.xp.ia) * .5 + a.tr.wis * .4 + eb.wis + (P(a).wis || 0) };
   };
 
   // ---------- Soins (façon élevage) : faim, propreté, bonheur ----------
@@ -49,7 +49,8 @@
     c.f = Math.max(0, c.f - 2 * h); c.p = Math.max(0, c.p - 1.2 * h); c.b = Math.max(0, c.b - 1.5 * h); c.t = Date.now();
     return c;
   }
-  const mood = a => { const c = a.care, v = (c.f + c.p + c.b) / 300; return v < .35 ? .9 : v > .75 ? 1.04 : 1; };
+  const P = a => window.MOSHO ? window.MOSHO.passive(a) : {};
+  const mood = a => { if (P(a).mood) return 1.04; const c = a.care, v = (c.f + c.p + c.b) / 300; return v < .35 ? .9 : v > .75 ? 1.04 : 1; };
   const SHOP = {
     onigiri: { n: "Onigiri", k: "飯", d: "Nourrit ton Mosho (+35 faim)", price: 5 },
     // Les équipements sont dans la garde-robe (mosho.js)
@@ -160,7 +161,7 @@
     const b = BEASTS[n % BEASTS.length];
     // Référence : ton Mosho sans entraînement, sans objets et d'humeur neutre.
     // Résultat : l'entraînement, l'équipement et les soins te donnent un vrai avantage.
-    const ref = { ...a, items: [], eq: {}, tr: { atk: 0, spd: 0, wis: 0 }, care: { f: 60, p: 60, b: 60, t: Date.now() } };
+    const ref = { ...a, species: "none", items: [], eq: {}, tr: { atk: 0, spd: 0, wis: 0 }, care: { f: 60, p: 60, b: 60, t: Date.now() } };
     const me = stats(ref), r = rankIdx(a);
     const key = [n, a.rp || 0, total(a), a.skills.join(","), a.stage].join("|");
     const make = d => ({ ...b, lv: Math.max(1, me.lv + r - 2), hp: Math.round(me.hp * d), atk: me.atk * d, spd: me.spd * Math.min(d, 1.3), wis: me.wis * Math.min(d, 1.3) * .9 });
@@ -219,6 +220,8 @@
       setTimeout(() => window.MOSHO && window.MOSHO.fx("levelup", `Niveau ${lv} !`, news.length ? "Nouveau dans la garde-robe : " + news.slice(0, 2).join(", ") : ready ? "Un boss t'attend pour évoluer !" : ""), 250);
     } else if (!a.lastLv && window.MOSHO) a.seenUnlocks = window.MOSHO.unlockedAt(a);
     a.lastLv = lv;
+    const newMate = window.MOSHO && window.MOSHO.checkUnlock(a);
+    if (newMate) { save(); setTimeout(() => window.MOSHO.fx("evolve", "Nouveau compagnon !", `${window.MOSHO.SPECIES[newMate].n} rejoint ta collection`), 400); }
     const gauge = (lab, v, col) => `<div class="stat"><span>${lab}</span><div class="sbar"><i style="width:${Math.round(v)}%;background:${col}"></i></div><b>${Math.round(v)}</b></div>`;
     const trained = a.tr.day === today ? a.tr.n : 0;
     const prevXp = 15 * (lv - 1) * (lv - 1), nx = nextLevelXp(lv);
@@ -226,7 +229,7 @@
     const bar = (lab, v, c) => `<div class="stat"><span>${lab}</span><div class="sbar"><i style="width:${Math.min(100, v * 2)}%;background:var(${c})"></i></div><b>${v}</b></div>`;
     const f = foe(a);
     root.innerHTML = `
-      <h2 class="section">Ton Mosho <span>戦士</span></h2>
+      <h2 class="section">Ton partenaire <span>戦士</span></h2>
       <div class="fighter">
         <div class="fav" id="pet" title="Caresse-le">${window.MOSHO.decor(a.decor)}${window.MOSHO.draw(a, lv, 150)}<span class="heart" id="heart">♥</span></div>
         <div class="finfo">
@@ -241,7 +244,8 @@
         </div>
       </div>
 
-      <button class="btn big wardbtn" id="ward">衣 Garde-robe et décors · 両 ${a.ryo}</button>
+      <div class="wardrow"><button class="btn big wardbtn" id="ward">衣 Garde-robe · 両 ${a.ryo}</button><button class="btn big colbtn" id="col">集 Collection · ${a.unlocked.length}/${window.MOSHO.ORDER.length}</button></div>
+      <p class="note">${window.MOSHO.SPECIES[a.species].k} ${window.MOSHO.SPECIES[a.species].n}, type ${window.MOSHO.SPECIES[a.species].type} : ${window.MOSHO.SPECIES[a.species].pd}.${a.stage >= 6 ? ` Niveau ${window.MOSHO.UNLOCK_LV} pour débloquer le compagnon suivant.` : ""}</p>
       <div class="care">
         <div class="cg">${gauge("Faim", c.f, "#ffb347")}${gauge("Propre", c.p, "#4fd1d9")}${gauge("Joie", c.b, "#ff7aa8")}</div>
         <div class="cbtns">
@@ -303,6 +307,7 @@
       <p class="note">Entraînements aujourd'hui : ${trained}/${TRAIN_MAX}</p>`;
     root.querySelector("#fight").onclick = () => fight(root);
     root.querySelector("#ward").onclick = () => window.MOSHO.wardrobe(a, lv, () => view(root));
+    root.querySelector("#col").onclick = () => window.MOSHO.collection(a, () => view(root));
     root.querySelector("#rnd").onclick = () => openLesson("sql", -1, root, randomSql());
     root.querySelector("#rndpy").onclick = () => openLesson("pybase", -1, root, randomPy());
     const rv = root.querySelector("#rev"); if (rv) rv.onclick = () => { const q = dueList(a); const f = findLesson(q[0]); openLesson(f.k, f.i, root, null, { review: true }); };
@@ -341,14 +346,16 @@
     let hp1 = me.hp, hp2 = f.hp;
     const log = [];
     const rnd = () => Math.random();
-    let turn = has(a, "irimi") || me.spd + rnd() * 3 >= f.spd + rnd() * 3 ? 0 : 1;
-    const critP = Math.min(.45, me.wis / 40 + (has(a, "ki") ? .12 : 0));
-    const comboP = Math.min(.4, me.spd / 60 + (has(a, "combo") ? .15 : 0));
-    const dodgeP = Math.min(.4, me.wis / 50 + (has(a, "esquive") ? .12 : 0));
+    const pa = P(a), fspd = f.spd * (1 - (pa.slow || 0));
+    let turn = has(a, "irimi") || me.spd + rnd() * 3 >= fspd + rnd() * 3 ? 0 : 1;
+    const critP = Math.min(.5, me.wis / 40 + (has(a, "ki") ? .12 : 0) + (pa.crit || 0));
+    const comboP = Math.min(.45, me.spd / 60 + (has(a, "combo") ? .15 : 0) + (pa.combo || 0));
+    const dodgeP = Math.min(.45, me.wis / 50 + (has(a, "esquive") ? .12 : 0) + (pa.dodge || 0) + (pa.slow ? .04 : 0));
     const moves = ["coup de poing", "balayage", "projection irimi nage", "kote gaeshi", "frappe de bokken", "rafale de ki"];
     for (let i = 0; i < 40 && hp1 > 0 && hp2 > 0; i++) {
       if (turn === 0) {
         if (has(a, "regen") && hp1 < me.hp) { hp1 = Math.min(me.hp, hp1 + 3); }
+        if (pa.regen && hp1 < me.hp) { hp1 = Math.min(me.hp, hp1 + pa.regen); }
         const crit = rnd() < critP;
         const rage = has(a, "fureur") && hp1 < me.hp * .3 ? 1.3 : 1;
         const d = Math.max(1, Math.round(me.atk * rage * (0.8 + rnd() * 0.5) * (crit ? 1.8 : 1)));
@@ -523,7 +530,7 @@
         a.xp[t.stat] += 5; a.ryo += 5;
       } else if (custom) {
         a.rnd = a.rnd && a.rnd.day === today ? a.rnd : { day: today, n: 0 };
-        const xp = 10 * (isQuest ? 2 : 1);
+        const xp = 15 * (isQuest ? 2 : 1);
         a.xp[t.stat] += xp; a.ryo += 10;
         const tok = a.rnd.n < 3; if (tok) { a.tokens += 1; a.rnd.n++; }
         msg = `+${xp} XP ${statName}, +10 ryō${tok ? ", +1 jeton" : " (jetons des défis : 3 par jour max)"}.`;

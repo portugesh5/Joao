@@ -1,6 +1,22 @@
 // Mosho : dessin du personnage avec équipements visibles, garde-robe, décors et effets manga.
 (() => {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  // ---------- Collection : 10 compagnons originaux, chacun avec un type et une particularité ----------
+  const SPECIES = {
+    mosho: { n: "Mosho", type: "Feu", k: "炎", body: "#ff9a4d", belly: "#ffd3a8", line: "#7a3d12", top: "flame", passive: { atk: .05 }, pd: "+5 % de dégâts" },
+    mizuko: { n: "Mizuko", type: "Eau", k: "水", body: "#4fa3e8", belly: "#d6ecff", line: "#1d4f7a", top: "drop", passive: { regen: 4 }, pd: "Récupère 4 PV à chaque tour" },
+    iwamo: { n: "Iwamo", type: "Roc", k: "岩", body: "#a8998a", belly: "#e2d9cd", line: "#4a4038", top: "rock", passive: { hp: .15 }, pd: "+15 % de PV" },
+    kazemo: { n: "Kazemo", type: "Vent", k: "風", body: "#5fd4a8", belly: "#dcf8ec", line: "#1f6b4f", top: "leaf", passive: { dodge: .08 }, pd: "+8 % d'esquive" },
+    raiko: { n: "Raiko", type: "Foudre", k: "雷", body: "#9b7bff", belly: "#e6ddff", line: "#3f2a8a", top: "bolt", passive: { spd: 2, combo: .08 }, pd: "Plus rapide, +8 % d'enchaînements" },
+    kagemo: { n: "Kagemo", type: "Ombre", k: "影", body: "#57507a", belly: "#9a93b8", line: "#1b1828", top: "ears", eye: "#ffd166", passive: { crit: .08 }, pd: "+8 % de coups critiques" },
+    yukimo: { n: "Yukimo", type: "Glace", k: "雪", body: "#bfe6ff", belly: "#ffffff", line: "#3f7aa3", top: "crystal", passive: { slow: .15 }, pd: "Ralentit l'adversaire de 15 %" },
+    morimo: { n: "Morimo", type: "Nature", k: "森", body: "#7cc85a", belly: "#e6f7d8", line: "#2f6b1f", top: "sprout", passive: { mood: true }, pd: "Toujours de bonne humeur" },
+    hikari: { n: "Hikari", type: "Lumière", k: "光", body: "#ffd970", belly: "#fff8de", line: "#9a7a14", top: "halo", passive: { wis: 2, regen: 2 }, pd: "+2 esprit, récupère 2 PV par tour" },
+    hoshimo: { n: "Hoshimo", type: "Cosmos", k: "星", body: "#323a85", belly: "#7b86e0", line: "#0e1240", top: "star", eye: "#fff", passive: { atk: .05, hp: .05, spd: 1, wis: 1 }, pd: "Un peu de tout : le maître ultime" }
+  };
+  const ORDER = Object.keys(SPECIES);
+  const UNLOCK_LV = 25;
+  const passive = a => (SPECIES[a.species] || {}).passive || {};
   const LINE = "#7a3d12";
 
   // ---------- Objets (6 emplacements) ----------
@@ -48,6 +64,7 @@
   const reqText = r => r.stage != null ? `Stade ${["Bébé", "à bras", "costaud", "guerrier", "maître", "sage", "légendaire"][r.stage]}` : r.lv ? `Niveau ${r.lv}` : r.rp ? `Rang ${["10e", "9e", "8e"][Math.floor(r.rp / 100)] || ""} kyu` : "";
 
   function init(a) {
+    initCollection(a);
     a.owned = a.owned || []; a.eq = a.eq || {}; a.decors = a.decors || []; a.decor = a.decor || "dojo";
     // Migration des anciens objets de la boutique
     const old = { gants: "gloves", kimono: "gi_white", bandeau: "band_red" };
@@ -73,7 +90,9 @@
     const BELTS = ["#f3f1ee", "#ffd166", "#ff9a52", "#4cd48a", "#6b9bff", "#9b6b43", "#111"];
     const bc = BELTS[Math.min(6, Math.floor((lv - 1) / 2))];
     const k = [0.7, 0.78, 0.86, 0.92, 0.96, 0.98, 1][st] || 1;
-    const body = st >= 6 ? "url(#legend)" : "#ff9a4d", belly = st >= 6 ? "#ffe3b8" : "#ffd3a8";
+    const sp = SPECIES[a.species] || SPECIES.mosho, isMosho = sp === SPECIES.mosho;
+    const body = st >= 6 && isMosho ? "url(#legend)" : sp.body, belly = st >= 6 && isMosho ? "#ffe3b8" : sp.belly;
+    const LINE = sp.line;
     const F = fists(st), uid = Math.random().toString(36).slice(2, 7);
     const arm = side => {
       const x = side < 0 ? 40 : 120, f = side;
@@ -121,10 +140,23 @@
     if (head === "kabuto") headEl = `<path d="M38 76 Q80 22 122 76 Q80 64 38 76Z" fill="#2a2f3d" stroke="#0e1016" stroke-width="2.5"/><path d="M80 58 L56 22 M80 58 L104 22" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="60" r="5" fill="#ffd166"/>`;
     if (head === "crown") headEl = `<path d="M52 56 L56 32 L66 46 L80 26 L94 46 L104 32 L108 56Z" fill="#ffd166" stroke="#b8860b" stroke-width="2.5"/><circle cx="80" cy="44" r="3.5" fill="#e5484d"/>`;
     const showFlame = head !== "kabuto";
-    const flame = `<path d="M80 ${44 - st * 2} q-10 -14 2 -28 q2 12 10 16 q-2 -10 6 -16 q8 18 -6 28 z" fill="${st >= 5 ? "#ffe066" : st >= 3 ? "#ffcf3c" : "#ffb347"}" stroke="${LINE}" stroke-width="2.5"/>`;
+    const TOPS = {
+      flame: () => `<path d="M80 ${44 - st * 2} q-10 -14 2 -28 q2 12 10 16 q-2 -10 6 -16 q8 18 -6 28 z" fill="${st >= 5 ? "#ffe066" : st >= 3 ? "#ffcf3c" : "#ffb347"}" stroke="${LINE}" stroke-width="2.5"/>`,
+      drop: () => `<path d="M80 12 Q64 34 80 46 Q96 34 80 12Z" fill="#9fd3ff" stroke="${LINE}" stroke-width="2.5"/><ellipse cx="76" cy="32" rx="3" ry="5" fill="#fff" opacity=".7"/>`,
+      rock: () => `<path d="M58 50 L64 28 L76 44Z M74 46 L84 20 L94 44Z M90 48 L100 30 L104 52Z" fill="#7d7065" stroke="${LINE}" stroke-width="2.5" stroke-linejoin="round"/>`,
+      leaf: () => `<path d="M60 52 Q40 30 46 14 Q66 26 66 50Z" fill="#3fbf8a" stroke="${LINE}" stroke-width="2.5"/><path d="M100 52 Q120 30 114 14 Q94 26 94 50Z" fill="#3fbf8a" stroke="${LINE}" stroke-width="2.5"/>`,
+      bolt: () => `<path d="M66 50 L58 30 L66 32 L60 12 L74 36 L68 34 L72 48Z M94 50 L102 30 L94 32 L100 12 L86 36 L92 34 L88 48Z" fill="#ffe066" stroke="${LINE}" stroke-width="2" stroke-linejoin="round"/>`,
+      ears: () => `<path d="M54 60 L50 22 L74 46Z M106 60 L110 22 L86 46Z" fill="${sp.body}" stroke="${LINE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M56 52 L54 32 L66 46Z M104 52 L106 32 L94 46Z" fill="#c9a8ff"/>`,
+      crystal: () => `<path d="M80 10 L86 40 L80 46 L74 40Z M64 22 L72 44 L66 46Z M96 22 L88 44 L94 46Z" fill="#e8f7ff" stroke="${LINE}" stroke-width="2" stroke-linejoin="round"/>`,
+      sprout: () => `<path d="M80 46 Q80 30 82 22" stroke="#2f6b1f" stroke-width="3.5" fill="none"/><path d="M82 24 Q96 10 104 22 Q92 30 82 24Z M81 28 Q66 16 60 28 Q72 34 81 28Z" fill="#5fbf3f" stroke="${LINE}" stroke-width="2"/>`,
+      halo: () => `<ellipse cx="80" cy="26" rx="24" ry="7" fill="none" stroke="#ffd166" stroke-width="5" class="glow"/>`,
+      star: () => `<path d="M80 46 V24" stroke="${LINE}" stroke-width="3"/><path d="M80 6 L84 16 L95 16 L86 22 L90 33 L80 26 L70 33 L74 22 L65 16 L76 16Z" fill="#ffd166" stroke="${LINE}" stroke-width="1.5"/>`
+    };
+    const flame = (TOPS[sp.top] || TOPS.flame)();
     // Visage
     const brows = st >= 3 ? `<path d="M62 80 l12 4 M98 80 l-12 4" stroke="${st >= 5 ? "#fff" : LINE}" stroke-width="${st >= 5 ? 4.5 : 3.5}" stroke-linecap="round"/>` : "";
     const eyes = st >= 6 ? `<circle cx="66" cy="88" r="6.5" fill="#1b1b1f"/><circle cx="94" cy="88" r="6.5" fill="#1b1b1f"/><circle cx="66" cy="88" r="3" fill="#7fd1ff"/><circle cx="94" cy="88" r="3" fill="#7fd1ff"/>`
+      : sp.eye ? `<circle cx="66" cy="88" r="7.5" fill="${sp.eye}"/><circle cx="94" cy="88" r="7.5" fill="${sp.eye}"/><circle cx="67" cy="89" r="4" fill="#1b1b1f"/><circle cx="95" cy="89" r="4" fill="#1b1b1f"/>`
       : `<circle cx="66" cy="88" r="6" fill="#1b1b1f"/><circle cx="94" cy="88" r="6" fill="#1b1b1f"/><circle cx="68" cy="86" r="2" fill="#fff"/><circle cx="96" cy="86" r="2" fill="#fff"/>`;
     const beard = st === 5 ? `<path d="M72 102 Q80 118 88 102" fill="#fff" stroke="#c9c3b6" stroke-width="1.5"/>` : "";
     const mouth = st >= 2 ? `<path d="M72 98 q8 6 16 0" stroke="${LINE}" stroke-width="3" fill="none" stroke-linecap="round"/>` : `<ellipse cx="80" cy="98" rx="4" ry="3" fill="${LINE}"/>`;
@@ -217,6 +249,53 @@
     b.querySelectorAll("[data-buydecor]").forEach(x => x.onclick = () => { const id = x.dataset.buydecor, d = DECORS[id]; if (a.ryo < d.price) return; a.ryo -= d.price; a.decors.push(id); a.decor = id; save(); fx("equip", d.n, "Nouveau décor"); wardrobe(a, lv, onChange, tab); });
   }
 
+  // ---------- Collection ----------
+  const PER = ["xp", "stage", "skills", "eq", "name", "care", "tr", "lastLv", "seenUnlocks"];
+  function fresh(id) {
+    return { xp: { data: 0, build: 0, ia: 0 }, stage: 0, skills: [], eq: {}, name: SPECIES[id].n, care: { f: 80, p: 80, b: 80, t: Date.now() }, tr: { atk: 0, spd: 0, wis: 0, day: "", n: 0 }, lastLv: 1, seenUnlocks: [] };
+  }
+  function initCollection(a) {
+    a.species = a.species || "mosho"; a.unlocked = a.unlocked || ["mosho"]; a.col = a.col || {}; a.unlockedFrom = a.unlockedFrom || {};
+  }
+  function switchTo(a, id) {
+    if (id === a.species || !a.unlocked.includes(id)) return;
+    const snap = {}; PER.forEach(k => snap[k] = a[k]); a.col[a.species] = JSON.parse(JSON.stringify(snap));
+    const next = a.col[id] || fresh(id);
+    PER.forEach(k => a[k] = JSON.parse(JSON.stringify(next[k] ?? fresh(id)[k])));
+    a.care.t = Date.now();
+    a.species = id;
+  }
+  // Débloque le compagnon suivant quand le compagnon actif atteint le niveau 25 au stade légendaire.
+  function checkUnlock(a) {
+    if (levelOf(a) < UNLOCK_LV || a.stage < 6 || a.unlockedFrom[a.species]) return null;
+    const next = ORDER.find(id => !a.unlocked.includes(id));
+    if (!next) return null;
+    a.unlocked.push(next); a.unlockedFrom[a.species] = next;
+    return next;
+  }
+  function collection(a, onChange) {
+    const cards = ORDER.map((id, i) => {
+      const sp = SPECIES[id], open = a.unlocked.includes(id), active = a.species === id;
+      const data = active ? a : { ...(a.col[id] || fresh(id)), species: id, owned: a.owned };
+      const lv = open ? levelOf(data) : 1;
+      const nextLocked = !open && ORDER.findIndex(x => !a.unlocked.includes(x)) === i;
+      return `<div class="ccard ${active ? "on" : ""} ${open ? "" : "locked"}">
+        <div class="cimg">${open ? draw(data, lv, 82) : `<div class="sil">${draw({ ...fresh(id), species: id, stage: 2 }, 3, 82)}</div>`}</div>
+        <b>${open ? esc(data.name || sp.n) : nextLocked ? "???" : "???"}</b>
+        <p class="fsub">${open || nextLocked ? `${sp.k} ${sp.type}` : "Type inconnu"}</p>
+        ${open ? `<p class="fsub">Niv. ${lv} · ${["Bébé", "à bras", "costaud", "guerrier", "maître", "sage", "légendaire"][data.stage || 0]}</p><p class="cpass">${esc(sp.pd)}</p>` : `<p class="fsub">${nextLocked ? `Prochain : un compagnon passe niv. ${UNLOCK_LV} en légendaire` : "À découvrir"}</p>`}
+        ${open ? (active ? `<span class="wst on">Partenaire</span>` : `<button class="wbtn" data-pick="${id}">Choisir</button>`) : ""}
+      </div>`;
+    }).join("");
+    window.APP.open(`<div class="tagline"><span class="kanji" style="--c:var(--accent)">集</span>Collection · ${a.unlocked.length}/${ORDER.length}</div>
+      <h3>Tes compagnons</h3>
+      <p class="fsub">Mène ton partenaire au stade légendaire puis au niveau ${UNLOCK_LV} pour débloquer le suivant. Chaque compagnon garde son niveau, ses compétences et sa tenue : tu peux revenir à l'un d'eux quand tu veux. Les objets achetés sont partagés.</p>
+      <div class="cgrid">${cards}</div>`, "--accent");
+    document.querySelectorAll("#sheet-body [data-pick]").forEach(b => b.onclick = () => {
+      switchTo(a, b.dataset.pick); window.APP.save(); fx("equip", SPECIES[a.species].n, "est ton nouveau partenaire"); window.APP.close(); onChange && onChange();
+    });
+  }
+
   // Nouveautés débloquées (pour l'annoncer après une montée de niveau)
   function unlockedAt(a) {
     const out = [];
@@ -225,5 +304,5 @@
     return out;
   }
 
-  window.MOSHO = { init, bonus, draw, decor, fx, wardrobe, unlockedAt, ITEMS, DECORS };
+  window.MOSHO = { init, bonus, draw, decor, fx, wardrobe, unlockedAt, ITEMS, DECORS, SPECIES, ORDER, passive, initCollection, switchTo, checkUnlock, collection, UNLOCK_LV };
 })();

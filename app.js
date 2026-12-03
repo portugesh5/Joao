@@ -172,6 +172,28 @@
       <button class="btn" id="cvwsave" style="background:var(--fin)">Enregistrer le bilan</button></div>`;
   }
 
+  function marketBox() {
+    const m = store.status && store.status.market;
+    if (!m || !m.items || !m.items.length) return `<div class="cvweek"><p class="fsub">Chaque dimanche, je relève les compétences les plus demandées pour un profil Data Migration / Data Quality Lead avec une couche IA, et je les compare aux tiennes. Premier relevé dimanche soir.</p></div>`;
+    return `<div class="cvweek"><p class="fsub">Relevé du ${esc(m.updated || "")}${m.source ? " · " + esc(m.source) : ""}</p>
+      ${m.items.map(x => `<div class="mkt"><span class="${x.have ? "ok" : "gap"}">${x.have ? "✓" : "↗"}</span><div><b>${esc(x.skill)}</b><p class="fsub">${esc(x.why || "")}</p></div></div>`).join("")}
+      <p class="note">↗ = à renforcer : je transforme ces manques en leçons au Dojo.</p></div>`;
+  }
+  function offersBox() {
+    store.offers = store.offers || [];
+    const ym = today.slice(0, 7), month = store.offers.filter(o => o.d.startsWith(ym)).length;
+    const months = []; for (let k = 5; k >= 0; k--) { const d = new Date(now.getFullYear(), now.getMonth() - k, 1); const key = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; months.push([d.toLocaleDateString("fr-BE", { month: "short" }), store.offers.filter(o => o.d.startsWith(key)).length]); }
+    const max = Math.max(1, ...months.map(x => x[1]));
+    return `<div class="cvweek">
+      <p class="fsub">Ton signal : recevoir des propositions sans les chercher, assez pour pouvoir en refuser.</p>
+      <div class="offk"><div><b>${month}</b><span>ce mois</span></div><div><b>${store.offers.length}</b><span>au total</span></div></div>
+      <div class="offbars">${months.map(([n, v]) => `<div><i style="height:${v / max * 100}%"></i><span>${n}</span></div>`).join("")}</div>
+      <input id="offnote" class="nameinput" placeholder="Qui, quel poste ? (facultatif)">
+      <button class="btn" id="offadd" style="background:var(--accent)">+1 proposition reçue</button>
+      ${store.offers.slice(-3).reverse().map(o => `<p class="fsub" style="margin-top:6px">${o.d.split("-").reverse().join("/")} · ${esc(o.note || "Proposition")}</p>`).join("")}
+    </div>`;
+  }
+
   function radar() {
     store.notes = store.notes || [];
     view.innerHTML = `
@@ -190,10 +212,16 @@
           <span class="chev" data-del="${store.notes.length - 1 - i}" style="cursor:pointer">✕</span></div>`).join("")}
       ${store.notes.length ? `<button class="btn ghost" id="copy">Tout copier pour Claude</button>` : ""}
 
+      <h2 class="section">Mon marché <span>市場</span></h2>
+      ${marketBox()}
+      <h2 class="section">Signal de sécurité <span>安心</span></h2>
+      ${offersBox()}
+      <a class="row" href="vitrine.html" target="_blank" rel="noopener" style="--c:var(--accent);text-decoration:none;color:inherit"><span class="kanji">展</span><div style="flex:1"><h4>Ma vitrine</h4><p>Ce que tu as construit avec l'IA, à partager sur LinkedIn</p></div><span class="chev">›</span></a>
       <h2 class="section">Conseils <span>助言</span></h2>
       ${C.radar.map(r => `<div class="row" style="--c:var(--fin);cursor:default"><span class="kanji">星</span><div><h4>${esc(r.h)}</h4><p>${esc(r.p)}</p></div></div>`).join("")}`;
 
     if (window.SYNC) window.SYNC.panel($("#claude"));
+    const oa = $("#offadd"); if (oa) oa.onclick = () => { store.offers.push({ d: today, note: $("#offnote").value.trim() }); save(); track("offer"); radar(); if (window.MOSHO) window.MOSHO.fx("win", "Signal +1", "Le marché vient vers toi"); };
     const cvw = $("#cvwsave");
     if (cvw) cvw.onclick = () => {
       const lab = { m: "Mission", r: "Résultat", a: "Appris" };

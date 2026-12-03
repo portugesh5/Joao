@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Barqueiro · Building with AI</title>
+<meta name="description" content="Data Migration Lead | Data Quality & AI. What I build with AI agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+/*
+VOICE: calm, professional, a little warm
+IDEA: a field notebook of things built with AI
+PICTURE: a simple pipeline diagram: business need, AI draft, human review, test, shipped
+COLOUR: night blue background, orange accent, blue support
+TYPE: Outfit for titles, Inter for text
+*/
+:root{color-scheme:dark;--bg:#0e1016;--card:#181b24;--line:#2a2f3c;--txt:#f4f2ee;--mute:#a3a5b3;--acc:#ff8a1e;--blue:#2f6fe0}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,18px)}
+header{position:relative;padding-bottom:28px;border-bottom:1px solid var(--line)}
+header::before{content:"";position:absolute;inset:-60px -40px auto -40px;height:220px;background:radial-gradient(50% 80% at 10% 0%,rgba(255,138,30,.22),transparent 70%),radial-gradient(40% 70% at 90% 0%,rgba(47,111,224,.2),transparent 70%);pointer-events:none}
+h1{font:700 clamp(34px,6vw,52px)/1.05 Outfit,system-ui,sans-serif;position:relative}
+.role{color:var(--acc);font-weight:600;margin-top:10px;position:relative}
+.lead{color:#d9d7d2;margin-top:14px;max-width:62ch;position:relative}
+h2{font:600 22px/1.2 Outfit,system-ui,sans-serif;margin:44px 0 14px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;font-size:13px;font-weight:600}
+.step b{display:block;font:700 22px Outfit,system-ui;color:var(--acc)}
+.step.h{border-color:var(--blue)}.step.h b{color:#7fb0ff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{font:600 18px Outfit,system-ui,sans-serif}
+.card p{color:#d9d7d2;font-size:15px;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+ul{padding-left:20px;color:#d9d7d2}li{margin:6px 0}
+a{color:#7fb0ff}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:600px){.flow{grid-template-columns:1fr 1fr}.flow .step:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>João Barqueiro</h1>
+    <p class="role">Data Migration Lead · Data Quality &amp; AI · Insurance &amp; Financial Services</p>
+    <p class="lead">I bridge business and data. Around ten years in the Belgian insurance sector taught me that migrations succeed on clear rules, honest reconciliation and the right people deciding. Today I add a layer: building with AI agents, and keeping them under control.</p>
+  </header>
+
+  <h2>How I work with AI</h2>
+  <div class="flow">
+    <div class="step"><b>1</b>Business need, stated precisely</div>
+    <div class="step"><b>2</b>AI drafts: code, mapping, rules</div>
+    <div class="step h"><b>3</b>I review with a data eye</div>
+    <div class="step h"><b>4</b>Test on a sample with known results</div>
+    <div class="step"><b>5</b>Ship, log, improve</div>
+  </div>
+
+  <h2>Things I built with AI</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>A personal learning app, maintained by an AI agent</h3>
+      <p>A mobile web app I use every day. A scheduled AI agent updates its content each morning, reviews how I use it every week, proposes improvements and keeps my CV current, under rules I defined. It runs SQL and Python in the browser for hands-on exercises.</p>
+      <div class="tags"><span>PWA</span><span>GitHub Pages</span><span>Scheduled AI agents</span><span>SQL in the browser</span><span>Python (Pyodide)</span><span>Spaced repetition</span></div>
+    </div>
+    <div class="card">
+      <h3>A small family app, synced between phones</h3>
+      <p>A rewards app with an evolving mascot, built with an AI assistant and installed on two phones with real-time sync. Built quickly, now in daily use.</p>
+      <div class="tags"><span>PWA</span><span>Firebase</span><span>Built with Claude</span></div>
+    </div>
+    <div class="card">
+      <h3>Data migration practice, as playable cases</h3>
+      <p>Reconciliation, data quality rules, deduplication, go/no-go decisions and data security, turned into scenarios and SQL exercises on a sample insurance-like dataset.</p>
+      <div class="tags"><span>SQL</span><span>Data quality</span><span>Reconciliation</span><span>GDPR / NIS2</span></div>
+    </div>
+  </div>
+
+  <h2>What I bring to a data migration</h2>
+  <ul>
+    <li>Mapping and transformation rules, validated with the business and documented.</li>
+    <li>Reconciliation by counts, control totals and samples, with every gap explained.</li>
+    <li>Data quality rules with thresholds and owners.</li>
+    <li>Data modeling (bronze / silver / gold) and reporting architecture.</li>
+    <li>AI used where it saves days, with human review where it matters.</li>
+  </ul>
+
+  <footer>
+    <p><a href="https://www.linkedin.com/in/jbarqueiro" rel="noopener">linkedin.com/in/jbarqueiro</a></p>
+  </footer>
+</div>
+</body>
+</html>

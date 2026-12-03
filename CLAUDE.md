@@ -13,13 +13,14 @@ Claude construit et entretient cette appli pour João. Elle doit le surprendre c
 - Bestiaire : 12 monstres et 4 boss, chacun avec sa forme SVG (champ k dans BEASTS/BOSSES de arena.js) ; varier les formes si tu en ajoutes.
 - Le Mosho est une créature originale (boule de ki orange) en 7 stades : Bébé, à bras, costaud, guerrier, maître, sage, légendaire. Il évolue en battant un boss aux niveaux 3, 5, 8, 11, 15 et 20 (EVOLVE_AT, BOSSES dans arena.js).
 - `mosho.js` : dessin du Mosho avec équipements VISIBLES (6 emplacements : tête, tenue, mains, arme, dos, aura ; ITEMS avec prix, prérequis et petits bonus), garde-robe (acheter/équiper en un geste), 8 décors (DECORS, débloqués par niveau, stade, rang ou ryō) affichés derrière le Mosho et en combat, effets manga (`MOSHO.fx` : niveau gagné, évolution, victoire, boss, équipement ; onomatopées sur les coups critiques). Ajouter des objets/décors y est le bon moyen de garder le jeu vivant.
+- Collection (mosho.js, SPECIES/ORDER) : 10 compagnons originaux (Mosho Feu, Mizuko Eau, Iwamo Roc, Kazemo Vent, Raiko Foudre, Kagemo Ombre, Yukimo Glace, Morimo Nature, Hikari Lumière, Hoshimo Cosmos), chacun avec un passif. Le suivant se débloque quand le partenaire actif est légendaire ET niveau 25 (`checkUnlock`). Chaque compagnon garde xp, stade, compétences, tenue (`a.col`) ; ryō, objets, décors, rang et leçons sont partagés.
 - Élevage : faim, propreté, joie qui baissent avec le temps ; nourrir (onigiri), laver, caresser. Humeur = bonus ou malus en combat.
 - Monnaie : ryō (exercices +20, combats +10, boss +30). Boutique : onigiri, entraînements (3 par jour), équipements.
 - Compétences : une au choix parmi deux à chaque niveau.
 - Combats adaptatifs : `foe()` simule des combats contre une référence (le Mosho sans entraînement ni objets, humeur neutre) pour viser ~70 % de victoires au début et ~45 % aux rangs élevés. Rang d'arène (`rp`) : victoire +25, défaite −15, 100 points par rang (10e kyu → 5e dan).
 - Révisions espacées : chaque leçon réussie revient après 1, 3 puis 7 jours (`a.rev`), raté = retour le lendemain. Défis infinis : `randomSql` (écriture) et `randomPy` (lecture « que va afficher ce code ? », réponses vérifiées contre Python).
 - Quête du jour : la prochaine leçon dans la stat la plus faible, XP ×2. Défis SQL aléatoires infinis (`randomSql`, ajoute des modèles si besoin), 3 jetons max par jour via les défis.
-- Dojo du code : sql (écrire des requêtes, il maîtrise), puis dans `data/lessons-base.js` : pybase « Python pas à pas », pyguide « Python guidé » (le code marche, il modifie UNE ligne, exécution Pyodide ; débloque py) et jsbase « JavaScript pas à pas » (João part de ZÉRO en Python et JS : on LIT du code et on devine ce qu'il fait, QCM avec `code`, ponts vers le SQL), migration « Cas de migration » (décisions de BA data), iacode « Construire avec l'IA » (prompter, relire, tester le code généré), ia. Les parcours où il écrit lui-même (py, js, proj) sont verrouillés (`requires`) tant que pybase/jsbase ne sont pas finis.
+- Dojo du code : sql (écrire des requêtes, il maîtrise), puis dans `data/lessons-base.js` : pybase « Python pas à pas », pyguide « Python guidé » (le code marche, il modifie UNE ligne, exécution Pyodide ; débloque py) et jsbase « JavaScript pas à pas » (João part de ZÉRO en Python et JS : on LIT du code et on devine ce qu'il fait, QCM avec `code`, ponts vers le SQL), migration « Cas de migration » (décisions de BA data), secu « Sécurité des données » (RGPD, NIS2, AI Act, bonnes pratiques), iawork « IA au travail (data) », iacode « Construire avec l'IA » (prompter, relire, tester le code généré), ia. Les parcours où il écrit lui-même (py, js, proj) sont verrouillés (`requires`) tant que pybase/jsbase ne sont pas finis.
 - Ajout de leçons : en Python et JS, rester au niveau débutant, format lecture/QCM, une seule notion à la fois. En SQL, exercices à écrire. Vérifier chaque solution (SQL contre SQL_SEED, JS avec node). Une leçon par jour au maximum.
 - L'XP vient UNIQUEMENT du Dojo du code (data et build avec l'IA) : c'est le moteur pédagogique, ne pas le contourner.
 
@@ -27,12 +28,16 @@ Claude construit et entretient cette appli pour João. Elle doit le surprendre c
 - `journal.json` : écrit par l'appli UNIQUEMENT (ne jamais le modifier). Contient notes CV (`notes`), habitudes (`days`), usage par jour (`usage` : tab:*, tile:*, habit:*, lesson:*, fight, surprise), progression (`arena`), réponses aux propositions (`answers`).
 - Autres champs de journal.json : `aiki.log` (carnet d'aïkido : date, techniques, ressenti 0-4, remarque), `langs` (niveaux des mots), `cvweek` (bilan CV hebdo fait).
 - `status.json` : écrit par Claude, affiché dans l'onglet Radar. Format :
-  `{"updated":"AAAA-MM-JJ","topo":"texte court","cv":{"state":"ok|todo","msg":"..."},"proposals":[{"id":"p-AAAAMMJJ-1","text":"..."}]}`
+  `{"updated":"AAAA-MM-JJ","topo":"texte court","cv":{"state":"ok|todo","msg":"..."},"proposals":[{"id":"p-AAAAMMJJ-1","text":"..."}],"market":{"updated":"AAAA-MM-JJ","source":"...","items":[{"skill":"...","have":true,"why":"..."}]}}`
+  `market` (section « Mon marché » du Radar) : rempli par la revue du dimanche, 5 à 8 compétences demandées pour un Data Migration / Data Quality Lead avec couche IA, `have` = João l'a déjà. Un manque = une leçon à ajouter.
+- `offers` dans journal.json : propositions reçues sans les chercher (signal de sécurité d'emploi), saisies par João dans le Radar.
 - `cv.md` : le CV de João tenu à jour par Claude à partir des notes (en anglais).
 
 ## Cap des mises à jour (demandé par João)
 - Chaque passage (quotidien et hebdo) doit apporter au moins un élément concret qui le fait avancer sur un de ces 3 axes, en tournant : CARRIÈRE (data migration, data quality, couche IA : compétences demandées, CV, visibilité), IA (savoir utiliser et construire avec l'IA), SÉCURITÉ (sécurité d'emploi et valeur sur le marché, et cybersécurité des données : RGPD, NIS2, AI Act, bonnes pratiques). Faits vérifiés par recherche web, sources citées.
 - Dans la revue du dimanche, proposer au moins une amélioration de l'appli sur ces axes.
+
+- `vitrine.html` (public, en anglais) : portfolio de ce que João construit avec l'IA, lié depuis le Radar. Aucune info privée (pas d'employeur actuel, client, salaire).
 
 ## Règles
 - Ne jamais supprimer une fonctionnalité ou un contenu existant. Proposer la suppression dans `status.json` (proposals) et attendre la réponse dans `journal.json` (answers) : "Oui" = appliquer, "Non" = abandonner, "Plus tard" = reposer dans un mois.
