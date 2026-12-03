@@ -15,7 +15,7 @@
 
   $("#today").textContent = now.toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long" });
   const h = now.getHours();
-  $("#hello").textContent = h < 12 ? "OHAYŌ !" : h < 18 ? "KONNICHIWA !" : "KONBANWA !";
+  $("#hello").textContent = h < 12 ? "おはよう · Bonjour" : h < 18 ? "こんにちは · Bon après-midi" : "こんばんは · Bonsoir";
 
   // ---------- Habitudes du jour + série ----------
   store.days = store.days || {};
@@ -52,14 +52,14 @@
   function home() {
     const [first, ...rest] = C.home;
     const tile = (t, wide) => `
-      <div class="tile ${wide ? "wide" : ""}" style="--c:var(${t.color})" data-home="${t.id}">
+      <div class="tile ${wide ? "wide" : ""}" style="--c:var(${t.color})" data-k="${t.icon}" data-home="${t.id}">
         <span class="kanji">${t.icon}</span><span class="label">${t.label}</span>
         <h3>${esc(t.title)}</h3>
         <p>${esc(t.teaser)}</p>
         <span class="sfx">${t.sfx || ""}</span>
       </div>`;
     view.innerHTML = `
-      <h2 class="section">Chapitre du jour <span>今日</span></h2>
+      <h2 class="section">Aujourd'hui <span>今日</span></h2>
       <div class="grid">${tile(first, true)}${rest.map((t, i) => tile(t, rest.length % 2 && i === rest.length - 1)).join("")}</div>
       <p class="foot">Mis à jour le ${C.updated}</p>`;
     view.querySelectorAll("[data-home]").forEach(el => el.onclick = () => {
@@ -102,8 +102,8 @@
 
   function doneBtn(id, color) {
     return doneToday(id)
-      ? `<p class="note">済 Mission accomplie aujourd'hui. Ton ki monte.</p>`
-      : `<button class="btn" style="background:var(${color})" data-done="${id}">Mission accomplie !</button>`;
+      ? `<p class="note">済 Fait aujourd'hui. Ton ki monte.</p>`
+      : `<button class="btn" style="background:var(${color})" data-done="${id}">C'est fait</button>`;
   }
   function wireDone() {
     body.querySelectorAll("[data-done]").forEach(b => b.onclick = () => {
