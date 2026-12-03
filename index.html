@@ -24,7 +24,7 @@
         <p class="kata" id="hello">こんにちは</p>
         <p class="date" id="today"></p>
       </div>
-      <div class="streak" id="streak" title="Jours d'affilée"><i>気</i><b>0</b><small>jours</small></div>
+      <button class="streak" id="streak" title="Jours d'affilée · touche pour la surprise du jour"><i>気</i><b>0</b><small>jours</small></button>
     </div>
   </header>
 
@@ -33,6 +33,7 @@
   <nav class="tabbar">
     <button data-tab="home" class="active"><span class="ico">家</span>Accueil</button>
     <button data-tab="play"><span class="ico">道</span>Dojo</button>
+    <button data-tab="arena"><span class="ico">闘</span>Arène</button>
     <button data-tab="radar"><span class="ico">星</span>Radar</button>
   </nav>
 </div>
@@ -47,6 +48,9 @@
 </div>
 
 <script src="data/content.js"></script>
+<script src="data/surprises.js"></script>
+<script src="data/lessons.js"></script>
 <script src="app.js"></script>
+<script src="arena.js"></script>
 </body>
 </html>

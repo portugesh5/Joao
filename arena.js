@@ -1,0 +1,316 @@
+// Arène : ton combattant progresse grâce au Dojo du code, puis affronte les monstres de la data et de l'IA.
+(() => {
+  const L = window.LESSONS;
+  const SQLJS = "https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/";
+  const PYO = "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/";
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+  const A = () => {
+    const s = window.APP.store;
+    s.arena = s.arena || { xp: { data: 0, build: 0, ia: 0 }, done: {}, tokens: 1, wins: 0, losses: 0, lastFree: "" };
+    return s.arena;
+  };
+  const save = () => window.APP.save();
+
+  // ---------- Progression ----------
+  const total = a => a.xp.data + a.xp.build + a.xp.ia;
+  const level = a => Math.floor(Math.sqrt(total(a) / 15)) + 1;
+  const nextLevelXp = lv => 15 * lv * lv;
+  const BELTS = [["#f3f1ee", "Ceinture blanche"], ["#ffd166", "Ceinture jaune"], ["#ff9a52", "Ceinture orange"], ["#4cd48a", "Ceinture verte"], ["#6b9bff", "Ceinture bleue"], ["#9b6b43", "Ceinture marron"], ["#111", "Ceinture noire"]];
+  const belt = lv => BELTS[Math.min(BELTS.length - 1, Math.floor((lv - 1) / 2))];
+  const stats = a => {
+    const lv = level(a);
+    return { lv, hp: 60 + lv * 10, atk: 6 + a.xp.data / 10, spd: 3 + a.xp.build / 10, wis: 2 + a.xp.ia / 10 };
+  };
+
+  // ---------- Avatar (original : petit João en keikogi, hakama à partir du niv. 8) ----------
+  function avatar(lv, size = 150) {
+    const [bc] = belt(lv);
+    const aura = lv >= 4 ? `<ellipse cx="80" cy="92" rx="${58 + Math.min(lv, 12)}" ry="${78 + Math.min(lv, 12)}" fill="url(#aura)" class="aura"/>` : "";
+    const band = lv >= 3 ? `<path d="M48 52 Q80 44 112 52 L112 60 Q80 52 48 60Z" fill="#e5484d"/><path d="M112 55 l14 -6 l-4 10 l10 2" stroke="#e5484d" stroke-width="5" fill="none" stroke-linecap="round"/>` : "";
+    const sword = lv >= 6 ? `<rect x="122" y="70" width="6" height="70" rx="3" fill="#c9a26b" transform="rotate(25 125 105)"/>` : "";
+    return `<svg viewBox="0 0 160 190" width="${size}" height="${size * 190 / 160}" aria-label="Ton combattant">
+      <defs><radialGradient id="aura"><stop offset="55%" stop-color="#ffb347" stop-opacity="0"/><stop offset="85%" stop-color="#ffb347" stop-opacity=".45"/><stop offset="100%" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient></defs>
+      ${aura}
+      <ellipse cx="80" cy="180" rx="40" ry="6" fill="#000" opacity=".35"/>
+      ${sword}
+      ${lv >= 8 ? `<path d="M42 140 L34 176 Q80 184 126 176 L118 140Z" fill="#1d2440"/><path d="M80 146 L80 178" stroke="#0e1222" stroke-width="2"/>` : ""}
+      <path d="M44 110 Q80 92 116 110 L118 ${lv >= 8 ? 146 : 170} Q80 ${lv >= 8 ? 152 : 178} 42 ${lv >= 8 ? 146 : 170}Z" fill="#f4f1ea" stroke="#c9c3b6" stroke-width="2"/>
+      <path d="M64 102 L80 132 L96 102" fill="none" stroke="#c9c3b6" stroke-width="3"/>
+      <rect x="42" y="136" width="76" height="10" rx="4" fill="${bc}" stroke="#555" stroke-width="1.5"/>
+      <path d="M70 146 l-6 16 M90 146 l6 16" stroke="${bc}" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="30" cy="124" r="12" fill="#f2c9a0"/><circle cx="130" cy="124" r="12" fill="#f2c9a0"/>
+      <circle cx="80" cy="64" r="36" fill="#f2c9a0"/>
+      <path d="M44 60 Q46 26 80 26 Q114 26 116 60 Q104 44 90 48 Q80 38 68 48 Q54 44 44 60Z" fill="#3a2a20"/>
+      ${band}
+      <circle cx="67" cy="68" r="4.5" fill="#1b1b1f"/><circle cx="93" cy="68" r="4.5" fill="#1b1b1f"/>
+      <circle cx="68.5" cy="66.5" r="1.5" fill="#fff"/><circle cx="94.5" cy="66.5" r="1.5" fill="#fff"/>
+      <path d="M72 82 Q80 88 88 82" stroke="#1b1b1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  // ---------- Bestiaire ----------
+  const BEASTS = [
+    { n: "Fantôme NULL", s: "NULL", c: "#9a978f", t: "Il hante les colonnes vides." },
+    { n: "Jumeau Doublon", s: "×2", c: "#6b9bff", t: "Il existe deux fois. Au moins." },
+    { n: "Prompt Flou", s: "?!", c: "#b58cff", t: "Personne ne sait ce qu'il veut." },
+    { n: "Golem Cartésien", s: "⨯", c: "#ff9a52", t: "Une jointure oubliée, un million de lignes." },
+    { n: "Hallucination", s: "≈", c: "#ff7aa8", t: "Sûre d'elle, et fausse." },
+    { n: "Bug 404", s: "404", c: "#4fd1d9", t: "Introuvable, mais il frappe." },
+    { n: "Legacy Mainframe", s: "COBOL", c: "#ffd166", t: "Boss. Il était là avant toi." }
+  ];
+  function foe(a) {
+    const b = BEASTS[a.wins % BEASTS.length];
+    const tier = Math.floor(a.wins / BEASTS.length);
+    const lv = 1 + Math.floor(a.wins * 0.8);
+    const boss = b.n === "Legacy Mainframe" ? 1.3 : 1;
+    return { ...b, lv, hp: Math.round((55 + lv * 9) * boss), atk: (5 + lv * 1.4) * boss, spd: 3 + lv * .6, wis: 2 + lv * .4, tier };
+  }
+  function foeSvg(f, size = 120) {
+    return `<svg viewBox="0 0 120 130" width="${size}" height="${size * 130 / 120}" aria-label="${esc(f.n)}">
+      <ellipse cx="60" cy="122" rx="34" ry="6" fill="#000" opacity=".35"/>
+      <path d="M20 110 Q10 40 60 22 Q110 40 100 110 Q90 100 80 112 Q70 100 60 112 Q50 100 40 112 Q30 100 20 110Z" fill="${f.c}"/>
+      <path d="M38 52 l14 6 M82 52 l-14 6" stroke="#1b1b1f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="46" cy="64" r="6" fill="#1b1b1f"/><circle cx="74" cy="64" r="6" fill="#1b1b1f"/>
+      <text x="60" y="96" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-weight="800" font-size="${f.s.length > 3 ? 15 : 20}" fill="#1b1b1f">${esc(f.s)}</text>
+    </svg>`;
+  }
+
+  // ---------- Vue Arène ----------
+  function view(root) {
+    const a = A();
+    const today = window.APP.today;
+    if (a.lastFree !== today) { a.tokens += 1; a.lastFree = today; save(); }
+    const st = stats(a), lv = st.lv, [, bname] = belt(lv);
+    const prevXp = 15 * (lv - 1) * (lv - 1), nx = nextLevelXp(lv);
+    const pct = Math.round((total(a) - prevXp) / (nx - prevXp) * 100);
+    const bar = (lab, v, c) => `<div class="stat"><span>${lab}</span><div class="sbar"><i style="width:${Math.min(100, v * 2)}%;background:var(${c})"></i></div><b>${v}</b></div>`;
+    const f = foe(a);
+    root.innerHTML = `
+      <h2 class="section">Ton combattant <span>戦士</span></h2>
+      <div class="fighter">
+        <div class="fav">${avatar(lv)}</div>
+        <div class="finfo">
+          <p class="flv">Niv. ${lv}</p>
+          <p class="fbelt">${bname}</p>
+          <div class="xpbar"><i style="width:${pct}%"></i></div>
+          <p class="fsub">${total(a)} / ${nx} XP</p>
+          ${bar("Data", Math.round(a.xp.data / 10), "--work")}
+          ${bar("Build", Math.round(a.xp.build / 10), "--kiz")}
+          ${bar("IA", Math.round(a.xp.ia / 10), "--ai")}
+        </div>
+      </div>
+
+      <div class="foecard">
+        <div>${foeSvg(f, 76)}</div>
+        <div style="flex:1">
+          <p class="fsub">Prochain adversaire · niv. ${f.lv}</p>
+          <h4>${esc(f.n)}</h4>
+          <p class="fsub">${esc(f.t)}</p>
+        </div>
+      </div>
+      <button class="btn big" id="fight" ${a.tokens ? "" : "disabled"}>${a.tokens ? `Combattre · ${a.tokens} jeton${a.tokens > 1 ? "s" : ""}` : "Plus de jeton : réussis un exercice"}</button>
+      <p class="note" style="text-align:center">${a.wins} victoires · ${a.losses} défaites · 1 jeton offert par jour, +1 par exercice réussi</p>
+
+      <h2 class="section">Dojo du code <span>修行</span></h2>
+      ${Object.entries(L).map(([k, t]) => {
+        const done = t.lessons.filter(l => a.done[l.id]).length;
+        return `<div class="row" style="--c:var(${t.color})" data-track="${k}">
+          <span class="kanji">${t.kanji}</span>
+          <div style="flex:1"><h4>${t.name}</h4><p>${t.stat === "data" ? "Data" : t.stat === "build" ? "Build" : "IA"} · ${done}/${t.lessons.length} réussies</p>
+          <div class="mini"><i style="width:${done / t.lessons.length * 100}%"></i></div></div>
+          <span class="chev">›</span></div>`;
+      }).join("")}`;
+    root.querySelector("#fight").onclick = () => fight(root);
+    root.querySelectorAll("[data-track]").forEach(el => el.onclick = () => openTrack(el.dataset.track, root));
+  }
+
+  // ---------- Combat ----------
+  function fight(root) {
+    const a = A();
+    if (!a.tokens) return;
+    a.tokens--; save();
+    const me = stats(a), f = foe(a);
+    let hp1 = me.hp, hp2 = f.hp;
+    const log = [];
+    const rnd = () => Math.random();
+    let turn = me.spd + rnd() * 3 >= f.spd + rnd() * 3 ? 0 : 1;
+    const moves = ["coup de poing", "balayage", "projection irimi nage", "kote gaeshi", "frappe de bokken", "rafale de ki"];
+    for (let i = 0; i < 40 && hp1 > 0 && hp2 > 0; i++) {
+      if (turn === 0) {
+        const crit = rnd() < Math.min(.35, me.wis / 40);
+        const d = Math.max(1, Math.round(me.atk * (0.8 + rnd() * 0.5) * (crit ? 1.8 : 1)));
+        hp2 -= d; log.push({ who: 0, d, hp1, hp2: Math.max(0, hp2), txt: crit ? `Attaque spéciale ! −${d}` : `${moves[Math.floor(rnd() * moves.length)]} −${d}` });
+        if (rnd() < Math.min(.25, me.spd / 60) && hp2 > 0) { const d2 = Math.round(me.atk * .6); hp2 -= d2; log.push({ who: 0, d: d2, hp1, hp2: Math.max(0, hp2), txt: `Enchaînement ! −${d2}` }); }
+      } else {
+        const dodge = rnd() < Math.min(.3, me.wis / 50);
+        const d = dodge ? 0 : Math.max(1, Math.round(f.atk * (0.8 + rnd() * 0.5)));
+        hp1 -= d; log.push({ who: 1, d, hp1: Math.max(0, hp1), hp2, txt: dodge ? "Esquive !" : `${f.n} attaque −${d}` });
+      }
+      turn = 1 - turn;
+    }
+    const win = hp1 > 0 && hp2 <= 0;
+    root.innerHTML = `
+      <h2 class="section">Combat <span>勝負</span></h2>
+      <div class="arena">
+        <div class="side"><div id="p1" class="fighterbox">${avatar(me.lv, 110)}</div><div class="hp"><i id="h1" style="width:100%"></i></div><p class="fsub">Toi · niv. ${me.lv}</p></div>
+        <div class="vs">VS</div>
+        <div class="side"><div id="p2" class="fighterbox">${foeSvg(f, 92)}</div><div class="hp foe"><i id="h2" style="width:100%"></i></div><p class="fsub">${esc(f.n)}</p></div>
+      </div>
+      <div class="log" id="log"></div>
+      <div id="end"></div>`;
+    const logEl = root.querySelector("#log");
+    let i = 0;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step = () => {
+      if (i >= log.length) return finish();
+      const e = log[i++];
+      root.querySelector("#h1").style.width = (e.hp1 / me.hp * 100) + "%";
+      root.querySelector("#h2").style.width = (e.hp2 / f.hp * 100) + "%";
+      const target = root.querySelector(e.who === 0 ? "#p2" : "#p1");
+      if (!reduce && e.d) { target.classList.remove("hit"); void target.offsetWidth; target.classList.add("hit"); }
+      logEl.insertAdjacentHTML("afterbegin", `<p class="${e.who ? "bad" : "good"}">${esc(e.txt)}</p>`);
+      setTimeout(step, reduce ? 120 : 650);
+    };
+    const finish = () => {
+      if (win) { a.wins++; a.xp.data += 2; a.xp.build += 2; a.xp.ia += 2; } else a.losses++;
+      save();
+      root.querySelector("#end").innerHTML = `
+        <div class="result ${win ? "win" : ""}"><h3>${win ? "Victoire !" : "Défaite…"}</h3>
+        <p>${win ? "+6 XP. Le prochain adversaire sera plus coriace." : "Entraîne-toi au Dojo du code pour monter tes stats, puis reviens."}</p></div>
+        <button class="btn" id="back">Retour</button>`;
+      root.querySelector("#back").onclick = () => view(root);
+    };
+    step();
+  }
+
+  // ---------- Leçons ----------
+  function openTrack(k, root) {
+    const t = L[k], a = A();
+    window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${t.name}</div>
+      <h3>${t.name}</h3><p>${esc(t.intro)}</p>
+      ${t.lessons.map((l, i) => {
+        const unlocked = i === 0 || a.done[t.lessons[i - 1].id];
+        return `<div class="row lesson ${unlocked ? "" : "locked"}" data-l="${i}" style="--c:var(${t.color});margin-top:10px">
+          <span class="kanji">${a.done[l.id] ? "済" : i + 1}</span>
+          <div style="flex:1"><h4>${esc(l.title)}</h4></div>
+          <span class="chev">${unlocked ? "›" : "🔒"}</span></div>`;
+      }).join("")}`, t.color);
+    document.querySelectorAll("#sheet-body [data-l]").forEach(el => el.onclick = () => {
+      if (el.classList.contains("locked")) return;
+      openLesson(k, +el.dataset.l, root);
+    });
+  }
+
+  function openLesson(k, i, root) {
+    const t = L[k], l = t.lessons[i];
+    let fails = 0;
+    const success = () => {
+      const a = A();
+      const first = !a.done[l.id];
+      if (first) { a.done[l.id] = true; a.xp[t.stat] += 30; a.tokens += 1; }
+      save(); window.APP.markDone("code");
+      out.innerHTML = `<div class="result win"><h3>Réussi !</h3><p>${first ? `+30 XP ${t.stat === "data" ? "Data" : t.stat === "build" ? "Build" : "IA"} et +1 jeton de combat.` : "Déjà validée : c'est de l'entraînement pur."}</p></div>
+        ${t.lessons[i + 1] ? `<button class="btn" id="next">Leçon suivante</button>` : ""}<button class="btn ghost" id="toArena">Vers l'arène</button>`;
+      const n = out.querySelector("#next"); if (n) n.onclick = () => openLesson(k, i + 1, root);
+      out.querySelector("#toArena").onclick = () => { window.APP.close(); view(root); };
+    };
+    const fail = msg => {
+      fails++;
+      out.innerHTML = `<div class="result"><h3>Pas encore</h3><p class="mono">${esc(msg)}</p>
+        ${fails >= 1 && l.hint ? `<details><summary>Indice</summary><p class="mono">${esc(l.hint)}</p></details>` : ""}</div>`;
+    };
+
+    if (l.quiz) {
+      window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${t.name} · ${i + 1}/${t.lessons.length}</div>
+        <h3>${esc(l.title)}</h3><p>${esc(l.q)}</p>
+        <div class="opts">${l.options.map((o, j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join("")}</div><div id="out"></div>`, t.color);
+      var out = document.querySelector("#sheet-body #out");
+      document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => {
+        const ok = +b.dataset.o === l.answer;
+        b.classList.add(ok ? "ok" : "ko");
+        if (ok) { success(); out.insertAdjacentHTML("afterbegin", `<p style="margin-top:12px">${esc(l.explain)}</p>`); }
+        else fail("Relis bien les options.");
+      });
+      return;
+    }
+
+    const lang = k;
+    window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${t.name} · ${i + 1}/${t.lessons.length}</div>
+      <h3>${esc(l.title)}</h3>
+      <div class="base">${esc(l.base).replace(/\n/g, "<br>")}</div>
+      <p class="task"><b>Mission :</b> ${esc(l.task)}</p>
+      <textarea id="code" class="code" rows="9" spellcheck="false" autocapitalize="off" autocorrect="off">${esc(l.starter)}</textarea>
+      <button class="btn" id="run">▶ Exécuter</button>
+      ${lang === "sql" ? `<button class="btn ghost" id="tables">Voir les tables</button>` : ""}
+      <div id="out"></div>`, t.color);
+    var out = document.querySelector("#sheet-body #out");
+    const code = document.querySelector("#sheet-body #code");
+    code.addEventListener("keydown", e => { if (e.key === "Tab") { e.preventDefault(); const s = code.selectionStart; code.setRangeText("  ", s, code.selectionEnd, "end"); } });
+    const tb = document.querySelector("#sheet-body #tables");
+    if (tb) tb.onclick = async () => {
+      out.innerHTML = `<p class="note">Chargement…</p>`;
+      try {
+        const db = await sqlDb();
+        out.innerHTML = ["anime", "impressions", "clients_src", "clients_cible"].map(n => `<p class="mono" style="margin-top:12px"><b>${n}</b></p>` + table(db.exec(`SELECT * FROM ${n}`)[0])).join("");
+      } catch (e) { out.innerHTML = `<p class="note">Impossible de charger SQL : ${esc(e.message)}</p>`; }
+    };
+    document.querySelector("#sheet-body #run").onclick = async () => {
+      out.innerHTML = `<p class="note">${lang === "py" && !window._py ? "Premier lancement : Python se télécharge (~10 s)…" : "Exécution…"}</p>`;
+      try {
+        if (lang === "sql") {
+          const db = await sqlDb();
+          let res;
+          try { res = db.exec(code.value); } catch (e) { return fail(e.message); }
+          const got = res[res.length - 1];
+          const exp = (await sqlDb()).exec(l.solution)[0];
+          const norm = r => {
+            const rows = (r ? r.values : []).map(row => JSON.stringify(row.map(v => typeof v === "number" ? Math.round(v * 100) / 100 : v)));
+            return l.ordered ? rows.join("|") : rows.sort().join("|");
+          };
+          const view = table(got);
+          if (norm(got) === norm(exp)) { success(); out.insertAdjacentHTML("afterbegin", view); }
+          else { fail(got ? "Le résultat ne correspond pas encore à ce qui est demandé." : "Ta requête ne renvoie rien."); out.insertAdjacentHTML("beforeend", view); }
+        } else if (lang === "py") {
+          const py = await pyodide();
+          let printed = "";
+          py.setStdout({ batched: s => printed += s + "\n" });
+          const ns = py.globals.get("dict")();
+          try { py.runPython(code.value + "\n" + l.tests, { globals: ns }); success(); }
+          catch (e) {
+            const m = String(e.message || e).trim().split("\n").filter(Boolean);
+            fail(m.some(x => x.startsWith("AssertionError")) ? "Un test échoue : le résultat n'est pas celui attendu." : m[m.length - 1]);
+          } finally { ns.destroy(); }
+          if (printed) out.insertAdjacentHTML("beforeend", `<pre class="mono">${esc(printed)}</pre>`);
+        } else {
+          const logs = [];
+          const eq = (got, exp) => { if (JSON.stringify(got) !== JSON.stringify(exp)) throw new Error(`Attendu ${JSON.stringify(exp)}, obtenu ${JSON.stringify(got)}`); };
+          const con = { log: (...x) => logs.push(x.map(v => typeof v === "string" ? v : JSON.stringify(v)).join(" ")) };
+          try { new Function("eq", "console", code.value + "\n" + l.tests)(eq, con); success(); }
+          catch (e) { fail(e.message); }
+          if (logs.length) out.insertAdjacentHTML("beforeend", `<pre class="mono">${esc(logs.join("\n"))}</pre>`);
+        }
+      } catch (e) { out.innerHTML = `<p class="note">Problème de chargement (connexion ?) : ${esc(e.message)}</p>`; }
+    };
+  }
+
+  function table(r) {
+    if (!r) return `<p class="note">Aucune ligne.</p>`;
+    return `<div class="scroll"><table class="res"><tr>${r.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr>
+      ${r.values.slice(0, 30).map(v => `<tr>${v.map(x => `<td>${x === null ? "<i>NULL</i>" : esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  }
+
+  // ---------- Moteurs ----------
+  const loadScript = src => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => ko(new Error("script " + src)); document.head.appendChild(s); });
+  let SQL;
+  async function sqlDb() {
+    if (!SQL) { await loadScript(SQLJS + "sql-wasm.js"); SQL = await window.initSqlJs({ locateFile: f => SQLJS + f }); }
+    const db = new SQL.Database(); db.exec(window.SQL_SEED); return db;
+  }
+  async function pyodide() {
+    if (!window._py) { await loadScript(PYO + "pyodide.js"); window._py = await window.loadPyodide({ indexURL: PYO }); }
+    return window._py;
+  }
+
+  window.ARENA = { view };
+})();

@@ -1,5 +1,5 @@
 // Réseau d'abord (pour voir les mises à jour), cache en secours hors ligne.
-const CACHE = "joao-v1";
+const CACHE = "joao-v2";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {

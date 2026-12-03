@@ -46,6 +46,8 @@
     body.innerHTML = html; sheet.hidden = false;
   }
   sheet.addEventListener("click", e => { if (e.target.closest("[data-close]")) sheet.hidden = true; });
+  const close = () => { sheet.hidden = true; };
+  window.APP = { store, save, today, markDone, open, close };
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 
   // ---------- Vues ----------
@@ -59,9 +61,11 @@
         <span class="sfx">${t.sfx || ""}</span>
       </div>`;
     view.innerHTML = `
+      <div class="dayref" id="dayref"><span class="kanji" style="--c:var(--accent)">驚</span><div><p class="fsub">Surprise du jour</p><h4>Touche pour la revoir</h4></div><span class="chev">›</span></div>
       <h2 class="section">Aujourd'hui <span>今日</span></h2>
       <div class="grid">${tile(first, true)}${rest.map((t, i) => tile(t, rest.length % 2 && i === rest.length - 1)).join("")}</div>
       <p class="foot">Mis à jour le ${C.updated}</p>`;
+    view.querySelector("#dayref").onclick = () => surprise(true);
     view.querySelectorAll("[data-home]").forEach(el => el.onclick = () => {
       const t = C.home.find(x => x.id === el.dataset.home);
       open(`<div class="tagline"><span class="kanji">${t.icon}</span>${t.label}</div><h3>${esc(t.title)}</h3>
@@ -84,7 +88,7 @@
       ${row("ai", "知", "--ai", "Training IA du jour", tr ? tr.t : "Repos le week-end")}
       ${row("jp", "日", "--jp", "Japonais du jour", "Un mot, 1 minute")}
       ${row("nl", "蘭", "--nl", "Néerlandais du jour", "Doucement, sans pression")}
-      ${row("code", "技", "--work", "Code : SQL et Python", "Objectif 10/10", true)}
+      ${row("code", "技", "--work", "Dojo du code", "SQL, Python, JavaScript, IA · fais progresser ton combattant")}
 
       <h2 class="section">Aïkido <span>合気道</span></h2>
       ${row("tech", "合", "--aiki", "Techniques", "Basique, intermédiaire, avancé", true)}
@@ -132,8 +136,8 @@
       body.querySelector("#reveal").onclick = e => e.target.style.filter = "none";
       return wireDone();
     }
-    const soon = { code: ["技 Code", "--work", "Le jeu de code arrive à l'étape 2 : un test de niveau, puis des exercices SQL et Python qui montent avec toi."],
-      tech: ["合 Techniques", "--aiki", "Le catalogue arrive à l'étape 4, avec vidéos et 3 niveaux. Envoie-moi le programme de grades de ton dojo pour qu'il colle à ta réalité."],
+    if (id === "code") return goTab("arena");
+    const soon = { tech: ["合 Techniques", "--aiki", "Le catalogue arrive à l'étape 4, avec vidéos et 3 niveaux. Envoie-moi le programme de grades de ton dojo pour qu'il colle à ta réalité."],
       arms: ["杖 Armes", "--aiki", "Suburi, kumitachi, kumijo et katas de Saito, avec vidéos : étape 4."] }[id];
     if (soon) open(`<div class="tagline">${soon[0]}</div><h3>Bientôt…</h3><p>${soon[2]}</p>`, soon[1]);
   }
@@ -169,12 +173,45 @@
   }
 
   // ---------- Navigation ----------
-  const tabs = { home, play, radar };
-  document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => {
-    document.querySelectorAll(".tabbar button").forEach(x => x.classList.toggle("active", x === b));
-    tabs[b.dataset.tab](); window.scrollTo(0, 0);
-  });
+  const arena = () => window.ARENA.view(view);
+  const tabs = { home, play, arena, radar };
+  function goTab(name) {
+    sheet.hidden = true;
+    document.querySelectorAll(".tabbar button").forEach(x => x.classList.toggle("active", x.dataset.tab === name));
+    tabs[name](); window.scrollTo(0, 0);
+  }
+  document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => goTab(b.dataset.tab));
+
+  // ---------- Surprise du jour ----------
+  const TYPES = { ref: "Réf d'enfance", fact: "Le savais-tu ?", defi: "Mini-défi", bonus: "Cadeau" };
+  function surprise(force) {
+    const S = window.SURPRISES || [];
+    if (!S.length) return;
+    store.seen = store.seen || [];
+    if (!force && store.surpriseDay === today) return;
+    let item = store.surpriseDay === today && store.surpriseIdx != null ? S[store.surpriseIdx] : null;
+    if (!item) {
+      let idx = S.findIndex((x, i) => !store.seen.includes(i));
+      if (idx < 0) { store.seen = []; idx = dayIndex % S.length; }
+      item = S[idx];
+      store.seen.push(idx); store.surpriseIdx = idx;
+      if (item.tokens && window.APP.store) { const a = store.arena || (store.arena = { xp: { data: 0, build: 0, ia: 0 }, done: {}, tokens: 1, wins: 0, losses: 0, lastFree: "" }); a.tokens += item.tokens; }
+    }
+    store.surpriseDay = today; save();
+    open(`<div class="surprise">
+        <div class="burst"><span>${esc(item.k)}</span></div>
+        <p class="stype">${TYPES[item.type] || "Surprise"} · ${esc(today.split("-").reverse().join("/"))}</p>
+        <h3>${esc(item.title)}</h3>
+        <p>${esc(item.text)}</p>
+        ${item.reveal ? `<p id="rv" class="reveal">${esc(item.reveal)}</p><p class="note">Touche le flou pour voir la réponse.</p>` : ""}
+        ${item.tokens ? `<button class="btn" id="go">Vers l'Arène</button>` : `<button class="btn" data-close>À demain !</button>`}
+      </div>`, item.type === "ref" ? "--accent" : item.type === "bonus" ? "--fun" : item.type === "defi" ? "--psy" : "--ai");
+    const rv = body.querySelector("#rv"); if (rv) rv.onclick = () => rv.classList.add("on");
+    const go = body.querySelector("#go"); if (go) go.onclick = () => goTab("arena");
+  }
+  $("#streak").onclick = () => surprise(true);
 
   renderStreak(); home();
+  setTimeout(() => surprise(false), 600);
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
