@@ -30,6 +30,10 @@ Claude construit et entretient cette appli pour João. Elle doit le surprendre c
   `{"updated":"AAAA-MM-JJ","topo":"texte court","cv":{"state":"ok|todo","msg":"..."},"proposals":[{"id":"p-AAAAMMJJ-1","text":"..."}]}`
 - `cv.md` : le CV de João tenu à jour par Claude à partir des notes (en anglais).
 
+## Cap des mises à jour (demandé par João)
+- Chaque passage (quotidien et hebdo) doit apporter au moins un élément concret qui le fait avancer sur un de ces 3 axes, en tournant : CARRIÈRE (data migration, data quality, couche IA : compétences demandées, CV, visibilité), IA (savoir utiliser et construire avec l'IA), SÉCURITÉ (sécurité d'emploi et valeur sur le marché, et cybersécurité des données : RGPD, NIS2, AI Act, bonnes pratiques). Faits vérifiés par recherche web, sources citées.
+- Dans la revue du dimanche, proposer au moins une amélioration de l'appli sur ces axes.
+
 ## Règles
 - Ne jamais supprimer une fonctionnalité ou un contenu existant. Proposer la suppression dans `status.json` (proposals) et attendre la réponse dans `journal.json` (answers) : "Oui" = appliquer, "Non" = abandonner, "Plus tard" = reposer dans un mois.
 - Rien de personnel dans ce dépôt public (employeur, salaire, santé, proches, CV) : tout ça va dans joao-data.
