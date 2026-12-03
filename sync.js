@@ -48,6 +48,13 @@
   const schedule = () => { clearTimeout(timer); timer = setTimeout(push, 4000); };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && timer) { clearTimeout(timer); push(); } });
 
+  // Poids d'un état : ce qui ne fait que grandir (XP, leçons, combats, notes, jours actifs, techniques).
+  function weight(x) {
+    const ar = x.arena || {}, xp = ar.xp || {};
+    return (xp.data || 0) + (xp.build || 0) + (xp.ia || 0) + 5 * Object.keys(ar.done || {}).length + 3 * (ar.wins || 0) + 3 * (ar.stage || 0)
+      + 10 * (x.notes || []).length + 2 * Object.keys(x.days || {}).length + 5 * Object.keys((x.aiki && x.aiki.st) || {}).length;
+  }
+
   // Au démarrage : récupère le journal le plus récent (autre appareil) et le mot de Claude.
   async function start() {
     const c = cfg();
@@ -57,7 +64,9 @@
       if (j) {
         sha = j.sha;
         const remote = JSON.parse(j.text);
-        if ((remote._ts || 0) > (S._ts || 0)) { Object.keys(S).forEach(k => delete S[k]); Object.assign(S, remote); APP.saveLocal(); APP.refresh(); }
+        // On ne remplace jamais une progression plus riche par une plus pauvre (ex. un nouvel appareil vide).
+        if ((remote._ts || 0) > (S._ts || 0) && weight(remote) >= weight(S)) { Object.keys(S).forEach(k => delete S[k]); Object.assign(S, remote); APP.saveLocal(); APP.refresh(); }
+        else if (weight(S) > weight(remote)) schedule();
       }
       const st = await getFile("status.json");
       if (st) { S.status = JSON.parse(st.text); APP.saveLocal(); APP.refresh(); }
