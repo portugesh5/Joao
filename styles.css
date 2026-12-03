@@ -335,3 +335,34 @@ h3.lvl span{color:var(--mute);font-size:13px}
 .offbars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
 .offbars i{display:block;width:100%;min-height:3px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#ffcf3c,var(--accent))}
 .offbars span{font-size:10px;color:var(--mute);font-weight:700}
+
+/* Onglet João */
+.tabbar{gap:2px}.tabbar button{padding:10px 11px;font-size:13px;gap:5px}
+@media(max-width:420px){.tabbar button{padding:9px 8px;font-size:12px;gap:3px}}
+.pcard{position:relative;overflow:hidden;background:linear-gradient(160deg,#1d2130,#151821);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:6px}
+.pglow{position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;background:radial-gradient(circle,rgba(255,138,30,.22),transparent 65%);pointer-events:none}
+.phead{display:flex;gap:12px;align-items:center;position:relative}
+.pava{width:62px;height:62px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:32px;font-weight:900;color:#1a0d05;background:linear-gradient(135deg,#ffcf3c,#ff8a1e);box-shadow:0 0 18px rgba(255,138,30,.35)}
+.pclass{color:var(--accent);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.phead h2{font-family:"Outfit",system-ui,sans-serif;font-size:28px;line-height:1.1}
+.plv{font-size:14px;color:#7fb0ff;font-weight:800;margin-left:4px}
+.ptitle{color:var(--mute);font-size:13px;font-weight:700;margin-top:2px}
+.pmate{width:86px;flex:none}.pmate svg{width:86px;height:auto}
+.ppitch{position:relative;margin-top:12px;font-size:15px;line-height:1.5}
+.pstats{display:grid;gap:8px;margin-top:14px;position:relative}
+.pstat{display:grid;grid-template-columns:34px 1fr 30px;column-gap:8px;align-items:center}
+.pstat span{grid-row:span 2;font-weight:900;color:var(--accent);font-size:13px}
+.pstat b{font-size:13px}.pstat em{grid-row:1/span 2;grid-column:3;font-style:normal;font-weight:900;text-align:right;font-size:14px}
+.pbar{grid-column:2;height:7px;background:#262a36;border-radius:9px;overflow:hidden}.pbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2f6fe0,#ff8a1e)}
+.hlegend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--mute);font-weight:700}
+.hlegend span{display:flex;align-items:center;gap:4px}.hlegend i{width:12px;height:12px;border-radius:4px;display:block}
+.hrow{margin-top:14px}.hrow h4{font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:5px}
+.hcell{background:var(--h);border:0;border-radius:10px;padding:8px 6px;text-align:left;min-height:56px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;font:inherit}
+.hcell span{font-size:12px;font-weight:800;line-height:1.2}.hcell i{font-style:normal;font-size:9px;letter-spacing:1px;opacity:.8}
+.hnote{position:sticky;top:8px;z-index:3;background:var(--card2);border:1px solid var(--accent);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:14px}
+.hnote p{color:var(--mute);margin-top:4px;font-size:13px}
+.livedot{width:8px;height:8px;border-radius:50%;background:#4cd48a;box-shadow:0 0 8px #4cd48a;display:inline-block}
+.trait{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,#555);border-radius:14px;padding:10px 12px;margin-top:8px}
+.trait b{font-size:15px}.trait p{color:var(--mute);font-size:13px;margin-top:3px;line-height:1.45}
+.trait.up{--c:#ff8a1e}.trait.down{--c:#2f6fe0}.trait.pass{--c:#8a6bd8}.trait.boss{--c:#e04848}

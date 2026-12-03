@@ -244,7 +244,8 @@
 
   // ---------- Navigation ----------
   const arena = () => window.ARENA.view(view);
-  const tabs = { home, play, arena, radar };
+  const me = () => window.PORTRAIT.view(view);
+  const tabs = { home, play, arena, radar, me };
   function goTab(name) {
     sheet.hidden = true;
     document.querySelectorAll(".tabbar button").forEach(x => x.classList.toggle("active", x.dataset.tab === name));

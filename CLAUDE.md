@@ -37,6 +37,7 @@ Claude construit et entretient cette appli pour João. Elle doit le surprendre c
 - Chaque passage (quotidien et hebdo) doit apporter au moins un élément concret qui le fait avancer sur un de ces 3 axes, en tournant : CARRIÈRE (data migration, data quality, couche IA : compétences demandées, CV, visibilité), IA (savoir utiliser et construire avec l'IA), SÉCURITÉ (sécurité d'emploi et valeur sur le marché, et cybersécurité des données : RGPD, NIS2, AI Act, bonnes pratiques). Faits vérifiés par recherche web, sources citées.
 - Dans la revue du dimanche, proposer au moins une amélioration de l'appli sur ces axes.
 
+- Onglet 己 João (`portrait.js`) : fiche de personnage. Le portrait (classe, stats RPG, heatmap 0-5 par domaine avec une note par case, forces, faiblesses, passifs, combo, boss, quête) est PRIVÉ, dans `status.json` → `portrait` de joao-data ; le fichier public n'a que l'affichage et une ligne « En direct de l'appli » calculée depuis le Dojo, les langues et l'aïkido. Revu chaque dimanche : ajuster les niveaux selon ses progrès réels et ce qu'il a dit, sans flatterie, chaque faiblesse avec un « contre ».
 - `vitrine.html` (public, en anglais) : portfolio de ce que João construit avec l'IA, lié depuis le Radar. Aucune info privée (pas d'employeur actuel, client, salaire).
 
 ## Règles
