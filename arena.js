@@ -51,10 +51,10 @@
   const TRAIN_PRICE = 25, TRAIN_MAX = 3;
   const EVOLVE_AT = [3, 5, 8, 11];
   const BOSSES = [
-    { n: "Gardien du Schéma", s: "DDL", c: "#6b9bff", t: "Il refuse toute donnée mal typée." },
-    { n: "Hydre des Doublons", s: "×∞", c: "#b58cff", t: "Coupe une tête, deux doublons repoussent." },
-    { n: "Golem Legacy", s: "COBOL", c: "#ffd166", t: "40 ans de code que personne n'ose toucher." },
-    { n: "Dragon du Code Spaghetti", s: "{{{", c: "#ff6b6b", t: "Le boss ultime. Personne ne sait où il commence." }
+    { n: "Gardien du Schéma", s: "DDL", c: "#6b9bff", k: "knight", t: "Il refuse toute donnée mal typée." },
+    { n: "Hydre des Doublons", s: "×∞", c: "#b58cff", k: "hydra", t: "Coupe une tête, deux doublons repoussent." },
+    { n: "Golem Legacy", s: "COBOL", c: "#ffd166", k: "mainframe", t: "40 ans de code que personne n'ose toucher." },
+    { n: "Dragon du Code Spaghetti", s: "{{{", c: "#ff6b6b", k: "dragon", t: "Le boss ultime. Personne ne sait où il commence." }
   ];
   function bossFoe(a) {
     const b = BOSSES[a.stage], lv = EVOLVE_AT[a.stage];
@@ -128,29 +128,50 @@
 
   // ---------- Bestiaire ----------
   const BEASTS = [
-    { n: "Fantôme NULL", s: "NULL", c: "#9a978f", t: "Il hante les colonnes vides." },
-    { n: "Jumeau Doublon", s: "×2", c: "#6b9bff", t: "Il existe deux fois. Au moins." },
-    { n: "Prompt Flou", s: "?!", c: "#b58cff", t: "Personne ne sait ce qu'il veut." },
-    { n: "Golem Cartésien", s: "⨯", c: "#ff9a52", t: "Une jointure oubliée, un million de lignes." },
-    { n: "Hallucination", s: "≈", c: "#ff7aa8", t: "Sûre d'elle, et fausse." },
-    { n: "Bug 404", s: "404", c: "#4fd1d9", t: "Introuvable, mais il frappe." },
-    { n: "Legacy Mainframe", s: "COBOL", c: "#ffd166", t: "Boss. Il était là avant toi." }
+    { n: "Fantôme NULL", s: "NULL", c: "#9a978f", k: "ghost", t: "Il hante les colonnes vides." },
+    { n: "Jumeau Doublon", s: "×2", c: "#6b9bff", k: "twins", t: "Il existe deux fois. Au moins." },
+    { n: "Prompt Flou", s: "?!", c: "#b58cff", k: "cloud", t: "Personne ne sait ce qu'il veut." },
+    { n: "Bug 404", s: "404", c: "#4fd1d9", k: "bug", t: "Introuvable, mais il frappe." },
+    { n: "Golem Cartésien", s: "⨯", c: "#ff9a52", k: "golem", t: "Une jointure oubliée, un million de lignes." },
+    { n: "Fuite Mémoire", s: "RAM", c: "#7ed957", k: "slime", t: "Il grossit tant qu'on ne le libère pas." },
+    { n: "Hallucination", s: "≈", c: "#ff7aa8", k: "jelly", t: "Sûre d'elle, et fausse." },
+    { n: "Chauve-Spam", s: "@", c: "#c0a0ff", k: "bat", t: "Il arrive par milliers dans ta boîte." },
+    { n: "Sablier Timeout", s: "30s", c: "#ffd166", k: "hourglass", t: "Il te fait attendre, puis il frappe." },
+    { n: "Kraken Regex", s: ".*", c: "#ff6b6b", k: "kraken", t: "Personne ne comprend ses tentacules." },
+    { n: "Verrou Deadlock", s: "🔒", c: "#9ad1ff", k: "lock", t: "Il attend l'autre, qui l'attend." },
+    { n: "Legacy Mainframe", s: "COBOL", c: "#ffd166", k: "mainframe", t: "Mini-boss. Il était là avant toi." }
   ];
   function foe(a) {
     const b = BEASTS[a.wins % BEASTS.length];
     const tier = Math.floor(a.wins / BEASTS.length);
     const lv = 1 + Math.floor(a.wins * 0.8);
-    const boss = b.n === "Legacy Mainframe" ? 1.3 : 1;
+    const boss = b.k === "mainframe" ? 1.3 : 1;
     return { ...b, lv, hp: Math.round((55 + lv * 9) * boss), atk: (5 + lv * 1.4) * boss, spd: 3 + lv * .6, wis: 2 + lv * .4, tier };
   }
   function foeSvg(f, size = 120) {
+    const c = f.c, ink = "#1b1b1f", L = `stroke="${ink}" stroke-width="3" stroke-linejoin="round"`;
+    const eyes = (x1, x2, y, r = 6, angry = true) => `${angry ? `<path d="M${x1 - 8} ${y - 12} l14 5 M${x2 + 8} ${y - 12} l-14 5" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>` : ""}<circle cx="${x1}" cy="${y}" r="${r}" fill="${ink}"/><circle cx="${x2}" cy="${y}" r="${r}" fill="${ink}"/><circle cx="${x1 + 2}" cy="${y - 2}" r="${r / 3}" fill="#fff"/><circle cx="${x2 + 2}" cy="${y - 2}" r="${r / 3}" fill="#fff"/>`;
+    const label = (y, sz) => `<text x="60" y="${y}" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-weight="800" font-size="${sz || (f.s.length > 3 ? 14 : 19)}" fill="${ink}">${esc(f.s)}</text>`;
+    const B = {
+      ghost: () => `<path d="M20 110 Q10 40 60 22 Q110 40 100 110 Q90 100 80 112 Q70 100 60 112 Q50 100 40 112 Q30 100 20 110Z" fill="${c}" ${L}/>${eyes(46, 74, 64)}${label(96)}`,
+      twins: () => `<circle cx="38" cy="78" r="28" fill="${c}" ${L}/><circle cx="84" cy="74" r="30" fill="${c}" ${L}/>${eyes(30, 46, 72, 4)}${eyes(76, 92, 68, 4.5)}<text x="60" y="120" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="16" fill="${ink}">×2</text>`,
+      cloud: () => `<path d="M24 92 Q8 90 14 72 Q10 52 32 52 Q36 28 60 32 Q84 22 92 46 Q114 44 110 68 Q118 90 96 94 Z" fill="${c}" ${L}/><path d="M34 104 l-6 12 M60 104 l0 14 M86 104 l6 12" stroke="${c}" stroke-width="5" stroke-linecap="round"/>${eyes(46, 74, 66, 5)}${label(88)}`,
+      bug: () => `<path d="M44 34 Q36 14 26 16 M76 34 Q84 14 94 16" stroke="${ink}" stroke-width="3" fill="none"/><path d="M30 70 l-16 -8 M30 84 l-18 4 M32 98 l-14 12 M90 70 l16 -8 M90 84 l18 4 M88 98 l14 12" stroke="${ink}" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="84" rx="32" ry="34" fill="${c}" ${L}/><circle cx="60" cy="46" r="18" fill="${c}" ${L}/><path d="M60 52 V116" stroke="${ink}" stroke-width="2.5"/>${eyes(52, 68, 44, 4, false)}${label(96, 15)}`,
+      golem: () => `<rect x="22" y="58" width="22" height="40" rx="4" fill="${c}" ${L}/><rect x="76" y="58" width="22" height="40" rx="4" fill="${c}" ${L}/><rect x="34" y="40" width="52" height="64" rx="6" fill="${c}" ${L}/><rect x="40" y="18" width="40" height="30" rx="5" fill="${c}" ${L}/><path d="M40 72 h40 M60 52 v50 M46 60 l28 28 M74 60 l-28 28" stroke="${ink}" stroke-width="2" opacity=".5"/><rect x="38" y="104" width="16" height="14" fill="${c}" ${L}/><rect x="66" y="104" width="16" height="14" fill="${c}" ${L}/>${eyes(52, 68, 32, 4)}`,
+      slime: () => `<path d="M16 112 Q12 70 40 50 Q60 30 82 48 Q110 70 104 112 Z" fill="${c}" ${L}/><path d="M30 112 q4 10 8 0 M58 112 q4 14 8 0 M86 112 q4 8 8 0" fill="${c}" ${L}/><circle cx="90" cy="70" r="5" fill="#fff" opacity=".5"/>${eyes(48, 72, 74, 6)}${label(102, 14)}`,
+      jelly: () => `<path d="M20 70 Q20 26 60 26 Q100 26 100 70 Q80 64 60 72 Q40 64 20 70Z" fill="${c}" ${L}/><path d="M32 72 q-6 16 4 28 q8 10 -2 20 M52 74 q6 18 -4 30 M70 74 q-6 16 4 30 M88 72 q6 16 -4 28" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="48" r="12" fill="#fff"/><circle cx="60" cy="48" r="6" fill="${ink}"/><path d="M42 36 l8 4 M78 36 l-8 4" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`,
+      bat: () => `<path d="M60 58 Q36 30 8 40 Q22 50 16 62 Q30 58 34 72 Q44 62 60 70 Q76 62 86 72 Q90 58 104 62 Q98 50 112 40 Q84 30 60 58Z" fill="${c}" ${L}/><circle cx="60" cy="70" r="18" fill="${c}" ${L}/><path d="M50 54 l-4 -10 l8 6 M70 54 l4 -10 l-8 6" fill="${c}" ${L}/>${eyes(53, 67, 68, 3.5)}<path d="M54 80 l3 5 l3 -5 l3 5 l3 -5" stroke="${ink}" stroke-width="2" fill="none"/>${label(112, 16)}`,
+      hourglass: () => `<rect x="28" y="16" width="64" height="10" rx="4" fill="${ink}"/><rect x="28" y="106" width="64" height="10" rx="4" fill="${ink}"/><path d="M34 26 H86 Q86 54 64 66 Q86 78 86 106 H34 Q34 78 56 66 Q34 54 34 26Z" fill="${c}" ${L}/><path d="M42 96 Q60 84 78 96 V104 H42Z" fill="#c99a2e"/>${eyes(50, 70, 44, 4.5)}${label(84, 12)}`,
+      kraken: () => `<path d="M30 80 q-20 10 -12 30 M42 86 q-10 18 2 30 M60 88 q0 18 -6 30 M78 86 q10 18 -2 30 M90 80 q20 10 12 30" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M26 84 Q22 24 60 22 Q98 24 94 84 Q60 96 26 84Z" fill="${c}" ${L}/>${eyes(48, 72, 56, 6)}${label(80, 16)}`,
+      lock: () => `<path d="M36 56 V40 Q36 16 60 16 Q84 16 84 40 V56" stroke="${ink}" stroke-width="9" fill="none"/><path d="M36 56 V40 Q36 16 60 16 Q84 16 84 40 V56" stroke="#c9ccd6" stroke-width="5" fill="none"/><rect x="22" y="54" width="76" height="60" rx="10" fill="${c}" ${L}/>${eyes(46, 74, 76, 5)}<path d="M52 98 h16" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`,
+      mainframe: () => `<rect x="20" y="20" width="80" height="96" rx="6" fill="${c}" ${L}/><circle cx="42" cy="44" r="12" fill="#fff" ${L}/><circle cx="78" cy="44" r="12" fill="#fff" ${L}/><circle cx="42" cy="44" r="4" fill="${ink}"/><circle cx="78" cy="44" r="4" fill="${ink}"/><path d="M30 26 l16 8 M90 26 l-16 8" stroke="${ink}" stroke-width="4" stroke-linecap="round"/><rect x="30" y="64" width="60" height="16" rx="3" fill="${ink}"/><text x="60" y="76" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#4cd48a">${esc(f.s)}</text><circle cx="34" cy="96" r="3" fill="#ff6b6b"/><circle cx="44" cy="96" r="3" fill="#4cd48a"/><circle cx="54" cy="96" r="3" fill="#ffd166"/><path d="M68 92 h22 M68 100 h22" stroke="${ink}" stroke-width="3"/>`,
+      knight: () => `<path d="M26 40 L60 24 L94 40 V76 Q94 104 60 118 Q26 104 26 76Z" fill="${c}" ${L}/><path d="M38 52 h44 M38 68 h44 M38 84 h44 M60 40 V112" stroke="${ink}" stroke-width="2.5" opacity=".55"/><rect x="40" y="36" width="40" height="12" rx="3" fill="${ink}"/><circle cx="51" cy="42" r="3" fill="#ffd166"/><circle cx="69" cy="42" r="3" fill="#ffd166"/>${label(104, 15)}`,
+      hydra: () => `<path d="M40 100 Q20 70 28 40 M60 98 Q60 60 60 26 M80 100 Q100 70 92 40" stroke="${c}" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="28" cy="36" r="13" fill="${c}" ${L}/><circle cx="60" cy="22" r="14" fill="${c}" ${L}/><circle cx="92" cy="36" r="13" fill="${c}" ${L}/><circle cx="24" cy="34" r="3" fill="${ink}"/><circle cx="32" cy="34" r="3" fill="${ink}"/><circle cx="56" cy="20" r="3.5" fill="${ink}"/><circle cx="64" cy="20" r="3.5" fill="${ink}"/><circle cx="88" cy="34" r="3" fill="${ink}"/><circle cx="96" cy="34" r="3" fill="${ink}"/><ellipse cx="60" cy="104" rx="36" ry="16" fill="${c}" ${L}/>${label(110, 14)}`,
+      dragon: () => `<path d="M14 104 Q30 70 50 96 Q70 122 84 86 Q96 56 72 50" stroke="${ink}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M14 104 Q30 70 50 96 Q70 122 84 86 Q96 56 72 50" stroke="${c}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M20 98 q8 -6 14 2 M44 92 q8 8 16 4 M76 96 q8 -4 6 -14" stroke="#ffd1a3" stroke-width="3" fill="none"/><path d="M58 52 Q66 22 92 26 Q112 30 106 48 Q96 60 72 58Z" fill="${c}" ${L}/><path d="M72 28 l-6 -14 l12 10 M88 26 l2 -14 l6 14" fill="${c}" ${L}/><circle cx="90" cy="40" r="4" fill="${ink}"/><path d="M84 32 l12 4" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><path d="M104 50 q8 4 10 -2" stroke="#ff9a52" stroke-width="4" fill="none"/><text x="44" y="70" font-family="monospace" font-weight="800" font-size="16" fill="${c}">{{{</text>`
+    };
+    const draw = B[f.k] || B.ghost;
     return `<svg viewBox="0 0 120 130" width="${size}" height="${size * 130 / 120}" aria-label="${esc(f.n)}">
-      <ellipse cx="60" cy="122" rx="34" ry="6" fill="#000" opacity=".35"/>
-      <path d="M20 110 Q10 40 60 22 Q110 40 100 110 Q90 100 80 112 Q70 100 60 112 Q50 100 40 112 Q30 100 20 110Z" fill="${f.c}"/>
-      <path d="M38 52 l14 6 M82 52 l-14 6" stroke="#1b1b1f" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="46" cy="64" r="6" fill="#1b1b1f"/><circle cx="74" cy="64" r="6" fill="#1b1b1f"/>
-      <text x="60" y="96" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-weight="800" font-size="${f.s.length > 3 ? 15 : 20}" fill="#1b1b1f">${esc(f.s)}</text>
-    </svg>`;
+      <ellipse cx="60" cy="124" rx="34" ry="5" fill="#000" opacity=".35"/>${draw()}</svg>`;
   }
 
   // ---------- Vue Arène ----------
@@ -481,5 +502,5 @@
     return window._py;
   }
 
-  window.ARENA = { view };
+  window.ARENA = { view, bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
 })();

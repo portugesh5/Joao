@@ -243,3 +243,12 @@ h3.lvl span{color:var(--mute);font-size:13px}
 .tact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
 .mark{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--mute);margin-top:16px}
 .mark input{width:80px;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px;font:16px "M PLUS Rounded 1c",sans-serif}
+
+/* Langues */
+.say{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;width:40px;height:40px;cursor:pointer;flex:none}
+.say.big{width:auto;padding:0 14px;margin-top:10px;font:700 14px "M PLUS Rounded 1c",sans-serif}
+.ltheme{margin-top:18px;font-size:13px;color:var(--c);text-transform:uppercase;letter-spacing:.06em}
+.lrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lrow b{font-size:15px}.lrow p{margin:0!important}
+.lvdots{color:var(--c);font-size:10px;letter-spacing:1px;flex:none}
+#sheet-body .word{font-size:34px;font-weight:700;line-height:1.2;color:var(--txt);margin-top:14px}

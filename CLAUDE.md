@@ -4,12 +4,13 @@ Claude construit et entretient cette appli pour João. Elle doit le surprendre c
 
 ## Architecture
 - PWA statique servie par GitHub Pages depuis `main` (dépôt PUBLIC portugesh5/Joao). Aucun build.
-- `index.html`, `styles.css`, `app.js` (accueil, Dojo, Radar, surprise du jour), `arena.js` (combattant, combats, Dojo du code), `sync.js` (lien avec le dépôt privé), `aikido.js` + `data/aikido.js` (catalogue techniques et armes, vidéos YouTube, repères, suivi de maîtrise), `sw.js` (cache réseau d'abord).
+- `index.html`, `styles.css`, `app.js` (accueil, Dojo, Radar, surprise du jour), `arena.js` (combattant, combats, Dojo du code), `sync.js` (lien avec le dépôt privé), `aikido.js` + `data/aikido.js` (catalogue techniques et armes, vidéos YouTube, repères, suivi de maîtrise), `lang.js` + `data/langs.js` (sessions de 5 cartes japonais et néerlandais, répétition espacée, audio ; on peut ajouter des mots dans data/langs.js), `sw.js` (cache réseau d'abord).
 - Contenu : `data/content.js` (tuiles, training, mots jp/nl, conseils radar), `data/surprises.js` (surprise du jour), `data/lessons.js` (leçons SQL, Python, JS, IA + base SQL d'exemple).
 - Moteurs : sql.js 1.13.0 et Pyodide 0.29.5 depuis cdn.jsdelivr.net, chargés à la demande.
 - Après toute modification d'un fichier JS ou CSS, incrémente le `?v=N` de TOUS les liens de `index.html` et le nom `CACHE` de `sw.js`, sinon le téléphone garde l'ancienne version.
 
 ## Arène (inspirée de Woshu Moshu, jeu d'élevage et de combat que João adorait)
+- Bestiaire : 12 monstres et 4 boss, chacun avec sa forme SVG (champ k dans BEASTS/BOSSES de arena.js) ; varier les formes si tu en ajoutes.
 - Le Mosho est une créature originale (boule de ki orange) en 5 stades : Bébé, à bras, costaud, guerrier, maître. Il évolue en battant un boss aux niveaux 3, 5, 8 et 11.
 - Élevage : faim, propreté, joie qui baissent avec le temps ; nourrir (onigiri), laver, caresser. Humeur = bonus ou malus en combat.
 - Monnaie : ryō (exercices +20, combats +10, boss +30). Boutique : onigiri, entraînements (3 par jour), équipements.

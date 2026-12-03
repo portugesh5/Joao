@@ -96,8 +96,8 @@
 
       <h2 class="section">Entraînement <span>修行</span></h2>
       ${row("ai", "知", "--ai", "Training IA du jour", tr ? tr.t : "Repos le week-end")}
-      ${row("jp", "日", "--jp", "Japonais du jour", "Un mot, 1 minute")}
-      ${row("nl", "蘭", "--nl", "Néerlandais du jour", "Doucement, sans pression")}
+      ${row("jp", "日", "--jp", "Japonais", "Sessions de 5 cartes, autant que tu veux")}
+      ${row("nl", "蘭", "--nl", "Néerlandais", "Doucement, sans pression, à ton rythme")}
       ${row("code", "技", "--work", "Dojo du code", "SQL, Python, JavaScript, IA · fais progresser ton combattant")}
 
       <h2 class="section">Aïkido <span>合気道</span></h2>
@@ -136,6 +136,7 @@
         <div>${doneBtn("ai", "--ai")}</div>`, "--ai");
       return wireDone();
     }
+    if ((id === "jp" || id === "nl") && window.LANG) return window.LANG.home(id);
     if (id === "jp" || id === "nl") {
       const w = pick(C[id]);
       open(`<div class="tagline"><span class="kanji">${id === "jp" ? "日" : "蘭"}</span>${id === "jp" ? "Japonais" : "Néerlandais"} du jour</div>
