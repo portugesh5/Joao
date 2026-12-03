@@ -9,6 +9,13 @@ Claude construit et entretient cette appli pour João. Elle doit le surprendre c
 - Moteurs : sql.js 1.13.0 et Pyodide 0.29.5 depuis cdn.jsdelivr.net, chargés à la demande.
 - Après toute modification d'un fichier JS ou CSS, incrémente le `?v=N` de TOUS les liens de `index.html` et le nom `CACHE` de `sw.js`, sinon le téléphone garde l'ancienne version.
 
+## Arène (inspirée de Woshu Moshu, jeu d'élevage et de combat que João adorait)
+- Le Mosho est une créature originale (boule de ki orange) en 5 stades : Bébé, à bras, costaud, guerrier, maître. Il évolue en battant un boss aux niveaux 3, 5, 8 et 11.
+- Élevage : faim, propreté, joie qui baissent avec le temps ; nourrir (onigiri), laver, caresser. Humeur = bonus ou malus en combat.
+- Monnaie : ryō (exercices +20, combats +10, boss +30). Boutique : onigiri, entraînements (3 par jour), équipements.
+- Compétences : une au choix parmi deux à chaque niveau.
+- L'XP vient UNIQUEMENT du Dojo du code (data et build avec l'IA) : c'est le moteur pédagogique, ne pas le contourner.
+
 ## Dépôt privé portugesh5/joao-data
 - `journal.json` : écrit par l'appli UNIQUEMENT (ne jamais le modifier). Contient notes CV (`notes`), habitudes (`days`), usage par jour (`usage` : tab:*, tile:*, habit:*, lesson:*, fight, surprise), progression (`arena`), réponses aux propositions (`answers`).
 - `status.json` : écrit par Claude, affiché dans l'onglet Radar. Format :

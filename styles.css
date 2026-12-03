@@ -194,3 +194,22 @@ table.res i{color:var(--mute)}
 .skill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px}
 .skill i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 25%,transparent);color:var(--accent);font-weight:900}
 .nameinput{width:100%;margin-top:8px;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font:16px "M PLUS Rounded 1c",sans-serif}
+
+/* Élevage */
+.fav{position:relative;cursor:pointer}
+.heart{position:absolute;left:50%;top:20%;color:#ff7aa8;font-size:26px;opacity:0;pointer-events:none}
+.heart.pop{animation:heart .9s ease-out}
+@keyframes heart{0%{opacity:1;transform:translate(-50%,0) scale(.6)}100%{opacity:0;transform:translate(-50%,-40px) scale(1.4)}}
+.care{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.care .stat{grid-template-columns:52px 1fr 26px}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cbtns .opt{text-align:center}
+.opt:disabled,.shopit:disabled{opacity:.4}
+.evolve{margin-top:12px;padding:14px;border-radius:var(--r);border:1px solid #ffcf3c;background:linear-gradient(120deg,rgba(255,207,60,.18),rgba(255,138,30,.10));animation:glow 1.8s ease-in-out infinite}
+.ryo{font-size:13px;color:var(--mute);font-weight:600;margin:0 4px 10px}.ryo b{color:#ffcf3c;font-size:18px}
+.shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.shopit{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;font-family:"M PLUS Rounded 1c",sans-serif}
+.shopit b{font-size:14px}.shopit small{font-size:12px;color:var(--mute);font-weight:600}
+.shopit:not(:disabled):active{transform:scale(.97)}
+.evo{text-align:center}.evoimg{display:grid;place-items:center;animation:evo 1.2s ease-out}
+@keyframes evo{0%{filter:brightness(4);transform:scale(.6)}60%{filter:brightness(2)}100%{filter:none;transform:scale(1)}}
