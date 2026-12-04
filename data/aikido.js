@@ -5,10 +5,10 @@ window.AIKIDO = {
   taijutsu: [
     { lvl: 1, title: "Niveau 1 · Bases", items: [
       { id: "tainohenko", n: "Tai no henko", jp: "体の変更", d: "Tu reçois la saisie et tu pivotes pour te retrouver à côté du partenaire, dans sa direction. La base de tout le taijutsu d'Iwama.", v: "l0BUP1slQ80", vt: "Saito Sensei explique tai no henko (sous-titré)" },
-      { id: "morotekokyu", n: "Morote dori kokyu ho", jp: "諸手取り呼吸法", d: "Saisie à deux mains sur un bras : tu lèves et tu déséquilibres par le centre, pas par la force des bras.", v: "drg60ZIThKU", vt: "Saito Sensei, morote dori (Jesi 1992)" },
+      { id: "morotekokyu", n: "Morote dori kokyu ho", jp: "諸手取り呼吸法", d: "Saisie à deux mains sur un bras : tu lèves et tu déséquilibres par le centre, pas par la force des bras.", v: "TPCApRECOL0", vt: "Saito Sensei, morote dori kokyu nage (stage en France, 1989) : même saisie, même travail du centre" },
       { id: "suwarikokyu", n: "Suwari waza kokyu ho", jp: "座り技呼吸法", d: "À genoux, saisie aux deux poignets : tu ouvres et tu fais tomber le partenaire sur le côté. Le classique de fin de cours.", q: "Morihiro Saito suwari waza kokyu ho" },
       { id: "ikkyo", n: "Shomen uchi ikkyo (omote / ura)", jp: "正面打ち一教", d: "Premier principe : contrôle du coude et de l'épaule jusqu'au sol. Omote en entrant devant, ura en tournant derrière.", v: "YEyrDYwC5D8", vt: "Saito Sensei, shomen uchi ikkyo omote" },
-      { id: "shihonage", n: "Katate dori shiho nage", jp: "片手取り四方投げ", d: "Projection « dans les quatre directions » : tu passes sous le bras et tu coupes vers le bas comme avec un sabre.", v: "h_O_h3m-pp0", vt: "Saito Sensei démontre shiho nage" },
+      { id: "shihonage", n: "Katate dori shiho nage", jp: "片手取り四方投げ", d: "Projection « dans les quatre directions » : tu passes sous le bras et tu coupes vers le bas comme avec un sabre.", v: "teKBLR94ZEY", vt: "Saito Sensei, katate dori shiho nage omote" },
       { id: "iriminage", n: "Shomen uchi irimi nage", jp: "正面打ち入身投げ", d: "Projection en entrant : tu te places derrière le partenaire, tu l'amènes contre ton épaule puis tu le fais tomber.", q: "Morihiro Saito shomen uchi irimi nage" },
       { id: "kotegaeshi", n: "Kote gaeshi", jp: "小手返し", d: "Retournement du poignet vers l'extérieur. Saito insiste sur le placement avant la clé.", v: "u-RsQgCjFTE", vt: "Saito Sensei, les fondamentaux de kote gaeshi" }
     ]},
@@ -30,7 +30,7 @@ window.AIKIDO = {
       { id: "kaiten", n: "Kaiten nage", jp: "回転投げ", d: "Projection en rotation : tu abaisses la tête du partenaire et tu le fais rouler vers l'avant.", q: "Morihiro Saito kaiten nage" },
       { id: "hanmi", n: "Hanmi handachi", jp: "半身半立ち", d: "Toi à genoux, le partenaire debout. Oblige à bouger avec les hanches.", q: "Morihiro Saito hanmi handachi" },
       { id: "jodori", n: "Jo dori et jo nage", jp: "杖取り・杖投げ", d: "Désarmer un partenaire armé d'un jo, ou projeter avec le jo.", v: "-f3lDyvKr48", vt: "Saito Sensei, jo dori et jo nage (Iwama, 1988)" },
-      { id: "tachidori", n: "Tachi dori", jp: "太刀取り", d: "Désarmement face au sabre. Le lien direct entre armes et mains nues.", v: "_VbfaMWHGVk", vt: "Saito Sensei, suburi et applications en tachi dori" },
+      { id: "tachidori", n: "Tachi dori", jp: "太刀取り", d: "Désarmement face au sabre. Le lien direct entre armes et mains nues.", v: "_VbfaMWHGVk", vt: "Saito Sensei, techniques au sabre (partie 1) : la base avant le tachi dori" },
       { id: "jiyu", n: "Jiyu waza", jp: "自由技", d: "Techniques libres sur une attaque donnée, en continu.", q: "Morihiro Saito jiyu waza" }
     ]}
   ],

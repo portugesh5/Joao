@@ -88,6 +88,7 @@
         <p class="fsub" style="margin-top:6px">${esc(i.vt || "")}</p>` : `<p class="fsub" style="margin-top:8px">Pas encore de vidéo choisie : la recherche YouTube s'ouvre.</p>`}
       <div class="tact">
         <a class="btn ghost" href="${yt}" target="_blank" rel="noopener">${i.v ? "Ouvrir sur YouTube" : "Chercher la vidéo"}</a>
+        ${i.v ? `<a class="fsub" style="align-self:center" href="https://www.youtube.com/results?search_query=${encodeURIComponent(i.q || "Morihiro Saito " + i.n)}" target="_blank" rel="noopener">Vidéo indisponible ? Autres vidéos ↗</a>` : ""}
         ${i.v ? `<label class="mark">Repère <input inputmode="numeric" placeholder="4:31" value="${ts ? fmt(ts) : ""}" data-ts></label>` : ""}
       </div>`;
     body.hidden = false;
