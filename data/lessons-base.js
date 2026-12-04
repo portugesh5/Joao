@@ -227,7 +227,12 @@
       { id: "jb6", title: "Où tourne ton appli ?", quiz: true,
         q: "Le JavaScript de ton App João tourne où ?",
         options: ["Dans ton téléphone, dans le navigateur", "Sur un serveur payant chez Anthropic", "Directement dans GitHub"], answer: 0,
-        explain: "GitHub Pages sert juste les fichiers ; tout s'exécute sur ton téléphone. C'est pour ça que c'est gratuit." }
+        explain: "GitHub Pages sert juste les fichiers ; tout s'exécute sur ton téléphone. C'est pour ça que c'est gratuit." },
+      { id: "jb7", title: "Transformer chaque ligne avec map", quiz: true,
+        base: "map applique un calcul à chaque élément et renvoie un nouveau tableau de même taille. p => p * 2 se lit « pour chaque p, renvoie p fois 2 ».",
+        code: "const primes = [100, 250, 400];\nconsole.log(primes.map(p => p * 2));",
+        q: "Qu'affiche ce code ?", options: ["[200, 500, 800]", "1500", "[100, 250, 400, 2]"], answer: 0,
+        explain: "map garde 3 éléments et calcule chacun : c'est ton SELECT prime * 2 FROM contrats. Pas de SUM, pas de WHERE : une ligne en entrée, une ligne en sortie. filter retire des lignes, map les transforme." }
     ]};
 
   const iacode = { name: "Construire avec l'IA", stat: "build", kanji: "匠", color: "--ai",

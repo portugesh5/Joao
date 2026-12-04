@@ -46,7 +46,9 @@ window.LANGS = {
     { w: "杖", r: "jō", f: "bâton", t: "Dojo" },
     { w: "帯", r: "obi", f: "ceinture", t: "Dojo" },
     { w: "始め", r: "hajime", f: "commencez !", t: "Dojo" },
-    { w: "止め", r: "yame", f: "arrêtez !", t: "Dojo" }
+    { w: "止め", r: "yame", f: "arrêtez !", t: "Dojo" },
+    { w: "確認", r: "kakunin", f: "vérification, confirmation", t: "Travail" },
+    { w: "絵文字", r: "emoji", f: "emoji (image + caractère)", t: "Bases" }
   ],
   nl: [
     { w: "Hallo", f: "salut, bonjour", t: "Salutations" },
@@ -88,6 +90,8 @@ window.LANGS = {
     { w: "de kinderen", f: "les enfants", t: "Famille" },
     { w: "het weekend", f: "le week-end", t: "Quotidien" },
     { w: "Geen probleem", f: "pas de problème", t: "Bases" },
-    { w: "Ik weet het niet", f: "je ne sais pas", t: "Bases" }
+    { w: "Ik weet het niet", f: "je ne sais pas", t: "Bases" },
+    { w: "de gegevensmigratie", f: "la migration de données", t: "Travail" },
+    { w: "Klopt dat?", f: "c'est correct ? (ça tient ?)", t: "Travail" }
   ]
 };

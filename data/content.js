@@ -1,16 +1,17 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-03",
+  updated: "2026-12-04",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
-      title: "Data migration : les 3 contrôles qui sauvent un go-live",
-      teaser: "Compter, sommer, échantillonner.",
+      title: "Agents IA : la qualité des données bloque tout",
+      teaser: "76 % des responsables data le disent.",
       items: [
-        { h: "Les 3 contrôles de réconciliation", p: "1) Comptages par entité et par statut, source vs cible. 2) Sommes de contrôle sur les montants (primes, sinistres). 3) Échantillon ligne à ligne sur des cas tordus. Les deux premiers attrapent le gros, le troisième attrape le vrai bug." },
-        { h: "Les 6 dimensions de la data quality", p: "Complétude, exactitude, cohérence, validité, unicité, fraîcheur. Une règle de qualité = une dimension + un seuil + un responsable." },
-        { h: "Veille", p: "Les actus data migration, data quality et IA arriveront ici à chaque mise à jour." }
+        { h: "Le chiffre", p: "Enquête de The Modern Data Company (août 2026, plus de 540 réponses, 66 pays) : 75,9 % citent la qualité et la confiance dans les données parmi les 3 premiers freins aux agents IA. Seuls 8,4 % jugent leurs données assez fiables pour la production. Source : IT Brief, 20 août 2026." },
+        { h: "Le contexte manque", p: "63,5 % citent l'absence de contexte et de lignage (d'où vient la donnée, qui l'a transformée). 60,9 % disent qu'une couche de contexte fiable est indispensable, mais 16 % seulement en construisent une vraiment." },
+        { h: "Explicable ou rien", p: "65,1 % exigent que les décisions de l'IA soient explicables, mais 39 % seulement gardent une piste d'audit ou un lien vers la donnée source. C'est l'écart entre l'envie et la réalité." },
+        { h: "Pour toi", p: "Réconciliation, règles de qualité, lignage d'une migration : c'est exactement ce qui manque pour mettre un agent en production. Une phrase pour ton CV : « je rends les données prêtes pour l'IA »." }
       ]},
     { id: "psy", label: "Psycho", sfx: "ピカッ", icon: "心", color: "--psy",
       title: "Externaliser sa mémoire de travail",
