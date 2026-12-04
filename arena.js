@@ -32,7 +32,7 @@
   function addDays(day, n) { const [y, m, d] = day.split("-").map(Number); const x = new Date(y, m - 1, d + n); return `${x.getFullYear()}-${pad2(x.getMonth() + 1)}-${pad2(x.getDate())}`; }
   const REV_STEPS = [1, 3, 7];
   function findLesson(id) { for (const [k, t] of Object.entries(L)) { const i = t.lessons.findIndex(l => l.id === id); if (i >= 0) return { k, i }; } return null; }
-  function dueList(a) { const today = window.APP.today; return Object.entries(a.rev || {}).filter(([id, r]) => r.due <= today && findLesson(id)).map(([id]) => id).slice(0, 10); }
+  function dueList(a) { const today = window.APP.today; return Object.entries(a.rev || {}).filter(([id, r]) => { const f = r.due <= today && findLesson(id); return f && L[f.k].cursus; }).map(([id]) => id).slice(0, 10); }
 
   // ---------- Progression ----------
   const total = a => a.xp.data + a.xp.build + a.xp.ia;
@@ -291,7 +291,7 @@
       ${(() => { const d = dueList(a); return d.length ? `<button class="btn rnd revbtn" id="rev">🔁 Révisions du jour · ${d.length}</button>` : `<p class="note" style="margin:0 4px 10px">🔁 Aucune révision due aujourd'hui. Les leçons réussies reviennent après 1, 3 puis 7 jours.</p>`; })()}
       <div class="rndrow"><button class="btn ghost rnd" id="rnd">🎲 Défi SQL</button><button class="btn ghost rnd" id="rndpy">🎲 Lecture Python</button></div>
       ${cursusCards(a)}
-      ${Object.entries(L).filter(([, t]) => !t.cursus).map(([k, t]) => {
+      ${Object.entries(L).filter(([, t]) => !t.cursus && !Object.keys(CU).length).map(([k, t]) => {
         const done = t.lessons.filter(l => a.done[l.id]).length, lk = locked(a, t);
         return `<div class="row ${lk ? "lockedtrack" : ""}" style="--c:var(${t.color})" data-track="${k}">
           <span class="kanji">${t.kanji}</span>
@@ -449,7 +449,7 @@
     const done = !!(a.quest && a.quest.day === today && a.quest.done);
     for (const st of order) {
       for (const [k, t] of Object.entries(L)) {
-        if (t.stat !== st || locked(a, t)) continue;
+        if (t.stat !== st || locked(a, t) || (Object.keys(CU).length && !t.cursus)) continue;
         const i = t.lessons.findIndex(l => !a.done[l.id]);
         if (i >= 0) return { k, i, id: t.lessons[i].id, label: `${t.name} : ${t.lessons[i].title}`, statName: names[order[0]], done };
       }
@@ -508,17 +508,17 @@
     return { done, total: g.lessons.length, passed: !!(a.exams || {})[g.key], open: !locked(a, t) };
   };
   function cursusCards(a) {
-    return Object.entries(CU).map(([cid, c]) => {
-      const st = c.grades.map(g => gradeState(a, g));
+    const ids = Object.keys(CU);
+    if (!ids.length) return "";
+    return `<p class="fsub" style="margin:4px 4px 8px">Voies du code · lire, compléter, écrire · un examen de passage par grade</p><div class="voies">${ids.map(cid => {
+      const c = CU[cid], st = c.grades.map(g => gradeState(a, g));
       const cur = st.findIndex(s => !s.passed), master = cur < 0, g = c.grades[master ? c.grades.length - 1 : cur], s = st[master ? st.length - 1 : cur];
-      const lvDone = master ? 10 : g.levels.filter((_, n) => g.lessons.filter(l => l.lv === n + 1).every(l => a.done[l.id])).length;
-      return `<div class="voie" data-voie="${cid}" style="--c:var(${g.color})">
-        <div class="vhead"><span class="kanji">${master ? "皆" : g.kanji}</span><div style="flex:1"><p class="fsub">${esc(c.name)} · ${master ? "diplôme obtenu" : `grade ${g.n}/3 · ${esc(g.verb)}`}</p>
-          <h4>${master ? `${c.diploma} Maître` : `${esc(g.name)} · niveau ${Math.min(lvDone + 1, 10)}/10`}</h4></div><span class="chev">›</span></div>
-        <div class="vgrades">${c.grades.map((x, n) => `<span class="${st[n].passed ? "ok" : n === cur ? "on" : ""}">${st[n].passed ? "✓" : x.kanji} ${esc(x.name)}</span>`).join("")}</div>
-        ${master ? "" : `<div class="mini"><i style="width:${s.done / s.total * 100}%"></i></div><p class="fsub">${s.done}/${s.total} leçons${s.done === s.total ? " · examen de passage disponible 📜" : ""}</p>`}
+      return `<div class="voie" data-voie="${cid}" style="--c:var(${master ? "--accent" : g.color})">
+        <div class="vhead"><span class="kanji">${master ? "皆" : esc(c.kanji)}</span><h4>${esc((s => s[0].toUpperCase() + s.slice(1))(c.name.replace(/^Voie (du |de l'|des |de la |de )/, "")))}</h4></div>
+        <p class="vg">${master ? `${c.diploma} Maître` : `${c.grades.map((x, n) => st[n].passed ? "✓" : n === cur ? x.kanji : "·").join(" ")} · ${esc(g.verb)}`}</p>
+        ${master ? "" : `<div class="mini"><i style="width:${s.done / s.total * 100}%"></i></div><p class="vs">${s.done === s.total ? "📜 Examen prêt" : `${s.done}/${s.total} · ${esc(g.name)}`}</p>`}
       </div>`;
-    }).join("");
+    }).join("")}</div>`;
   }
   function openVoie(cid, root, gsel) {
     const a = A(), c = CU[cid];
@@ -702,19 +702,20 @@
     if (tb) tb.onclick = async () => {
       out.innerHTML = `<p class="note">Chargement…</p>`;
       try {
-        const db = await sqlDb();
-        out.innerHTML = ["anime", "impressions", "clients_src", "clients_cible"].map(n => `<p class="mono" style="margin-top:12px"><b>${n}</b></p>` + table(db.exec(`SELECT * FROM ${n}`)[0])).join("");
+        const db = await sqlDb(l.seed);
+        const names = l.seed ? [...l.seed.matchAll(/CREATE TABLE\s+(\w+)/gi)].map(m => m[1]) : ["anime", "impressions", "clients_src", "clients_cible"];
+        out.innerHTML = names.map(n => `<p class="mono" style="margin-top:12px"><b>${n}</b></p>` + table(db.exec(`SELECT * FROM ${n}`)[0])).join("");
       } catch (e) { out.innerHTML = `<p class="note">Impossible de charger SQL : ${esc(e.message)}</p>`; }
     };
     document.querySelector("#sheet-body #run").onclick = async () => {
       out.innerHTML = `<p class="note">${lang === "py" && !window._py ? "Premier lancement : Python se télécharge (~10 s)…" : "Exécution…"}</p>`;
       try {
         if (lang === "sql") {
-          const db = await sqlDb();
+          const db = await sqlDb(l.seed);
           let res;
           try { res = db.exec(code.value); } catch (e) { return fail(e.message); }
           const got = res[res.length - 1];
-          const exp = (await sqlDb()).exec(l.solution)[0];
+          const exp = (await sqlDb(l.seed)).exec(l.solution)[0];
           const norm = r => {
             const rows = (r ? r.values : []).map(row => JSON.stringify(row.map(v => typeof v === "number" ? Math.round(v * 100) / 100 : v)));
             return l.ordered ? rows.join("|") : rows.sort().join("|");
@@ -767,9 +768,9 @@
   // ---------- Moteurs ----------
   const loadScript = src => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => ko(new Error("script " + src)); document.head.appendChild(s); });
   let SQL;
-  async function sqlDb() {
+  async function sqlDb(seed) {
     if (!SQL) { await loadScript(SQLJS + "sql-wasm.js"); SQL = await window.initSqlJs({ locateFile: f => SQLJS + f }); }
-    const db = new SQL.Database(); db.exec(window.SQL_SEED); return db;
+    const db = new SQL.Database(); db.exec(window.SQL_SEED); if (seed) db.exec(seed); return db;
   }
   async function pyodide() {
     if (!window._py) { await loadScript(PYO + "pyodide.js"); window._py = await window.loadPyodide({ indexURL: PYO }); }
