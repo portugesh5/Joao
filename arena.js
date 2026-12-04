@@ -1,6 +1,12 @@
 // Arène : ton combattant progresse grâce au Dojo du code, puis affronte les monstres de la data et de l'IA.
 (() => {
   const L = window.LESSONS;
+  // Voies du code (data/cursus-*.js) : chaque grade devient un parcours caché, verrouillé par l'examen du grade précédent.
+  const CU = window.CURSUS || {};
+  Object.entries(CU).forEach(([cid, c]) => c.grades.forEach((g, gi) => {
+    L[g.key] = { name: `${c.name} · ${g.name}`, stat: c.stat, kanji: g.kanji, color: g.color, runner: g.runner, intro: g.intro,
+      cursus: cid, grade: g.n, needExam: gi ? c.grades[gi - 1].key : null, lessons: g.lessons };
+  }));
   const SQLJS = "https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/";
   const PYO = "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/";
   const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -284,7 +290,8 @@
         <div style="flex:1"><p class="fsub">Quête du jour · XP ×2 · ta stat la plus faible : ${q.statName}</p><h4>${esc(q.label)}</h4></div><span class="chev">›</span></div>`; })()}
       ${(() => { const d = dueList(a); return d.length ? `<button class="btn rnd revbtn" id="rev">🔁 Révisions du jour · ${d.length}</button>` : `<p class="note" style="margin:0 4px 10px">🔁 Aucune révision due aujourd'hui. Les leçons réussies reviennent après 1, 3 puis 7 jours.</p>`; })()}
       <div class="rndrow"><button class="btn ghost rnd" id="rnd">🎲 Défi SQL</button><button class="btn ghost rnd" id="rndpy">🎲 Lecture Python</button></div>
-      ${Object.entries(L).map(([k, t]) => {
+      ${cursusCards(a)}
+      ${Object.entries(L).filter(([, t]) => !t.cursus).map(([k, t]) => {
         const done = t.lessons.filter(l => a.done[l.id]).length, lk = locked(a, t);
         return `<div class="row ${lk ? "lockedtrack" : ""}" style="--c:var(${t.color})" data-track="${k}">
           <span class="kanji">${t.kanji}</span>
@@ -310,6 +317,7 @@
     root.querySelector("#col").onclick = () => window.MOSHO.collection(a, () => view(root));
     root.querySelector("#rnd").onclick = () => openLesson("sql", -1, root, randomSql());
     root.querySelector("#rndpy").onclick = () => openLesson("pybase", -1, root, randomPy());
+    root.querySelectorAll("[data-voie]").forEach(el => el.onclick = () => openVoie(el.dataset.voie, root));
     const rv = root.querySelector("#rev"); if (rv) rv.onclick = () => { const q = dueList(a); const f = findLesson(q[0]); openLesson(f.k, f.i, root, null, { review: true }); };
     root.querySelector("#quest").onclick = () => { const q = quest(a); if (q.done) return; if (q.random) openLesson("sql", -1, root, randomSql()); else openLesson(q.k, q.i, root); };
     const bb = root.querySelector("#boss"); if (bb) bb.onclick = () => fight(root, true);
@@ -431,7 +439,7 @@
   }
 
   // ---------- Leçons ----------
-  const locked = (a, t) => !!(t.requires && L[t.requires].lessons.some(l => !a.done[l.id]));
+  const locked = (a, t) => !!(t.requires && L[t.requires].lessons.some(l => !a.done[l.id])) || !!(t.needExam && !(a.exams || {})[t.needExam]);
 
   // ---------- Quête du jour : la stat la plus faible, XP ×2 ----------
   function quest(a) {
@@ -493,6 +501,106 @@
     return { id: "rndpy", gen: "py", quiz: true, title: "Lecture Python", base: "Lis le code et devine ce qu'il affiche.", code: c.code, q: "Qu'affiche ce code ?", options: opts, answer: 0, explain: c.explain };
   }
 
+  // ---------- Voies du code : grades, niveaux, examens de passage ----------
+  const gradeState = (a, g) => {
+    const done = g.lessons.filter(l => a.done[l.id]).length;
+    const t = L[g.key];
+    return { done, total: g.lessons.length, passed: !!(a.exams || {})[g.key], open: !locked(a, t) };
+  };
+  function cursusCards(a) {
+    return Object.entries(CU).map(([cid, c]) => {
+      const st = c.grades.map(g => gradeState(a, g));
+      const cur = st.findIndex(s => !s.passed), master = cur < 0, g = c.grades[master ? c.grades.length - 1 : cur], s = st[master ? st.length - 1 : cur];
+      const lvDone = master ? 10 : g.levels.filter((_, n) => g.lessons.filter(l => l.lv === n + 1).every(l => a.done[l.id])).length;
+      return `<div class="voie" data-voie="${cid}" style="--c:var(${g.color})">
+        <div class="vhead"><span class="kanji">${master ? "皆" : g.kanji}</span><div style="flex:1"><p class="fsub">${esc(c.name)} · ${master ? "diplôme obtenu" : `grade ${g.n}/3 · ${esc(g.verb)}`}</p>
+          <h4>${master ? `${c.diploma} Maître` : `${esc(g.name)} · niveau ${Math.min(lvDone + 1, 10)}/10`}</h4></div><span class="chev">›</span></div>
+        <div class="vgrades">${c.grades.map((x, n) => `<span class="${st[n].passed ? "ok" : n === cur ? "on" : ""}">${st[n].passed ? "✓" : x.kanji} ${esc(x.name)}</span>`).join("")}</div>
+        ${master ? "" : `<div class="mini"><i style="width:${s.done / s.total * 100}%"></i></div><p class="fsub">${s.done}/${s.total} leçons${s.done === s.total ? " · examen de passage disponible 📜" : ""}</p>`}
+      </div>`;
+    }).join("");
+  }
+  function openVoie(cid, root, gsel) {
+    const a = A(), c = CU[cid];
+    const st = c.grades.map(g => gradeState(a, g));
+    const gi = gsel != null ? gsel : Math.max(0, st.findIndex(s => !s.passed) < 0 ? c.grades.length - 1 : st.findIndex(s => !s.passed));
+    const g = c.grades[gi], s = st[gi], t = L[g.key];
+    const tried = (a.examTry || {})[g.key] === window.APP.today;
+    const examBtn = s.passed ? `<div class="result win"><h3>Grade obtenu ✓</h3><p>${esc(g.name)} · ${esc(g.verb)}, réussi le ${esc(a.exams[g.key].d.split("-").reverse().join("/"))}${a.exams[g.key].s != null ? ` avec ${a.exams[g.key].s}/${g.exam.items.length}` : ""}.</p></div>`
+      : s.done < s.total ? `<p class="note">📜 Examen de passage : se débloque quand les ${s.total} leçons sont réussies (${s.done}/${s.total}).</p>`
+      : tried && g.exam.kind === "quiz" ? `<p class="note">📜 Examen tenté aujourd'hui. Comme un vrai passage de grade, tu peux le retenter demain. Révise les niveaux où tu as hésité.</p>`
+      : `<button class="btn big" id="exam">📜 Passer l'examen · ${g.exam.kind === "quiz" ? `${g.exam.pass}/${g.exam.items.length} pour réussir` : `${g.exam.items.length} scripts à réussir`}</button>`;
+    let idx = 0;
+    window.APP.open(`<div class="tagline"><span class="kanji">${c.kanji}</span>${esc(c.name)}</div>
+      <div class="gtabs">${c.grades.map((x, n) => `<button data-g="${n}" class="${n === gi ? "on" : ""}" style="--c:var(${x.color})">${st[n].passed ? "✓" : st[n].open ? x.kanji : "🔒"} ${esc(x.name)}</button>`).join("")}</div>
+      <h3>${esc(g.name)} · ${esc(g.verb)}</h3><p>${esc(g.intro)}</p>
+      ${!s.open ? `<p class="note">🔒 Réussis d'abord l'examen du grade ${esc(c.grades[gi - 1].name)}.</p>` : g.levels.map((lvName, n) => {
+        const ls = g.lessons.map((l, i) => ({ l, i })).filter(x => x.l.lv === n + 1);
+        const ok = ls.every(x => a.done[x.l.id]);
+        return `<p class="lvhead ${ok ? "ok" : ""}">${ok ? "✓" : n + 1} · Niveau ${n + 1} · ${esc(lvName)}</p>` + ls.map(({ l, i }) => {
+          const unlocked = i === 0 || a.done[g.lessons[i - 1].id];
+          return `<div class="row lesson ${unlocked ? "" : "locked"}" data-l="${i}" style="--c:var(${g.color})">
+            <span class="kanji">${a.done[l.id] ? "済" : ++idx}</span><div style="flex:1"><h4>${esc(l.title)}</h4></div><span class="chev">${unlocked ? "›" : "🔒"}</span></div>`;
+        }).join("");
+      }).join("") + examBtn}`, g.color);
+    document.querySelectorAll("#sheet-body [data-g]").forEach(b => b.onclick = () => openVoie(cid, root, +b.dataset.g));
+    document.querySelectorAll("#sheet-body [data-l]").forEach(el => el.onclick = () => { if (!el.classList.contains("locked")) openLesson(g.key, +el.dataset.l, root); });
+    const ex = document.querySelector("#sheet-body #exam");
+    if (ex) ex.onclick = () => g.exam.kind === "quiz" ? examQuiz(cid, gi, root) : examWrite(cid, gi, root);
+  }
+  function gradeWon(cid, gi, root, score) {
+    const a = A(), c = CU[cid], g = c.grades[gi], today = window.APP.today;
+    a.exams = a.exams || {};
+    a.exams[g.key] = { d: today, s: score };
+    a.xp[c.stat] += 150; a.ryo += 100; a.tokens += 3;
+    save(); window.APP.markDone("code"); window.APP.track("exam:" + g.key);
+    const last = gi === c.grades.length - 1;
+    if (window.MOSHO) window.MOSHO.fx("evolve", last ? `${c.diploma} Diplôme de maître` : `Grade ${g.name} obtenu !`, last ? `${c.name} : tu écris du vrai code data` : `Le grade ${c.grades[gi + 1].name} est ouvert`);
+    return `<div class="result win"><h3>${last ? "Diplôme de maître !" : "Grade obtenu !"}</h3><p>${esc(g.name)} · ${esc(g.verb)} validé. +150 XP, +100 ryō, +3 jetons.${last ? "" : ` Le grade ${esc(c.grades[gi + 1].name)} t'attend : ${esc(c.grades[gi + 1].verb.toLowerCase())}.`}</p></div>`;
+  }
+  function examQuiz(cid, gi, root) {
+    const c = CU[cid], g = c.grades[gi], items = g.exam.items.map(x => x).sort(() => Math.random() - .5);
+    let n = 0, score = 0;
+    const a0 = A(); a0.examTry = a0.examTry || {}; a0.examTry[g.key] = window.APP.today; save();
+    const show = () => {
+      if (n >= items.length) {
+        const ok = score >= g.exam.pass;
+        const res = ok ? gradeWon(cid, gi, root, score) : `<div class="result"><h3>Pas encore</h3><p>${score}/${items.length}. Il en faut ${g.exam.pass}. Retente demain : revois les niveaux où tu as hésité, les révisions du jour t'y aident.</p></div>`;
+        window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>📜 Examen · ${esc(g.name)}</div><h3>Résultat : ${score}/${items.length}</h3>${res}<button class="btn ghost" id="back">Retour à la voie</button>`, g.color);
+        document.querySelector("#sheet-body #back").onclick = () => openVoie(cid, root, ok && gi + 1 < c.grades.length ? gi + 1 : gi);
+        return;
+      }
+      const l = items[n], order = l.options.map((_, j) => j).sort(() => Math.random() - .5);
+      window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>📜 Examen · ${esc(g.name)} · ${n + 1}/${items.length}</div>
+        <div class="mini"><i style="width:${n / items.length * 100}%"></i></div>
+        ${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
+        <p class="task">${esc(l.q)}</p>
+        <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div>
+        <p class="note">Pas de correction pendant l'examen : une seule réponse par question.</p>`, g.color);
+      document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => { if (+b.dataset.o === l.answer) score++; n++; show(); });
+    };
+    show();
+  }
+  function examWrite(cid, gi, root) {
+    const a = A(), c = CU[cid], g = c.grades[gi], done = ((a.examW || {})[g.key]) || {};
+    window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>📜 Examen · ${esc(g.name)}</div>
+      <h3>Examen de maître</h3><p>${g.exam.items.length} scripts, sans indice. Tu peux exécuter autant de fois que tu veux : comme au travail, c'est le test qui décide.</p>
+      ${g.exam.items.map((x, n) => `<div class="row lesson" data-x="${n}" style="--c:var(${g.color})"><span class="kanji">${done[x.id] ? "済" : n + 1}</span><div style="flex:1"><h4>${esc(x.title)}</h4></div><span class="chev">›</span></div>`).join("")}
+      <button class="btn ghost" id="back">Retour à la voie</button>`, g.color);
+    document.querySelectorAll("#sheet-body [data-x]").forEach(el => el.onclick = () => openLesson(g.key, -1, root, g.exam.items[+el.dataset.x], { exam: { cid, gi } }));
+    document.querySelector("#sheet-body #back").onclick = () => openVoie(cid, root, gi);
+  }
+  function examWriteOk(ex, id, root, out) {
+    const a = A(), g = CU[ex.cid].grades[ex.gi];
+    a.examW = a.examW || {}; a.examW[g.key] = a.examW[g.key] || {}; a.examW[g.key][id] = true; save();
+    const n = g.exam.items.filter(x => a.examW[g.key][x.id]).length;
+    out.innerHTML = n >= g.exam.items.length && !(a.exams || {})[g.key] ? gradeWon(ex.cid, ex.gi, root, n)
+      : `<div class="result win"><h3>Script validé</h3><p>${n}/${g.exam.items.length} réussis.</p></div>`;
+    out.insertAdjacentHTML("beforeend", `<button class="btn ghost" id="back">Retour à l'examen</button>`);
+    out.querySelector("#back").onclick = () => examWrite(ex.cid, ex.gi, root);
+  }
+
   function openTrack(k, root) {
     const t = L[k], a = A();
     if (locked(a, t)) return window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${t.name}</div><h3>Pas encore</h3>
@@ -518,6 +626,7 @@
     window.APP.track("lesson:" + l.id);
     let fails = 0;
     const success = () => {
+      if (mode && mode.exam) return examWriteOk(mode.exam, l.id, root, out);
       const a = A(), today = window.APP.today;
       const statName = t.stat === "data" ? "Data" : t.stat === "build" ? "Build" : "IA";
       const q = quest(a);
@@ -553,7 +662,7 @@
       fails++;
       if (review && fails === 1) { const a = A(); a.rev[l.id] = { due: addDays(window.APP.today, 1), step: 0 }; save(); msg += " (Cette notion reviendra demain.)"; }
       out.innerHTML = `<div class="result"><h3>Pas encore</h3><p class="mono">${esc(msg)}</p>
-        ${fails >= 1 && l.hint ? `<details><summary>Indice</summary><p class="mono">${esc(l.hint)}</p></details>` : ""}</div>`;
+        ${fails >= 1 && l.hint && !(mode && mode.exam) ? `<details><summary>Indice</summary><p class="mono">${esc(l.hint)}</p></details>` : ""}</div>`;
     };
 
     if (l.quiz) {
@@ -562,8 +671,9 @@
         <h3>${esc(l.title)}</h3>
         ${l.base ? `<div class="base">${esc(l.base)}</div>` : ""}
         ${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>
-        <div class="opts">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div><div id="out"></div>`, t.color);
+        <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div><div id="out"></div>`, t.color);
       var out = document.querySelector("#sheet-body #out");
       document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => {
         if (b.parentElement.dataset.done) return;
@@ -577,9 +687,9 @@
     }
 
     const lang = t.runner || k;
-    window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${review ? "🔁 Révision · " + esc(t.name) : custom ? "Défi aléatoire" : `${t.name} · ${i + 1}/${t.lessons.length}`}</div>
+    window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${mode && mode.exam ? "📜 Examen de passage · " + esc(t.name) : review ? "🔁 Révision · " + esc(t.name) : custom ? "Défi aléatoire" : `${t.name} · ${i + 1}/${t.lessons.length}`}</div>
       <h3>${esc(l.title)}</h3>
-      <div class="base">${esc(l.base).replace(/\n/g, "<br>")}</div>
+      ${l.base ? `<div class="base">${esc(l.base).replace(/\n/g, "<br>")}</div>` : ""}
       <p class="task"><b>Mission :</b> ${esc(l.task)}</p>
       <textarea id="code" class="code" rows="9" spellcheck="false" autocapitalize="off" autocorrect="off">${esc(l.starter)}</textarea>
       <button class="btn" id="run">▶ Exécuter</button>
@@ -626,6 +736,7 @@
           }
         } else if (lang === "py") {
           const py = await pyodide();
+          if (l.pkgs) { out.innerHTML = `<p class="note">Chargement de ${esc(l.pkgs.join(", "))} (une seule fois, ~15 s)…</p>`; await py.loadPackage(l.pkgs); }
           let printed = "";
           py.setStdout({ batched: s => printed += s + "\n" });
           const ns = py.globals.get("dict")();
