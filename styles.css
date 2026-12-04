@@ -705,3 +705,7 @@ details.more p{margin-top:6px;color:#d9d7d2}
 .lvhead{margin:16px 2px 8px;font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.02em}
 .lvhead.ok{color:#4cd48a}
 #sheet-body .word.lx{font-size:24px;text-align:center;margin-top:12px}
+
+/* Musique de fond */
+.musicbtn{flex:none;margin-left:auto;margin-right:8px;width:42px;height:42px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:18px;cursor:pointer;opacity:.55;filter:grayscale(1);transition:all .2s}
+.musicbtn.on{opacity:1;filter:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,138,30,.15)}
