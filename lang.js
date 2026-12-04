@@ -5,7 +5,10 @@
   const META = { jp: { name: "Japonais", k: "日", c: "--jp", voice: "ja-JP" }, nl: { name: "Néerlandais", k: "蘭", c: "--nl", voice: "nl-BE" } };
   const pool = lang => {
     const seen = new Set(), out = [];
-    [...(window.LANGS[lang] || []), ...((window.CONTENT && window.CONTENT[lang]) || [])].forEach(x => { if (!seen.has(x.w)) { seen.add(x.w); out.push(x); } });
+    // + les mots des leçons réussies de la voie de langue (niveaux 1 à 5)
+    const done = (window.APP.store.arena && window.APP.store.arena.done) || {};
+    const vw = ((window.CURSUS && window.CURSUS[lang] && window.CURSUS[lang].grades) || []).flatMap(g => g.lessons.filter(l => done[l.id]).flatMap(l => l.words || []));
+    [...(window.LANGS[lang] || []), ...((window.CONTENT && window.CONTENT[lang]) || []), ...vw].forEach(x => { if (!seen.has(x.w)) { seen.add(x.w); out.push(x); } });
     return out;
   };
   const S = lang => { const s = window.APP.store; s.langs = s.langs || {}; return (s.langs[lang] = s.langs[lang] || { lv: {}, sessions: 0 }); };
@@ -34,6 +37,14 @@
     const m = META[lang], st = S(lang), all = pool(lang);
     const mastered = all.filter(x => (st.lv[x.w] || 0) >= 4).length, started = all.filter(x => st.lv[x.w] != null).length;
     window.APP.open(`<div class="tagline"><span class="kanji">${m.k}</span>${m.name}</div>
+      ${(() => {
+        const c = window.CURSUS && window.CURSUS[lang];
+        if (!c || !window.ARENA) return "";
+        const st = window.ARENA.voieState(lang), cur = st.findIndex(s => !s.passed), g = c.grades[cur < 0 ? c.grades.length - 1 : cur], s = st[cur < 0 ? st.length - 1 : cur];
+        return `<div class="voie" id="voie" style="--c:var(${m.c});margin-top:12px"><div class="vhead"><span class="kanji">${cur < 0 ? "皆" : esc(g.kanji)}</span><h4>${cur < 0 ? "Les 5 niveaux sont validés" : `Niveau ${g.n}/5 · ${esc(g.name)}`}</h4></div>
+          <p class="vg">${st.map((x, n) => x.passed ? "✓" : n === cur ? "●" : "○").join(" ")} · ${esc(g.verb)}</p>
+          ${cur < 0 ? "" : `<div class="mini"><i style="width:${s.done / s.total * 100}%"></i></div><p class="vs">${s.done === s.total ? "📜 Examen de passage prêt" : `${s.done}/${s.total} leçons · lecture, grammaire, oral`}</p>`}</div>`;
+      })()}
       <h3>Session de 5 cartes</h3>
       <p>Des mots nouveaux et des révisions mélangés. Les mots que tu rates reviennent plus souvent. Tu peux enchaîner autant de sessions que tu veux.</p>
       <div class="xpbar" style="margin-top:14px"><i style="width:${all.length ? mastered / all.length * 100 : 0}%"></i></div>
@@ -42,6 +53,7 @@
       <button class="btn ghost" id="list">Voir tous les mots</button>`, m.c);
     document.querySelector("#sheet-body #go").onclick = () => session(lang);
     document.querySelector("#sheet-body #list").onclick = () => list(lang);
+    const vo = document.querySelector("#sheet-body #voie"); if (vo) vo.onclick = () => window.ARENA.openVoie(lang);
   }
 
   function list(lang) {
@@ -103,5 +115,5 @@
     next();
   }
 
-  window.LANG = { home };
+  window.LANG = { home, say: speak };
 })();

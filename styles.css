@@ -704,3 +704,4 @@ details.more p{margin-top:6px;color:#d9d7d2}
 .gtabs button.on{color:var(--txt);border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card2))}
 .lvhead{margin:16px 2px 8px;font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.02em}
 .lvhead.ok{color:#4cd48a}
+#sheet-body .word.lx{font-size:24px;text-align:center;margin-top:12px}

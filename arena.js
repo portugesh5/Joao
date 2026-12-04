@@ -5,7 +5,7 @@
   const CU = window.CURSUS || {};
   Object.entries(CU).forEach(([cid, c]) => c.grades.forEach((g, gi) => {
     L[g.key] = { name: `${c.name} · ${g.name}`, stat: c.stat, kanji: g.kanji, color: g.color, runner: g.runner, intro: g.intro,
-      cursus: cid, grade: g.n, needExam: gi ? c.grades[gi - 1].key : null, lessons: g.lessons };
+      cursus: cid, lang: c.lang, grade: g.n, needExam: gi ? c.grades[gi - 1].key : null, lessons: g.lessons };
   }));
   const SQLJS = "https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/";
   const PYO = "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/";
@@ -32,7 +32,7 @@
   function addDays(day, n) { const [y, m, d] = day.split("-").map(Number); const x = new Date(y, m - 1, d + n); return `${x.getFullYear()}-${pad2(x.getMonth() + 1)}-${pad2(x.getDate())}`; }
   const REV_STEPS = [1, 3, 7];
   function findLesson(id) { for (const [k, t] of Object.entries(L)) { const i = t.lessons.findIndex(l => l.id === id); if (i >= 0) return { k, i }; } return null; }
-  function dueList(a) { const today = window.APP.today; return Object.entries(a.rev || {}).filter(([id, r]) => { const f = r.due <= today && findLesson(id); return f && L[f.k].cursus; }).map(([id]) => id).slice(0, 10); }
+  function dueList(a) { const today = window.APP.today; return Object.entries(a.rev || {}).filter(([id, r]) => { const f = r.due <= today && findLesson(id); return f && L[f.k].cursus && !L[f.k].lang; }).map(([id]) => id).slice(0, 10); }
 
   // ---------- Progression ----------
   const total = a => a.xp.data + a.xp.build + a.xp.ia;
@@ -449,7 +449,7 @@
     const done = !!(a.quest && a.quest.day === today && a.quest.done);
     for (const st of order) {
       for (const [k, t] of Object.entries(L)) {
-        if (t.stat !== st || locked(a, t) || (Object.keys(CU).length && !t.cursus)) continue;
+        if (t.stat !== st || locked(a, t) || (Object.keys(CU).length && !t.cursus) || t.lang) continue;
         const i = t.lessons.findIndex(l => !a.done[l.id]);
         if (i >= 0) return { k, i, id: t.lessons[i].id, label: `${t.name} : ${t.lessons[i].title}`, statName: names[order[0]], done };
       }
@@ -508,7 +508,7 @@
     return { done, total: g.lessons.length, passed: !!(a.exams || {})[g.key], open: !locked(a, t) };
   };
   function cursusCards(a) {
-    const ids = Object.keys(CU);
+    const ids = Object.keys(CU).filter(id => !CU[id].lang);
     if (!ids.length) return "";
     return `<p class="fsub" style="margin:4px 4px 8px">Voies du code · lire, compléter, écrire · un examen de passage par grade</p><div class="voies">${ids.map(cid => {
       const c = CU[cid], st = c.grades.map(g => gradeState(a, g));
@@ -552,14 +552,14 @@
     const a = A(), c = CU[cid], g = c.grades[gi], today = window.APP.today;
     a.exams = a.exams || {};
     a.exams[g.key] = { d: today, s: score };
-    a.xp[c.stat] += 150; a.ryo += 100; a.tokens += 3;
-    save(); window.APP.markDone("code"); window.APP.track("exam:" + g.key);
+    if (a.xp[c.stat] != null) a.xp[c.stat] += 150; a.ryo += 100; a.tokens += 3;
+    save(); window.APP.markDone(c.lang || "code"); window.APP.track("exam:" + g.key);
     const last = gi === c.grades.length - 1;
-    if (window.MOSHO) window.MOSHO.fx("evolve", last ? `${c.diploma} Diplôme de maître` : `Grade ${g.name} obtenu !`, last ? `${c.name} : tu écris du vrai code data` : `Le grade ${c.grades[gi + 1].name} est ouvert`);
-    return `<div class="result win"><h3>${last ? "Diplôme de maître !" : "Grade obtenu !"}</h3><p>${esc(g.name)} · ${esc(g.verb)} validé. +150 XP, +100 ryō, +3 jetons.${last ? "" : ` Le grade ${esc(c.grades[gi + 1].name)} t'attend : ${esc(c.grades[gi + 1].verb.toLowerCase())}.`}</p></div>`;
+    if (window.MOSHO) window.MOSHO.fx("evolve", last ? `${c.diploma} Diplôme de maître` : `Grade ${g.name} obtenu !`, last ? (c.doneMsg || `${c.name} : tu écris du vrai code data`) : `Le grade ${c.grades[gi + 1].name} est ouvert`);
+    return `<div class="result win"><h3>${last ? "Diplôme de maître !" : "Grade obtenu !"}</h3><p>${esc(g.name)} · ${esc(g.verb)} validé. ${a.xp[c.stat] != null ? "+150 XP, " : ""}+100 ryō, +3 jetons.${last ? "" : ` Le grade ${esc(c.grades[gi + 1].name)} t'attend : ${esc(c.grades[gi + 1].verb.toLowerCase())}.`}</p></div>`;
   }
   function examQuiz(cid, gi, root) {
-    const c = CU[cid], g = c.grades[gi], items = g.exam.items.map(x => x).sort(() => Math.random() - .5);
+    const c = CU[cid], g = c.grades[gi], items = g.exam.items.map(x => x).sort(() => Math.random() - .5), LG = c.lang;
     let n = 0, score = 0;
     const a0 = A(); a0.examTry = a0.examTry || {}; a0.examTry[g.key] = window.APP.today; save();
     const show = () => {
@@ -574,10 +574,12 @@
       window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>📜 Examen · ${esc(g.name)} · ${n + 1}/${items.length}</div>
         <div class="mini"><i style="width:${n / items.length * 100}%"></i></div>
         ${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${LG ? `<button class="say big" data-sayx="${esc(l.ex)}">🔊 Écouter</button>` : ""}` : ""}
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>
         <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div>
         <p class="note">Pas de correction pendant l'examen : une seule réponse par question.</p>`, g.color);
+      document.querySelectorAll("#sheet-body [data-sayx]").forEach(b => b.onclick = () => window.LANG && window.LANG.say(LG, b.dataset.sayx));
       document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => { if (+b.dataset.o === l.answer) score++; n++; show(); });
     };
     show();
@@ -599,6 +601,55 @@
       : `<div class="result win"><h3>Script validé</h3><p>${n}/${g.exam.items.length} réussis.</p></div>`;
     out.insertAdjacentHTML("beforeend", `<button class="btn ghost" id="back">Retour à l'examen</button>`);
     out.querySelector("#back").onclick = () => examWrite(ex.cid, ex.gi, root);
+  }
+
+  // Exercice oral : il lit la phrase en français, la dit dans la langue, la reconnaissance vocale compare.
+  const normTxt = s => String(s).toLowerCase().normalize("NFKC").replace(/[.,!?;:'"«»“”‘’、。！？「」\s-]/g, "");
+  function similar(a, b) {
+    a = normTxt(a); b = normTxt(b);
+    if (!a || !b) return 0;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return 1 - prev[b.length] / Math.max(a.length, b.length);
+  }
+  function speakLesson(t, l, i, success) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const targets = [l.target, ...(l.alts || [])];
+    window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${esc(t.name)} · ${i + 1}/${t.lessons.length} · 🗣 À l'oral</div>
+      <h3>${esc(l.title)}</h3>
+      ${l.base ? `<div class="base">${esc(l.base)}</div>` : ""}
+      <p class="fsub" style="margin-top:12px">Dis à voix haute :</p><p class="word" style="font-size:22px">${esc(l.fr)}</p>
+      <button class="btn big" id="mic" ${SR ? "" : "disabled"}>🎤 ${SR ? "Parler" : "Micro non disponible ici"}</button>
+      <button class="btn ghost" id="reveal">Voir et écouter la réponse</button>
+      <div id="out"></div>`, t.color);
+    const out = document.querySelector("#sheet-body #out");
+    const show = () => {
+      out.innerHTML = `<p class="word lx">${esc(l.target)}</p>${l.r ? `<p class="fsub" style="text-align:center">${esc(l.r)}</p>` : ""}<button class="say big" id="sayt">🔊 Écouter</button>
+        ${l.explain ? `<p style="margin-top:10px">${esc(l.explain)}</p>` : ""}
+        <p class="note">Répète-la à voix haute deux fois, puis sois honnête avec toi-même :</p><button class="btn" id="selfok">Je l'ai dite correctement</button>`;
+      const st = out.querySelector("#sayt"); st.onclick = () => window.LANG && window.LANG.say(t.lang, l.target); st.onclick();
+      out.querySelector("#selfok").onclick = () => success();
+    };
+    document.querySelector("#sheet-body #reveal").onclick = show;
+    const mic = document.querySelector("#sheet-body #mic");
+    if (SR) mic.onclick = () => {
+      const rec = new SR(); rec.lang = t.lang === "jp" ? "ja-JP" : "nl-BE"; rec.interimResults = false; rec.maxAlternatives = 5;
+      mic.textContent = "🎤 Je t'écoute…"; mic.disabled = true;
+      rec.onresult = e => {
+        const heard = Array.from(e.results[0]).map(x => x.transcript);
+        const best = Math.max(...heard.flatMap(h => targets.map(tg => similar(h, tg))));
+        mic.disabled = false; mic.textContent = "🎤 Réessayer";
+        if (best >= .75) { success(); out.insertAdjacentHTML("afterbegin", `<p class="note">J'ai entendu : « ${esc(heard[0])} » (${Math.round(best * 100)} %).</p><p class="word lx">${esc(l.target)}</p>`); }
+        else { out.innerHTML = `<div class="result"><h3>Pas encore</h3><p>J'ai entendu : « ${esc(heard[0])} » (${Math.round(best * 100)} % de ressemblance, il en faut 75).</p></div><button class="btn ghost" id="rv2">Voir et écouter la réponse</button>`; out.querySelector("#rv2").onclick = show; }
+      };
+      rec.onerror = ev => { mic.disabled = false; mic.textContent = "🎤 Réessayer"; out.innerHTML = `<p class="note">Micro indisponible (${esc(ev.error)}). Utilise « Voir et écouter la réponse ».</p>`; };
+      rec.onend = () => { if (mic.disabled) { mic.disabled = false; mic.textContent = "🎤 Réessayer"; } };
+      try { rec.start(); } catch { mic.disabled = false; mic.textContent = "🎤 Réessayer"; }
+    };
   }
 
   function openTrack(k, root) {
@@ -623,6 +674,7 @@
 
   function openLesson(k, i, root, custom, mode) {
     const t = L[k], l = custom || t.lessons[i], review = !!(mode && mode.review);
+    let out;
     window.APP.track("lesson:" + l.id);
     let fails = 0;
     const success = () => {
@@ -636,27 +688,28 @@
         const r = a.rev[l.id] || { step: 0 }, step = (r.step || 0) + 1;
         if (step >= REV_STEPS.length) { delete a.rev[l.id]; msg = "Révision réussie : notion ancrée pour de bon ! +5 XP, +5 ryō."; }
         else { a.rev[l.id] = { due: addDays(today, REV_STEPS[step]), step }; msg = `Révision réussie : elle reviendra dans ${REV_STEPS[step]} jours. +5 XP, +5 ryō.`; }
-        a.xp[t.stat] += 5; a.ryo += 5;
+        if (a.xp[t.stat] != null) a.xp[t.stat] += 5; a.ryo += 5;
       } else if (custom) {
         a.rnd = a.rnd && a.rnd.day === today ? a.rnd : { day: today, n: 0 };
         const xp = 15 * (isQuest ? 2 : 1);
-        a.xp[t.stat] += xp; a.ryo += 10;
+        if (a.xp[t.stat] != null) a.xp[t.stat] += xp; a.ryo += 10;
         const tok = a.rnd.n < 3; if (tok) { a.tokens += 1; a.rnd.n++; }
         msg = `+${xp} XP ${statName}, +10 ryō${tok ? ", +1 jeton" : " (jetons des défis : 3 par jour max)"}.`;
       } else {
         const first = !a.done[l.id];
-        if (first) { a.done[l.id] = true; a.xp[t.stat] += 30 * (isQuest ? 2 : 1); a.tokens += 1; a.ryo += 20; a.food += 1; a.rev[l.id] = { due: addDays(today, 1), step: 0 }; }
-        msg = first ? `+${30 * (isQuest ? 2 : 1)} XP ${statName}, +1 jeton de combat, +20 ryō et 1 onigiri.` : "Déjà validée : c'est de l'entraînement pur.";
+        const isLang = a.xp[t.stat] == null;
+        if (first) { a.done[l.id] = true; if (!isLang) a.xp[t.stat] += 30 * (isQuest ? 2 : 1); a.tokens += 1; a.ryo += 20; a.food += 1; if (!isLang) a.rev[l.id] = { due: addDays(today, 1), step: 0 }; }
+        msg = first ? (isLang ? "+20 ryō, +1 jeton et 1 onigiri. Les mots de la leçon rejoignent tes cartes." : `+${30 * (isQuest ? 2 : 1)} XP ${statName}, +1 jeton de combat, +20 ryō et 1 onigiri.`) : "Déjà validée : c'est de l'entraînement pur.";
       }
       if (isQuest && !review) { a.quest = { day: today, done: true }; msg = "Quête du jour accomplie, XP doublée ! " + msg; }
-      save(); window.APP.markDone("code");
+      save(); window.APP.markDone(t.lang || "code");
       out.innerHTML = `<div class="result win"><h3>Réussi !</h3><p>${msg}</p></div>
         ${review ? (dueList(a).length ? `<button class="btn" id="nextrev">Révision suivante · ${dueList(a).length}</button>` : `<p class="note">Révisions du jour terminées.</p>`)
-          : custom ? `<button class="btn" id="again">Nouveau défi</button>` : t.lessons[i + 1] ? `<button class="btn" id="next">Leçon suivante</button>` : ""}<button class="btn ghost" id="toArena">Vers l'arène</button>`;
+          : custom ? `<button class="btn" id="again">Nouveau défi</button>` : t.lessons[i + 1] ? `<button class="btn" id="next">Leçon suivante</button>` : ""}<button class="btn ghost" id="toArena">${root ? "Vers l'arène" : "Fermer"}</button>`;
       const n = out.querySelector("#next"); if (n) n.onclick = () => openLesson(k, i + 1, root);
       const ag = out.querySelector("#again"); if (ag) ag.onclick = () => custom.gen === "py" ? openLesson("pybase", -1, root, randomPy()) : openLesson("sql", -1, root, randomSql());
       const nr = out.querySelector("#nextrev"); if (nr) nr.onclick = () => { const f = findLesson(dueList(a)[0]); openLesson(f.k, f.i, root, null, { review: true }); };
-      out.querySelector("#toArena").onclick = () => { window.APP.close(); view(root); };
+      out.querySelector("#toArena").onclick = () => { window.APP.close(); if (root) view(root); };
     };
     const fail = msg => {
       fails++;
@@ -665,16 +718,20 @@
         ${fails >= 1 && l.hint && !(mode && mode.exam) ? `<details><summary>Indice</summary><p class="mono">${esc(l.hint)}</p></details>` : ""}</div>`;
     };
 
+    if (l.speak) { speakLesson(t, l, i, success); out = document.querySelector("#sheet-body #out"); return; }
     if (l.quiz) {
+      const LG = t.lang;
       const order = l.options.map((_, j) => j).sort(() => Math.random() - .5);
       window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${review ? "🔁 Révision · " + esc(t.name) : custom ? "Défi aléatoire" : `${t.name} · ${i + 1}/${t.lessons.length}`}</div>
         <h3>${esc(l.title)}</h3>
         ${l.base ? `<div class="base">${esc(l.base)}</div>` : ""}
         ${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${LG ? `<button class="say big" data-sayx="${esc(l.ex)}">🔊 Écouter</button>` : ""}` : ""}
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>
         <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div><div id="out"></div>`, t.color);
-      var out = document.querySelector("#sheet-body #out");
+      out = document.querySelector("#sheet-body #out");
+      document.querySelectorAll("#sheet-body [data-sayx]").forEach(b => b.onclick = () => window.LANG && window.LANG.say(LG, b.dataset.sayx));
       document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => {
         if (b.parentElement.dataset.done) return;
         const ok = +b.dataset.o === l.answer;
@@ -695,7 +752,7 @@
       <button class="btn" id="run">▶ Exécuter</button>
       ${lang === "sql" ? `<button class="btn ghost" id="tables">Voir les tables</button>` : ""}
       <div id="out"></div>`, t.color);
-    var out = document.querySelector("#sheet-body #out");
+    out = document.querySelector("#sheet-body #out");
     const code = document.querySelector("#sheet-body #code");
     code.addEventListener("keydown", e => { if (e.key === "Tab") { e.preventDefault(); const s = code.selectionStart; code.setRangeText("  ", s, code.selectionEnd, "end"); } });
     const tb = document.querySelector("#sheet-body #tables");
@@ -777,5 +834,5 @@
     return window._py;
   }
 
-  window.ARENA = { view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
+  window.ARENA = { openVoie: cid => openVoie(cid, null), voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
 })();
