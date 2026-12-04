@@ -60,20 +60,34 @@
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 
   // ---------- Vues ----------
+  // Bulle actu : 4 volets (local, ia, 3d, jp), « l'essentiel » en tête, pastilles non lues.
+  const NEWS_C = { local: "--work", ia: "--ai", "3d": "--kiz", jp: "--jp" };
+  const NEWS_K = { local: "地", ia: "知", "3d": "造", jp: "日" };
   function newsBox() {
     const N = store.status && store.status.news;
-    if (!N || !N.sections || !N.sections.length) return `<h2 class="section">L'actu du jour <span>報</span></h2><div class="cvweek"><p class="fsub">Chaque matin, je te prépare 3 volets : ce qui se passe autour de toi, l'IA côté marché data, et l'impression 3D. Connecte la synchro dans le Radar pour les recevoir.</p></div>`;
+    const head = `<h2 class="section">L'actu du jour <span>報</span></h2>`;
+    if (!N || !N.sections || !N.sections.length) return head + `<div class="news empty"><p class="fsub">Chaque matin, 4 volets choisis pour toi :</p>
+      <div class="nvolets">${[["local", "Autour de toi"], ["ia", "IA & marché"], ["3d", "Impression 3D"], ["jp", "Japon"]].map(([id, l]) => `<span style="--c:var(${NEWS_C[id]})"><b>${NEWS_K[id]}</b>${l}</span>`).join("")}</div>
+      <p class="fsub">Connecte la synchro dans le Radar pour les recevoir.</p></div>`;
+    const rd = store.newsRead && store.newsRead.u === N.updated ? store.newsRead : (store.newsRead = { u: N.updated, ids: [] });
+    const unread = sec => (sec.items || []).filter((_, i) => !rd.ids.includes(sec.id + i)).length;
     const cur = N.sections.find(x => x.id === store.newsTab) || N.sections[0];
+    const col = x => `var(${NEWS_C[x.id] || "--accent"})`;
     const fresh = N.updated === today;
-    return `<h2 class="section">L'actu du jour <span>報</span></h2>
-      <div class="ntabs">${N.sections.map(x => `<button data-ntab="${esc(x.id)}" class="${x.id === cur.id ? "on" : ""}"><b>${esc(x.k || "")}</b>${esc(x.label)}</button>`).join("")}</div>
-      <div class="nlist">${(cur.items || []).map(i => `<div class="nitem">
-        <p class="ndate">${esc(i.d || "")}${i.tag ? " · " + esc(i.tag) : ""}</p>
+    const total = N.sections.reduce((n, x) => n + unread(x), 0);
+    return head + `<div class="news" style="--c:${col(cur)}">
+      <div class="nhead"><span class="npill ${fresh ? "live" : ""}">${fresh ? "Ce matin" : "Du " + esc((N.updated || "").split("-").reverse().slice(0, 2).join("/"))}</span>
+        <span class="ncount">${total ? total + " à lire" : "Tout lu ✓"}</span></div>
+      ${N.brief ? `<p class="nbrief"><b>L'essentiel</b>${esc(N.brief)}</p>` : ""}
+      <div class="ntabs">${N.sections.map(x => { const u = unread(x); return `<button data-ntab="${esc(x.id)}" class="${x.id === cur.id ? "on" : ""}" style="--c:${col(x)}"><b>${esc(x.k || NEWS_K[x.id] || "")}</b>${esc(x.label)}${u ? `<i>${u}</i>` : ""}</button>`; }).join("")}</div>
+      <div class="nlist">${(cur.items || []).map((i, n) => `<div class="nitem ${rd.ids.includes(cur.id + n) ? "read" : ""}" data-nid="${esc(cur.id + n)}">
+        <p class="ndate">${i.tag ? `<span class="ntag">${esc(i.tag)}</span>` : ""}${esc(i.d ? i.d.split("-").reverse().slice(0, 2).join("/") : "")}</p>
         <h4>${esc(i.t)}</h4>
         <p class="nsum">${esc(i.s)}</p>
-        <div class="ndet">${i.why ? `<p class="nwhy"><b>Pour toi :</b> ${esc(i.why)}</p>` : ""}${i.u ? `<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.src || "Source")} ›</a>` : ""}</div>
+        <div class="ndet">${i.why ? `<p class="nwhy"><b>Pour toi</b>${esc(i.why)}</p>` : ""}${i.u ? `<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.src || "Source")} ↗</a>` : ""}</div>
+        <span class="nchev">›</span>
       </div>`).join("")}</div>
-      <p class="foot">${fresh ? "Mis à jour ce matin" : "Dernière mise à jour le " + esc((N.updated || "").split("-").reverse().join("/"))} · touche une actu pour le détail</p>`;
+      <p class="foot">Touche une actu pour le « pour toi » et la source</p></div>`;
   }
 
   function home() {
@@ -93,7 +107,15 @@
       <p class="foot">Mis à jour le ${C.updated}</p>`;
     view.querySelector("#dayref").onclick = () => surprise(true);
     view.querySelectorAll("[data-ntab]").forEach(b => b.onclick = () => { store.newsTab = b.dataset.ntab; saveLocal(); track("news:" + b.dataset.ntab); home(); });
-    view.querySelectorAll(".nitem").forEach(el => el.onclick = e => { if (e.target.closest("a")) return; el.classList.toggle("open"); if (el.classList.contains("open")) track("news:open"); });
+    view.querySelectorAll(".nitem").forEach(el => el.onclick = e => {
+      if (e.target.closest("a")) return;
+      el.classList.toggle("open");
+      if (el.classList.contains("open")) {
+        track("news:open");
+        const rd = store.newsRead;
+        if (rd && !rd.ids.includes(el.dataset.nid)) { rd.ids.push(el.dataset.nid); el.classList.add("read"); saveLocal(); }
+      }
+    });
     view.querySelectorAll("[data-home]").forEach(el => el.onclick = () => {
       const t = C.home.find(x => x.id === el.dataset.home);
       track("tile:" + t.id);
