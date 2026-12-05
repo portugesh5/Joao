@@ -80,34 +80,34 @@ window.CURSUS.py = {
     {
      "id": "vr02a",
      "lv": 2,
-     "title": "Diviser",
+     "title": "Diviser et puissance",
      "quiz": true,
-     "base": "/ donne toujours un nombre à virgule (float). // donne la division entière, sans les décimales.",
-     "code": "print(7 / 2)\nprint(7 // 2)",
+     "base": "/ donne toujours un nombre à virgule (float). // donne la division entière, sans les décimales. ** élève à la puissance : 2 ** 3 = 2 × 2 × 2.",
+     "code": "print(7 / 2)\nprint(7 // 2)\nprint(2 ** 3)",
      "q": "Qu'affiche ce code ?",
      "options": [
-      "3.5\n3",
-      "3.5\n3.5",
-      "3\n3"
+      "3.5\n3\n8",
+      "3.5\n3.5\n6",
+      "3\n3\n8"
      ],
      "answer": 0,
-     "explain": "7 / 2 = 3.5 ; 7 // 2 = 3. En Python, la virgule décimale s'écrit avec un point."
+     "explain": "7 / 2 = 3.5 ; 7 // 2 = 3 ; 2 ** 3 = 8 (et pas 6 : ce n'est pas une multiplication). En Python, la virgule décimale s'écrit avec un point. En SQL, c'est POWER(2, 3)."
     },
     {
      "id": "vr02b",
      "lv": 2,
      "title": "Convertir texte et nombre",
      "quiz": true,
-     "base": "int() transforme un texte en nombre entier. Un texte + un texte les colle.",
-     "code": "a = \"42\"\nprint(int(a) + 1)\nprint(a + \"1\")",
+     "base": "int() transforme un texte en nombre entier. Un texte + un texte les colle. Un texte * un nombre le RÉPÈTE.",
+     "code": "a = \"42\"\nprint(int(a) + 1)\nprint(a + \"1\")\nprint(a * 2)",
      "q": "Qu'affiche ce code ?",
      "options": [
-      "43\n421",
-      "43\n43",
-      "421\n421"
+      "43\n421\n4242",
+      "43\n421\n84",
+      "43\n43\n84"
      ],
      "answer": 0,
-     "explain": "int(a) vaut 42, donc 43. a reste un texte : \"42\" + \"1\" = \"421\". Le piège classique d'un montant stocké en VARCHAR."
+     "explain": "int(a) vaut 42, donc 43. a reste un texte : \"42\" + \"1\" = \"421\", et \"42\" * 2 = \"4242\" (répété, pas multiplié). Le piège classique d'un montant stocké en VARCHAR."
     },
     {
      "id": "vr02c",
@@ -146,16 +146,16 @@ window.CURSUS.py = {
      "lv": 3,
      "title": "Nettoyer un email",
      "quiz": true,
-     "base": "Les textes ont des méthodes : .strip() enlève les espaces autour, .lower() met en minuscules. On peut les enchaîner.",
-     "code": "email = \"  Ana@MAIL.be \"\nprint(email.strip().lower())",
+     "base": "Les textes ont des méthodes : .strip() enlève les espaces autour, .lower() met en minuscules, .replace(a, b) remplace chaque a par b. On peut les enchaîner, de gauche à droite.",
+     "code": "email = \"  Ana@MAIL.be \"\nprint(email.strip().lower().replace(\".be\", \".com\"))",
      "q": "Qu'affiche ce code ?",
      "options": [
-      "ana@mail.be",
-      "Ana@MAIL.be",
-      "  ana@mail.be "
+      "ana@mail.com",
+      "Ana@MAIL.com",
+      "ana@mail.be"
      ],
      "answer": 0,
-     "explain": "C'est ton LOWER(TRIM(email)) en SQL, appliqué de gauche à droite."
+     "explain": "strip, puis lower, puis replace : c'est ton REPLACE(LOWER(TRIM(email)), '.be', '.com') en SQL."
     },
     {
      "id": "vr03c",
@@ -274,16 +274,16 @@ window.CURSUS.py = {
      "lv": 6,
      "title": "range",
      "quiz": true,
-     "base": "range(3) produit 0, 1, 2 : trois nombres, en commençant à 0.",
-     "code": "for i in range(3):\n    print(i)",
+     "base": "range(3) produit 0, 1, 2 : trois nombres, en commençant à 0. range(1, 4) commence à 1 et s'arrête AVANT 4. Et for marche aussi sur un texte : une lettre par tour.",
+     "code": "for i in range(1, 4):\n    print(i)",
      "q": "Qu'affiche ce code ?",
      "options": [
-      "0\n1\n2",
       "1\n2\n3",
-      "0\n1\n2\n3"
+      "0\n1\n2\n3",
+      "1\n2\n3\n4"
      ],
      "answer": 0,
-     "explain": "range(n) va de 0 à n - 1. Il y a bien n tours."
+     "explain": "range(début, fin) inclut le début et exclut la fin : 1, 2, 3. Le contraire d'un BETWEEN 1 AND 4 en SQL, qui inclut les deux bornes."
     },
     {
      "id": "vr06b",
@@ -450,16 +450,16 @@ window.CURSUS.py = {
      "lv": 9,
      "title": "Trier",
      "quiz": true,
-     "base": "sorted() renvoie une liste triée. reverse=True trie du plus grand au plus petit.",
-     "code": "print(sorted([3, 1, 2], reverse=True))",
+     "base": "sorted() renvoie une liste triée. reverse=True trie du plus grand au plus petit. Attention : des TEXTES se trient caractère par caractère, comme dans un dictionnaire, même s'ils contiennent des chiffres.",
+     "code": "print(sorted([3, 1, 2], reverse=True))\nprint(sorted([\"9\", \"10\", \"2\"]))",
      "q": "Qu'affiche ce code ?",
      "options": [
-      "[3, 2, 1]",
-      "[1, 2, 3]",
-      "[2, 1, 3]"
+      "[3, 2, 1]\n['10', '2', '9']",
+      "[3, 2, 1]\n['2', '9', '10']",
+      "[1, 2, 3]\n['10', '2', '9']"
      ],
      "answer": 0,
-     "explain": "C'est ton ORDER BY ... DESC."
+     "explain": "Les nombres : ORDER BY ... DESC. Les textes : \"1\" vient avant \"2\" qui vient avant \"9\", donc \"10\" passe en premier. C'est le piège d'un ORDER BY sur une colonne VARCHAR qui contient des numéros."
     },
     {
      "id": "vr10a",

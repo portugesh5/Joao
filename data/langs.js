@@ -48,7 +48,9 @@ window.LANGS = {
     { w: "始め", r: "hajime", f: "commencez !", t: "Dojo" },
     { w: "止め", r: "yame", f: "arrêtez !", t: "Dojo" },
     { w: "確認", r: "kakunin", f: "vérification, confirmation", t: "Travail" },
-    { w: "絵文字", r: "emoji", f: "emoji (image + caractère)", t: "Bases" }
+    { w: "絵文字", r: "emoji", f: "emoji (image + caractère)", t: "Bases" },
+    { w: "書道", r: "shodō", f: "la calligraphie (la voie de l'écriture)", t: "Culture" },
+    { w: "墨", r: "sumi", f: "l'encre de Chine", t: "Culture" }
   ],
   nl: [
     { w: "Hallo", f: "salut, bonjour", t: "Salutations" },
@@ -92,6 +94,8 @@ window.LANGS = {
     { w: "Geen probleem", f: "pas de problème", t: "Bases" },
     { w: "Ik weet het niet", f: "je ne sais pas", t: "Bases" },
     { w: "de gegevensmigratie", f: "la migration de données", t: "Travail" },
-    { w: "Klopt dat?", f: "c'est correct ? (ça tient ?)", t: "Travail" }
+    { w: "Klopt dat?", f: "c'est correct ? (ça tient ?)", t: "Travail" },
+    { w: "de indexering", f: "l'indexation (des salaires)", t: "Travail" },
+    { w: "de loonsverhoging", f: "l'augmentation de salaire", t: "Travail" }
   ]
 };

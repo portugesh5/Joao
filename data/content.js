@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-04",
+  updated: "2026-12-05",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -14,13 +14,13 @@ window.CONTENT = {
         { h: "Pour toi", p: "Réconciliation, règles de qualité, lignage d'une migration : c'est exactement ce qui manque pour mettre un agent en production. Une phrase pour ton CV : « je rends les données prêtes pour l'IA »." }
       ]},
     { id: "psy", label: "Psycho", sfx: "ピカッ", icon: "心", color: "--psy",
-      title: "Externaliser sa mémoire de travail",
-      teaser: "TDAH et HPI : des trucs concrets, pas de la théorie.",
+      title: "Rater un examen, c'est de l'entraînement",
+      teaser: "Ce que la science de l'apprentissage dit d'un échec.",
       items: [
-        { h: "Sortir les idées de la tête", p: "Une idée qui tourne prend de la place. Tu la notes dans un seul endroit (toujours le même) et tu reprends ce que tu faisais. Le cerveau lâche prise quand il sait que c'est stocké." },
-        { h: "Démarrer par 2 minutes", p: "Pour un mail ou une tâche admin que tu repousses : t'engager sur 2 minutes seulement. Le plus dur, c'est l'entrée ; une fois dedans, tu continues souvent." },
-        { h: "Utiliser l'hyperfocus, pas le subir", p: "Tu perds la notion du temps quand tu codes : mets une alarme avant de plonger, pas après." },
-        { h: "Ennui rapide", p: "Quand tu maîtrises vite, ajoute une contrainte (plus rapide, plus propre, automatiser) au lieu de bâcler." }
+        { h: "Se tester fait retenir", p: "Étude de Roediger et Karpicke (Psychological Science, 2006) : des étudiants qui se testaient sur un texte en retenaient nettement plus une semaine après que ceux qui le relisaient. Chercher la réponse grave la notion, relire donne seulement l'impression de savoir." },
+        { h: "Le piège de la vitesse", p: "Enchaîner 30 leçons d'affilée donne une sensation de maîtrise, mais la mémoire consolide entre les séances. Mieux vaut 2 ou 3 niveaux par jour, puis y revenir le lendemain : c'est l'effet d'espacement, le principe de tes révisions." },
+        { h: "Lire l'erreur, pas le score", p: "Après un examen raté, note les 2 ou 3 questions qui t'ont surpris et la notion derrière chacune. Un échec qui pointe une notion précise vaut plus qu'une réussite au hasard." },
+        { h: "Comme un passage de grade", p: "En aïkido, on ne repasse pas un grade le jour même : on retourne au tatami. Ton examen de Python se retente demain, et les leçons ont été enrichies des notions qui manquaient." }
       ],
       note: "Infos générales, pas un avis médical." },
     { id: "kiz", label: "Kizuna", sfx: "ガチャ", icon: "絆", color: "--kiz",

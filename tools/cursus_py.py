@@ -42,17 +42,19 @@ r(1, "Copier une valeur", "b = a copie la VALEUR de a dans b à cet instant. Cha
   print(b)
   """, ["1", "5", "a"], 0, "b a reçu 1 au moment de la copie. Pour les nombres et les textes, b vit sa vie.")
 
-r(2, "Diviser", "/ donne toujours un nombre à virgule (float). // donne la division entière, sans les décimales.",
+r(2, "Diviser et puissance", "/ donne toujours un nombre à virgule (float). // donne la division entière, sans les décimales. ** élève à la puissance : 2 ** 3 = 2 × 2 × 2.",
   """
   print(7 / 2)
   print(7 // 2)
-  """, ["3.5\n3", "3.5\n3.5", "3\n3"], 0, "7 / 2 = 3.5 ; 7 // 2 = 3. En Python, la virgule décimale s'écrit avec un point.")
-r(2, "Convertir texte et nombre", "int() transforme un texte en nombre entier. Un texte + un texte les colle.",
+  print(2 ** 3)
+  """, ["3.5\n3\n8", "3.5\n3.5\n6", "3\n3\n8"], 0, "7 / 2 = 3.5 ; 7 // 2 = 3 ; 2 ** 3 = 8 (et pas 6 : ce n'est pas une multiplication). En Python, la virgule décimale s'écrit avec un point. En SQL, c'est POWER(2, 3).")
+r(2, "Convertir texte et nombre", "int() transforme un texte en nombre entier. Un texte + un texte les colle. Un texte * un nombre le RÉPÈTE.",
   """
   a = "42"
   print(int(a) + 1)
   print(a + "1")
-  """, ["43\n421", "43\n43", "421\n421"], 0, "int(a) vaut 42, donc 43. a reste un texte : \"42\" + \"1\" = \"421\". Le piège classique d'un montant stocké en VARCHAR.")
+  print(a * 2)
+  """, ["43\n421\n4242", "43\n421\n84", "43\n43\n84"], 0, "int(a) vaut 42, donc 43. a reste un texte : \"42\" + \"1\" = \"421\", et \"42\" * 2 = \"4242\" (répété, pas multiplié). Le piège classique d'un montant stocké en VARCHAR.")
 r(2, "Coller un nombre dans un texte", "str() transforme un nombre en texte, pour pouvoir le coller avec +.",
   """
   montant = 1250
@@ -65,11 +67,11 @@ r(3, "Les f-strings", "Un texte précédé de f peut contenir des {variables} : 
   n = 3
   print(f"{nom} a {n} imprimantes en tête")
   """, ["João a 3 imprimantes en tête", "{nom} a {n} imprimantes en tête", "nom a n imprimantes en tête"], 0, "Le f devant les guillemets active le remplacement. C'est la façon moderne d'écrire des messages.")
-r(3, "Nettoyer un email", "Les textes ont des méthodes : .strip() enlève les espaces autour, .lower() met en minuscules. On peut les enchaîner.",
+r(3, "Nettoyer un email", "Les textes ont des méthodes : .strip() enlève les espaces autour, .lower() met en minuscules, .replace(a, b) remplace chaque a par b. On peut les enchaîner, de gauche à droite.",
   """
   email = "  Ana@MAIL.be "
-  print(email.strip().lower())
-  """, ["ana@mail.be", "Ana@MAIL.be", "  ana@mail.be "], 0, "C'est ton LOWER(TRIM(email)) en SQL, appliqué de gauche à droite.")
+  print(email.strip().lower().replace(".be", ".com"))
+  """, ["ana@mail.com", "Ana@MAIL.com", "ana@mail.be"], 0, "strip, puis lower, puis replace : c'est ton REPLACE(LOWER(TRIM(email)), '.be', '.com') en SQL.")
 r(3, "Découper un texte", "texte[:2] prend les 2 premiers caractères. texte[-4:] prend les 4 derniers. len() compte les caractères.",
   """
   iban = "BE68539007547034"
@@ -121,11 +123,11 @@ r(5, "Est-ce dans la liste ?", "x in liste répond True (vrai) ou False (faux)."
   print("DE" in codes)
   """, ["False", "True", "DE"], 0, "C'est ton WHERE code IN ('BE', 'NL', 'FR'), qui répond ici non.")
 
-r(6, "range", "range(3) produit 0, 1, 2 : trois nombres, en commençant à 0.",
+r(6, "range", "range(3) produit 0, 1, 2 : trois nombres, en commençant à 0. range(1, 4) commence à 1 et s'arrête AVANT 4. Et for marche aussi sur un texte : une lettre par tour.",
   """
-  for i in range(3):
+  for i in range(1, 4):
       print(i)
-  """, ["0\n1\n2", "1\n2\n3", "0\n1\n2\n3"], 0, "range(n) va de 0 à n - 1. Il y a bien n tours.")
+  """, ["1\n2\n3", "0\n1\n2\n3", "1\n2\n3\n4"], 0, "range(début, fin) inclut le début et exclut la fin : 1, 2, 3. Le contraire d'un BETWEEN 1 AND 4 en SQL, qui inclut les deux bornes.")
 r(6, "Accumuler", "On démarre un total à 0 et on ajoute chaque valeur dans la boucle. += veut dire « ajoute à ».",
   """
   total = 0
@@ -191,10 +193,11 @@ r(9, "max, min, sum", "max(), min() et sum() travaillent sur toute une liste, co
   notes = [12, 18, 9]
   print(max(notes) - min(notes))
   """, ["9", "18", "6"], 0, "18 - 9 = 9 : l'écart entre la meilleure et la moins bonne note.")
-r(9, "Trier", "sorted() renvoie une liste triée. reverse=True trie du plus grand au plus petit.",
+r(9, "Trier", "sorted() renvoie une liste triée. reverse=True trie du plus grand au plus petit. Attention : des TEXTES se trient caractère par caractère, comme dans un dictionnaire, même s'ils contiennent des chiffres.",
   """
   print(sorted([3, 1, 2], reverse=True))
-  """, ["[3, 2, 1]", "[1, 2, 3]", "[2, 1, 3]"], 0, "C'est ton ORDER BY ... DESC.")
+  print(sorted(["9", "10", "2"]))
+  """, ["[3, 2, 1]\n['10', '2', '9']", "[3, 2, 1]\n['2', '9', '10']", "[1, 2, 3]\n['10', '2', '9']"], 0, "Les nombres : ORDER BY ... DESC. Les textes : \"1\" vient avant \"2\" qui vient avant \"9\", donc \"10\" passe en premier. C'est le piège d'un ORDER BY sur une colonne VARCHAR qui contient des numéros.")
 
 r(10, "Lire une erreur", "Quand Python ne peut pas exécuter une ligne, il s'arrête et affiche une erreur avec son type. Savoir la lire, c'est la moitié du travail.",
   """
