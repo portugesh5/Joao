@@ -101,11 +101,13 @@
       </div>`;
     view.innerHTML = `
       <div class="dayref" id="dayref"><span class="kanji" style="--c:var(--accent)">驚</span><div><p class="fsub">Surprise du jour</p><h4>Touche pour la revoir</h4></div><span class="chev">›</span></div>
+      ${boostCard()}
       ${newsBox()}
       <h2 class="section">Aujourd'hui <span>今日</span></h2>
       <div class="grid">${tile(first, true)}${rest.map((t, i) => tile(t, rest.length % 2 && i === rest.length - 1)).join("")}</div>
       <p class="foot">Mis à jour le ${C.updated}</p>`;
     view.querySelector("#dayref").onclick = () => surprise(true);
+    const bref = view.querySelector("#boostref"); if (bref) bref.onclick = () => openBoost();
     view.querySelectorAll("[data-ntab]").forEach(b => b.onclick = () => { store.newsTab = b.dataset.ntab; saveLocal(); track("news:" + b.dataset.ntab); home(); });
     view.querySelectorAll(".nitem").forEach(el => el.onclick = e => {
       if (e.target.closest("a")) return;
@@ -298,6 +300,47 @@
   document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => goTab(b.dataset.tab));
   window.APP.goTab = goTab;
 
+  // ---------- Boost du jour : une mini-mission utile pour João (data/boosts.js) ----------
+  function boostOfDay() {
+    const B = window.BOOSTS || []; if (!B.length) return null;
+    const wd = now.getDay() || 7, list = B.filter(b => b.d === wd);
+    if (!list.length) return null;
+    return list[Math.floor(dayIndex / 7) % list.length];
+  }
+  function boostDone(b) { return !!(store.boostLog && store.boostLog[today] === b.id); }
+  function boostHtml(b) {
+    const cat = (window.BOOST_CATS || {})[b.d] || "Boost", done = boostDone(b);
+    return `<div class="boost ${done ? "done" : ""}">
+      <p class="stype">⚡ Ton boost du jour · ${esc(cat)} · ${b.min} min</p>
+      <h3><span class="kanji" style="--c:var(--accent)">${esc(b.k)}</span>${esc(b.t)}</h3>
+      <p>${esc(b.s)}</p>
+      <p class="btodo"><b>À faire :</b> ${esc(b.todo)}</p>
+      ${b.reveal ? `<pre id="brv" class="reveal mono">${esc(b.reveal)}</pre><p class="note">Touche le flou pour voir une solution.</p>` : ""}
+      ${done ? `<p class="bok">✓ Fait aujourd'hui. Bien joué !</p>` : `<button class="btn" id="bdone">C'est fait ✓ · +15 ryō</button>`}
+    </div>`;
+  }
+  function wireBoost(b) {
+    const rv = body.querySelector("#brv"); if (rv) rv.onclick = () => rv.classList.add("on");
+    const bd = body.querySelector("#bdone"); if (!bd) return;
+    bd.onclick = () => {
+      store.boostLog = store.boostLog || {}; store.boostLog[today] = b.id;
+      const a = (window.ARENA && window.ARENA._A) ? window.ARENA._A() : store.arena; if (a) a.ryo = (a.ryo || 0) + 15;
+      save(); track("boost:" + b.id);
+      bd.outerHTML = `<p class="bok">✓ Fait aujourd'hui. +15 ryō pour ton compagnon.</p>`;
+      try { window.MOSHO && window.MOSHO.fx("equip", "Boost réussi !", "+15 ryō"); } catch {}
+      const act = document.querySelector(".tabbar button.active"); if (!act || act.dataset.tab === "home") home();
+    };
+  }
+  function boostCard() {
+    const b = boostOfDay(); if (!b) return "";
+    const cat = (window.BOOST_CATS || {})[b.d] || "Boost";
+    return `<div class="dayref boostref" id="boostref"><span class="kanji" style="--c:var(--accent2,#4cc9ff)">${esc(b.k)}</span><div><p class="fsub">Boost du jour · ${esc(cat)} · ${b.min} min</p><h4>${esc(b.t)}</h4></div><span class="chev">${boostDone(b) ? "✓" : "›"}</span></div>`;
+  }
+  function openBoost() {
+    const b = boostOfDay(); if (!b) return;
+    track("boost:open"); open(boostHtml(b) + `<button class="btn ghost" data-close>Fermer</button>`, "--ai"); wireBoost(b);
+  }
+
   // ---------- Surprise du jour ----------
   const TYPES = { ref: "Réf d'enfance", fact: "Le savais-tu ?", defi: "Mini-défi", bonus: "Cadeau" };
   function surprise(force) {
@@ -321,11 +364,12 @@
         <p>${esc(item.text)}</p>
         ${item.more ? `<button class="btn ghost" id="more">Développe ▾</button><div id="morebox" class="morebox" hidden>${item.more.map(m => `<p>${esc(m)}</p>`).join("")}${item.src ? `<p class="note">Source : <a href="${esc(item.src.u)}" target="_blank" rel="noopener">${esc(item.src.n)}</a></p>` : ""}</div>` : ""}
         ${item.reveal ? `<p id="rv" class="reveal">${esc(item.reveal)}</p><p class="note">Touche le flou pour voir la réponse.</p>` : ""}
-        ${item.tokens ? `<button class="btn" id="go">Vers l'Arène</button>` : `<button class="btn" data-close>À demain !</button>`}
-      </div>`, item.type === "ref" ? "--accent" : item.type === "bonus" ? "--fun" : item.type === "defi" ? "--psy" : "--ai");
+        ${item.tokens ? `<button class="btn" id="go">Vers l'Arène</button>` : ""}
+      </div>${boostOfDay() ? boostHtml(boostOfDay()) : ""}${item.tokens ? "" : `<button class="btn ghost" data-close>À demain !</button>`}`, item.type === "ref" ? "--accent" : item.type === "bonus" ? "--fun" : item.type === "defi" ? "--psy" : "--ai");
     const mb = body.querySelector("#more"); if (mb) mb.onclick = () => { body.querySelector("#morebox").hidden = false; mb.remove(); track("surprise:more"); };
     const rv = body.querySelector("#rv"); if (rv) rv.onclick = () => rv.classList.add("on");
     const go = body.querySelector("#go"); if (go) go.onclick = () => goTab("arena");
+    if (boostOfDay()) wireBoost(boostOfDay());
   }
   $("#streak").onclick = () => surprise(true);
 

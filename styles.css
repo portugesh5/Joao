@@ -716,3 +716,12 @@ details.more p{margin-top:6px;color:#d9d7d2}
 .phero-h svg{width:170px;height:auto;display:block}
 .phero-m{position:absolute;right:6%;bottom:0;z-index:1}
 .phero-m svg{width:110px;height:auto;display:block}
+/* Boost du jour */
+.boost{margin-top:16px;padding:14px;border-radius:16px;background:linear-gradient(160deg,rgba(76,201,255,.10),rgba(255,138,30,.06));border:1px solid rgba(76,201,255,.25);text-align:left}
+.boost h3{display:flex;align-items:center;gap:8px;margin:6px 0}
+.boost .btodo{background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px}
+.boost .bok{color:#4cd48a;font-weight:700}
+.boost.done{opacity:.85}
+.boost pre.reveal{white-space:pre-wrap;font-size:12px;text-align:left}
+.boostref{margin-top:10px;border-color:rgba(76,201,255,.3)}
+.boostref .kanji{background:#4cc9ff;color:#06121a}
