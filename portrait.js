@@ -30,12 +30,17 @@
 
   function view(root) {
     const st = window.APP.store, P = st.status && st.status.portrait, a = st.arena || {};
-    const mate = window.MOSHO && a.species ? window.MOSHO.draw(a, 5, 96) : "";
+    // Ton héros (toi, en combattant de shōnen) : son stade suit ton niveau dans l'appli. Ton compagnon se tient à côté.
+    const xp = a.xp || { data: 0, build: 0, ia: 0 }, myLv = Math.floor(Math.sqrt(((xp.data || 0) + (xp.build || 0) + (xp.ia || 0)) / 15)) + 1;
+    const M = window.MOSHO;
+    const mate = M && a.species ? M.draw(a, myLv, 110) : "";
+    const heroBox = M && M.hero ? `<div class="phero">${M.decor(a.decor || "dojo")}<div class="phero-h">${M.hero(myLv, 170)}</div>${mate ? `<div class="phero-m">${mate}</div>` : ""}</div>` : "";
     const rows = [...((P && P.heat) || []), live()];
     const stats = (P && P.stats) || [];
     root.innerHTML = `
       <section class="pcard">
         <div class="pglow"></div>
+        ${heroBox}
         <div class="phead">
           <div class="pava">己</div>
           <div style="flex:1">
@@ -43,7 +48,6 @@
             <h2>João <span class="plv">Niv. ${esc(P ? P.level : "?")}</span></h2>
             <p class="ptitle">${esc(P ? P.titre : "")}</p>
           </div>
-          <div class="pmate">${mate}</div>
         </div>
         ${P ? `<p class="ppitch">${esc(P.pitch)}</p>` : `<p class="ppitch">Ton portrait complet est dans ton dépôt privé : connecte la synchro dans le Radar pour l'afficher. En attendant, voici ce que l'appli mesure elle-même.</p>`}
         ${stats.length ? `<div class="pstats">${stats.map(s => `<div class="pstat"><span>${esc(s.k)}</span><b>${esc(s.n)}</b><div class="pbar"><i style="width:${Math.max(4, Math.min(100, s.v))}%"></i></div><em>${s.v}</em></div>`).join("")}</div>` : ""}

@@ -79,8 +79,8 @@
   }
 
   // ---------- Dessin (rendu moderne : formes arrondies, dégradés, lumière) ----------
-  // Le Mosho (espèce de départ) est le héros de João : un combattant de shōnen original.
-  // Les 9 autres compagnons sont des bêtes de ki. Même équipement visible pour tous.
+  // Le héros de shōnen (drawHero) est João lui-même, affiché dans l'onglet João.
+  // Les 10 compagnons sont des petits monstres qui évoluent en 3 formes (drawMonster). Équipement visible.
   const STG = ["apprenti", "disciple", "combattant", "guerrier", "maître", "sage", "légendaire"];
   const PAL = {
     mosho: { b: "#e2552b", s: "#9c2a14", h: "#ff9a5c", l: "#4a1206", p: "#ffd3a0", m1: "#ffe27a", m2: "#ff6a1a", e: "#ffb020" },
@@ -267,88 +267,265 @@
     </svg>`;
   }
 
-  // ----- Les bêtes de ki (les 9 autres compagnons) -----
-  function crest(sp, P, u, st, hsz) {
-    const t = sp.top, g = `url(#mn${u})`, hn = `url(#hn${u})`, L = P.l;
-    const sc = (s, cx = 80, cy = 46) => `<g transform="translate(${cx} ${cy}) scale(${hsz}) translate(${-cx} ${-cy})">${s}</g>`;
-    if (t === "drop") return sc(`<path d="M80 44 C76 30 78 18 84 8 C88 20 90 32 86 44Z M66 46 C60 36 58 26 60 18 C66 26 70 36 72 46Z M94 46 C100 36 102 26 100 18 C94 26 90 36 88 46Z" fill="${g}" stroke="${L}" stroke-width="1.2" stroke-linejoin="round"/><path d="M52 56 C42 52 36 44 36 36 C44 40 50 46 56 50Z M108 56 C118 52 124 44 124 36 C116 40 110 46 104 50Z" fill="${g}" stroke="${L}" stroke-width="1.2"/>`);
-    if (t === "rock") return sc(`<path d="M56 48 C54 38 60 32 66 34 C68 30 74 28 78 32 C82 26 90 28 92 34 C98 32 104 38 102 48 C90 44 68 44 56 48Z" fill="url(#bd${u})" stroke="${L}" stroke-width="1.3"/><path d="M64 40 C68 38 72 39 74 42 M84 36 C88 35 91 37 92 40" stroke="${P.h}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`);
-    if (t === "leaf") return sc(`<path d="M62 46 C50 38 38 34 26 36 C36 42 44 46 58 52Z M98 46 C110 38 122 34 134 36 C124 42 116 46 102 52Z M70 42 C64 30 62 18 66 6 C72 18 76 30 76 42Z M90 42 C96 30 98 18 94 6 C88 18 84 30 84 42Z" fill="${g}" stroke="${L}" stroke-width="1.2" stroke-linejoin="round"/>`);
-    if (t === "bolt") return sc(`<path d="M64 46 C60 38 60 32 64 28 C60 26 58 22 60 14 C64 20 70 22 72 26 C70 30 70 36 72 44Z M96 46 C100 38 100 32 96 28 C100 26 102 22 100 14 C96 20 90 22 88 26 C90 30 90 36 88 44Z" fill="${g}" stroke="${L}" stroke-width="1.2" stroke-linejoin="round" filter="url(#gl${u})"/>`);
-    if (t === "ears") return sc(`<path d="M56 56 C50 40 50 24 56 10 C64 22 72 34 74 46Z M104 56 C110 40 110 24 104 10 C96 22 88 34 86 46Z" fill="url(#bd${u})" stroke="${L}" stroke-width="1.3" stroke-linejoin="round"/><path d="M58 46 C56 36 56 28 58 20 C62 28 66 36 68 44Z M102 46 C104 36 104 28 102 20 C98 28 94 36 92 44Z" fill="${P.m1}" opacity=".7"/>`);
-    if (t === "crystal") return sc(`<path d="M80 42 L74 26 L80 4 L86 26Z M68 44 L60 30 L62 14 L72 32Z M92 44 L100 30 L98 14 L88 32Z" fill="${g}" stroke="${L}" stroke-width="1.1" stroke-linejoin="round"/><path d="M80 6 L80 38 M62 16 L68 38 M98 16 L92 38" stroke="#fff" stroke-width="1" opacity=".8"/>`);
-    if (t === "sprout") return sc(`<path d="M66 44 C60 34 52 28 44 26 M60 34 C54 30 50 22 50 16 M94 44 C100 34 108 28 116 26 M100 34 C106 30 110 22 110 16" stroke="#7a5230" stroke-width="3.2" fill="none" stroke-linecap="round"/>${[[44, 24], [50, 14], [116, 24], [110, 14], [58, 30], [102, 30]].map(([x, y], i) => `<path d="M${x} ${y} C${x - 5} ${y - 6} ${x - 1} ${y - 11} ${x + 4} ${y - 9} C${x + 6} ${y - 4} ${x + 4} ${y + 1} ${x} ${y}Z" fill="${i % 3 === 2 ? g : "#7cd35a"}" stroke="${L}" stroke-width=".9"/>`).join("")}`);
-    if (t === "halo") return sc(`<path d="M80 42 C78 30 78 18 80 4 C82 18 82 30 80 42Z" fill="${hn}" stroke="${L}" stroke-width="1.1"/><ellipse cx="80" cy="20" rx="22" ry="6" fill="none" stroke="#ffe27a" stroke-width="3" filter="url(#gl${u})"/>`);
-    if (t === "star") return sc(`<path d="M62 46 C54 36 52 24 58 14 C60 26 66 36 72 42Z M98 46 C106 36 108 24 102 14 C100 26 94 36 88 42Z" fill="${hn}" stroke="${L}" stroke-width="1.1"/><path d="M80 4 L83 13 L92 13 L85 18 L88 27 L80 21 L72 27 L75 18 L68 13 L77 13Z" fill="#ffe27a" stroke="#8a6a08" stroke-width=".9" filter="url(#gl${u})"/>`);
-    // flame (par défaut)
-    return sc(`<path d="M62 46 C54 36 48 24 42 16 C52 20 62 30 70 40Z M98 46 C106 36 112 24 118 16 C108 20 98 30 90 40Z" fill="${hn}" stroke="${L}" stroke-width="1.1"/>`);
+  // ----- Les 10 compagnons : des petits monstres qui évoluent en 3 formes (bébé, évolution, forme finale) -----
+  // Stades 0-1 = bébé, 2-4 = évolution, 5-6 = forme finale (6 = légendaire, avec lueurs).
+  const formOf = st => st <= 1 ? 0 : st <= 4 ? 1 : 2;
+  const egg = (cx, cy, rx, ry, top = .82) => `M${cx} ${cy - ry} C${cx + rx * top} ${cy - ry} ${cx + rx} ${cy - ry * .3} ${cx + rx} ${cy + ry * .15} C${cx + rx} ${cy + ry * .8} ${cx + rx * .55} ${cy + ry} ${cx} ${cy + ry} C${cx - rx * .55} ${cy + ry} ${cx - rx} ${cy + ry * .8} ${cx - rx} ${cy + ry * .15} C${cx - rx} ${cy - ry * .3} ${cx - rx * top} ${cy - ry} ${cx} ${cy - ry}Z`;
+  const mir = s => `<g transform="translate(160 0) scale(-1 1)">${s}</g>`;
+  function eyePair(cx, cy, r, gap, P, u, fierce, glow, pupil = "slit") {
+    const one = (x, d) => `${glow ? `<circle cx="${x}" cy="${cy}" r="${r * 1.7}" fill="url(#ey${u})" opacity=".55"/>` : ""}
+      <path d="M${x - r * 1.15} ${cy + r * .1} C${x - r * .9} ${cy - r * 1.15} ${x + r * .9} ${cy - r * 1.2} ${x + r * 1.15} ${cy - r * .05} C${x + r * .8} ${cy + r * 1.05} ${x - r * .8} ${cy + r * 1.05} ${x - r * 1.15} ${cy + r * .1}Z" fill="#fff" stroke="${P.l}" stroke-width="1.1"/>
+      <circle cx="${x + d * r * .08}" cy="${cy + r * .05}" r="${r * .72}" fill="url(#ir${u})"/>
+      ${pupil === "slit" ? `<ellipse cx="${x + d * r * .08}" cy="${cy + r * .05}" rx="${r * .2}" ry="${r * .58}" fill="#0a0a12"/>` : `<circle cx="${x + d * r * .08}" cy="${cy + r * .08}" r="${r * .36}" fill="#0a0a12"/>`}
+      <circle cx="${x + d * r * .08 + r * .28}" cy="${cy - r * .28}" r="${r * .24}" fill="#fff"/><circle cx="${x + d * r * .08 - r * .25}" cy="${cy + r * .32}" r="${r * .1}" fill="#fff" opacity=".8"/>
+      ${fierce ? `<path d="M${x - d * r * 1.35} ${cy - r * 1.05} C${x - d * r * .6} ${cy - r * 1.35} ${x + d * r * .4} ${cy - r * 1.1} ${x + d * r * 1.25} ${cy - r * .45} C${x + d * r * .4} ${cy - r * .85} ${x - d * r * .5} ${cy - r * .95} ${x - d * r * 1.35} ${cy - r * .75}Z" fill="${P.l}"/>` : ""}`;
+    return one(cx - gap, 1) + one(cx + gap, -1);
   }
-  function mane(sp, P, u, st) {
-    const g = `url(#mn${u})`, L = P.l, big = 1 + st * .05;
-    const sc = s => `<g transform="translate(80 54) scale(${big}) translate(-80 -54)">${s}</g>`;
-    if (sp.top === "rock" || sp.top === "halo") return "";
-    if (sp.top === "drop" || sp.top === "crystal") return sc(`<path d="M54 60 C44 54 42 42 48 34 C50 42 56 44 60 44 C58 36 62 28 70 26 C68 34 72 38 78 38 C80 30 86 26 94 26 C92 34 94 38 100 40 C104 34 110 32 114 34 C110 40 112 48 106 58Z" fill="${g}" stroke="${L}" stroke-width="1.1" opacity=".95"/>`);
-    if (sp.top === "ears" || sp.top === "star") return sc(`<path d="M52 62 C40 58 36 46 42 38 C46 46 52 48 58 48 C54 40 58 32 66 30 C66 38 70 42 76 42 C80 34 88 32 94 34 C92 40 96 44 102 46 C108 40 116 40 120 44 C114 48 112 56 108 62Z" fill="${g}" opacity=".85"/>`);
-    if (sp.top === "sprout" || sp.top === "leaf") return sc(`<path d="M54 60 C46 52 46 42 52 36 C56 42 62 44 66 42 C66 36 70 32 76 32 C78 38 82 40 86 40 C88 34 94 32 100 34 C100 40 104 44 110 44 C112 50 110 56 106 60Z" fill="${g}" stroke="${L}" stroke-width="1" opacity=".9"/>`);
-    return sc(`<path d="M54 58 C44 50 42 38 48 28 C50 38 56 42 62 42 C58 30 62 18 72 12 C70 24 74 32 80 34 C82 22 90 14 100 12 C96 24 98 32 102 38 C108 32 116 30 120 32 C116 40 114 50 106 58Z" fill="${g}" stroke="${L}" stroke-width="1.1" stroke-linejoin="round"/>`);
+  // ---- Accessoires d'anatomie (crêtes, cornes, queues, ailes) ----
+  const A = {
+    flameTuft: (P, u, cx, y, s) => `<path d="M${cx - 10 * s} ${y + 4} C${cx - 16 * s} ${y - 8 * s} ${cx - 8 * s} ${y - 18 * s} ${cx - 2 * s} ${y - 24 * s} C${cx - 2 * s} ${y - 14 * s} ${cx + 4 * s} ${y - 12 * s} ${cx + 6 * s} ${y - 14 * s} C${cx + 6 * s} ${y - 22 * s} ${cx + 12 * s} ${y - 28 * s} ${cx + 18 * s} ${y - 30 * s} C${cx + 14 * s} ${y - 18 * s} ${cx + 20 * s} ${y - 8 * s} ${cx + 10 * s} ${y + 4}Z" fill="url(#mn${u})" stroke="${P.m2}" stroke-width="1"/>`,
+    horns: (P, u, cx, y, w, s, curl = 1) => [1, -1].map(d => `<path d="M${cx - d * w * .55} ${y + 6} C${cx - d * (w * .7 + 8 * s)} ${y - 10 * s} ${cx - d * (w * .7 + 14 * s * curl)} ${y - 22 * s} ${cx - d * (w * .55 + 22 * s * curl)} ${y - 30 * s} C${cx - d * (w * .5 + 6 * s)} ${y - 18 * s} ${cx - d * w * .25} ${y - 6 * s} ${cx - d * w * .2} ${y + 6}Z" fill="url(#hn${u})" stroke="${P.l}" stroke-width="1.1" stroke-linejoin="round"/>`).join(""),
+    nubs: (P, u, cx, y, w) => [1, -1].map(d => `<path d="M${cx - d * w * .5} ${y + 5} C${cx - d * w * .55} ${y - 2} ${cx - d * w * .5} ${y - 6} ${cx - d * w * .42} ${y - 8} C${cx - d * w * .36} ${y - 4} ${cx - d * w * .3} ${y} ${cx - d * w * .28} ${y + 5}Z" fill="url(#hn${u})" stroke="${P.l}" stroke-width="1"/>`).join(""),
+    dragonTail: (P, u, len, sp) => `<path d="M94 ${150} C${110 + len * .3} ${158} ${122 + len * .5} ${150} ${128 + len * .4} ${136 - len * .2} C${132 + len * .4} ${126 - len * .3} ${130 + len * .4} ${116 - len * .4} ${124 + len * .3} ${110 - len * .4} C${124 + len * .3} ${124 - len * .2} ${118 + len * .2} ${138} ${96} ${140}Z" fill="url(#bs${u})" stroke="${P.l}" stroke-width="1.3"/>` + (sp ? [[.35, .55], [.6, .75], [.85, .9]].map(([a, b]) => { const x = 96 + (32 + len * .4) * a, y = 150 - (36 + len * .6) * b + 8; return `<path d="M${x} ${y} C${x + 4} ${y - 7} ${x + 9} ${y - 8} ${x + 12} ${y - 6} C${x + 9} ${y - 2} ${x + 6} ${y + 2} ${x + 4} ${y + 4}Z" fill="url(#mn${u})"/>`; }).join("") : ""),
+    finTail: (P, u, s) => `<path d="M94 150 C112 156 124 150 128 138 C${136 + 6 * s} ${128 - 6 * s} ${140 + 8 * s} ${112 - 10 * s} ${132} ${100 - 8 * s} C${128} ${116} ${120} ${132} ${96} ${140}Z" fill="url(#mn${u})" stroke="${P.l}" stroke-width="1.1" opacity=".95"/><path d="M104 146 C116 144 124 136 128 124 M110 148 C122 146 130 138 134 124" stroke="#fff" stroke-width=".9" fill="none" opacity=".5"/>`,
+    spadeTail: (P, u) => `<path d="M94 152 C112 160 126 154 130 140 C132 132 130 126 126 122" stroke="${P.l}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M94 152 C112 160 126 154 130 140 C132 132 130 126 126 122" stroke="${P.s}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M126 108 C132 114 136 120 132 126 C129 124 126 124 123 126 C119 120 120 114 126 108Z" fill="url(#mn${u})" stroke="${P.l}" stroke-width="1"/>`,
+    fluffTails: (P, u, n, ice) => Array.from({ length: n }, (_, i) => { const a = n === 1 ? 30 : -50 + i * (100 / (n - 1)); return `<g transform="rotate(${a} 80 160)"><path d="M80 160 C70 140 68 112 80 92 C92 112 90 140 80 160Z" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.1"/><path d="M80 112 C76 104 76 98 80 92 C84 98 84 104 80 112Z" fill="${ice ? `url(#mn${u})` : "#fff"}"/></g>`; }).join(""),
+    starTail: (P, u) => `<path d="M94 156 C112 160 124 150 126 136 C127 128 124 122 120 118" stroke="${P.l}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M94 156 C112 160 124 150 126 136 C127 128 124 122 120 118" stroke="${P.b}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M120 104 L123 112 L131 112 L125 117 L127 125 L120 120 L113 125 L115 117 L109 112 L117 112Z" fill="#ffe27a" filter="url(#gl${u})"/>`,
+    featherFan: (P, u, s) => [-62, -36, 36, 62].map(a => `<path d="M80 150 C${74} ${150 - 30 * s} ${76} ${150 - 50 * s} ${80} ${150 - 64 * s} C${84} ${150 - 50 * s} ${86} ${150 - 30 * s} ${80} 150Z" fill="url(#mn${u})" stroke="${P.l}" stroke-width=".9" transform="rotate(${a + 180} 80 150) translate(0 -2)"/>`).join(""),
+    dragonWings: (P, u, s) => mir(`<path d="M62 104 C${50 - 10 * s} ${84 - 20 * s} ${30 - 20 * s} ${70 - 24 * s} ${10 - 10 * s} ${66 - 26 * s} C${18 - 8 * s} ${80 - 14 * s} ${16 - 6 * s} ${92 - 6 * s} ${22 - 4 * s} ${104} C${30} ${98} ${34} ${102} ${36} ${112} C${44} ${106} ${50} ${110} ${52} ${118}Z" fill="url(#wn${u})" stroke="${P.l}" stroke-width="1.2" stroke-linejoin="round"/><path d="M62 104 L${12 - 10 * s} ${68 - 26 * s} M58 108 L${24 - 4 * s} ${104} M56 112 L36 112" stroke="${P.l}" stroke-width="1" opacity=".6"/>`) + `<path d="M62 104 C${50 - 10 * s} ${84 - 20 * s} ${30 - 20 * s} ${70 - 24 * s} ${10 - 10 * s} ${66 - 26 * s} C${18 - 8 * s} ${80 - 14 * s} ${16 - 6 * s} ${92 - 6 * s} ${22 - 4 * s} ${104} C${30} ${98} ${34} ${102} ${36} ${112} C${44} ${106} ${50} ${110} ${52} ${118}Z" fill="url(#wn${u})" stroke="${P.l}" stroke-width="1.2" stroke-linejoin="round"/>`,
+    batWings: (P, u, s) => { const w = `<path d="M60 ${108} C${48} ${92 - 10 * s} ${30 - 10 * s} ${86 - 14 * s} ${16 - 10 * s} ${90 - 10 * s} C${22 - 6 * s} ${98} ${20 - 4 * s} ${104} ${24 - 2 * s} ${112} C${32} ${106} ${38} ${110} ${40} ${118} C${46} ${112} ${52} ${114} ${56} ${120}Z" fill="url(#wn${u})" stroke="${P.l}" stroke-width="1.1" stroke-linejoin="round"/>`; return w + mir(w); },
+    featherWings: (P, u, s, open) => { const w = open ? `<path d="M58 106 C${40} ${84 - 16 * s} ${18 - 10 * s} ${70 - 20 * s} ${2 - 6 * s} ${66 - 22 * s} C${8} ${80 - 10 * s} ${4} ${90} ${10} ${100} C${14} ${98} ${16} ${102} ${18} ${108} C${24} ${106} ${26} ${110} ${28} ${116} C${36} ${114} ${44} ${118} ${54} ${124}Z" fill="url(#wn${u})" stroke="${P.l}" stroke-width="1.1" stroke-linejoin="round"/>${[0, 1, 2].map(i => `<path d="M54 ${112 + i * 4} C${36 - i * 6} ${96 + i * 4} ${20 - i * 4} ${86 + i * 6} ${8 + i * 4} ${84 + i * 8}" stroke="#fff" stroke-width=".9" fill="none" opacity=".45"/>`).join("")}`
+      : `<path d="M58 110 C46 112 40 124 42 138 C44 146 48 150 52 152 C52 144 54 136 58 128Z" fill="url(#wn${u})" stroke="${P.l}" stroke-width="1.1"/>`; return w + mir(w); },
+    gills: (P, u, cx, cy, rx, s) => mir([-1, 0, 1].map(i => `<path d="M${cx - rx + 4} ${cy + i * 7 * s} C${cx - rx - 8 * s} ${cy - 4 + i * 9 * s} ${cx - rx - 16 * s} ${cy - 6 + i * 12 * s} ${cx - rx - 22 * s} ${cy - 2 + i * 14 * s} C${cx - rx - 14 * s} ${cy + 2 + i * 10 * s} ${cx - rx - 6 * s} ${cy + 4 + i * 8 * s} ${cx - rx + 4} ${cy + 4 + i * 7 * s}Z" fill="url(#mn${u})" stroke="${P.l}" stroke-width=".9"/>`).join("")) + [-1, 0, 1].map(i => `<path d="M${cx - rx + 4} ${cy + i * 7 * s} C${cx - rx - 8 * s} ${cy - 4 + i * 9 * s} ${cx - rx - 16 * s} ${cy - 6 + i * 12 * s} ${cx - rx - 22 * s} ${cy - 2 + i * 14 * s} C${cx - rx - 14 * s} ${cy + 2 + i * 10 * s} ${cx - rx - 6 * s} ${cy + 4 + i * 8 * s} ${cx - rx + 4} ${cy + 4 + i * 7 * s}Z" fill="url(#mn${u})" stroke="${P.l}" stroke-width=".9"/>`).join(""),
+    finCrest: (P, u, cx, y, s) => `<path d="M${cx - 12 * s} ${y + 6} C${cx - 10 * s} ${y - 10 * s} ${cx - 2 * s} ${y - 22 * s} ${cx + 8 * s} ${y - 28 * s} C${cx + 4 * s} ${y - 16 * s} ${cx + 8 * s} ${y - 6 * s} ${cx + 12 * s} ${y + 4}Z" fill="url(#mn${u})" stroke="${P.l}" stroke-width="1"/><path d="M${cx - 6 * s} ${y} C${cx - 2 * s} ${y - 12 * s} ${cx + 2 * s} ${y - 18 * s} ${cx + 6 * s} ${y - 22 * s}" stroke="#fff" stroke-width=".9" fill="none" opacity=".6"/>`,
+    pointEars: (P, u, cx, cy, rx, s) => mir(`<path d="M${cx - rx + 3} ${cy - 2} C${cx - rx - 10 * s} ${cy - 8 * s} ${cx - rx - 18 * s} ${cy - 16 * s} ${cx - rx - 24 * s} ${cy - 24 * s} C${cx - rx - 12 * s} ${cy - 20 * s} ${cx - rx - 2} ${cy - 16 * s} ${cx - rx + 8} ${cy - 10}Z" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.1"/>`) + `<path d="M${cx - rx + 3} ${cy - 2} C${cx - rx - 10 * s} ${cy - 8 * s} ${cx - rx - 18 * s} ${cy - 16 * s} ${cx - rx - 24 * s} ${cy - 24 * s} C${cx - rx - 12 * s} ${cy - 20 * s} ${cx - rx - 2} ${cy - 16 * s} ${cx - rx + 8} ${cy - 10}Z" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.1"/>`,
+    tallEars: (P, u, cx, cy, rx, ry, s) => { const e = `<path d="M${cx - rx * .75} ${cy - ry * .45} C${cx - rx * .95} ${cy - ry - 14 * s} ${cx - rx * .8} ${cy - ry - 26 * s} ${cx - rx * .55} ${cy - ry - 34 * s} C${cx - rx * .3} ${cy - ry - 22 * s} ${cx - rx * .12} ${cy - ry - 8 * s} ${cx - rx * .15} ${cy - ry * .75}Z" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.1"/><path d="M${cx - rx * .66} ${cy - ry * .6} C${cx - rx * .8} ${cy - ry - 10 * s} ${cx - rx * .7} ${cy - ry - 20 * s} ${cx - rx * .55} ${cy - ry - 26 * s} C${cx - rx * .4} ${cy - ry - 16 * s} ${cx - rx * .28} ${cy - ry - 6 * s} ${cx - rx * .3} ${cy - ry * .75}Z" fill="${P.p}" opacity=".85"/>`; return e + mir(e); },
+    rockCrown: (P, u, cx, y, s) => [[-12, 0, 9], [0, -6, 11], [12, 0, 9]].map(([dx, dy, r]) => `<path d="${egg(cx + dx * s, y + dy * s, r * s, r * .9 * s, .6)}" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.1"/>`).join(""),
+    crystals: (P, u, x, y, s) => `<g filter="url(#gl${u})"><path d="M${x} ${y} L${x - 4 * s} ${y - 14 * s} L${x} ${y - 24 * s} L${x + 4 * s} ${y - 14 * s}Z M${x + 7 * s} ${y + 2} L${x + 5 * s} ${y - 10 * s} L${x + 10 * s} ${y - 16 * s} L${x + 12 * s} ${y - 6 * s}Z" fill="url(#mn${u})" stroke="${P.l}" stroke-width=".8"/></g>`,
+    featherCrest: (P, u, cx, y, s) => [-16, 0, 16].map((a, i) => `<path d="M${cx} ${y + 4} C${cx - 6 * s} ${y - 10 * s} ${cx - 4 * s} ${y - 24 * s} ${cx} ${y - (32 + (i === 1 ? 8 : 0)) * s} C${cx + 4 * s} ${y - 24 * s} ${cx + 6 * s} ${y - 10 * s} ${cx} ${y + 4}Z" fill="url(#mn${u})" stroke="${P.l}" stroke-width=".9" transform="rotate(${a + 10} ${cx} ${y + 4})"/>`).join(""),
+    plume: (P, u, cx, y, s) => `<path d="M${cx} ${y + 3} C${cx - 4 * s} ${y - 8 * s} ${cx + 2 * s} ${y - 18 * s} ${cx + 10 * s} ${y - 18 * s} C${cx + 16 * s} ${y - 18 * s} ${cx + 16 * s} ${y - 10 * s} ${cx + 11 * s} ${y - 9 * s} C${cx + 8 * s} ${y - 9 * s} ${cx + 6 * s} ${y - 11 * s} ${cx + 8 * s} ${y - 13 * s}" stroke="url(#mn${u})" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`,
+    halo: (P, u, cx, y, w) => `<ellipse cx="${cx}" cy="${y}" rx="${w}" ry="${w * .26}" fill="none" stroke="#ffe27a" stroke-width="3" filter="url(#gl${u})"/>`,
+    crescent: (P, u, cx, y, s) => `<path d="M${cx - 7 * s} ${y} C${cx - 7 * s} ${y - 9 * s} ${cx + 4 * s} ${y - 12 * s} ${cx + 8 * s} ${y - 6 * s} C${cx + 2 * s} ${y - 8 * s} ${cx - 3 * s} ${y - 4 * s} ${cx - 1 * s} ${y + 3 * s} C${cx - 4 * s} ${y + 3 * s} ${cx - 7 * s} ${y + 2 * s} ${cx - 7 * s} ${y}Z" fill="#ffe27a" filter="url(#gl${u})"/>`,
+    starMane: (P, u, cx, cy, r) => { const n = 14, pt = (i, m) => { const a = i / n * Math.PI * 2; return `${cx + Math.cos(a) * r * m} ${cy + Math.sin(a) * r * m * .95}`; }; return `<path d="M${pt(0, 1)} ${Array.from({ length: n }, (_, i) => `Q${pt(i + .5, 1.32)} ${pt(i + 1, 1)}`).join(" ")}Z" fill="url(#mn${u})" stroke="${P.l}" stroke-width="1"/>${Array.from({ length: 12 }, (_, i) => `<circle cx="${cx + Math.cos(i * .52) * r * 1.05}" cy="${cy + Math.sin(i * .52) * r}" r="${i % 3 ? .9 : 1.5}" fill="#fff" opacity=".9"/>`).join("")}`; },
+    sprout: (P, u, cx, y, s) => `<path d="M${cx} ${y + 4} C${cx} ${y - 4 * s} ${cx + 1} ${y - 8 * s} ${cx + 2} ${y - 12 * s}" stroke="#5a8a2a" stroke-width="${2.4 * s}" fill="none"/><path d="M${cx + 2} ${y - 11 * s} C${cx + 10 * s} ${y - 22 * s} ${cx + 20 * s} ${y - 14 * s} ${cx + 18 * s} ${y - 10 * s} C${cx + 12 * s} ${y - 6 * s} ${cx + 6 * s} ${y - 8 * s} ${cx + 2} ${y - 11 * s}Z M${cx + 1} ${y - 8 * s} C${cx - 8 * s} ${y - 18 * s} ${cx - 16 * s} ${y - 10 * s} ${cx - 14 * s} ${y - 6 * s} C${cx - 8 * s} ${y - 3 * s} ${cx - 3 * s} ${y - 5 * s} ${cx + 1} ${y - 8 * s}Z" fill="#7cd35a" stroke="${P.l}" stroke-width=".9"/>`,
+    tree: (P, u, cx, y, s) => `<path d="M${cx - 4 * s} ${y + 4} C${cx - 4 * s} ${y - 14 * s} ${cx - 2 * s} ${y - 24 * s} ${cx} ${y - 32 * s} C${cx + 2 * s} ${y - 24 * s} ${cx + 4 * s} ${y - 14 * s} ${cx + 4 * s} ${y + 4}Z" fill="#7a5230" stroke="#3a240f" stroke-width="1"/>${[[-14, -34, 15], [12, -38, 16], [0, -50, 17], [-22, -46, 11], [22, -50, 11]].map(([dx, dy, r], i) => `<circle cx="${cx + dx * s}" cy="${y + dy * s}" r="${r * s}" fill="${i % 2 ? `url(#mn${u})` : "#6cc04a"}" stroke="${P.l}" stroke-width=".8" opacity=".97"/>`).join("")}`,
+    whiskers: (P, u, cx, y, s) => mir(`<path d="M${cx - 8} ${y} C${cx - 22 * s} ${y + 2} ${cx - 34 * s} ${y - 6} ${cx - 44 * s} ${y + 6 * s}" stroke="${P.m1}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`) + `<path d="M${cx - 8} ${y} C${cx - 22 * s} ${y + 2} ${cx - 34 * s} ${y - 6} ${cx - 44 * s} ${y + 6 * s}" stroke="${P.m1}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+    antlers: (P, u, cx, y, s) => { const h = `<path d="M${cx - 8} ${y + 4} C${cx - 12 * s} ${y - 8 * s} ${cx - 16 * s} ${y - 18 * s} ${cx - 22 * s} ${y - 26 * s} M${cx - 14 * s} ${y - 12 * s} C${cx - 22 * s} ${y - 14 * s} ${cx - 28 * s} ${y - 12 * s} ${cx - 32 * s} ${y - 8 * s} M${cx - 18 * s} ${y - 20 * s} C${cx - 14 * s} ${y - 26 * s} ${cx - 12 * s} ${y - 32 * s} ${cx - 12 * s} ${y - 38 * s}" stroke="url(#hn${u})" stroke-width="${3 * s}" fill="none" stroke-linecap="round"/>`; return h + mir(h); }
+  };
+  // ---- Les lignées : chaque forme décrit tête, corps, membres et ses accessoires ----
+  const LINES = {
+    mosho: [ // dragon de feu : salamandre, dragonnet, dragon ailé
+      { head: [86, 27, 24, .7], body: [146, 21, 26], arms: "small", legs: "stub", mouth: "fang", eye: 7.2, scales: 1,
+        back: (P, u) => A.dragonTail(P, u, 0, 1), top: (P, u, h) => A.flameTuft(P, u, 80, h.y, .8) + A.nubs(P, u, 80, h.y + 6, h.w * 1.4) },
+      { head: [66, 24, 21, 1], body: [124, 25, 36], arms: "full", legs: "digi", mouth: "fang", eye: 5.6, fierce: 1, scales: 1,
+        back: (P, u) => A.dragonTail(P, u, 20, 1), top: (P, u, h) => A.flameTuft(P, u, 80, h.y + 2, 1.05) + A.horns(P, u, 80, h.y + 4, h.w * 1.3, .8) },
+      { head: [60, 25, 21, 1], body: [122, 30, 40], arms: "full", legs: "digi", mouth: "fang", eye: 5.4, fierce: 1, scales: 1,
+        back: (P, u) => A.dragonWings(P, u, 1) + A.dragonTail(P, u, 34, 1), top: (P, u, h) => A.flameTuft(P, u, 80, h.y + 2, 1.25) + A.horns(P, u, 80, h.y + 4, h.w * 1.4, 1.2) }
+    ],
+    mizuko: [ // axolotl, ondin, dragon des mers
+      { head: [94, 31, 22, .3], body: [148, 20, 24], arms: "small", legs: "stub", mouth: "smile", eye: 6.2, pupil: "round",
+        back: (P, u) => A.finTail(P, u, 0), top: (P, u, h) => A.gills(P, u, 80, h.cy - 2, h.rx, .8) },
+      { head: [70, 26, 20, .5], body: [126, 24, 34], arms: "full", legs: "digi", mouth: "fang", eye: 5.4, fierce: 1,
+        back: (P, u) => A.finTail(P, u, 1), top: (P, u, h) => A.gills(P, u, 80, h.cy - 2, h.rx, 1) + A.finCrest(P, u, 80, h.y + 2, 1) },
+      { head: [62, 26, 20, .7], body: [122, 29, 40], arms: "full", legs: "digi", mouth: "fang", eye: 5.2, fierce: 1,
+        back: (P, u) => A.batWings(P, u, .6) + A.finTail(P, u, 1.6), top: (P, u, h) => A.gills(P, u, 80, h.cy - 2, h.rx, 1.2) + A.finCrest(P, u, 80, h.y + 2, 1.3) + A.horns(P, u, 80, h.y + 4, h.w * 1.2, .7, .6) }
+    ],
+    iwamo: [ // caillou, golem, titan de pierre
+      { head: [148, 33, 30, 0], body: null, arms: "none", legs: "stub", mouth: "flat", eye: 6.4, pupil: "round", rock: 1,
+        top: (P, u, h) => A.crystals(P, u, 92, h.y + 10, .7) },
+      { head: [74, 19, 16, 0], body: [128, 34, 36], arms: "big", legs: "stub", mouth: "flat", eye: 4.6, fierce: 1, rock: 1,
+        top: (P, u, h) => A.rockCrown(P, u, 80, h.y + 2, .7), over: (P, u) => A.crystals(P, u, 46, 100, .8) + mir(A.crystals(P, u, 46, 100, .8)) },
+      { head: [70, 20, 17, 0], body: [126, 38, 40], arms: "big", legs: "stub", mouth: "flat", eye: 4.6, fierce: 1, rock: 1,
+        top: (P, u, h) => A.rockCrown(P, u, 80, h.y + 2, .95), over: (P, u) => A.crystals(P, u, 42, 96, 1.2) + mir(A.crystals(P, u, 42, 96, 1.2)) }
+    ],
+    kazemo: [ // poussin, faucon, tengu des vents
+      { head: [130, 30, 30, 0], body: null, arms: "wing", legs: "talon", mouth: "beak", eye: 7, pupil: "round",
+        top: (P, u, h) => A.plume(P, u, 80, h.y + 2, 1) },
+      { head: [70, 22, 20, 0], body: [126, 24, 34], arms: "wing", legs: "talon", mouth: "beak", eye: 5.4, fierce: 1,
+        back: (P, u) => A.featherFan(P, u, .8), top: (P, u, h) => A.featherCrest(P, u, 80, h.y + 4, .8) },
+      { head: [62, 22, 20, 0], body: [122, 27, 38], arms: "wingOpen", legs: "talon", mouth: "beak", eye: 5.2, fierce: 1, mask: 1,
+        back: (P, u) => A.featherFan(P, u, 1.1), top: (P, u, h) => A.featherCrest(P, u, 80, h.y + 4, 1.2) }
+    ],
+    raiko: [ // dragon-serpent des orages, façon dragon céleste
+      { serpent: 0 }, { serpent: 1 }, { serpent: 2 }
+    ],
+    kagemo: [ // diablotin, démon, seigneur des ombres
+      { head: [96, 26, 24, .2], body: [150, 18, 22], arms: "small", legs: "stub", mouth: "grin", eye: 7, fierce: 0,
+        back: (P, u) => A.batWings(P, u, 0) + A.spadeTail(P, u), top: (P, u, h) => A.pointEars(P, u, 80, h.cy, h.rx, .7) + `<path d="M76 ${h.y + 6} C76 ${h.y - 6} 79 ${h.y - 14} 84 ${h.y - 20} C84 ${h.y - 10} 86 ${h.y - 2} 86 ${h.y + 6}Z" fill="url(#hn${u})" stroke="${P.l}" stroke-width="1"/>` },
+      { head: [68, 21, 20, .3], body: [124, 24, 34], arms: "full", legs: "digi", mouth: "grin", eye: 5.4, fierce: 1,
+        back: (P, u) => A.batWings(P, u, .7) + A.spadeTail(P, u), top: (P, u, h) => A.pointEars(P, u, 80, h.cy, h.rx, .9) + A.horns(P, u, 80, h.y + 4, h.w * 1.2, .8, 1.3) },
+      { head: [62, 21, 20, .3], body: [122, 29, 40], arms: "full", legs: "digi", mouth: "grin", eye: 5.2, fierce: 1,
+        back: (P, u) => A.batWings(P, u, 1.5) + A.spadeTail(P, u), top: (P, u, h) => A.pointEars(P, u, 80, h.cy, h.rx, 1) + A.horns(P, u, 80, h.y + 4, h.w * 1.3, 1.25, 1.5) }
+    ],
+    yukimo: [ // renardeau, kitsune, kitsune à cinq queues
+      { head: [102, 24, 20, .6], body: [152, 20, 24], arms: "none", legs: "paws", mouth: "cat", eye: 6.4,
+        back: (P, u) => A.fluffTails(P, u, 1, 0), top: (P, u, h) => A.tallEars(P, u, 80, h.cy, h.rx, h.ry, .5) },
+      { head: [82, 22, 19, .7], body: [138, 24, 32], arms: "none", legs: "paws", mouth: "cat", eye: 5.4, fierce: 1,
+        back: (P, u) => A.fluffTails(P, u, 3, 1), top: (P, u, h) => A.tallEars(P, u, 80, h.cy, h.rx, h.ry, .7) + A.crystals(P, u, 80, h.y + 14, .5) },
+      { head: [76, 22, 19, .7], body: [134, 27, 36], arms: "none", legs: "paws", mouth: "cat", eye: 5.2, fierce: 1,
+        back: (P, u) => A.fluffTails(P, u, 5, 1), top: (P, u, h) => A.tallEars(P, u, 80, h.cy, h.rx, h.ry, .85) + A.crystals(P, u, 78, h.y + 12, .8) }
+    ],
+    morimo: [ // pousse-tortue, tortue-buisson, tortue-forêt
+      { head: [118, 19, 16, .3], body: [158, 28, 20], shell: 1, arms: "none", legs: "stub", mouth: "smile", eye: 5.6, pupil: "round",
+        top: (P, u, h) => A.sprout(P, u, 80, h.y + 2, 1) },
+      { head: [104, 19, 16, .4], body: [150, 38, 28], shell: 1, arms: "none", legs: "stub", mouth: "fang", eye: 4.8, fierce: 1,
+        back: (P, u) => A.tree(P, u, 104, 132, .6) + A.tree(P, u, 58, 134, .45), top: (P, u, h) => A.sprout(P, u, 80, h.y + 2, 1.2) },
+      { head: [100, 19, 16, .4], body: [146, 44, 32], shell: 1, arms: "none", legs: "stub", mouth: "fang", eye: 4.8, fierce: 1,
+        back: (P, u) => A.tree(P, u, 80, 120, 1.15), top: (P, u, h) => A.antlers(P, u, 80, h.y + 4, .8) }
+    ],
+    hikari: [ // boule-esprit, oiseau-esprit, phénix de lumière
+      { head: [142, 30, 30, 0], body: null, arms: "wing", legs: "stub", mouth: "beak", eye: 6.6, pupil: "round",
+        top: (P, u, h) => A.plume(P, u, 80, h.y + 2, 1.1) + A.plume(P, u, 74, h.y + 4, .7) },
+      { head: [80, 22, 20, 0], body: [134, 25, 32], arms: "wing", legs: "talon", mouth: "beak", eye: 5.6,
+        back: (P, u) => A.featherFan(P, u, .9), top: (P, u, h) => A.featherCrest(P, u, 80, h.y + 4, .7) },
+      { head: [66, 21, 19, 0], body: [124, 26, 36], arms: "wingOpen", legs: "talon", mouth: "beak", eye: 5.2, fierce: 1,
+        back: (P, u) => A.featherFan(P, u, 1.6), top: (P, u, h) => A.featherCrest(P, u, 80, h.y + 4, 1.1) + A.halo(P, u, 80, h.y - 26, 20) }
+    ],
+    hoshimo: [ // chaton cosmique, panthère des étoiles, lion céleste
+      { head: [100, 25, 21, .35], body: [150, 19, 23], arms: "none", legs: "paws", mouth: "cat", eye: 7, stars: 1,
+        back: (P, u) => A.starTail(P, u), top: (P, u, h) => A.tallEars(P, u, 80, h.cy, h.rx, h.ry, .3) },
+      { head: [80, 21, 18, .5], body: [136, 24, 34], arms: "none", legs: "paws", mouth: "cat", eye: 5.4, fierce: 1, stars: 1,
+        back: (P, u) => A.starTail(P, u), top: (P, u, h) => A.tallEars(P, u, 80, h.cy, h.rx, h.ry, .35) + A.crescent(P, u, 80, h.y + 10, 1) },
+      { head: [76, 21, 18, .5], body: [134, 28, 38], arms: "none", legs: "paws", mouth: "cat", eye: 5.2, fierce: 1, stars: 1,
+        back: (P, u, h) => A.starTail(P, u), top: (P, u, h) => A.tallEars(P, u, 80, h.cy, h.rx, h.ry, .35) + A.crescent(P, u, 80, h.y + 10, 1.2), mane: 1 }
+    ]
+  };
+  // Vêtements posés sur le corps (découpés à sa forme)
+  function garment(body, bodyPath, P, u, bc, st) {
+    const [cx, cy, rx, ry] = body, cid = "cl" + u, clip = `<clipPath id="${cid}"><path d="${bodyPath}"/></clipPath>`;
+    const lapels = c => `<path d="M${cx - rx * .55} ${cy - ry} C${cx - rx * .2} ${cy - ry * .4} ${cx} ${cy} ${cx + rx * .25} ${cy + ry * .35} M${cx + rx * .55} ${cy - ry} C${cx + rx * .25} ${cy - ry * .5} ${cx + rx * .1} ${cy - ry * .2} ${cx - rx * .05} ${cy + ry * .05}" stroke="${c}" stroke-width="${Math.max(3, rx * .16)}" fill="none" stroke-linecap="round"/>`;
+    let inner = "";
+    if (body && st != null) {
+      const e = arguments[6] || "";
+      if (e === "gi_white" || e === "hakama") inner = `<rect x="0" y="0" width="160" height="190" fill="url(#gw${u})"/>${lapels("#d9d2c3")}`;
+      if (e === "gi_navy") inner = `<rect x="0" y="0" width="160" height="190" fill="url(#gn${u})"/>${lapels("#ff8a3d")}`;
+      if (e === "hakama") inner += `<rect x="0" y="${cy + ry * .3}" width="160" height="190" fill="url(#hk${u})"/>${[-.5, 0, .5].map(d => `<path d="M${cx + d * rx} ${cy + ry * .35} L${cx + d * rx * 1.2} ${cy + ry * 1.2}" stroke="#2a3350" stroke-width="1.4"/>`).join("")}`;
+      if (e === "armor") inner = `<rect x="0" y="0" width="160" height="190" fill="url(#lq${u})"/>${[-.45, -.1, .25].map(d => `<path d="M${cx - rx} ${cy + d * ry} C${cx - rx * .4} ${cy + d * ry - 5} ${cx + rx * .4} ${cy + d * ry - 5} ${cx + rx} ${cy + d * ry}" stroke="url(#gd${u})" stroke-width="2" fill="none"/>`).join("")}<circle cx="${cx}" cy="${cy - ry * .65}" r="${rx * .15}" fill="url(#gd${u})"/>`;
+      if (st >= 2 && e !== "armor") inner += `<rect x="0" y="${cy + ry * .22}" width="160" height="${Math.max(6, ry * .2)}" fill="${bc}"/><rect x="0" y="${cy + ry * .22}" width="160" height="${Math.max(6, ry * .2)}" fill="#000" opacity=".12"/>`;
+    }
+    if (!inner) return "";
+    const knot = st >= 2 && arguments[6] !== "armor" ? `<path d="M${cx - 3} ${cy + ry * .32} C${cx - 5} ${cy + ry * .55} ${cx - 8} ${cy + ry * .7} ${cx - 11} ${cy + ry * .82} M${cx + 3} ${cy + ry * .32} C${cx + 5} ${cy + ry * .55} ${cx + 8} ${cy + ry * .7} ${cx + 11} ${cy + ry * .82}" stroke="${bc}" stroke-width="4" stroke-linecap="round" fill="none"/>` : "";
+    return `<defs>${clip}</defs><g clip-path="url(#${cid})" opacity=".97">${inner}</g>${knot}`;
   }
-  function drawBeast(a, lv, size, st) {
-    const eq = a.eq || {}, sp = SPECIES[a.species] || SPECIES.mosho, P = PAL[a.species] || PAL.mosho, u = Math.random().toString(36).slice(2, 7), L = P.l;
-    const k = [.62, .7, .78, .86, .92, .96, 1][st], hsz = [.5, .6, .72, .86, 1, 1.05, 1.15][st], hd = [1.28, 1.18, 1.08, 1.02, 1, 1, 1][st];
+  function serpent(F, P, u, st, eq) {
+    // Dragon-serpent flottant : corps en S, moustaches, cornes en bois, crinière
+    const len = [0, 1, 2][F], k2 = 1 + F * .12;
+    const spine = F === 0 ? "M56 170 C34 156 44 130 70 138 C96 146 112 128 102 110" : F === 1 ? "M40 168 C16 150 30 118 62 128 C96 138 120 120 110 96 C102 78 88 80 84 70" : "M30 176 C4 158 14 120 50 132 C88 144 128 136 126 104 C124 80 96 86 92 64";
+    const tailTip = F === 0 ? [56, 170] : F === 1 ? [40, 168] : [30, 176];
+    const head = F === 0 ? [102, 100] : F === 1 ? [84, 62] : [92, 56];
+    const w = [13, 15, 17][F];
+    const [hx, hy] = head;
+    const body = `<path d="${spine}" stroke="${P.l}" stroke-width="${w + 3}" fill="none" stroke-linecap="round"/><path d="${spine}" stroke="url(#bd${u})" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${spine}" stroke="${P.p}" stroke-width="${w * .32}" fill="none" stroke-linecap="round" stroke-dasharray="3 3" opacity=".75" transform="translate(1.5 2.5)"/>
+      <path d="${spine}" stroke="url(#mn${u})" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round" transform="translate(-2 -${w * .45})"/>`;
+    const tuft = `<path d="M${tailTip[0]} ${tailTip[1]} C${tailTip[0] - 12} ${tailTip[1] + 4} ${tailTip[0] - 18} ${tailTip[1] - 6} ${tailTip[0] - 20} ${tailTip[1] - 16} C${tailTip[0] - 12} ${tailTip[1] - 8} ${tailTip[0] - 6} ${tailTip[1] - 10} ${tailTip[0] - 2} ${tailTip[1] - 4}Z" fill="url(#mn${u})"/>`;
+    const claws = false ? [[62, 132], [104, 120]].map(([x, y]) => `<path d="M${x} ${y} C${x - 2} ${y + 6} ${x - 6} ${y + 10} ${x - 10} ${y + 12} M${x - 10} ${y + 12} l-3 2 M${x - 10} ${y + 12} l-1 4" stroke="${P.l}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join("") : "";
+    const s = [.8, 1, 1.15][F];
+    const hd = `<g transform="translate(${hx} ${hy}) scale(${s}) translate(-80 -60)">
+      ${F >= 1 ? `<path d="M64 52 C54 44 50 34 52 24 C56 32 62 36 68 36 C64 28 66 20 72 14 C72 24 76 30 82 32 C84 24 90 18 98 16 C94 26 96 34 100 40 C104 36 110 34 114 36 C110 42 104 50 98 54Z" fill="url(#mn${u})" stroke="${P.l}" stroke-width="1"/>` : ""}
+      ${A.antlers ? `<g transform="translate(0 2)">${F >= 1 ? A.antlers(P, u, 80, 46, .6 + F * .15) : A.nubs(P, u, 80, 46, 30)}</g>` : ""}
+      <path d="M60 58 C60 46 70 40 82 40 C94 40 102 46 102 56 C104 60 110 62 114 66 C114 74 106 78 96 78 C88 80 76 80 68 76 C62 72 60 66 60 58Z" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.3"/>
+      <path d="M90 66 C98 66 108 66 114 66 C112 72 104 76 94 76 C90 74 88 70 90 66Z" fill="url(#pl${u})" opacity=".9"/><circle cx="110" cy="64" r="1.3" fill="${P.l}"/>
+      <path d="M94 74 l2 4 l2 -3 M100 74 l1.6 3.4 l1.6 -3" fill="#fff" stroke="${P.l}" stroke-width=".6"/>
+      ${eyePair(80, 54, 5.2, 7, P, u, F >= 1, st >= 4)}
+      <path d="M108 70 C118 74 126 72 ${132 + F * 8} ${80 + F * 4} M106 64 C116 58 124 58 ${130 + F * 8} ${50 - F * 2}" stroke="${P.m1}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </g>`;
+    const bodyA = F === 0 ? [76, 140, 14, 14] : F === 1 ? [76, 130, 16, 14] : [76, 138, 18, 16];
+    const markings = st >= 6 ? `<path d="${spine}" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8" filter="url(#gl${u})" stroke-dasharray="10 14"/>` : "";
+    return { under: tuft + body + claws + markings, head: hd, A: { head: [hx + (F === 0 ? 2 : 0), hy - 16 * s, 16 * s], body: bodyA, F: null } };
+  }
+  function drawMonster(a, lv, size, st) {
+    const eq = a.eq || {}, id = SPECIES[a.species] ? a.species : "mosho", P = PAL[id], u = Math.random().toString(36).slice(2, 7);
+    const f = formOf(st), C = LINES[id][f], legend = st >= 6;
+    const k = [.7, .78, .78, .86, .93, .95, 1][st];
     const BELTS = ["#f3f1ee", "#ffd166", "#ff9a52", "#4cd48a", "#6b9bff", "#9b6b43", "#1b1b1f"];
     const bc = BELTS[Math.min(6, Math.floor((lv - 1) / 2))];
-    const F = fists(st, false), R = F[1] || [124, 130, 9];
-    const legend = st >= 6;
-    const tail = `<path d="M100 146 C118 152 134 146 140 132 C144 122 142 112 136 106 C138 120 130 134 112 138Z" fill="url(#bs${u})" stroke="${L}" stroke-width="1.3"/>${[[132, 112], [139, 122], [138, 132]].map(([x, y]) => `<path d="M${x} ${y} C${x + 5} ${y - 3} ${x + 8} ${y - 1} ${x + 9} ${y + 2} C${x + 5} ${y + 2} ${x + 2} ${y + 3} ${x} ${y + 4}Z" fill="url(#mn${u})"/>`).join("")}`;
-    const leg = `<path d="M62 134 C52 138 48 150 51 160 C53 166 57 168 59 170 C55 174 51 177 50 181 C56 184 68 184 73 182 C73 176 71 170 73 164 C77 156 77 146 73 138Z" fill="url(#bd${u})" stroke="${L}" stroke-width="1.3" stroke-linejoin="round"/><path d="M52 182 l-2 3 M58 183.5 l-1 3 M64 183.5 l0 3" stroke="${P.p}" stroke-width="1.8" stroke-linecap="round"/>`;
-    const legR = `<g transform="translate(160 0) scale(-1 1)"><path d="M62 134 C52 138 48 150 51 160 C53 166 57 168 59 170 C55 174 51 177 50 181 C56 184 68 184 73 182 C73 176 71 170 73 164 C77 156 77 146 73 138Z" fill="url(#bs${u})" stroke="${L}" stroke-width="1.3" stroke-linejoin="round"/><path d="M52 182 l-2 3 M58 183.5 l-1 3 M64 183.5 l0 3" stroke="${P.p}" stroke-width="1.8" stroke-linecap="round"/></g>`;
-    const torso = `<path d="M50 92 C50 85 62 82 80 82 C98 82 110 85 110 92 C111 110 107 130 101 145 C94 152 66 152 59 145 C53 130 49 110 50 92Z" fill="url(#bd${u})" stroke="${L}" stroke-width="1.4"/>
-      <path d="M80 82 C98 82 110 85 110 92 C111 110 107 130 101 145 C96 149 88 151 82 151 C90 128 92 104 80 82Z" fill="${P.s}" opacity=".35"/>
-      ${eq.body ? "" : `<path d="M67 94 C71 90 89 90 93 94 C94 112 91 130 87 143 C83 146 77 146 73 143 C69 130 66 112 67 94Z" fill="url(#pl${u})" stroke="${L}" stroke-width=".9" stroke-opacity=".5"/>${[104, 116, 128].map(y => `<path d="M${69 + (y - 104) * .08} ${y} C${74} ${y + 3} ${86} ${y + 3} ${91 - (y - 104) * .08} ${y}" stroke="${P.s}" stroke-width="1.1" fill="none" opacity=".55"/>`).join("")}`}
-      <path d="M54 94 C53 104 54 114 57 124" stroke="#fff" stroke-width="1.6" fill="none" opacity=".25" stroke-linecap="round"/>`;
-    const arm = st >= 1 ? (() => {
-      const s = st === 1 ? `<path d="M58 98 C50 100 44 108 41 116 L47 120 C49 114 53 108 60 104Z" fill="url(#bd${u})" stroke="${L}" stroke-width="1.2"/>`
-        : `<path d="M57 92 C${st >= 3 ? 44 : 47} 93 ${st >= 3 ? 36 : 40} 101 ${st >= 3 ? 33 : 36} 111 C31 118 ${st >= 3 ? 30 : 32} 124 ${st >= 3 ? 30 : 32} 128 L${st >= 3 ? 41 : 41} 130 C41 122 43 114 49 108 C53 104 57 100 60 98Z" fill="url(#bd${u})" stroke="${L}" stroke-width="1.3"/><path d="M46 100 C42 104 40 110 39 116" stroke="${P.h}" stroke-width="1.3" fill="none" opacity=".6"/>`;
-      return s + `<g transform="translate(160 0) scale(-1 1)">${s.replace(`url(#bd${u})`, `url(#bs${u})`)}</g>`;
-    })() : "";
-    const pads = st >= 3 && eq.body !== "armor" ? `<path d="M38 92 C40 84 50 80 60 84 C58 94 54 100 45 103 C40 100 38 96 38 92Z M122 92 C120 84 110 80 100 84 C102 94 106 100 115 103 C120 100 122 96 122 92Z" fill="url(#mt${u})" stroke="#07080c" stroke-width="1.2"/><path d="M42 94 C46 89 51 87 57 87 M118 94 C114 89 109 87 103 87" stroke="${P.m2}" stroke-width="1.5" fill="none" stroke-linecap="round"/>` : "";
-    const belt = st >= 2 && eq.body !== "armor" ? `<path d="M57 134 C68 131 92 131 103 134 L102 142 C92 139 68 139 58 142Z" fill="${bc}" stroke="#000" stroke-opacity=".45" stroke-width="1"/><path d="M76 140 C74 148 71 153 68 158 M84 140 C86 148 89 153 92 158" stroke="${bc}" stroke-width="4.5" stroke-linecap="round" fill="none"/>` : "";
-    const hands = F.map((f, i) => fistEl(f, i ? `url(#bs${u})` : `url(#bd${u})`, L, eq.hands)).join("") + (eq.hands ? "" : F.map(([x, y, r]) => `<path d="M${x - r * .55} ${y + r * .8} l-.6 2.6 M${x} ${y + r * .95} l0 2.8 M${x + r * .55} ${y + r * .8} l.6 2.6" stroke="${P.p}" stroke-width="1.5" stroke-linecap="round"/>`).join(""));
-    const bracers = st >= 4 && !eq.hands ? F.map(([x, y]) => `<rect x="${x - 6.5}" y="${y - 20}" width="13" height="8" rx="4" fill="url(#mt${u})" stroke="#07080c"/>`).join("") : "";
-    const helmet = eq.head === "kabuto";
-    const eyesGlow = st >= 4 ? `<circle cx="69" cy="60" r="6" fill="url(#ey${u})" opacity=".7"/><circle cx="91" cy="60" r="6" fill="url(#ey${u})" opacity=".7"/>` : "";
-    const head = `<path d="M52 58 C52 42 64 34 80 34 C96 34 108 42 108 58 C108 68 104 76 98 81 C92 86 86 88 80 88 C74 88 68 86 62 81 C56 76 52 68 52 58Z" fill="url(#bd${u})" stroke="${L}" stroke-width="1.4"/>
-      <path d="M86 35 C98 38 108 46 108 58 C108 68 104 76 98 81 C94 84 90 86 86 87 C94 74 96 54 86 35Z" fill="${P.s}" opacity=".35"/>
-      <path d="M58 48 C62 41 68 38 74 37" stroke="#fff" stroke-width="1.6" fill="none" opacity=".35" stroke-linecap="round"/>
-      <path d="M66 74 C66 68 72 66 80 66 C88 66 94 68 94 74 C94 81 88 86 80 86 C72 86 66 81 66 74Z" fill="url(#pl${u})" stroke="${L}" stroke-width="1" stroke-opacity=".5"/>
-      <path d="M76 71 C76.5 70 77.5 70 78 71 M82 71 C82.5 70 83.5 70 84 71" stroke="${L}" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-      <path d="M72 79 C76 81.5 84 81.5 88 79" stroke="${L}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M74 79.6 L75.3 83 L76.6 80.2 M83.4 80.2 L84.7 83 L86 79.6" fill="#fff" stroke="${L}" stroke-width=".7"/>
-      ${eyesGlow}
-      <path d="M60 58 C63 54 71 53 76 58 C72 62.5 64 62.5 60 58Z M100 58 C97 54 89 53 84 58 C88 62.5 96 62.5 100 58Z" fill="#fff" stroke="${L}" stroke-width="1"/>
-      <ellipse cx="69" cy="58.5" rx="3.4" ry="3.6" fill="${legend ? "#fff" : P.e}"/><ellipse cx="91" cy="58.5" rx="3.4" ry="3.6" fill="${legend ? "#fff" : P.e}"/>
-      <ellipse cx="69" cy="58.5" rx="1.1" ry="2.8" fill="#0a0a12"/><ellipse cx="91" cy="58.5" rx="1.1" ry="2.8" fill="#0a0a12"/><circle cx="70.2" cy="57" r=".9" fill="#fff"/><circle cx="92.2" cy="57" r=".9" fill="#fff"/>
-      <path d="M57 53.5 C63 48.5 71 49 78 55 C71 52.5 64 52.8 57.5 56.5Z M103 53.5 C97 48.5 89 49 82 55 C89 52.5 96 52.8 102.5 56.5Z" fill="${L}"/>
-      ${st === 5 ? `<path d="M72 86 C74 92 78 96 80 100 C82 96 86 92 88 86 C84 88 76 88 72 86Z" fill="${P.m1}" stroke="${L}" stroke-width=".8"/>` : ""}
-      ${legend ? `<g filter="url(#gl${u})"><path d="M56 66 C58 70 60 72 63 73 M104 66 C102 70 100 72 97 73" stroke="${P.m1}" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>` : ""}`;
-    const markings = legend ? `<g filter="url(#gl${u})" opacity=".95"><path d="M66 100 C70 106 70 114 66 120 M94 100 C90 106 90 114 94 120 M38 104 C40 110 40 116 38 120 M122 104 C120 110 120 116 122 120" stroke="${P.m1}" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>` : "";
-    const w = eq.weapon || (st >= 4 ? "bokken" : "");
-    return `<svg viewBox="0 0 160 190" width="${size}" height="${size * 190 / 160}" aria-label="${esc(a.name || sp.n)}">
-      ${defs(u, P, extraDefs(u))}
+    const irisDef = `<radialGradient id="ir${u}" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${legend ? "#fff6c2" : P.e}"/><stop offset="1" stop-color="${legend ? "#ff9a1e" : P.s}"/></radialGradient>
+      <linearGradient id="wn${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.m1}"/><stop offset="1" stop-color="${P.m2}" stop-opacity=".9"/></linearGradient>`;
+    let under = "", torso = "", over = "", head = "", Anch;
+    if (C.serpent != null) {
+      const S = serpent(C.serpent, P, u, st, eq); under = S.under; head = S.head; Anch = S.A;
+    } else {
+      const [hcy, hrx, hry, snout] = C.head, H = { cy: hcy, rx: hrx, ry: hry, y: hcy - hry, w: hrx };
+      const B = C.body ? [80, C.body[0], C.body[1], C.body[2]] : [80, hcy + hry * .2, hrx * .9, hry * .8];
+      const bodyPath = C.shell ? `M${80 - B[2]} ${B[1] + B[3] * .4} C${80 - B[2]} ${B[1] - B[3] * 1.2} ${80 + B[2]} ${B[1] - B[3] * 1.2} ${80 + B[2]} ${B[1] + B[3] * .4} C${80 + B[2] * .6} ${B[1] + B[3] * .7} ${80 - B[2] * .6} ${B[1] + B[3] * .7} ${80 - B[2]} ${B[1] + B[3] * .4}Z` : egg(80, B[1], B[2], B[3], .78);
+      // jambes
+      const foot = C.legs === "stub" ? `<path d="${egg(66, 178, C.rock ? 13 : 10, 7, .9)}" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.2"/>${mir(`<path d="${egg(66, 178, C.rock ? 13 : 10, 7, .9)}" fill="url(#bs${u})" stroke="${P.l}" stroke-width="1.2"/>`)}${C.rock ? "" : [60, 66, 72].map(x => `<path d="M${x} 184 l0 2.4" stroke="${P.p}" stroke-width="1.6" stroke-linecap="round"/>`).join("")}`
+        : C.legs === "digi" ? (() => { const l = `<path d="M62 ${B[1] + B[3] * .55} C52 ${B[1] + B[3] * .65} 48 152 51 162 C53 168 57 170 59 172 C55 175 51 178 50 182 C56 185 68 185 73 183 C73 177 71 171 73 165 C77 157 77 ${B[1] + B[3] * .7} 73 ${B[1] + B[3] * .6}Z" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.3"/><path d="M52 183 l-2 3 M58 184.5 l-1 3 M64 184.5 l0 3" stroke="${P.p}" stroke-width="1.8" stroke-linecap="round"/>`; return l + mir(l.replace(`url(#bd${u})`, `url(#bs${u})`)); })()
+        : C.legs === "talon" ? (() => { const l = `<path d="M70 ${B[1] + B[3] * .8} L68 176" stroke="#e8a23a" stroke-width="4" stroke-linecap="round"/><path d="M68 176 C64 178 60 181 58 184 M68 176 L68 185 M68 176 C72 178 75 181 77 184" stroke="#e8a23a" stroke-width="3" stroke-linecap="round" fill="none"/>`; return l + mir(l); })()
+        : C.legs === "paws" ? `${mir(`<path d="${egg(58, 166, 16, 15, .8)}" fill="url(#bs${u})" stroke="${P.l}" stroke-width="1.2"/>`)}<path d="${egg(58, 166, 16, 15, .8)}" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.2"/>` : "";
+      const paws = C.legs === "paws" ? [70, 90].map(x => `<path d="${egg(x, 179, 8, 6, .9)}" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.1"/><path d="M${x - 3} 182 v2 M${x} 182.6 v2 M${x + 3} 182 v2" stroke="${P.l}" stroke-width=".9" opacity=".6"/>`).join("") : "";
+      under = (C.back ? C.back(P, u, H) : "") + foot;
+      // corps
+      if (C.body) {
+        const bellyP = C.shell ? `<path d="M${80 - B[2] * .62} ${B[1] + B[3] * .45} C${80 - B[2] * .5} ${B[1] + B[3] * .2} ${80 + B[2] * .5} ${B[1] + B[3] * .2} ${80 + B[2] * .62} ${B[1] + B[3] * .45} C${80 + B[2] * .4} ${B[1] + B[3] * .62} ${80 - B[2] * .4} ${B[1] + B[3] * .62} ${80 - B[2] * .62} ${B[1] + B[3] * .45}Z" fill="url(#pl${u})"/>`
+          : `<path d="${egg(80, B[1] + B[3] * .12, B[2] * .58, B[3] * .78, .7)}" fill="url(#pl${u})" stroke="${P.l}" stroke-width=".8" stroke-opacity=".4"/>` + (C.scales ? [-.25, .1, .45].map(d => `<path d="M${80 - B[2] * .45} ${B[1] + d * B[3]} C${80 - B[2] * .2} ${B[1] + d * B[3] + 3} ${80 + B[2] * .2} ${B[1] + d * B[3] + 3} ${80 + B[2] * .45} ${B[1] + d * B[3]}" stroke="${P.s}" stroke-width="1.1" fill="none" opacity=".5"/>`).join("") : "");
+        const shellPat = C.shell ? `<g clip-path="url(#sh${u})" opacity=".55">${[-.6, -.2, .2, .6].map(d => `<path d="${egg(80 + d * B[2], B[1] - B[3] * .35, B[2] * .2, B[3] * .3, .8)}" fill="none" stroke="${P.l}" stroke-width="1.2"/>`).join("")}</g><defs><clipPath id="sh${u}"><path d="${bodyPath}"/></clipPath></defs>` : "";
+        const rocky = C.rock ? `<path d="M${80 - B[2] * .7} ${B[1] - B[3] * .5} l8 6 M${80 + B[2] * .5} ${B[1] - B[3] * .2} l-6 9 M${80 - B[2] * .2} ${B[1] + B[3] * .5} l7 -4" stroke="${P.l}" stroke-width="1.2" opacity=".5"/>` : "";
+        const stars = C.stars ? Array.from({ length: 7 }, (_, i) => `<circle cx="${80 + Math.cos(i * 2.1) * B[2] * .6}" cy="${B[1] + Math.sin(i * 1.7) * B[3] * .6}" r="${i % 3 ? .9 : 1.5}" fill="#fff" opacity=".85"/>`).join("") : "";
+        torso = `<path d="${bodyPath}" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.4"/>${eq.body ? "" : bellyP}${shellPat}${rocky}${stars}<path d="M${80 - B[2] * .82} ${B[1] - B[3] * .3} C${80 - B[2] * .9} ${B[1]} ${80 - B[2] * .85} ${B[1] + B[3] * .3} ${80 - B[2] * .7} ${B[1] + B[3] * .55}" stroke="#fff" stroke-width="1.6" fill="none" opacity=".28" stroke-linecap="round"/>`;
+        torso += garment(B, bodyPath, P, u, bc, st, eq.body);
+      }
+      // bras
+      let F = null;
+      const r = C.arms === "big" ? 12 : C.arms === "full" ? 9 : 5.5;
+      if (C.arms === "small") { F = [[80 - B[2] - 2, B[1] + B[3] * .05, r], [80 + B[2] + 2, B[1] + B[3] * .05, r]]; over += `<path d="${egg(80 - B[2] + 1, B[1] - B[3] * .18, 5.5, 9, .8)}" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.1" transform="rotate(24 ${80 - B[2]} ${B[1] - B[3] * .18})"/>` + mir(`<path d="${egg(80 - B[2] + 1, B[1] - B[3] * .18, 5.5, 9, .8)}" fill="url(#bs${u})" stroke="${P.l}" stroke-width="1.1" transform="rotate(24 ${80 - B[2]} ${B[1] - B[3] * .18})"/>`); }
+      if (C.arms === "full" || C.arms === "big") {
+        const sx = 80 - B[2] + 4, sy = B[1] - B[3] * .68, fx = 80 - B[2] - (C.arms === "big" ? 14 : 11), fy = B[1] + B[3] * .2, t = C.arms === "big" ? 1.5 : 1;
+        const arm = fill => `<path d="M${sx + 2} ${sy - 3} C${sx - 12 * t} ${sy - 1} ${fx - 6 * t} ${fy - 30} ${fx - 5 * t} ${fy - 4} L${fx + 7 * t} ${fy - 2} C${fx + 6 * t} ${fy - 20} ${sx - 2} ${sy + 14} ${sx + 6} ${sy + 8}Z" fill="${fill}" stroke="${P.l}" stroke-width="1.3"/><path d="M${sx - 6} ${sy + 6} C${sx - 10} ${sy + 12} ${fx - 1} ${fy - 24} ${fx - 1} ${fy - 14}" stroke="#fff" stroke-width="1.2" fill="none" opacity=".3"/>`;
+        over += arm(`url(#bd${u})`) + mir(arm(`url(#bs${u})`));
+        F = [[fx + t, fy + 2, r], [160 - fx - t, fy + 2, r]];
+      }
+      if (C.arms === "wing" || C.arms === "wingOpen") over += `<g transform="translate(80 ${B[1] - 118}) translate(-80 0)">${A.featherWings(P, u, C.arms === "wingOpen" ? 1.2 : .5, C.arms === "wingOpen")}</g>`;
+      if (F) over += F.map((ff, i) => fistEl(ff, i ? `url(#bs${u})` : `url(#bd${u})`, P.l, eq.hands)).join("") + (eq.hands || C.rock ? "" : F.map(([x, y, rr]) => `<path d="M${x - rr * .55} ${y + rr * .8} l-.6 2.4 M${x} ${y + rr * .95} l0 2.6 M${x + rr * .55} ${y + rr * .8} l.6 2.4" stroke="${P.p}" stroke-width="1.4" stroke-linecap="round"/>`).join(""));
+      if (st >= 4 && F && !eq.hands && C.arms !== "small") over += F.map(([x, y, rr]) => `<rect x="${x - rr * .7}" y="${y - rr * 2.1}" width="${rr * 1.4}" height="${rr * .85}" rx="${rr * .4}" fill="url(#mt${u})" stroke="#07080c"/>`).join("");
+      if (C.over) over += C.over(P, u);
+      if (legend) over += `<g filter="url(#gl${u})" opacity=".9"><path d="M${80 - B[2] * .4} ${B[1] - B[3] * .3} C${80 - B[2] * .25} ${B[1]} ${80 - B[2] * .25} ${B[1] + B[3] * .2} ${80 - B[2] * .4} ${B[1] + B[3] * .45} M${80 + B[2] * .4} ${B[1] - B[3] * .3} C${80 + B[2] * .25} ${B[1]} ${80 + B[2] * .25} ${B[1] + B[3] * .2} ${80 + B[2] * .4} ${B[1] + B[3] * .45}" stroke="${P.m1}" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
+      over += paws;
+      // tête
+      const helmet = eq.head === "kabuto";
+      const manes = C.mane ? A.starMane(P, u, 80, hcy + 2, hrx * 1.55) : "";
+      const headP = `<path d="${egg(80, hcy, hrx, hry, .88)}" fill="url(#bd${u})" stroke="${P.l}" stroke-width="1.4"/>
+        <path d="M${80 + hrx * .3} ${hcy - hry * .92} C${80 + hrx * .95} ${hcy - hry * .6} ${80 + hrx} ${hcy + hry * .4} ${80 + hrx * .45} ${hcy + hry * .9} C${80 + hrx * .75} ${hcy + hry * .2} ${80 + hrx * .7} ${hcy - hry * .4} ${80 + hrx * .3} ${hcy - hry * .92}Z" fill="${P.s}" opacity=".3"/>
+        <path d="M${80 - hrx * .7} ${hcy - hry * .45} C${80 - hrx * .5} ${hcy - hry * .8} ${80 - hrx * .2} ${hcy - hry * .95} ${80 + hrx * .05} ${hcy - hry * .95}" stroke="#fff" stroke-width="1.6" fill="none" opacity=".35" stroke-linecap="round"/>`;
+      const muzzle = snout > 0 && C.mouth !== "beak" ? `<path d="${egg(80, hcy + hry * .5, hrx * (.35 + snout * .2), hry * (.3 + snout * .1), .9)}" fill="url(#pl${u})" opacity=".95"/><path d="M${77} ${hcy + hry * .36} c.6 -1 1.6 -1 2 0 M${81.5} ${hcy + hry * .36} c.4 -1 1.4 -1 2 0" stroke="${P.l}" stroke-width="1" fill="none" stroke-linecap="round"/>` : "";
+      const er = C.eye, ey = hcy + (C.mouth === "beak" ? -hry * .1 : -hry * .02), gap = hrx * (C.body ? .42 : .38);
+      const mouthY = hcy + hry * (snout > 0 ? .7 : .5);
+      const mouth = C.mouth === "beak" ? `<path d="M${74} ${ey + er + 1} C${76} ${ey + er + 8} ${84} ${ey + er + 8} ${86} ${ey + er + 1} C${83} ${ey + er + 3} ${77} ${ey + er + 3} ${74} ${ey + er + 1}Z" fill="#ffb53a" stroke="#8a4a08" stroke-width="1"/><path d="M75 ${ey + er + 2} C78 ${ey + er + 4} 82 ${ey + er + 4} 85 ${ey + er + 2}" stroke="#8a4a08" stroke-width=".8" fill="none"/>`
+        : C.mouth === "flat" ? `<path d="M${74} ${mouthY} C${77} ${mouthY + 1.5} ${83} ${mouthY + 1.5} ${86} ${mouthY}" stroke="${P.l}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`
+        : C.mouth === "cat" ? `<path d="M${78.5} ${mouthY - 4} L80 ${mouthY - 2.5} L81.5 ${mouthY - 4}Z" fill="${P.l}"/><path d="M${75} ${mouthY} C${77} ${mouthY + 2} ${79} ${mouthY + 1} 80 ${mouthY - 1} C${81} ${mouthY + 1} ${83} ${mouthY + 2} ${85} ${mouthY}" stroke="${P.l}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`
+        : C.mouth === "grin" ? `<path d="M${72} ${mouthY - 1} C${76} ${mouthY + 4} ${84} ${mouthY + 4} ${88} ${mouthY - 1} C${84} ${mouthY + 1} ${76} ${mouthY + 1} ${72} ${mouthY - 1}Z" fill="#3a0a14" stroke="${P.l}" stroke-width="1"/><path d="M${74} ${mouthY} l1.4 2.6 l1.4 -2 M${83.2} ${mouthY} l1.4 2 l1.4 -2.6" fill="#fff"/>`
+        : C.mouth === "smile" ? `<path d="M${75} ${mouthY} C${77.5} ${mouthY + 2.5} ${82.5} ${mouthY + 2.5} ${85} ${mouthY}" stroke="${P.l}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`
+        : `<path d="M${73} ${mouthY} C${77} ${mouthY + 2.6} ${83} ${mouthY + 2.6} ${87} ${mouthY - .5}" stroke="${P.l}" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M${83.5} ${mouthY + 1} L${84.6} ${mouthY + 4} L${85.8} ${mouthY + .6}" fill="#fff" stroke="${P.l}" stroke-width=".6"/>`;
+      const mask = C.mask ? `<path d="M${80 - hrx * .9} ${ey - 2} C${80 - hrx * .5} ${ey - er * 1.8} ${80 + hrx * .5} ${ey - er * 1.8} ${80 + hrx * .9} ${ey - 2} C${80 + hrx * .5} ${ey + er * .6} ${80 - hrx * .5} ${ey + er * .6} ${80 - hrx * .9} ${ey - 2}Z" fill="#1b1b22" opacity=".55"/>` : "";
+      const cheeks = !C.fierce && f === 0 ? `<ellipse cx="${80 - hrx * .62}" cy="${ey + er * 1.3}" rx="${er * .55}" ry="${er * .3}" fill="${P.m2}" opacity=".35"/><ellipse cx="${80 + hrx * .62}" cy="${ey + er * 1.3}" rx="${er * .55}" ry="${er * .3}" fill="${P.m2}" opacity=".35"/>` : "";
+      head = `${helmet ? "" : manes}${helmet ? "" : (C.top ? C.top(P, u, H) : "")}${headP}${muzzle}${mask}${eyePair(80, ey, er, gap, P, u, !!C.fierce, st >= 4, C.pupil)}${cheeks}${mouth}`;
+      Anch = { head: [80, H.y + 4, hrx * .95], body: C.body ? B : null, F };
+    }
+    // Équipement
+    const F = Anch.F;
+    const w = eq.weapon;
+    const weapon = !w ? "" : F ? weaponEl(w, F[1], u) : `<g transform="translate(${Anch.body ? Anch.body[0] + Anch.body[2] + 14 : 122} ${Anch.body ? Anch.body[1] : 120}) rotate(-10) translate(-124 -130)" filter="url(#gl${u})">${weaponEl(w, [124, 130], u)}</g>`;
+    const hb = Anch.body || [80, 140, 22, 26];
+    const back = eq.back ? `<g transform="translate(${hb[0]} ${hb[1]}) scale(${(hb[3] * 2 + 30) / 96}) translate(-80 -128)">${backEl(eq.back, { u })}</g>` : "";
+    const hitem = headItem(eq.head, u, Anch.head[1], Anch.head[2]);
+    const hshift = Anch.head[0] !== 80 ? `<g transform="translate(${Anch.head[0] - 80} 0)">${hitem}</g>` : hitem;
+    return `<svg viewBox="0 0 160 190" width="${size}" height="${size * 190 / 160}" aria-label="${esc(a.name || SPECIES[id].n)}">
+      ${defs(u, P, extraDefs(u) + irisDef)}
       ${auraFx(eq.aura, st, P, u)}
-      <ellipse cx="80" cy="184" rx="${42 * k}" ry="5" fill="#000" opacity=".35"/>
-      <g transform="translate(80 184) scale(${k}) translate(-80 -184)">
-        ${backEl(eq.back, { u })}${tail}
-        ${eq.body === "hakama" ? hakamaEl(u) : leg + legR}
-        ${torso}${outfitEl(eq.body, P, u)}${belt}${pads}${markings}${arm}${bracers}${hands}${st >= 1 ? weaponEl(w, R, u) : ""}
-        <g transform="translate(80 88) scale(${hd}) translate(-80 -88)">
-          ${helmet ? "" : mane(sp, P, u, st) + crest(sp, P, u, st, hsz)}${head}${headItem(eq.head || (st >= 3 ? "band_red" : ""), u, 44, 26)}
-        </g>
+      <ellipse cx="80" cy="185" rx="${36 * k}" ry="4.5" fill="#000" opacity=".35"/>
+      <g transform="translate(80 185) scale(${k}) translate(-80 -185)">
+        ${back}${under}${torso}${over}${F ? "" : weapon}${head}${hshift}${F ? weapon : ""}
       </g>
     </svg>`;
   }
   function draw(a, lv, size = 150, stOverride) {
     const st = Math.max(0, Math.min(6, stOverride ?? a.stage ?? 0));
-    return (a.species || "mosho") === "mosho" ? drawHero(a, lv, size, st) : drawBeast(a, lv, size, st);
+    return drawMonster(a, lv, size, st);
+  }
+  // Le héros de João (onglet João) : son stade suit son niveau dans l'appli.
+  function hero(lv, size = 150) {
+    const st = lv >= 20 ? 6 : lv >= 15 ? 5 : lv >= 11 ? 4 : lv >= 8 ? 3 : lv >= 5 ? 2 : lv >= 3 ? 1 : 0;
+    return drawHero({ name: "João", eq: {} }, lv, size, st);
   }
 
   // ---------- Décors (SVG plein cadre, ambiance anime : dégradés, profondeur, lumière) ----------
@@ -450,7 +627,7 @@
           : ok ? `<button class="wbtn buy" data-buy="${id}" ${a.ryo < it.price ? "disabled" : ""}>${it.price} ryō</button>` : `<span class="wst">🔒 ${reqText(it.req)}</span>`;
         return `<div class="witem ${on ? "on" : ""}"><span class="kanji" style="--c:var(--accent)">${it.k}</span><div style="flex:1"><b>${it.n}</b><p class="fsub">${bon}</p></div>${state}</div>`;
       }).join("");
-      if (tab === "hands" && a.stage < 1 && a.species !== "mosho") list += `<p class="note">Les objets des mains se voient dès que ton Mosho a des bras (stade 2).</p>`;
+      { const C = (LINES[a.species] || LINES.mosho)[formOf(a.stage || 0)]; if (tab === "hands" && !["small", "full", "big"].includes(C.arms)) list += `<p class="note">${esc(SPECIES[a.species].n)} n'a pas de mains sous cette forme : les objets des mains ne se voient pas, mais leur bonus compte. Son arme flotte à côté de lui, tenue par son ki.</p>`; }
     }
     window.APP.open(`<div class="tagline"><span class="kanji" style="--c:var(--accent)">衣</span>Garde-robe · 両 ${a.ryo} ryō</div>
       ${preview}
@@ -520,5 +697,5 @@
     return out;
   }
 
-  window.MOSHO = { init, bonus, draw, decor, fx, wardrobe, unlockedAt, ITEMS, DECORS, SPECIES, ORDER, passive, initCollection, switchTo, checkUnlock, collection, UNLOCK_LV };
+  window.MOSHO = { init, bonus, draw, hero, decor, fx, wardrobe, unlockedAt, ITEMS, DECORS, SPECIES, ORDER, passive, initCollection, switchTo, checkUnlock, collection, UNLOCK_LV };
 })();

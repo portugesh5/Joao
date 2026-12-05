@@ -709,3 +709,10 @@ details.more p{margin-top:6px;color:#d9d7d2}
 /* Musique de fond */
 .musicbtn{flex:none;margin-left:auto;margin-right:8px;width:42px;height:42px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:18px;cursor:pointer;opacity:.55;filter:grayscale(1);transition:all .2s}
 .musicbtn.on{opacity:1;filter:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,138,30,.15)}
+/* Onglet João : ton héros et ton compagnon */
+.phero{position:relative;height:220px;border-radius:16px;overflow:hidden;margin:-4px -4px 14px}
+.phero>.decor{opacity:.9}
+.phero-h{position:absolute;left:50%;bottom:0;transform:translateX(-62%);z-index:1}
+.phero-h svg{width:170px;height:auto;display:block}
+.phero-m{position:absolute;right:6%;bottom:0;z-index:1}
+.phero-m svg{width:110px;height:auto;display:block}
