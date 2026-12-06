@@ -50,7 +50,9 @@ window.LANGS = {
     { w: "確認", r: "kakunin", f: "vérification, confirmation", t: "Travail" },
     { w: "絵文字", r: "emoji", f: "emoji (image + caractère)", t: "Bases" },
     { w: "書道", r: "shodō", f: "la calligraphie (la voie de l'écriture)", t: "Culture" },
-    { w: "墨", r: "sumi", f: "l'encre de Chine", t: "Culture" }
+    { w: "墨", r: "sumi", f: "l'encre de Chine", t: "Culture" },
+    { w: "忘年会", r: "bōnenkai", f: "la fête de fin d'année (entre collègues)", t: "Culture" },
+    { w: "流行語", r: "ryūkōgo", f: "le mot à la mode, l'expression de l'année", t: "Culture" }
   ],
   nl: [
     { w: "Hallo", f: "salut, bonjour", t: "Salutations" },
@@ -96,6 +98,8 @@ window.LANGS = {
     { w: "de gegevensmigratie", f: "la migration de données", t: "Travail" },
     { w: "Klopt dat?", f: "c'est correct ? (ça tient ?)", t: "Travail" },
     { w: "de indexering", f: "l'indexation (des salaires)", t: "Travail" },
-    { w: "de loonsverhoging", f: "l'augmentation de salaire", t: "Travail" }
+    { w: "de loonsverhoging", f: "l'augmentation de salaire", t: "Travail" },
+    { w: "de begroting", f: "le budget (de l'État, d'un projet)", t: "Actu" },
+    { w: "het overleg", f: "la concertation, la réunion de travail", t: "Travail" }
   ]
 };

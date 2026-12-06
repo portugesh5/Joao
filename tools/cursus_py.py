@@ -144,11 +144,13 @@ r(6, "Compter avec une condition", "Une boucle peut contenir un if : on ne compt
   print(n)
   """, ["2", "3", "1"], 0, "C'est SELECT COUNT(*) ... WHERE s = 'ok'.")
 
-r(7, "Lire une clé", "Un dictionnaire associe des clés à des valeurs, comme une ligne de table : colonne → valeur.",
+r(7, "Lire et ajouter une clé", "Un dictionnaire associe des clés à des valeurs, comme une ligne de table : colonne → valeur. c[\"clé\"] lit une valeur ; c[\"clé\"] = valeur AJOUTE la clé si elle n'existe pas encore. len() compte les clés.",
   """
   c = {"id": 7, "ville": "Wavre"}
   print(c["ville"])
-  """, ["Wavre", "ville", "7"], 0, "c[\"ville\"] lit la valeur de la colonne ville.")
+  c["tel"] = "010"
+  print(len(c))
+  """, ["Wavre\n3", "Wavre\n2", "ville\n3"], 0, "c[\"ville\"] lit la colonne ville. Puis c[\"tel\"] = \"010\" crée une 3e clé : len(c) passe de 2 à 3. Comme un ALTER TABLE ADD COLUMN, mais sur une seule ligne.")
 r(7, "Une clé absente", ".get(clé, défaut) renvoie le défaut si la clé n'existe pas, au lieu de planter.",
   """
   c = {"id": 7, "ville": "Wavre"}
@@ -184,10 +186,11 @@ r(8, "print n'est pas return", "Une fonction sans return renvoie None (« rien �
   print(r)
   """, ["6\nNone", "6\n6", "None"], 0, "f affiche 6, mais ne renvoie rien : r vaut None. Erreur très fréquente quand on débute.")
 
-r(9, "Une liste en une ligne", "[expression for x in liste if condition] construit une nouvelle liste. On l'appelle une compréhension de liste.",
+r(9, "Une liste en une ligne", "[expression for x in liste if condition] construit une nouvelle liste. On l'appelle une compréhension de liste. Le signe % donne le reste d'une division : 7 % 2 = 1.",
   """
   print([n * 10 for n in [1, 2, 3] if n > 1])
-  """, ["[20, 30]", "[10, 20, 30]", "[2, 3]"], 0, "C'est SELECT n * 10 FROM t WHERE n > 1, en une ligne.")
+  print([n for n in [3, 4, 9, 10] if n % 2 == 0])
+  """, ["[20, 30]\n[4, 10]", "[20, 30]\n[3, 9]", "[10, 20, 30]\n[4, 10]"], 0, "C'est SELECT n * 10 FROM t WHERE n > 1, en une ligne. Puis % donne le RESTE de la division : n % 2 == 0 veut dire « n est pair », donc 4 et 10. En SQL : WHERE MOD(n, 2) = 0.")
 r(9, "max, min, sum", "max(), min() et sum() travaillent sur toute une liste, comme MAX, MIN et SUM en SQL.",
   """
   notes = [12, 18, 9]

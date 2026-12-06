@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-05",
+  updated: "2026-12-06",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -24,13 +24,13 @@ window.CONTENT = {
       ],
       note: "Infos générales, pas un avis médical." },
     { id: "kiz", label: "Kizuna", sfx: "ガチャ", icon: "絆", color: "--kiz",
-      title: "Solidité d'une pièce : l'orientation compte plus que le remplissage",
-      teaser: "Astuces 3D pour la P2S.",
+      title: "Trois semaines avant Noël : la checklist Kizuna",
+      teaser: "Ce qui fait vendre une pièce imprimée en décembre.",
       items: [
-        { h: "Orientation", p: "Une pièce casse le plus souvent entre deux couches. Oriente-la pour que l'effort principal suive les couches, pas les traverse." },
-        { h: "Parois avant remplissage", p: "Passer de 2 à 4 parois renforce souvent plus que monter le remplissage, pour moins de temps d'impression." },
-        { h: "Filament humide", p: "Fils, bulles, surface rugueuse : le filament a pris l'humidité. Le PETG et le TPU y sont sensibles, un séchage règle souvent le problème." },
-        { h: "Idée de la semaine", p: "Un support de manette ou de téléphone personnalisé avec un mot japonais gravé : simple, utile, vendable." }
+        { h: "La licence d'abord", p: "Sur MakerWorld, chaque modèle a sa licence : certains interdisent l'usage commercial. Avant de vendre l'impression d'un modèle qui n'est pas le tien, vérifie la licence, ou vends uniquement tes propres designs." },
+        { h: "Le lot de trois", p: "En décembre, on achète pour offrir. Trois petites pièces assorties (porte-clés, marque-places, décorations) dans un même sachet se vendent plus facilement qu'une pièce seule, et tu imprimes les trois sur le même plateau." },
+        { h: "Annonce le délai", p: "Écris noir sur blanc ton délai d'impression et la dernière date de commande pour Noël. Un acheteur rassuré achète plus vite, et toi tu planifies les plateaux de la P2S." },
+        { h: "Idée de la semaine", p: "Une boule de sapin plate avec un kanji en relief (絆, 夢 ou 和) en deux couleurs, et une petite carte qui explique le sens du kanji. C'est l'histoire qui fait le cadeau." }
       ]},
     { id: "aiki", label: "Aïkido", sfx: "シュッ", icon: "合", color: "--aiki",
       title: "Le système des armes de Saito Sensei",

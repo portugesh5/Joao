@@ -320,18 +320,18 @@ window.CURSUS.py = {
     {
      "id": "vr07a",
      "lv": 7,
-     "title": "Lire une clé",
+     "title": "Lire et ajouter une clé",
      "quiz": true,
-     "base": "Un dictionnaire associe des clés à des valeurs, comme une ligne de table : colonne → valeur.",
-     "code": "c = {\"id\": 7, \"ville\": \"Wavre\"}\nprint(c[\"ville\"])",
+     "base": "Un dictionnaire associe des clés à des valeurs, comme une ligne de table : colonne → valeur. c[\"clé\"] lit une valeur ; c[\"clé\"] = valeur AJOUTE la clé si elle n'existe pas encore. len() compte les clés.",
+     "code": "c = {\"id\": 7, \"ville\": \"Wavre\"}\nprint(c[\"ville\"])\nc[\"tel\"] = \"010\"\nprint(len(c))",
      "q": "Qu'affiche ce code ?",
      "options": [
-      "Wavre",
-      "ville",
-      "7"
+      "Wavre\n3",
+      "Wavre\n2",
+      "ville\n3"
      ],
      "answer": 0,
-     "explain": "c[\"ville\"] lit la valeur de la colonne ville."
+     "explain": "c[\"ville\"] lit la colonne ville. Puis c[\"tel\"] = \"010\" crée une 3e clé : len(c) passe de 2 à 3. Comme un ALTER TABLE ADD COLUMN, mais sur une seule ligne."
     },
     {
      "id": "vr07b",
@@ -418,16 +418,16 @@ window.CURSUS.py = {
      "lv": 9,
      "title": "Une liste en une ligne",
      "quiz": true,
-     "base": "[expression for x in liste if condition] construit une nouvelle liste. On l'appelle une compréhension de liste.",
-     "code": "print([n * 10 for n in [1, 2, 3] if n > 1])",
+     "base": "[expression for x in liste if condition] construit une nouvelle liste. On l'appelle une compréhension de liste. Le signe % donne le reste d'une division : 7 % 2 = 1.",
+     "code": "print([n * 10 for n in [1, 2, 3] if n > 1])\nprint([n for n in [3, 4, 9, 10] if n % 2 == 0])",
      "q": "Qu'affiche ce code ?",
      "options": [
-      "[20, 30]",
-      "[10, 20, 30]",
-      "[2, 3]"
+      "[20, 30]\n[4, 10]",
+      "[20, 30]\n[3, 9]",
+      "[10, 20, 30]\n[4, 10]"
      ],
      "answer": 0,
-     "explain": "C'est SELECT n * 10 FROM t WHERE n > 1, en une ligne."
+     "explain": "C'est SELECT n * 10 FROM t WHERE n > 1, en une ligne. Puis % donne le RESTE de la division : n % 2 == 0 veut dire « n est pair », donc 4 et 10. En SQL : WHERE MOD(n, 2) = 0."
     },
     {
      "id": "vr09b",
