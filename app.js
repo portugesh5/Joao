@@ -102,12 +102,14 @@
     view.innerHTML = `
       <div class="dayref" id="dayref"><span class="kanji" style="--c:var(--accent)">驚</span><div><p class="fsub">Surprise du jour</p><h4>Touche pour la revoir</h4></div><span class="chev">›</span></div>
       ${boostCard()}
+      ${nextCard()}
       ${newsBox()}
       <h2 class="section">Aujourd'hui <span>今日</span></h2>
       <div class="grid">${tile(first, true)}${rest.map((t, i) => tile(t, rest.length % 2 && i === rest.length - 1)).join("")}</div>
       <p class="foot">Mis à jour le ${C.updated}</p>`;
     view.querySelector("#dayref").onclick = () => surprise(true);
     const bref = view.querySelector("#boostref"); if (bref) bref.onclick = () => openBoost();
+    view.querySelectorAll("[data-next]").forEach(el => el.onclick = () => { track("next:" + el.dataset.next); if (window.ARENA) window.ARENA.openVoie(el.dataset.next); });
     view.querySelectorAll("[data-ntab]").forEach(b => b.onclick = () => { store.newsTab = b.dataset.ntab; saveLocal(); track("news:" + b.dataset.ntab); home(); });
     view.querySelectorAll(".nitem").forEach(el => el.onclick = e => {
       if (e.target.closest("a")) return;
@@ -330,6 +332,24 @@
       try { window.MOSHO && window.MOSHO.fx("equip", "Boost réussi !", "+15 ryō"); } catch {}
       const act = document.querySelector(".tabbar button.active"); if (!act || act.dataset.tab === "home") home();
     };
+  }
+  // Prochain pas (revue du 2026-12-06) : un examen prêt ou raté, et une langue délaissée depuis 2 jours ou plus.
+  function nextCard() {
+    const CU = window.CURSUS || {}, a = store.arena || {}, done = a.done || {}, ex = a.exams || {}, out = [];
+    const cur = c => { const gi = c.grades.findIndex(g => !ex[g.key]); return gi < 0 ? null : c.grades[gi]; };
+    for (const cid of ["py", "sql", "js", "donnee", "ia", "outils", "claude", "agents"]) {
+      const c = CU[cid], g = c && cur(c); if (!g) continue;
+      const n = g.lessons.filter(l => done[l.id]).length;
+      if (n < g.lessons.length) continue;
+      const fail = (a.examFail || {})[g.key], tried = (a.examTry || {})[g.key];
+      const t = tried === today ? "Entraîne-toi aujourd'hui, retente l'examen demain" : tried ? "Ton examen t'attend : 5 min d'entraînement, puis tu le passes" : "Examen de passage prêt";
+      out.push({ cid, k: g.kanji, h: `${c.name} · ${g.name}`, p: `${t}${fail ? ` (dernier essai ${fail.s}/${g.exam.items.length}, il en faut ${g.exam.pass})` : ""}` });
+      if (out.length) break;
+    }
+    const days = store.days || {}, since = l => { const d = Object.keys(days).filter(k => (days[k] || []).includes(l)).sort().pop(); return d ? Math.round((new Date(today) - new Date(d)) / 864e5) : null; };
+    const lg = [["nl", "Néerlandais", "蘭"], ["jp", "Japonais", "日"]].map(([l, n, k]) => ({ l, n, k, s: since(l) })).filter(x => CU[x.l] && x.s != null && x.s >= 2).sort((x, y) => y.s - x.s)[0];
+    if (lg) { const c = CU[lg.l], g = cur(c); if (g) out.push({ cid: lg.l, k: lg.k, h: `${lg.n} : ${lg.s} jours sans pratique`, p: `Une leçon de la voie (${g.lessons.filter(l => done[l.id]).length}/${g.lessons.length} en ${g.name}), 5 min, et tes mots rejoignent les cartes` }); }
+    return out.map(x => `<div class="dayref" data-next="${x.cid}"><span class="kanji" style="--c:var(--accent)">${esc(x.k)}</span><div><p class="fsub">Ton prochain pas</p><h4>${esc(x.h)}</h4><p class="fsub">${esc(x.p)}</p></div><span class="chev">›</span></div>`).join("");
   }
   function boostCard() {
     const b = boostOfDay(); if (!b) return "";

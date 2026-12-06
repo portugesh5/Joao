@@ -635,7 +635,141 @@ window.CURSUS.py = {
      }
     ],
     "pass": 10
-   }
+   },
+   "drill": [
+    {
+     "code": "a = 4\nb = a\na = a + 1\nprint(a, b)",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "5 4",
+      "5 5",
+      "4 4"
+     ],
+     "answer": 0,
+     "explain": "b a copié la valeur 4. Modifier a ensuite ne touche pas b."
+    },
+    {
+     "code": "print(\"7\" + \"3\", 7 + 3)",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "73 10",
+      "10 10",
+      "73 73"
+     ],
+     "answer": 0,
+     "explain": "Deux textes se collent, deux nombres s'additionnent. Le même piège que le montant stocké en VARCHAR."
+    },
+    {
+     "code": "code = \"be-1000\"\nprint(code.upper()[:2], code[-4:])",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "BE 1000",
+      "be 1000",
+      "BE -100"
+     ],
+     "answer": 0,
+     "explain": "upper() puis [:2] donne BE ; [-4:] prend les 4 derniers caractères."
+    },
+    {
+     "code": "n = 0\nfor x in [3, 8, 5, 12]:\n    if x > 4:\n        n += 1\nprint(n)",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "3",
+      "2",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "8, 5 et 12 dépassent 4 : n vaut 3. C'est un COUNT(*) WHERE x > 4."
+    },
+    {
+     "code": "t = []\nfor i in range(3):\n    t.append(i * 2)\nprint(t)",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "[0, 2, 4]",
+      "[2, 4, 6]",
+      "[0, 1, 2]"
+     ],
+     "answer": 0,
+     "explain": "range(3) donne 0, 1, 2 (le 3 est exclu), multipliés par 2."
+    },
+    {
+     "code": "c = {\"PLA\": 3}\nc[\"PLA\"] = c[\"PLA\"] + 2\nc[\"ABS\"] = 1\nprint(c)",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "{'PLA': 5, 'ABS': 1}",
+      "{'PLA': 3, 'ABS': 1}",
+      "{'PLA': 5}"
+     ],
+     "answer": 0,
+     "explain": "La 1re affectation met à jour PLA, la 2e AJOUTE la clé ABS."
+    },
+    {
+     "code": "c = {\"id\": 1}\nprint(c.get(\"ville\"), c.get(\"ville\", \"?\"))",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "None ?",
+      "? ?",
+      "Une erreur"
+     ],
+     "answer": 0,
+     "explain": ".get sans défaut renvoie None au lieu de planter. Avec un défaut, c'est ton COALESCE."
+    },
+    {
+     "code": "def f(x, y=10):\n    return x + y\n\nprint(f(1), f(1, 2))",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "11 3",
+      "11 12",
+      "3 3"
+     ],
+     "answer": 0,
+     "explain": "Sans 2e argument, y prend 10 ; avec, il prend la valeur donnée."
+    },
+    {
+     "code": "def g(x):\n    print(x + 1)\n\nprint(g(1))",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "2\nNone",
+      "2\n2",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "g affiche 2 mais ne renvoie rien : le print extérieur affiche None. print n'est pas return."
+    },
+    {
+     "code": "print([x.lower() for x in [\"A\", \"b\", \"C\"] if x.isupper()])",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "['a', 'c']",
+      "['a', 'b', 'c']",
+      "['A', 'C']"
+     ],
+     "answer": 0,
+     "explain": "Le filtre garde A et C (en majuscules), puis lower() les transforme."
+    },
+    {
+     "code": "print(sorted([10, 9, 100]), sorted([\"10\", \"9\", \"100\"]))",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "[9, 10, 100] ['10', '100', '9']",
+      "[9, 10, 100] ['9', '10', '100']",
+      "[10, 100, 9] ['10', '100', '9']"
+     ],
+     "answer": 0,
+     "explain": "Les nombres se trient par valeur, les textes caractère par caractère : '1' avant '9'. Le piège des codes stockés en texte."
+    },
+    {
+     "code": "ok = 0\nfor v in [\"12\", \"x\", \"3\"]:\n    try:\n        ok += int(v)\n    except ValueError:\n        print(\"rejet\", v)\nprint(ok)",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "rejet x\n15",
+      "15",
+      "rejet x\n123"
+     ],
+     "answer": 0,
+     "explain": "La ligne sale est rejetée et signalée, les autres sont additionnées : 12 + 3. C'est un chargement avec table de rejets."
+    }
+   ]
   },
   {
    "n": 2,

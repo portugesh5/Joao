@@ -284,6 +284,70 @@ except ValueError:
     print("erreur")
 """, ["erreur", "12", "12\nerreur"], 0)
 
+
+# Entraînement d'examen (ajouté le 2026-12-06 après l'examen Débutant raté) : 12 QCM inédits,
+# même format que l'examen, AVEC correction, rejouables sans limite. Accent sur les niveaux 6 à 10.
+XD = []
+def xd(code, options, answer, explain, q="Qu'affiche ce code ?", expect=None):
+    XD.append(dict(code=D(code), options=options, answer=answer, explain=explain, q=q, expect=expect))
+xd("""
+a = 4
+b = a
+a = a + 1
+print(a, b)
+""", ["5 4", "5 5", "4 4"], 0, "b a copié la valeur 4. Modifier a ensuite ne touche pas b.")
+xd('print("7" + "3", 7 + 3)', ["73 10", "10 10", "73 73"], 0, "Deux textes se collent, deux nombres s'additionnent. Le même piège que le montant stocké en VARCHAR.")
+xd("""
+code = "be-1000"
+print(code.upper()[:2], code[-4:])
+""", ["BE 1000", "be 1000", "BE -100"], 0, "upper() puis [:2] donne BE ; [-4:] prend les 4 derniers caractères.")
+xd("""
+n = 0
+for x in [3, 8, 5, 12]:
+    if x > 4:
+        n += 1
+print(n)
+""", ["3", "2", "4"], 0, "8, 5 et 12 dépassent 4 : n vaut 3. C'est un COUNT(*) WHERE x > 4.")
+xd("""
+t = []
+for i in range(3):
+    t.append(i * 2)
+print(t)
+""", ["[0, 2, 4]", "[2, 4, 6]", "[0, 1, 2]"], 0, "range(3) donne 0, 1, 2 (le 3 est exclu), multipliés par 2.")
+xd("""
+c = {"PLA": 3}
+c["PLA"] = c["PLA"] + 2
+c["ABS"] = 1
+print(c)
+""", ["{'PLA': 5, 'ABS': 1}", "{'PLA': 3, 'ABS': 1}", "{'PLA': 5}"], 0, "La 1re affectation met à jour PLA, la 2e AJOUTE la clé ABS.")
+xd("""
+c = {"id": 1}
+print(c.get("ville"), c.get("ville", "?"))
+""", ["None ?", "? ?", "Une erreur"], 0, ".get sans défaut renvoie None au lieu de planter. Avec un défaut, c'est ton COALESCE.")
+xd("""
+def f(x, y=10):
+    return x + y
+
+print(f(1), f(1, 2))
+""", ["11 3", "11 12", "3 3"], 0, "Sans 2e argument, y prend 10 ; avec, il prend la valeur donnée.")
+xd("""
+def g(x):
+    print(x + 1)
+
+print(g(1))
+""", ["2\nNone", "2\n2", "None"], 0, "g affiche 2 mais ne renvoie rien : le print extérieur affiche None. print n'est pas return.")
+xd('print([x.lower() for x in ["A", "b", "C"] if x.isupper()])', ["['a', 'c']", "['a', 'b', 'c']", "['A', 'C']"], 0, "Le filtre garde A et C (en majuscules), puis lower() les transforme.")
+xd('print(sorted([10, 9, 100]), sorted(["10", "9", "100"]))', ["[9, 10, 100] ['10', '100', '9']", "[9, 10, 100] ['9', '10', '100']", "[10, 100, 9] ['10', '100', '9']"], 0, "Les nombres se trient par valeur, les textes caractère par caractère : '1' avant '9'. Le piège des codes stockés en texte.")
+xd("""
+ok = 0
+for v in ["12", "x", "3"]:
+    try:
+        ok += int(v)
+    except ValueError:
+        print("rejet", v)
+print(ok)
+""", ["rejet x\n15", "15", "rejet x\n123"], 0, "La ligne sale est rejetée et signalée, les autres sont additionnées : 12 + 3. C'est un chargement avec table de rejets.")
+
 # ---------------- Grade 2 : compléter ----------------
 LV2 = ["Texte : découper et recoller", "Valeurs vides", "Boucles plus fines", "Une table en Python", "Compter et grouper",
        "Trier", "Fonctions utiles", "Erreurs et validation", "Ensembles et réconciliation", "pandas, ton SQL en Python"]
@@ -772,6 +836,10 @@ def check_write(item, tag):
 
 for i, x in enumerate(R): check_read(x, f"lire {x['lv']}.{x['title']}")
 for i, x in enumerate(XR): check_read(x, f"examen lire {i + 1}")
+for i, x in enumerate(XD): check_read(x, f"entraînement {i + 1}")
+assert len(XD) == 12, len(XD)
+for x in XD:
+    if any(x["code"] == y["code"] for y in XR + R): errors.append("entraînement non inédit")
 for i, x in enumerate(C): check_fill(x, f"compléter {x['lv']}.{x['title']}")
 for i, x in enumerate(XC): check_fill(x, f"examen compléter {i + 1}")
 for i, x in enumerate(W): check_write(x, f"écrire {x['lv']}.{x['title']}")
@@ -794,7 +862,8 @@ ids("vr", R); ids("vc", C); ids("vw", W)
 grade1 = dict(n=1, key="vpy1", name="Débutant", verb="Lire le code", kanji="初", color="--fin", levels=LV1,
               intro="Tu lis du code et tu prédis ce qu'il fait. 10 niveaux, une notion par leçon, avec le pont vers le SQL. À la fin : l'examen de passage, 12 questions jamais vues, 10 bonnes réponses pour obtenir le grade.",
               lessons=[dict(id=x["id"], lv=x["lv"], title=x["title"], quiz=True, base=x["base"], code=x["code"], q=x["q"], options=x["options"], answer=x["answer"], explain=x["explain"]) for x in R],
-              exam=dict(kind="quiz", pass_=10, items=[dict(code=x["code"], q=x["q"], options=x["options"], answer=x["answer"]) for x in XR]))
+              exam=dict(kind="quiz", pass_=10, items=[dict(code=x["code"], q=x["q"], options=x["options"], answer=x["answer"]) for x in XR]),
+              drill=[dict(code=x["code"], q=x["q"], options=x["options"], answer=x["answer"], explain=x["explain"]) for x in XD])
 grade2 = dict(n=2, key="vpy2", name="Intermédiaire", verb="Compléter le code", kanji="中", color="--ai", levels=LV2,
               intro="Le code a un trou ___ : tu choisis le morceau qui donne le résultat attendu. Les mauvaises options donnent un autre résultat ou une erreur, toutes vérifiées. Examen final : 12 trous inédits, 10 bonnes réponses pour passer.",
               lessons=[dict(id=x["id"], lv=x["lv"], title=x["title"], quiz=True, base=x["base"], code=x["code"], want=x["want"], q="Que mets-tu à la place de ___ ?", options=x["options"], answer=x["answer"], explain=x["explain"]) for x in C],
@@ -810,4 +879,4 @@ js = ("// Voie du Python : 3 grades (lire, compléter, écrire), 10 niveaux de 3
       "// GÉNÉRÉ par tools/cursus_py.py (toutes les réponses y sont vérifiées en exécutant le code). Modifier le script, pas ce fichier.\n"
       "window.CURSUS = window.CURSUS || {};\nwindow.CURSUS.py = " + json.dumps(cursus, ensure_ascii=False, indent=1) + ";\n")
 open(os.path.join(ROOT, "data", "cursus-py.js"), "w").write(js)
-print("OK", len(R), len(XR), len(C), len(XC), len(W), len(XW))
+print("OK", len(R), len(XR), len(XD), len(C), len(XC), len(W), len(XW))
