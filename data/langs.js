@@ -52,7 +52,9 @@ window.LANGS = {
     { w: "書道", r: "shodō", f: "la calligraphie (la voie de l'écriture)", t: "Culture" },
     { w: "墨", r: "sumi", f: "l'encre de Chine", t: "Culture" },
     { w: "忘年会", r: "bōnenkai", f: "la fête de fin d'année (entre collègues)", t: "Culture" },
-    { w: "流行語", r: "ryūkōgo", f: "le mot à la mode, l'expression de l'année", t: "Culture" }
+    { w: "流行語", r: "ryūkōgo", f: "le mot à la mode, l'expression de l'année", t: "Culture" },
+    { w: "寒稽古", r: "kangeiko", f: "l'entraînement d'hiver (au plus froid)", t: "Aïkido" },
+    { w: "手ぬぐい", r: "tenugui", f: "la serviette de coton imprimée (offerte au kangeiko)", t: "Aïkido" }
   ],
   nl: [
     { w: "Hallo", f: "salut, bonjour", t: "Salutations" },
@@ -100,6 +102,8 @@ window.LANGS = {
     { w: "de indexering", f: "l'indexation (des salaires)", t: "Travail" },
     { w: "de loonsverhoging", f: "l'augmentation de salaire", t: "Travail" },
     { w: "de begroting", f: "le budget (de l'État, d'un projet)", t: "Actu" },
-    { w: "het overleg", f: "la concertation, la réunion de travail", t: "Travail" }
+    { w: "het overleg", f: "la concertation, la réunion de travail", t: "Travail" },
+    { w: "de dienstregeling", f: "l'horaire (des trains)", t: "Actu" },
+    { w: "het datalek", f: "la fuite de données", t: "Travail" }
   ]
 };

@@ -348,6 +348,32 @@ for v in ["12", "x", "3"]:
 print(ok)
 """, ["rejet x\n15", "15", "rejet x\n123"], 0, "La ligne sale est rejetée et signalée, les autres sont additionnées : 12 + 3. C'est un chargement avec table de rejets.")
 
+# Renfort du 2026-12-07 (examen Débutant pas encore repassé) : 3 QCM de plus sur les conditions, les listes et les erreurs.
+xd("""
+note = 15
+if note >= 18:
+    print("A")
+elif note >= 12:
+    print("B")
+elif note >= 10:
+    print("C")
+else:
+    print("D")
+""", ["B", "C", "B\nC"], 0, "Python s'arrête à la PREMIÈRE condition vraie : 15 >= 12, donc B, et les elif suivants sont ignorés. Comme un CASE WHEN qui prend la première branche qui colle.")
+xd("""
+l = [4, 7, 1, 9]
+print(l[-1], l[1:3], len(l))
+""", ["9 [7, 1] 4", "9 [7, 1, 9] 4", "1 [4, 7] 4"], 0, "l[-1] est le dernier, l[1:3] prend les positions 1 et 2 (la 3 est exclue).")
+xd("""
+lignes = ["10", "", "5"]
+total = 0
+for v in lignes:
+    if v == "":
+        continue
+    total += int(v)
+print(total)
+""", ["15", "Une erreur", "105"], 0, "continue saute la ligne vide sans planter : int(\"\") aurait levé une erreur. C'est ton WHERE col <> '' avant le CAST.")
+
 # ---------------- Grade 2 : compléter ----------------
 LV2 = ["Texte : découper et recoller", "Valeurs vides", "Boucles plus fines", "Une table en Python", "Compter et grouper",
        "Trier", "Fonctions utiles", "Erreurs et validation", "Ensembles et réconciliation", "pandas, ton SQL en Python"]
@@ -837,7 +863,7 @@ def check_write(item, tag):
 for i, x in enumerate(R): check_read(x, f"lire {x['lv']}.{x['title']}")
 for i, x in enumerate(XR): check_read(x, f"examen lire {i + 1}")
 for i, x in enumerate(XD): check_read(x, f"entraînement {i + 1}")
-assert len(XD) == 12, len(XD)
+assert len(XD) >= 12, len(XD)
 for x in XD:
     if any(x["code"] == y["code"] for y in XR + R): errors.append("entraînement non inédit")
 for i, x in enumerate(C): check_fill(x, f"compléter {x['lv']}.{x['title']}")

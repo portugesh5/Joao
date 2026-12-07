@@ -768,6 +768,39 @@ window.CURSUS.py = {
      ],
      "answer": 0,
      "explain": "La ligne sale est rejetée et signalée, les autres sont additionnées : 12 + 3. C'est un chargement avec table de rejets."
+    },
+    {
+     "code": "note = 15\nif note >= 18:\n    print(\"A\")\nelif note >= 12:\n    print(\"B\")\nelif note >= 10:\n    print(\"C\")\nelse:\n    print(\"D\")",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "B",
+      "C",
+      "B\nC"
+     ],
+     "answer": 0,
+     "explain": "Python s'arrête à la PREMIÈRE condition vraie : 15 >= 12, donc B, et les elif suivants sont ignorés. Comme un CASE WHEN qui prend la première branche qui colle."
+    },
+    {
+     "code": "l = [4, 7, 1, 9]\nprint(l[-1], l[1:3], len(l))",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "9 [7, 1] 4",
+      "9 [7, 1, 9] 4",
+      "1 [4, 7] 4"
+     ],
+     "answer": 0,
+     "explain": "l[-1] est le dernier, l[1:3] prend les positions 1 et 2 (la 3 est exclue)."
+    },
+    {
+     "code": "lignes = [\"10\", \"\", \"5\"]\ntotal = 0\nfor v in lignes:\n    if v == \"\":\n        continue\n    total += int(v)\nprint(total)",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "15",
+      "Une erreur",
+      "105"
+     ],
+     "answer": 0,
+     "explain": "continue saute la ligne vide sans planter : int(\"\") aurait levé une erreur. C'est ton WHERE col <> '' avant le CAST."
     }
    ]
   },
