@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-07",
+  updated: "2026-12-08",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -42,12 +42,13 @@ window.CONTENT = {
         { h: "Ton kangeiko", p: "Pas besoin d'aller à Tokyo : choisis 10 jours en janvier et fais chaque matin 10 minutes de suburi au bokken ou au jo, puis note-les dans ton carnet d'aïkido. Le vrai test, c'est la régularité, comme pour tes voies du code." }
       ]},
     { id: "fin", label: "Finance", sfx: "チャリン", icon: "金", color: "--fin",
-      title: "ETF capitalisant ou distribuant ?",
-      teaser: "Comprendre avant d'agir.",
+      title: "Inflation à 4 % : ce qu'elle fait à ton épargne",
+      teaser: "Le taux réel, la seule chose qui compte.",
       items: [
-        { h: "Capitalisant vs distribuant", p: "Un ETF distribuant te verse les dividendes. Un capitalisant les réinvestit tout seul. En Belgique, les deux n'ont pas la même fiscalité ni la même taxe boursière : vérifie le type avant d'acheter." },
-        { h: "Les frais qui comptent", p: "Frais annuels de l'ETF (TER), frais de courtage à chaque achat, taxe boursière. Sur un petit versement mensuel, les frais de courtage pèsent lourd : regarde-les en %." },
-        { h: "Ton plan", p: "Si tu définis ton propre rythme (ex. un versement par mois), je mettrai un rappel ici. La décision reste la tienne." }
+        { h: "Le chiffre du moment", p: "Le Bureau fédéral du Plan prévoit 3,7 % d'inflation en 2026 et 4 % en 2027, avec un indice pivot dépassé en décembre puis en mars (source : Paris Match Belgique, Belga, 1er décembre 2026). Les salaires suivent grâce à l'index, mais l'épargne, elle, n'est pas indexée." },
+        { h: "Le taux réel", p: "Taux réel ≈ taux d'intérêt moins inflation. Un compte à 1,5 % avec 4 % d'inflation, c'est environ −2,5 % par an en pouvoir d'achat. C'est comme une réconciliation : le montant affiché est juste, mais sa valeur a bougé." },
+        { h: "La règle de 72", p: "Divise 72 par le taux d'inflation pour estimer en combien d'années ton argent perd la moitié de sa valeur : 72 / 4 = 18 ans. Pratique pour comparer deux taux de tête, sans calculatrice." },
+        { h: "Ton geste", p: "Calcule le taux réel de ton épargne actuelle (taux net moins 4 %). Juste pour savoir où tu en es : ce que tu en fais reste ta décision." }
       ],
       note: "Infos éducatives, pas un conseil financier." },
     { id: "fun", label: "Fun fact", sfx: "ワクワク", icon: "楽", color: "--fun",
