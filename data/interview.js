@@ -1,0 +1,37 @@
+// Questions d'entretien en anglais (bonus du plan du jour), pour un rôle de Data Migration / Data Quality Lead.
+// Une par jour, en rotation. Réponse dictée dans l'appli ; Claude relit le dimanche (journal.json → interview).
+// Rien de personnel ici : dépôt public.
+window.INTERVIEW = [
+  { id: "i01", cat: "Migration", q: "How would you reconcile 160,000 insurance policies after a migration?", fr: "Comment réconcilierais-tu 160 000 polices d'assurance après une migration ?",
+    tip: "Go from coarse to fine: counts, then sums of key amounts, then field-by-field checks on a sample, then exception handling.", key: "Mots utiles : row counts, control totals, field-level comparison, exception report, sign-off." },
+  { id: "i02", cat: "Leadership", q: "Tell me about a time you had to deliver bad news to a stakeholder.", fr: "Raconte une fois où tu as dû annoncer une mauvaise nouvelle à un responsable.",
+    tip: "Use STAR: Situation, Task, Action, Result. Spend most of the time on the Action and finish with a number.", key: "Mots utiles : I flagged early, I proposed two options, the impact was, we agreed to." },
+  { id: "i03", cat: "Data quality", q: "How do you measure data quality on a project?", fr: "Comment mesures-tu la qualité des données sur un projet ?",
+    tip: "Name 3 or 4 dimensions, give a metric for each, then say who owns the threshold.", key: "Mots utiles : completeness, validity, uniqueness, consistency, threshold, data owner." },
+  { id: "i04", cat: "Migration", q: "What goes into a go/no-go decision for a data migration?", fr: "Qu'est-ce qui entre dans une décision go/no-go de migration ?",
+    tip: "Criteria agreed upfront, measured at every mock load, decided by the business, with a rollback plan.", key: "Mots utiles : acceptance criteria, mock load, rollback plan, cutover window, business sign-off." },
+  { id: "i05", cat: "AI", q: "How could AI help on a data migration project, and where would you not use it?", fr: "Comment l'IA peut-elle aider sur une migration, et où ne l'utiliserais-tu pas ?",
+    tip: "Give two concrete uses, one clear limit, and how you keep a human in the loop.", key: "Mots utiles : mapping suggestions, anomaly detection, documentation, human review, audit trail." },
+  { id: "i06", cat: "Behavioural", q: "Why are you looking for a lead role now?", fr: "Pourquoi cherches-tu un rôle de lead maintenant ?",
+    tip: "Past, present, future in three sentences. Talk about the impact you want, not about leaving.", key: "Mots utiles : I've been leading in practice, I want to own, the next step for me." },
+  { id: "i07", cat: "Data quality", q: "You find 4% of birth dates set to 1900-01-01. What do you do?", fr: "Tu trouves 4 % de dates de naissance à 1900-01-01. Que fais-tu ?",
+    tip: "Diagnose, quantify, decide with the business, document the rule, monitor.", key: "Mots utiles : default value, root cause, business rule, data owner, document." },
+  { id: "i08", cat: "Leadership", q: "How do you handle a team member who keeps missing deadlines?", fr: "Comment gères-tu un membre de l'équipe qui rate ses échéances ?",
+    tip: "Private conversation first, understand the cause, agree on a clear next step, follow up.", key: "Mots utiles : one-to-one, understand the blocker, clear expectations, follow-up." },
+  { id: "i09", cat: "Security", q: "How do you protect personal data during a migration?", fr: "Comment protèges-tu les données personnelles pendant une migration ?",
+    tip: "Minimise, mask in test environments, restrict access, log, delete temporary copies.", key: "Mots utiles : GDPR, data minimisation, masking, least privilege, retention." },
+  { id: "i10", cat: "Technical", q: "Explain the difference between a data lake, a data warehouse and a lakehouse.", fr: "Explique la différence entre data lake, data warehouse et lakehouse.",
+    tip: "One sentence each, then when you would choose which.", key: "Mots utiles : raw files, structured and modelled, open table format, ACID, one copy of the data." },
+  { id: "i11", cat: "Behavioural", q: "Tell me about your biggest professional mistake.", fr: "Parle-moi de ta plus grosse erreur professionnelle.",
+    tip: "A real mistake, owned in one sentence, then what you changed so it does not happen again.", key: "Mots utiles : I underestimated, I owned it, since then I always." },
+  { id: "i12", cat: "Migration", q: "The business wants to migrate 20 years of history. How do you react?", fr: "Le métier veut migrer 20 ans d'historique. Comment réagis-tu ?",
+    tip: "Ask why, show the cost and the risk, propose options such as archiving.", key: "Mots utiles : business need, cost, data quality risk, archive, legal retention." },
+  { id: "i13", cat: "Stakeholders", q: "How do you explain a technical data issue to a non-technical manager?", fr: "Comment expliques-tu un problème technique de données à un manager non technique ?",
+    tip: "Impact first, then cause in one simple sentence, then the decision you need from them.", key: "Mots utiles : the impact is, in simple terms, what I need from you is." },
+  { id: "i14", cat: "AI", q: "What is the EU AI Act and why does it matter for a data team?", fr: "Qu'est-ce que l'AI Act et pourquoi est-ce important pour une équipe data ?",
+    tip: "One sentence on the risk-based approach, one on data governance duties, one on what you would do.", key: "Mots utiles : risk-based, high-risk systems, data governance, documentation, transparency." },
+  { id: "i15", cat: "Closing", q: "Do you have any questions for us?", fr: "As-tu des questions pour nous ?",
+    tip: "Always yes. Ask about the biggest data challenge of the next 6 months and how success is measured.", key: "Mots utiles : what would success look like, the biggest challenge, how the team works." },
+  { id: "i16", cat: "Technical", q: "How would you check that a SQL transformation did not lose rows?", fr: "Comment vérifierais-tu qu'une transformation SQL n'a pas perdu de lignes ?",
+    tip: "Counts before and after, an anti-join to find the missing keys, then explain each gap.", key: "Mots utiles : row count, anti-join, LEFT JOIN ... WHERE ... IS NULL, explained differences." }
+];

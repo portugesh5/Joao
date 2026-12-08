@@ -24,8 +24,8 @@
     } catch { return false; }
   }
 
-  function pick(lang) {
-    const st = S(lang), all = pool(lang);
+  function pick(lang, theme) {
+    const st = S(lang), all = pool(lang).filter(x => !theme || x.t === theme);
     const known = all.filter(x => st.lv[x.w] != null), fresh = all.filter(x => st.lv[x.w] == null);
     known.sort((a, b) => (st.lv[a.w] - st.lv[b.w]) || (Math.random() - .5));
     const review = known.slice(0, 3 + Math.max(0, 2 - fresh.length));
@@ -70,8 +70,8 @@
     document.querySelector("#sheet-body #go").onclick = () => session(lang);
   }
 
-  function session(lang) {
-    const m = META[lang], st = S(lang), all = pool(lang), cards = pick(lang);
+  function session(lang, theme) {
+    const m = META[lang], st = S(lang), all = pool(lang), cards = pick(lang, theme);
     let i = 0, score = 0;
     window.APP.track("lang:" + lang);
     const next = () => {
@@ -110,10 +110,10 @@
         <p>Mission du jour cochée, et +5 ryō pour ton Mosho.</p>
         <button class="btn" style="background:var(${m.c})" id="again">Encore 5 cartes</button>
         <button class="btn ghost" data-close>Fini pour aujourd'hui</button>`, m.c);
-      document.querySelector("#sheet-body #again").onclick = () => session(lang);
+      document.querySelector("#sheet-body #again").onclick = () => session(lang, theme);
     };
     next();
   }
 
-  window.LANG = { home, say: speak };
+  window.LANG = { home, say: speak, session, list };
 })();

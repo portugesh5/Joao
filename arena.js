@@ -208,6 +208,9 @@
       hydra: () => `<path d="M40 100 Q20 70 28 40 M60 98 Q60 60 60 26 M80 100 Q100 70 92 40" stroke="${f.c}" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="28" cy="36" r="13" fill="${c}" ${L}/><circle cx="60" cy="22" r="14" fill="${c}" ${L}/><circle cx="92" cy="36" r="13" fill="${c}" ${L}/><circle cx="24" cy="34" r="3" fill="${ink}"/><circle cx="32" cy="34" r="3" fill="${ink}"/><circle cx="56" cy="20" r="3.5" fill="${ink}"/><circle cx="64" cy="20" r="3.5" fill="${ink}"/><circle cx="88" cy="34" r="3" fill="${ink}"/><circle cx="96" cy="34" r="3" fill="${ink}"/><ellipse cx="60" cy="104" rx="36" ry="16" fill="${c}" ${L}/>${label(110, 14)}`,
       shogun: () => `<path d="M24 120 L30 64 Q60 48 90 64 L96 120Z" fill="${c}" ${L}/>${[76, 88, 100].map(y => `<path d="M30 ${y} Q60 ${y - 6} 90 ${y}" stroke="#ffd166" stroke-width="2" fill="none"/>`).join("")}<path d="M32 50 Q60 10 88 50 Q60 42 32 50Z" fill="#2a2f3d" ${L}/><path d="M60 40 L36 8 M60 40 L84 8" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/><rect x="40" y="48" width="40" height="18" rx="4" fill="#1b1b1f"/><circle cx="50" cy="57" r="3.5" fill="#ff6b6b"/><circle cx="70" cy="57" r="3.5" fill="#ff6b6b"/><rect x="96" y="30" width="6" height="90" fill="#c9ccd6" transform="rotate(15 99 75)"/>${label(112, 14)}`,
       titan: () => `<ellipse cx="60" cy="70" rx="56" ry="60" fill="${c}" opacity=".25"/><rect x="26" y="24" width="68" height="92" rx="10" fill="#1b2340" ${L}/><circle cx="60" cy="52" r="18" fill="${c}" class="glowc"/><circle cx="60" cy="52" r="8" fill="#fff"/>${[78, 88, 98].map(y => `<rect x="34" y="${y}" width="52" height="5" rx="2" fill="${c}" opacity=".6"/>`).join("")}<path d="M10 40 l12 10 l-6 4 l12 12 M110 40 l-12 10 l6 4 l-12 12" stroke="${f.c}" stroke-width="3" fill="none"/>${label(124, 14)}`,
+      serpent: () => `<path d="M18 112 Q10 84 34 80 Q60 76 52 56 Q44 36 66 30" stroke="${dark}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M18 112 Q10 84 34 80 Q60 76 52 56 Q44 36 66 30" stroke="${c}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M22 104 q8 -6 14 -2 M40 82 q8 -4 12 -10 M50 58 q4 -6 10 -8" stroke="#ffe9a8" stroke-width="2.5" fill="none" opacity=".7"/><path d="M58 34 Q66 12 90 16 Q112 22 106 40 Q98 54 74 50 Q60 46 58 34Z" fill="${c}" ${L}/>${eyes(78, 96, 30, 4.5)}<path d="M104 44 q8 2 12 -2 M110 42 l6 6" stroke="#ff6b6b" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="34" y="124" font-family="monospace" font-weight="800" font-size="13" fill="${ink}">⇥⇥</text>`,
+      tower: () => `<path d="M30 118 V44 H90 V118Z" fill="${c}" ${L}/><path d="M26 44 V30 h10 v8 h10 v-8 h10 v8 h8 v-8 h10 v8 h10 v-8 h10 V44Z" fill="${c}" ${L}/>${[62, 82, 102].map(y => `<path d="M30 ${y} H90" stroke="${dark}" stroke-width="2" opacity=".6"/>`).join("")}<path d="M60 44 V118" stroke="${dark}" stroke-width="1.5" opacity=".35"/><path d="M50 118 V104 Q60 94 70 104 V118Z" fill="${ink}"/>${eyes(48, 72, 56, 5)}${label(92, 14)}`,
+      kappa: () => `<ellipse cx="60" cy="86" rx="38" ry="32" fill="${c}" ${L}/><path d="M28 80 Q60 60 92 80 Q92 112 60 116 Q28 112 28 80Z" fill="${mix(f.c, -.25)}" opacity=".6"/><circle cx="60" cy="44" r="28" fill="${c}" ${L}/><ellipse cx="60" cy="22" rx="18" ry="6" fill="#9fe8ff" stroke="${dark}" stroke-width="1.5"/><path d="M44 18 q16 -10 32 0" stroke="#e6fbff" stroke-width="2" fill="none"/><path d="M50 58 Q60 66 70 58 L64 54 H56Z" fill="#ffcf3c" stroke="${dark}" stroke-width="1.5"/>${eyes(48, 72, 42, 5)}${label(100, 18)}`,
       dragon: () => `<path d="M14 104 Q30 70 50 96 Q70 122 84 86 Q96 56 72 50" stroke="${ink}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M14 104 Q30 70 50 96 Q70 122 84 86 Q96 56 72 50" stroke="${f.c}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M20 98 q8 -6 14 2 M44 92 q8 8 16 4 M76 96 q8 -4 6 -14" stroke="#ffd1a3" stroke-width="3" fill="none"/><path d="M58 52 Q66 22 92 26 Q112 30 106 48 Q96 60 72 58Z" fill="${c}" ${L}/><path d="M72 28 l-6 -14 l12 10 M88 26 l2 -14 l6 14" fill="${c}" ${L}/><circle cx="90" cy="40" r="4" fill="${ink}"/><path d="M84 32 l12 4" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><path d="M104 50 q8 4 10 -2" stroke="#ff9a52" stroke-width="4" fill="none"/><text x="44" y="70" font-family="monospace" font-weight="800" font-size="16" fill="${c}">{{{</text>`
     };
     const draw = B[f.k] || B.ghost;
@@ -220,10 +223,11 @@
   }
 
   // ---------- Vue Arène ----------
-  function view(root) {
+  function view(root, part) {
+    part = part || root.dataset.part || "all"; root.dataset.part = part;
     const a = A();
+    const q = sel => root.querySelector(sel) || {};
     const today = window.APP.today;
-    if (a.lastFree !== today) { a.tokens += 1; a.lastFree = today; save(); }
     const st = stats(a), lv = st.lv, [, bname] = belt(lv);
     const c = careNow(a); save();
     const ready = a.stage < EVOLVE_AT.length && lv >= EVOLVE_AT[a.stage];
@@ -241,7 +245,7 @@
     const pct = Math.round((total(a) - prevXp) / (nx - prevXp) * 100);
     const bar = (lab, v, c) => `<div class="stat"><span>${lab}</span><div class="sbar"><i style="width:${Math.min(100, v * 2)}%;background:var(${c})"></i></div><b>${v}</b></div>`;
     const f = foe(a);
-    root.innerHTML = `
+    const html = `
       <h2 class="section">Ton partenaire <span>戦士</span></h2>
       <div class="fighter">
         <div class="fav" id="pet" title="Caresse-le">${window.MOSHO.decor(a.decor)}${window.MOSHO.draw(a, lv, 150)}<span class="heart" id="heart">♥</span></div>
@@ -272,7 +276,7 @@
         <button class="btn big" id="boss" ${a.tokens ? "" : "disabled"}>Affronter le boss · 1 jeton</button></div>` : a.stage < EVOLVE_AT.length ? `<p class="note">Prochaine évolution : niveau ${EVOLVE_AT[a.stage]}, puis un boss à battre.</p>` : ""}
       ${(() => {
         const n = pendingChoices(a);
-        if (!n) return "";
+        if (!n || !offer(a).length) return "";
         return `<div class="levelup"><p class="lutitle">Niveau gagné ! Choisis une compétence${n > 1 ? ` (${n} en attente)` : ""}</p>
           <div class="luopts">${offer(a).map(id => `<button class="skillpick" data-skill="${id}"><span class="kanji" style="--c:var(--accent)">${SKILLS[id].k}</span><b>${SKILLS[id].n}</b><small>${SKILLS[id].d}</small></button>`).join("")}</div></div>`;
       })()}
@@ -286,15 +290,16 @@
           <p class="fsub">${esc(f.t)}</p>
         </div>
       </div>
-      <button class="btn big" id="fight" ${a.tokens ? "" : "disabled"}>${a.tokens ? `Combattre · ${a.tokens} jeton${a.tokens > 1 ? "s" : ""}` : "Plus de jeton : réussis un exercice"}</button>
+      <button class="btn big" id="fight" ${a.tokens ? "" : "disabled"}>${a.tokens ? `Combattre · ${a.tokens} jeton${a.tokens > 1 ? "s" : ""}` : "Plus de jeton : gagne le Combat du jour"}</button>
       <div class="rank"><span class="kanji" style="--c:var(--accent)">段</span><div style="flex:1"><b>Rang d'arène : ${RANKS[rankIdx(a)]}</b>
         <div class="mini"><i style="width:${(a.rp || 0) % 100}%;background:var(--accent)"></i></div>
         <p class="fsub">${a.wins} victoires · ${a.losses} défaites · victoire +25, défaite −15 · 100 points = rang suivant</p></div></div>
-      <p class="note" style="text-align:center">1 jeton offert par jour, +1 par exercice réussi. Plus ton rang monte, plus les adversaires sont coriaces.</p>
+      <p class="note" style="text-align:center">Mode libre : ces combats ne coûtent qu'un jeton. Les jetons se gagnent au Combat du jour (2 par victoire) et aux grades.</p>
 
-      <h2 class="section">Dojo du code <span>修行</span></h2>
+<!--DOJO-->
+      <h2 class="section">Dojo du code · mode libre <span>修行</span></h2>
       ${(() => { const q = quest(a); return `<div class="quest ${q.done ? "done" : ""}" id="quest"><span class="kanji" style="--c:var(--accent)">${q.done ? "済" : "任"}</span>
-        <div style="flex:1"><p class="fsub">Quête du jour · XP ×2 · ta stat la plus faible : ${q.statName}</p><h4>${esc(q.label)}</h4></div><span class="chev">›</span></div>`; })()}
+        <div style="flex:1"><p class="fsub">Quête du jour · XP ×2 · priorité : ${q.statName}</p><h4>${esc(q.label)}</h4></div><span class="chev">›</span></div>`; })()}
       ${(() => { const d = dueList(a); return d.length ? `<button class="btn rnd revbtn" id="rev">🔁 Révisions du jour · ${d.length}</button>` : `<p class="note" style="margin:0 4px 10px">🔁 Aucune révision due aujourd'hui. Les leçons réussies reviennent après 1, 3 puis 7 jours.</p>`; })()}
       <div class="rndrow"><button class="btn ghost rnd" id="rnd">🎲 Défi SQL</button><button class="btn ghost rnd" id="rndpy">🎲 Lecture Python</button></div>
       ${cursusCards(a)}
@@ -307,8 +312,9 @@
           <span class="chev">${lk ? "🔒" : "›"}</span></div>`;
       }).join("")}
 
+<!--SHOP-->
       <h2 class="section">Boutique et entraînement <span>店</span></h2>
-      <p class="ryo">両 <b>${a.ryo}</b> ryō · gagnés en réussissant des exercices (+20) et des combats (+10)</p>
+      <p class="ryo">両 <b>${a.ryo}</b> ryō · Combat du jour (+30), grades (+100), leçons (+10), combats libres (+10)</p>
       <div class="shop">
         <button class="shopit" data-train="atk" ${a.ryo >= TRAIN_PRICE && trained < TRAIN_MAX ? "" : "disabled"}><span class="kanji" style="--c:var(--work)">力</span><b>Entraîner la force</b><small>+1 attaque · ${TRAIN_PRICE} ryō</small></button>
         <button class="shopit" data-train="spd" ${a.ryo >= TRAIN_PRICE && trained < TRAIN_MAX ? "" : "disabled"}><span class="kanji" style="--c:var(--kiz)">速</span><b>Entraîner l'agilité</b><small>+1 vitesse · ${TRAIN_PRICE} ryō</small></button>
@@ -319,21 +325,23 @@
         }).join("")}
       </div>
       <p class="note">Entraînements aujourd'hui : ${trained}/${TRAIN_MAX}</p>`;
-    root.querySelector("#fight").onclick = () => fight(root);
-    root.querySelector("#ward").onclick = () => window.MOSHO.wardrobe(a, lv, () => view(root));
-    root.querySelector("#col").onclick = () => window.MOSHO.collection(a, () => view(root));
-    root.querySelector("#rnd").onclick = () => openLesson("sql", -1, root, randomSql());
-    root.querySelector("#rndpy").onclick = () => openLesson("pybase", -1, root, randomPy());
+    const [pFighter, rest] = html.split("<!--DOJO-->"), [pDojo, pShop] = rest.split("<!--SHOP-->");
+    root.innerHTML = part === "dojo" ? pDojo : part === "fighter" ? pFighter + pShop : html;
+    q("#fight").onclick = () => fight(root);
+    q("#ward").onclick = () => window.MOSHO.wardrobe(a, lv, () => view(root));
+    q("#col").onclick = () => window.MOSHO.collection(a, () => view(root));
+    q("#rnd").onclick = () => openLesson("sql", -1, root, randomSql());
+    q("#rndpy").onclick = () => openLesson("pybase", -1, root, randomPy());
     root.querySelectorAll("[data-voie]").forEach(el => el.onclick = () => openVoie(el.dataset.voie, root));
-    const rv = root.querySelector("#rev"); if (rv) rv.onclick = () => { const q = dueList(a); const f = findLesson(q[0]); openLesson(f.k, f.i, root, null, { review: true }); };
-    root.querySelector("#quest").onclick = () => { const q = quest(a); if (q.done) return; if (q.random) openLesson("sql", -1, root, randomSql()); else openLesson(q.k, q.i, root); };
-    const bb = root.querySelector("#boss"); if (bb) bb.onclick = () => fight(root, true);
-    root.querySelector("#pet").onclick = () => {
+    const rv = q("#rev"); if (rv) rv.onclick = () => { const q = dueList(a); const f = findLesson(q[0]); openLesson(f.k, f.i, root, null, { review: true }); };
+    q("#quest").onclick = () => { const q = quest(a); if (q.done) return; if (q.random) openLesson("sql", -1, root, randomSql()); else openLesson(q.k, q.i, root); };
+    const bb = q("#boss"); if (bb) bb.onclick = () => fight(root, true);
+    q("#pet").onclick = () => {
       careNow(a); a.care.b = Math.min(100, a.care.b + 4); save();
-      const h = root.querySelector("#heart"); h.classList.remove("pop"); void h.offsetWidth; h.classList.add("pop");
+      const h = q("#heart"); h.classList.remove("pop"); void h.offsetWidth; h.classList.add("pop");
     };
-    const fe = root.querySelector("#feed"); fe.onclick = () => { if (!a.food) return; a.food--; careNow(a); a.care.f = Math.min(100, a.care.f + 35); a.care.b = Math.min(100, a.care.b + 5); save(); view(root); };
-    root.querySelector("#wash").onclick = () => { careNow(a); a.care.p = 100; save(); view(root); };
+    const fe = q("#feed"); fe.onclick = () => { if (!a.food) return; a.food--; careNow(a); a.care.f = Math.min(100, a.care.f + 35); a.care.b = Math.min(100, a.care.b + 5); save(); view(root); };
+    q("#wash").onclick = () => { careNow(a); a.care.p = 100; save(); view(root); };
     root.querySelectorAll("[data-train]").forEach(b => b.onclick = () => {
       if (a.tr.day !== today) { a.tr.day = today; a.tr.n = 0; }
       if (a.ryo < TRAIN_PRICE || a.tr.n >= TRAIN_MAX) return;
@@ -346,7 +354,7 @@
       save(); view(root);
     });
     root.querySelectorAll("[data-skill]").forEach(b => b.onclick = () => { a.skills.push(b.dataset.skill); save(); view(root); });
-    root.querySelector("#rename").onclick = () => {
+    q("#rename").onclick = () => {
       window.APP.open(`<div class="tagline"><span class="kanji">名</span>Nom de ton Mosho</div><h3>Comment s'appelle-t-il ?</h3>
         <input id="nm" class="nameinput" maxlength="16" value="${esc(a.name)}"><button class="btn" id="nmok">Valider</button>`, "--accent");
       document.querySelector("#sheet-body #nmok").onclick = () => {
@@ -454,6 +462,13 @@
     const order = ["data", "build", "ia"].sort((x, y) => a.xp[x] - a.xp[y]);
     const names = { data: "Data", build: "Build", ia: "IA" };
     const done = !!(a.quest && a.quest.day === today && a.quest.done);
+    // Refonte : la voie de l'arc en cours passe avant tout le reste.
+    const arc = window.DAILY && window.DAILY.arcNow(), av = arc && arc.arc && !arc.future && arc.arc.voie;
+    if (av) for (const [k, t] of Object.entries(L)) {
+      if (t.cursus !== av || locked(a, t)) continue;
+      const i = t.lessons.findIndex(l => !a.done[l.id] && l.quiz);
+      if (i >= 0) return { k, i, id: t.lessons[i].id, label: `${t.name} : ${t.lessons[i].title}`, statName: "l'arc en cours", done };
+    }
     for (const st of order) {
       for (const [k, t] of Object.entries(L)) {
         if (t.stat !== st || locked(a, t) || (Object.keys(CU).length && !t.cursus) || t.lang) continue;
@@ -552,7 +567,12 @@
           return `<div class="row lesson ${unlocked ? "" : "locked"}" data-l="${i}" style="--c:var(${g.color})">
             <span class="kanji">${a.done[l.id] ? "済" : ++idx}</span><div style="flex:1"><h4>${esc(l.title)}</h4></div><span class="chev">${unlocked ? "›" : "🔒"}</span></div>`;
         }).join("");
-      }).join("") + examBtn}`, g.color);
+      }).join("") + examBtn}
+      ${c.lang ? `<h3 style="margin-top:20px">Tes cartes de mots</h3><p class="fsub">Les mots des leçons réussies rejoignent tes cartes de révision espacée.</p>
+        <button class="btn" id="cards">🔁 Réviser 5 cartes</button>${cid === "nl" ? `<button class="btn ghost" id="meet">💼 Néerlandais de réunion data</button>` : ""}<button class="btn ghost" id="words">Tous les mots</button>` : ""}`, g.color);
+    const cb = document.querySelector("#sheet-body #cards"); if (cb) cb.onclick = () => window.LANG.session(cid);
+    const mb = document.querySelector("#sheet-body #meet"); if (mb) mb.onclick = () => window.LANG.session(cid, "Réunion data");
+    const wb = document.querySelector("#sheet-body #words"); if (wb) wb.onclick = () => window.LANG.list(cid);
     document.querySelectorAll("#sheet-body [data-g]").forEach(b => b.onclick = () => openVoie(cid, root, +b.dataset.g));
     document.querySelectorAll("#sheet-body [data-l]").forEach(el => el.onclick = () => { if (!el.classList.contains("locked")) openLesson(g.key, +el.dataset.l, root); });
     const ex = document.querySelector("#sheet-body #exam");
@@ -741,14 +761,14 @@
       } else if (custom) {
         a.rnd = a.rnd && a.rnd.day === today ? a.rnd : { day: today, n: 0 };
         const xp = 15 * (isQuest ? 2 : 1);
-        if (a.xp[t.stat] != null) a.xp[t.stat] += xp; a.ryo += 10;
-        const tok = a.rnd.n < 3; if (tok) { a.tokens += 1; a.rnd.n++; }
-        msg = `+${xp} XP ${statName}, +10 ryō${tok ? ", +1 jeton" : " (jetons des défis : 3 par jour max)"}.`;
+        if (a.xp[t.stat] != null) a.xp[t.stat] += xp; a.ryo += 5; a.rnd.n++;
+        msg = `+${xp} XP ${statName}, +5 ryō.`;
       } else {
         const first = !a.done[l.id];
         const isLang = a.xp[t.stat] == null;
-        if (first) { a.done[l.id] = true; if (!isLang) a.xp[t.stat] += 30 * (isQuest ? 2 : 1); a.tokens += 1; a.ryo += 20; a.food += 1; if (!isLang) a.rev[l.id] = { due: addDays(today, 1), step: 0 }; }
-        msg = first ? (isLang ? "+20 ryō, +1 jeton et 1 onigiri. Les mots de la leçon rejoignent tes cartes." : `+${30 * (isQuest ? 2 : 1)} XP ${statName}, +1 jeton de combat, +20 ryō et 1 onigiri.`) : "Déjà validée : c'est de l'entraînement pur.";
+        const boost = window.DAILY ? window.DAILY.arcBoost(t.cursus) : 1, gain = 30 * (isQuest ? 2 : 1) * boost;
+        if (first) { a.done[l.id] = true; if (!isLang) a.xp[t.stat] += gain; a.ryo += 10; if (!isLang) a.rev[l.id] = { due: addDays(today, 1), step: 0 }; }
+        msg = first ? (isLang ? "+10 ryō. Les mots de la leçon rejoignent tes cartes." : `+${gain} XP ${statName}${boost > 1 ? " (bonus de l'arc ×" + boost + ")" : ""}, +10 ryō. Les jetons et onigiri se gagnent au Combat du jour.`) : "Déjà validée : c'est de l'entraînement pur.";
       }
       if (isQuest && !review) { a.quest = { day: today, done: true }; msg = "Quête du jour accomplie, XP doublée ! " + msg; }
       save(); window.APP.markDone(t.lang || "code");
@@ -883,5 +903,5 @@
     return window._py;
   }
 
-  window.ARENA = { openVoie: cid => openVoie(cid, null), voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
+  window.ARENA = { foeSvg, dueList, level, findLesson, openLesson, openVoie: cid => openVoie(cid, null), voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
 })();

@@ -13,11 +13,14 @@
     const lvl = p => p >= .95 ? 5 : p >= .7 ? 4 : p >= .4 ? 3 : p > 0 ? 2 : 1;
     const langs = st.langs || {}, wl = g => { const lv = Object.values((langs[g] || {}).lv || {}); return lv.length ? lv.reduce((x, y) => x + y, 0) / lv.length : 0; };
     const aiki = Object.values((st.aiki || {}).st || {}), am = aiki.filter(v => v === 2).length;
-    const cells = [
-      { s: "SQL", p: pct("sql") }, { s: "Python (lire)", p: pct("pybase") }, { s: "Python (écrire)", p: (pct("pyguide") + pct("py")) / 2 },
-      { s: "JavaScript", p: (pct("jsbase") + pct("js")) / 2 }, { s: "Cas de migration", p: pct("migration") }, { s: "Sécurité données", p: pct("secu") },
-      { s: "Build avec l'IA", p: (pct("iacode") + pct("iawork") + pct("ia")) / 3 }
-    ].map(c => ({ s: c.s, v: lvl(c.p), n: `${Math.round(c.p * 100)} % du parcours terminé dans le Dojo` }));
+    // Depuis la refonte : mesuré sur les Voies (grades réussis et leçons faites), plus sur les anciens parcours masqués.
+    const CU = window.CURSUS || {}, ex = a.exams || {};
+    const cells = Object.entries(CU).filter(([, c]) => !c.lang).map(([cid, c]) => {
+      const tot = c.grades.reduce((n, g) => n + g.lessons.length, 0), dn = c.grades.reduce((n, g) => n + g.lessons.filter(l => done[l.id]).length, 0);
+      const gr = c.grades.filter(g => ex[g.key]).length, p = tot ? dn / tot : 0;
+      const v = gr >= 3 ? 5 : gr === 2 ? 4 : gr === 1 ? 3 : p > 0 ? 2 : 1;
+      return { s: c.name.replace(/^Voie (du |de l'|des |de la |de )/, ""), v, n: `${gr}/3 grade(s) obtenu(s), ${Math.round(p * 100)} % des leçons réussies. Un grade compte plus que des leçons.` };
+    });
     cells.push({ s: "Japonais", v: Math.min(5, 1 + Math.round(wl("jp"))), n: "Niveau moyen de tes cartes de japonais" });
     cells.push({ s: "Néerlandais", v: Math.min(5, 1 + Math.round(wl("nl"))), n: "Niveau moyen de tes cartes de néerlandais" });
     cells.push({ s: "Techniques aïkido", v: am >= 20 ? 5 : am >= 12 ? 4 : am >= 6 ? 3 : am >= 1 ? 2 : 1, n: `${am} technique(s) marquée(s) maîtrisée(s) dans l'appli` });
