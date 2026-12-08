@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>João</title>
-<link rel="manifest" href="manifest.json?v=35">
+<link rel="manifest" href="manifest.json?v=36">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +52,7 @@
 @keyframes zoom{to{transform:scale(1.25);opacity:0}}
 @media (prefers-reduced-motion:reduce){#boot *{animation:none!important}#boot .sign{opacity:1}}
 </style>
-<link rel="stylesheet" href="styles.css?v=35">
+<link rel="stylesheet" href="styles.css?v=36">
 </head>
 <body>
 <div id="boot">
@@ -112,7 +112,7 @@
     for (var k = 0; k < 40; k++) el("line", { x1: r() * 400, y1: r() * 800, x2: 0, y2: 0, "class": "drop", style: "animation-delay:-" + (r() * 1.2).toFixed(2) + "s" }, rain).setAttribute("x2", 0);
     rain.querySelectorAll("line").forEach(function (l) { var X = +l.getAttribute("x1"); l.setAttribute("x2", X - 4); l.setAttribute("y2", +l.getAttribute("y1") + 18); });
   })();
-  var msgs = ["Les néons s'allument…", "Le dojo ouvre ses portes…", "Ton compagnon se réveille…", "Concentration du ki…"], mi = 0;
+  var msgs = ["Les néons s'allument…", "Le dojo ouvre ses portes…", "Les voies s'ouvrent…", "Concentration du ki…"], mi = 0;
   var mt = setInterval(function () { var m = document.getElementById("bootmsg"); if (m && !m.dataset.stuck) m.textContent = msgs[++mi % msgs.length]; }, 900);
   var t = setInterval(function () { p = Math.min(92, p + (95 - p) * 0.12); f.style.width = p + "%"; }, 120);
   window.__bootDone = function () {
@@ -141,22 +141,17 @@
 <div id="app">
   <header class="top">
     <div class="row1">
-      <div>
-        <p class="hello">João</p>
-        <p class="kata" id="hello">こんにちは</p>
-        <p class="date" id="today"></p>
-      </div>
+      <button class="streak" id="streak" title="Jours d'affilée · touche pour la surprise du jour" aria-label="Série de jours et surprise du jour"><i>気</i><b>0</b><small>jours</small></button>
       <button class="musicbtn" id="music" title="Musique de fond" aria-label="Musique de fond">🎵</button>
-      <button class="streak" id="streak" title="Jours d'affilée · touche pour la surprise du jour"><i>気</i><b>0</b><small>jours</small></button>
     </div>
   </header>
 
   <main id="view"></main>
 
   <nav class="tabbar">
-    <button data-tab="home" class="active"><span class="ico">今</span>Aujourd'hui</button>
-    <button data-tab="voyage"><span class="ico">道</span>Voyage</button>
-    <button data-tab="me"><span class="ico">己</span>Moi</button>
+    <button data-tab="home" class="active" aria-current="page"><span class="ico">今</span>Aujourd'hui</button>
+    <button data-tab="training"><span class="ico">修</span>Training</button>
+    <button data-tab="infos"><span class="ico">報</span>Infos</button>
   </nav>
 </div>
 
@@ -169,34 +164,30 @@
   </div>
 </div>
 
-<script src="data/content.js?v=35"></script>
-<script src="data/boosts.js?v=35"></script>
-<script src="data/surprises.js?v=35"></script>
-<script src="data/lessons.js?v=35"></script>
-<script src="data/lessons-base.js?v=35"></script>
-<script src="data/cursus-sql.js?v=35"></script>
-<script src="data/cursus-py.js?v=35"></script>
-<script src="data/cursus-js.js?v=35"></script>
-<script src="data/cursus-donnee.js?v=35"></script>
-<script src="data/cursus-ia.js?v=35"></script>
-<script src="data/cursus-agents.js?v=35"></script>
-<script src="data/cursus-claude.js?v=35"></script>
-<script src="data/cursus-outils.js?v=35"></script>
-<script src="data/cursus-nl.js?v=35"></script>
-<script src="data/cursus-jp.js?v=35"></script>
-<script src="data/cursus-lake.js?v=35"></script>
-<script src="data/aikido.js?v=35"></script>
-<script src="data/langs.js?v=35"></script>
-<script src="data/arcs.js?v=35"></script>
-<script src="data/interview.js?v=35"></script>
-<script src="app.js?v=35"></script>
-<script src="mosho.js?v=35"></script>
-<script src="arena.js?v=35"></script>
-<script src="daily.js?v=35"></script>
-<script src="aikido.js?v=35"></script>
-<script src="lang.js?v=35"></script>
-<script src="portrait.js?v=35"></script>
-<script src="music.js?v=35"></script>
-  <script src="sync.js?v=35"></script>
+<script src="data/content.js?v=36"></script>
+<script src="data/surprises.js?v=36"></script>
+<script src="data/lessons.js?v=36"></script>
+<script src="data/lessons-base.js?v=36"></script>
+<script src="data/cursus-sql.js?v=36"></script>
+<script src="data/cursus-py.js?v=36"></script>
+<script src="data/cursus-js.js?v=36"></script>
+<script src="data/cursus-donnee.js?v=36"></script>
+<script src="data/cursus-ia.js?v=36"></script>
+<script src="data/cursus-agents.js?v=36"></script>
+<script src="data/cursus-claude.js?v=36"></script>
+<script src="data/cursus-outils.js?v=36"></script>
+<script src="data/cursus-nl.js?v=36"></script>
+<script src="data/cursus-jp.js?v=36"></script>
+<script src="data/cursus-lake.js?v=36"></script>
+<script src="data/cap.js?v=36"></script>
+<script src="data/aikido.js?v=36"></script>
+<script src="data/langs.js?v=36"></script>
+<script src="app.js?v=36"></script>
+<script src="dojo.js?v=36"></script>
+<script src="seance.js?v=36"></script>
+<script src="aikido.js?v=36"></script>
+<script src="lang.js?v=36"></script>
+<script src="music.js?v=36"></script>
+  <script src="sync.js?v=36"></script>
 </body>
 </html>

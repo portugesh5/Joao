@@ -1,3 +1,5 @@
+> **Livré le 2026-12-08.** L'appli décrite ci-dessous est en ligne ; CLAUDE.md décrit désormais l'appli « Infos + Training ». Ce fichier reste comme trace de la décision.
+
 # Refonte « Infos + Training » (cahier des charges pour Claude Code)
 
 Rédigé le 2026-12-08, demandé par João, qui a validé les retraits ci-dessous dans la conversation. Ce fichier est PRIORITAIRE sur tout CLAUDE.md jusqu'à la fin de la refonte. Une fois la refonte livrée, réécris CLAUDE.md pour décrire la nouvelle appli, puis passe ce fichier en « Livré le … » en tête.

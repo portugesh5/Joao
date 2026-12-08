@@ -39,8 +39,8 @@
     window.APP.open(`<div class="tagline"><span class="kanji">${m.k}</span>${m.name}</div>
       ${(() => {
         const c = window.CURSUS && window.CURSUS[lang];
-        if (!c || !window.ARENA) return "";
-        const st = window.ARENA.voieState(lang), cur = st.findIndex(s => !s.passed), g = c.grades[cur < 0 ? c.grades.length - 1 : cur], s = st[cur < 0 ? st.length - 1 : cur];
+        if (!c || !window.DOJO) return "";
+        const st = window.DOJO.voieState(lang), cur = st.findIndex(s => !s.passed), g = c.grades[cur < 0 ? c.grades.length - 1 : cur], s = st[cur < 0 ? st.length - 1 : cur];
         return `<div class="voie" id="voie" style="--c:var(${m.c});margin-top:12px"><div class="vhead"><span class="kanji">${cur < 0 ? "皆" : esc(g.kanji)}</span><h4>${cur < 0 ? "Les 5 niveaux sont validés" : `Niveau ${g.n}/5 · ${esc(g.name)}`}</h4></div>
           <p class="vg">${st.map((x, n) => x.passed ? "✓" : n === cur ? "●" : "○").join(" ")} · ${esc(g.verb)}</p>
           ${cur < 0 ? "" : `<div class="mini"><i style="width:${s.done / s.total * 100}%"></i></div><p class="vs">${s.done === s.total ? "📜 Examen de passage prêt" : `${s.done}/${s.total} leçons · lecture, grammaire, oral`}</p>`}</div>`;
@@ -53,7 +53,7 @@
       <button class="btn ghost" id="list">Voir tous les mots</button>`, m.c);
     document.querySelector("#sheet-body #go").onclick = () => session(lang);
     document.querySelector("#sheet-body #list").onclick = () => list(lang);
-    const vo = document.querySelector("#sheet-body #voie"); if (vo) vo.onclick = () => window.ARENA.openVoie(lang);
+    const vo = document.querySelector("#sheet-body #voie"); if (vo) vo.onclick = () => window.DOJO.openVoie(lang);
   }
 
   function list(lang) {
@@ -103,7 +103,7 @@
     const end = () => {
       st.sessions++;
       window.APP.markDone(lang);
-      const s = window.APP.store; if (s.arena) s.arena.ryo = (s.arena.ryo || 0) + 5;
+      window.APP.track("lang:cards:" + lang);
       window.APP.save();
       window.APP.open(`<div class="tagline"><span class="kanji">${m.k}</span>${m.name}</div>
         <h3>${score}/${cards.length} ${score === cards.length ? "· parfait !" : ""}</h3>

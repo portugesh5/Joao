@@ -12,11 +12,11 @@
     const all = groups.flatMap(g => g.items);
     const done = all.filter(i => A.st[i.id] === 2).length;
     root.innerHTML = `
-      <button class="back" id="back">‹ Dojo</button>
+      <button class="back" id="back">‹ Training</button>
       <h2 class="section">${kind === "armes" ? "Armes · Saito Sensei" : "Techniques"} <span>${kind === "armes" ? "武器" : "体術"}</span></h2>
       ${carnetBox()}
       <div class="aikiprog"><div class="xpbar"><i style="width:${all.length ? done / all.length * 100 : 0}%"></i></div>
-        <p class="fsub">${done} / ${all.length} maîtrisées · chaque technique maîtrisée rapporte 10 ryō à ton Mosho</p></div>
+        <p class="fsub">${done} / ${all.length} maîtrisées</p></div>
       ${groups.map(g => {
         const gd = g.items.filter(i => A.st[i.id] === 2).length;
         return `<h3 class="lvl">${esc(g.title)} <span>${gd}/${g.items.length}</span></h3>
@@ -29,14 +29,14 @@
           }).join("")}`;
       }).join("")}
       <p class="note">Programme indicatif inspiré d'Iwama. Envoie-moi le programme de grades de ton dojo et je l'aligne. Vidéos trouvées par recherche web : je ne peux pas les regarder, alors ajoute tes repères (ex. 4:31) pour aller droit au passage utile.</p>`;
-    root.querySelector("#back").onclick = () => window.APP.goTab("play");
+    root.querySelector("#back").onclick = () => window.APP.goTab("training");
     root.querySelector("#carnet").onclick = () => carnet(root, kind);
     root.querySelectorAll("[data-cycle]").forEach(b => b.onclick = e => {
       e.stopPropagation();
       const id = b.dataset.cycle, A2 = S(), prev = A2.st[id] || 0, next = (prev + 1) % 3;
       A2.st[id] = next;
       A2.paid = A2.paid || {};
-      if (next === 2 && !A2.paid[id]) { A2.paid[id] = 1; const s = window.APP.store; if (s.arena) s.arena.ryo = (s.arena.ryo || 0) + 10; }
+     
       window.APP.track("aiki:" + id); window.APP.save();
       const y = window.scrollY; view(root, kind); window.scrollTo(0, y);
     });

@@ -74,7 +74,7 @@
     } catch (e) { c.err = e.message; setCfg(c); }
   }
 
-  // Panneau dans l'onglet Radar
+  // État de la connexion (onglet Infos, ligne repliable)
   function panel(el) {
     const c = cfg(), st = S.status;
     if (!c.token) {
@@ -104,23 +104,27 @@
       };
       return;
     }
-    const props = (st && st.proposals) || [];
+    el.innerHTML = `<p class="syncline">${c.err ? "⚠️ Synchro : " + esc(c.err) : c.last ? "✓ Synchro OK · " + new Date(c.last).toLocaleString("fr-BE") : "Synchro en attente"} · dépôt ${esc(c.repo || "")}
+      · <a href="#" id="unlink">déconnecter</a></p>`;
+    el.querySelector("#unlink").onclick = e => { e.preventDefault(); setCfg({ repo: c.repo }); panel(el); APP.refresh(true); };
+  }
+  // Message de Claude (onglet Infos) : le topo de status.json et les propositions Oui / Non / Plus tard (réponses dans answers).
+  function message(el) {
+    const st = S.status, props = (st && st.proposals) || [];
     S.answers = S.answers || {};
+    if (!cfg().token && !st) { el.innerHTML = `<div class="claudebox"><p class="fsub">Connecte la synchro (en bas de cette page) pour recevoir mon mot et mes propositions.</p></div>`; return; }
     el.innerHTML = `
       <div class="claudebox on">
         <div class="cbhead"><span class="kanji" style="--c:var(--accent)">話</span><div><h4>Le mot de Claude</h4>
-          <p class="fsub">${st && st.updated ? "Mis à jour le " + esc(st.updated) : "Rien encore : mon premier passage arrive bientôt."}</p></div></div>
+          <p class="fsub">${st && st.updated ? "Mis à jour le " + esc(st.updated.split("-").reverse().join("/")) : "Rien encore : mon premier passage arrive bientôt."}</p></div></div>
         ${st && st.topo ? `<p class="topo">${esc(st.topo).replace(/\n/g, "<br>")}</p>` : ""}
-        ${st && st.cv ? `<div class="cvstate ${st.cv.state === "ok" ? "ok" : "todo"}"><b>CV : ${st.cv.state === "ok" ? "à jour" : "à mettre à jour"}</b><span>${esc(st.cv.msg || "")}</span></div>` : ""}
+        ${props.length ? `<p class="fsub" style="margin-top:10px">Mes propositions : ta réponse décide.</p>` : ""}
         ${props.map(p => `<div class="prop"><p>${esc(p.text)}</p>
           <div class="pbtn">${["Oui", "Non", "Plus tard"].map(v => `<button class="opt ${S.answers[p.id] === v ? "ok" : ""}" data-p="${esc(p.id)}" data-v="${v}">${v}</button>`).join("")}</div></div>`).join("")}
-        <p class="note">${c.err ? "⚠️ Synchro : " + esc(c.err) : c.last ? "Synchro OK · " + new Date(c.last).toLocaleString("fr-BE") : "Synchro en attente"}
-          · <a href="#" id="unlink">déconnecter</a></p>
       </div>`;
-    el.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.answers[b.dataset.p] = b.dataset.v; APP.save(); panel(el); });
-    el.querySelector("#unlink").onclick = e => { e.preventDefault(); setCfg({ repo: c.repo }); panel(el); };
+    el.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.answers[b.dataset.p] = b.dataset.v; APP.track("answer:" + b.dataset.p); APP.save(); message(el); });
   }
 
-  window.SYNC = { schedule, push, start, panel, connected: () => !!cfg().token };
+  window.SYNC = { schedule, push, start, panel, message, connected: () => !!cfg().token };
   start();
 })();
