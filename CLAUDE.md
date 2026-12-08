@@ -2,6 +2,8 @@
 
 Claude construit et entretient cette appli pour João. Elle doit le surprendre chaque jour et l'aider à progresser en data et en IA.
 
+> **REFONTE EN COURS (décidée par João le 2026-12-08) : lis d'abord `REFONTE.md`, il prime sur tout ce fichier.** L'appli ne garde que l'info et le training ; le Mosho, l'Arène, le portrait, la carrière et l'onglet Moi sont retirés, à la demande explicite de João (la règle « ne jamais supprimer » est levée pour la liste de REFONTE.md, section 4). Les tâches planifiées du matin et du dimanche ne doivent rien ajouter à ces éléments en attendant.
+
 ## Architecture
 - PWA statique servie par GitHub Pages depuis `main` (dépôt PUBLIC portugesh5/Joao). Aucun build.
 - `index.html`, `styles.css`, `app.js` (accueil, Dojo, Radar, surprise du jour), `arena.js` (combattant, combats, Dojo du code), `sync.js` (lien avec le dépôt privé), `aikido.js` + `data/aikido.js` (catalogue techniques et armes, vidéos YouTube, repères, suivi de maîtrise), `lang.js` + `data/langs.js` (sessions de 5 cartes japonais et néerlandais, répétition espacée, audio ; on peut ajouter des mots dans data/langs.js), `sw.js` (cache réseau d'abord), `daily.js` (Combat du jour, arcs, puissance, rival, Pokédex, entretien), `music.js` (musique de fond japonaise générée en Web Audio, gamme yo, notes façon koto ; bouton 🎵 dans l'en-tête, éteinte par défaut, choix mémorisé ; aucun fichier audio).
