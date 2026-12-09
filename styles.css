@@ -933,3 +933,75 @@ body.t-kiosk #app{max-width:none;padding:24px 28px}
 .t-hero .t-art{width:140px;border-radius:0 0 0 2px}
 .t-foe .t-art{border-radius:50%}
 .t-cvimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ========== v5.1 thème « Shōnen 90 » (body.tome.th-sh) : ciel de combat, papier, encre épaisse, couleurs vives ========== */
+body.th-sh{background:#1a2a6c}
+body.th-sh #app:before{z-index:-1;background:
+  repeating-conic-gradient(from 0deg at 50% -10%,rgba(255,255,255,.07) 0 1.5deg,transparent 1.5deg 7deg),
+  linear-gradient(180deg,#ff7a18 0,#ffb347 22%,#f9d976 34%,#5b8def 58%,#1f3c88 78%,#14204f 100%)}
+body.th-sh .t-top small{color:#3a1a00;font-weight:800}
+body.th-sh .t-top h1{color:#fff;font-style:italic;font-size:32px;-webkit-text-stroke:1.5px #111;text-shadow:3px 3px 0 #111;transform:skewX(-6deg);transform-origin:left}
+body.th-sh .t-vol{background:#fff8ec;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+body.th-sh .t-page{background:#111;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+body.th-sh .t-pn{background:#fff8ec;border:3px solid #111;color:#111}
+body.th-sh .t-pn:before{background-image:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.5px)}
+body.th-sh .t-pn p{color:#2b2b2b}
+body.th-sh .t-pn h3{color:#111;font-style:italic}
+body.th-sh .t-lab{color:#555!important}body.th-sh .t-lab b{color:#e85d04}
+body.th-sh .t-pn.done{background:radial-gradient(circle at 85% 80%,#ffd166,#ff9f1c 55%,#ff7a18)}
+body.th-sh .t-pn.b2.done{background:radial-gradient(circle at 85% 80%,#a9d6ff,#5b9bff 60%,#2f6fe0)}
+body.th-sh .t-pn.b3.done{background:radial-gradient(circle at 85% 80%,#ffd1e3,#ff7aa8 60%,#e0457b)}
+body.th-sh .t-pn.done p,body.th-sh .t-pn.done h3{color:#111}
+body.th-sh .t-speed{background:repeating-conic-gradient(from 0deg at 85% 80%,rgba(255,255,255,.55) 0 2deg,transparent 2deg 9deg)}
+body.th-sh .t-ono{-webkit-text-stroke:2.5px #111;color:#fff;text-shadow:3px 3px 0 #111}
+body.th-sh .done>.t-ono{opacity:1}
+body.th-sh .t-cta{background:#ff7a18;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-style:italic;font-weight:900}
+body.th-sh .t-cta:active{box-shadow:1px 1px 0 #111}
+body.th-sh .t-ghost{color:#111;border:2px solid #111;background:#fff}
+body.th-sh .t-bub{background:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+body.th-sh .t-bub small{color:#e85d04}
+body.th-sh .t-moods button{background:#fff;color:#111;border:2px solid #111}
+body.th-sh .t-moods button.on{background:#ff7a18;border-color:#111;box-shadow:2px 2px 0 #111}
+body.th-sh .t-chip{background:#111;color:#fff!important}
+body.th-sh .t-foen{color:#c9184a!important}
+body.th-sh .t-hp{background:#ddd;border:2px solid #111;height:10px}
+body.th-sh .t-hp i{background:linear-gradient(90deg,#ffd166,#ff7a18,#e63946)}
+body.th-sh .t-narr{border:2.5px solid #111;box-shadow:3px 3px 0 #111;background:#fff}
+body.th-sh .t-narr.warm{background:#fff1c1}
+body.th-sh .t-ink span{color:#fff;text-shadow:1px 1px 0 #111}
+body.th-sh .t-bar{background:rgba(255,255,255,.35);border:2px solid #111;height:12px}
+body.th-sh .t-bar i{background:linear-gradient(90deg,#ffd166,#ff7a18,#e63946)}
+body.th-sh .t-suivre{background:#fff8ec;border:3px solid #111;color:#2b2b2b;box-shadow:4px 4px 0 #111}
+body.th-sh .t-suivre b{color:#111}
+body.th-sh .t-suivre b.k{color:#e85d04}
+body.th-sh .t-card{background:#fff8ec;border:3px solid #111;box-shadow:4px 4px 0 #111;color:#111;border-radius:14px}
+body.th-sh .t-card h3,body.th-sh .t-card strong{color:#111;font-style:italic}
+body.th-sh .t-card .fsub,body.th-sh .t-card small,body.th-sh .t-story,body.th-sh .t-vs span{color:#3b3b3b}
+body.th-sh .t-vs b{color:#111}body.th-sh .t-vs b.dim{color:#888}
+body.th-sh .t-rowb>b{color:#e85d04}
+body.th-sh .t-th{border-color:#111}
+body.th-sh .t-th.none{background:#eee}
+body.th-sh .t-th.today{background:#fff;color:#e85d04}
+body.th-sh .t-h2{color:#fff;text-shadow:2px 2px 0 #111}
+body.th-sh .t-arc{border:3px solid #111;box-shadow:5px 5px 0 #111;background:radial-gradient(circle at 80% 20%,#ffd166,#ff7a18 40%,#9d0208 100%)}
+body.th-sh .t-arc h2{color:#fff;font-style:italic;-webkit-text-stroke:1px #111;text-shadow:3px 3px 0 #111}
+body.th-sh .t-arc>p,body.th-sh .t-goals li{color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+body.th-sh .t-goals li span{border-color:#fff}
+body.th-sh .t-mission summary,body.th-sh .t-more summary{color:#fff;text-shadow:1px 1px 0 #111}
+body.th-sh .t-more{background:rgba(20,32,79,.85);border:3px solid #111}
+body.th-sh .t-nav{background:#fff8ec;border:3px solid #111;box-shadow:4px 4px 0 #111}
+body.th-sh .t-nav button{color:#444}
+body.th-sh .t-nav button.on{background:#ff7a18;color:#111}
+body.th-sh .t-nav button.on b{color:#111}
+body.th-sh .t-nav .t-kiai{background:#111;box-shadow:3px 3px 0 #e85d04}
+body.th-sh .t-nav .t-kiai span{background:radial-gradient(circle at 35% 30%,#ffd166,#ff7a18 60%,#e85d04);color:#111}
+body.th-sh .t-toast{border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+body.th-sh .t-inked{background:radial-gradient(circle,rgba(255,159,28,.95),rgba(157,2,8,.95))}
+body.th-sh .t-inked b{color:#fff;-webkit-text-stroke:3px #111;text-shadow:5px 5px 0 #111}
+body.th-sh .t-inked p{color:#fff;text-shadow:2px 2px 0 #111}body.th-sh .t-inked span{color:#fff}
+body.th-sh .segs{background:#fff8ec;border:2.5px solid #111}
+body.th-sh .segs button{color:#333}body.th-sh .segs button.on{background:#ff7a18;color:#111}
+body.th-sh.t-kiosk .t-kclock>span{color:#3a1a00}
+.t-suivre b.k{flex:none}
+body.th-sh .t-slot{display:block;background:#14204f;border:3px solid #111;border-radius:14px;box-shadow:4px 4px 0 #111;padding:4px;margin-bottom:10px}
+body.th-sh #tdojo{background:rgba(10,14,40,.82);border:3px solid #111;border-radius:16px;box-shadow:4px 4px 0 #111;padding:12px}

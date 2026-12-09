@@ -213,7 +213,7 @@
         <ul class="t-goals">${a.goals.map(g => `<li class="${g.ok ? "ok" : ""}"><span>${g.ok ? "✓" : ""}</span>${esc(g.t)}</li>`).join("")}</ul>
         ${a.arc.mission ? `<details class="t-mission"><summary>La mission · ${esc(a.arc.mission.client)}</summary><p>${esc(a.arc.mission.brief)}</p></details>` : ""}
       </section>` : ""}
-      ${D ? `<section class="t-card">${D.card()}</section>` : ""}
+      ${D ? `<section class="t-slot">${D.card()}</section>` : ""}
       <p class="t-h2">Tes voies</p>
       <div id="tdojo"></div>
       <details class="t-more" id="tfight"><summary>Arène libre et ton compagnon</summary><div id="tfighter"></div></details>`;
@@ -265,6 +265,7 @@
       <p class="t-h2">Réglages</p>
       <details class="t-more" id="taiki"><summary>合 Aïkido : techniques, carnet, vidéos</summary><div id="taikibox"></div></details>
       <button class="t-card t-rowb" id="tkiosk"><b>板</b><span><strong>Mode kiosque (tablette)</strong><small>Ta page du jour en grand, tes missions, l'horloge. Écran toujours allumé.</small></span>›</button>
+      <button class="t-card t-rowb" id="ttheme"><b>色</b><span><strong>Thème : ${S.theme === "encre" ? "Encre (sombre)" : "Shōnen 90 (couleurs vives)"}</strong><small>Touche pour passer en ${S.theme === "encre" ? "Shōnen 90" : "Encre"}</small></span>›</button>
       <button class="t-card t-rowb" id="tmusic"><b>楽</b><span><strong>Musique de fond</strong><small>Koto et gamme japonaise, générée en direct</small></span>›</button>
       <button class="t-card t-rowb" id="tclassic"><b>旧</b><span><strong>Version classique (v4 Keiko)</strong><small>Tout l'ancien contenu, le temps du bêta-test. Rien n'est supprimé.</small></span>›</button>`;
     v.querySelectorAll("[data-seg]").forEach(b => b.onclick = () => { S.tomeMe = b.dataset.seg; APP.saveLocal(); APP.track("me:" + b.dataset.seg); moi(); });
@@ -274,6 +275,7 @@
     else box.innerHTML = D ? `<p class="fsub" style="margin:10px 2px">Le seul score qui compte : ce que tu peux montrer en entretien.</p>${D.powerCard()}` : "";
     const ad = v.querySelector("#taiki"); ad.ontoggle = () => { if (ad.open && !ad.dataset.ok && window.AIKI) { ad.dataset.ok = 1; window.AIKI.view(v.querySelector("#taikibox")); } };
     v.querySelector("#tkiosk").onclick = () => { location.hash = "kiosque"; kiosque(); };
+    v.querySelector("#ttheme").onclick = () => { S.theme = S.theme === "encre" ? "shonen" : "encre"; APP.save(); theme(); moi(); toast(S.theme === "encre" ? "Thème Encre" : "Thème Shōnen 90"); };
     v.querySelector("#tmusic").onclick = () => { const m = document.querySelector("#music"); if (m) { m.click(); toast(m.classList.contains("on") ? "Musique ✓" : "Musique coupée"); } };
     v.querySelector("#tclassic").onclick = () => { S.classic = true; APP.save(); location.reload(); };
   }
@@ -322,7 +324,13 @@
       if (h && !document.querySelector("#tback")) { const b = document.createElement("button"); b.id = "tback"; b.className = "musicbtn"; b.title = "Revenir au Tome"; b.textContent = "巻"; b.onclick = () => { S.classic = false; APP.save(); location.reload(); }; h.insertBefore(b, h.querySelector("#streak")); }
       return;
     }
-    document.body.classList.add("tome"); nav();
+    document.body.classList.add("tome"); theme(); nav();
+  }
+  // Thème : « Shōnen 90 » par défaut (demandé par João : look manga des années 90, original), « Encre » = sombre.
+  function theme() {
+    const sh = S.theme !== "encre";
+    document.body.classList.toggle("th-sh", sh);
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = sh ? "#ff8a1e" : "#0a0a0e";
   }
 
   window.TOME = { on, init, show, rerender, page, combat, tome, moi, kiai, kiosque, exitKiosque, cases, score, toast, get cur() { return cur; } };
