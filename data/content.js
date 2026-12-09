@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-08",
+  updated: "2026-12-09",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -52,13 +52,13 @@ window.CONTENT = {
       ],
       note: "Infos éducatives, pas un conseil financier." },
     { id: "fun", label: "Fun fact", sfx: "ワクワク", icon: "楽", color: "--fun",
-      title: "« Karaoké » veut dire « orchestre vide »",
-      teaser: "Kara = vide, oke = orchestre.",
+      title: "Nintendo vendait des cartes à jouer en 1889",
+      teaser: "Trois géants japonais et l'histoire de leur nom.",
       items: [
-        { h: "Karaoké", p: "空 (kara) = vide, オケ (oke) = abréviation d'orchestre. Un orchestre sans chanteur.", more: "Le musicien Daisuke Inoue a fabriqué en 1971 à Kobe une machine pour accompagner les clients des bars quand il n'était pas là. Il ne l'a jamais brevetée, et n'a donc presque rien touché sur un marché mondial." },
-        { h: "Le premier « bug »", p: "En 1947, l'équipe de Grace Hopper a trouvé une vraie mite coincée dans un relais du Mark II, et l'a collée dans le journal de bord.", more: "La note dit « First actual case of bug being found » : le mot « bug » existait déjà chez les ingénieurs, l'équipe a trouvé drôle d'en avoir un vrai. La page du journal est conservée au musée Smithsonian. Grace Hopper a ensuite inspiré COBOL, le langage de beaucoup de systèmes d'assurance que l'on migre encore aujourd'hui." },
-        { h: "Fender Mustang", p: "La Mustang est sortie en 1964, pensée comme une guitare d'étudiant. Elle est devenue culte dans le rock alternatif.", more: "Petit manche, prix bas : parfaite pour débuter. Dans les années 90, Kurt Cobain en joue une dans le clip de « Smells Like Teen Spirit », et la guitare d'étudiant devient une icône grunge. Même nom que ton ampli : Fender recycle ses noms cultes." },
-        { h: "Shinkansen", p: "Le premier train à grande vitesse japonais a été inauguré en 1964, juste avant les JO de Tokyo.", more: "Ouverture le 1er octobre 1964 entre Tokyo et Osaka, à 210 km/h, neuf jours avant les Jeux. Son surnom à l'étranger, « bullet train », vient de son nez arrondi. Le réseau est célèbre pour ses retards moyens comptés en secondes." }
+        { h: "Nintendo, 1889", p: "Avant Mario, Nintendo fabriquait des hanafuda, des cartes à jouer japonaises, à Kyoto.", more: "Fusajiro Yamauchi lance la fabrication en 1889. En 1902, l'entreprise fait les premières cartes occidentales du Japon, en 1959 des cartes Disney, et ne prend son nom actuel qu'en 1963. Les premières consoles de salon arrivent en 1977, la Famicom en 1983. Source : nintendo.co.jp, Company History." },
+        { h: "Toyoda devient Toyota", p: "En 1936, la marque perd son « d » pour un « t ». Raison : le son et le nombre de traits.", more: "Après un concours public de logo en 1936, Toyoda devient Toyota : le « ta » sonne plus net que le « da », et トヨタ s'écrit en exactement 8 traits, un nombre associé à la prospérité au Japon. La famille fondatrice, elle, s'appelle toujours Toyoda. Source : global.toyota, l'histoire de l'emblème." },
+        { h: "Sony = son + fiston", p: "Le nom mélange le latin « sonus » (le son) et « sonny », l'argot américain des années 50 pour un gamin.", more: "L'entreprise de Masaru Ibuka et Akio Morita s'appelait Tokyo Tsushin Kogyo : trop long pour l'export. Le nom Sony apparaît en 1955 sur la radio à transistors TR-55, puis devient le nom de la société en 1958. Source : Wikipédia, Sony." },
+        { h: "Pour toi", p: "Un nom court et prononçable partout vaut de l'or. Kizuna_3D l'a déjà : garde-le identique partout.", more: "Sony a changé de nom pour vendre à l'étranger, Toyota pour un son plus net. Pour ta marque : le même nom, le même logo et la même photo de profil sur MakerWorld, Instagram et Vinted. C'est aussi une règle de qualité des données : une seule clé pour une même entité, sinon les doublons arrivent." }
       ]}
   ],
 

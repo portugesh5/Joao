@@ -56,7 +56,9 @@ window.LANGS = {
     { w: "寒稽古", r: "kangeiko", f: "l'entraînement d'hiver (au plus froid)", t: "Aïkido" },
     { w: "手ぬぐい", r: "tenugui", f: "la serviette de coton imprimée (offerte au kangeiko)", t: "Aïkido" },
     { w: "大掃除", r: "ōsōji", f: "le grand ménage de fin d'année", t: "Culture" },
-    { w: "漢字", r: "kanji", f: "le kanji, caractère chinois (今年の漢字 : le kanji de l'année)", t: "Culture" }
+    { w: "漢字", r: "kanji", f: "le kanji, caractère chinois (今年の漢字 : le kanji de l'année)", t: "Culture" },
+    { w: "予算", r: "yosan", f: "le budget", t: "Actu" },
+    { w: "花札", r: "hanafuda", f: "les cartes à fleurs (le premier produit de Nintendo)", t: "Culture" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -132,6 +134,8 @@ window.LANGS = {
     { w: "de dienstregeling", f: "l'horaire (des trains)", t: "Actu" },
     { w: "het datalek", f: "la fuite de données", t: "Travail" },
     { w: "de oplichting", f: "l'arnaque, l'escroquerie", t: "Actu" },
-    { w: "de inflatie", f: "l'inflation", t: "Actu" }
+    { w: "de inflatie", f: "l'inflation", t: "Actu" },
+    { w: "de regeringscrisis", f: "la crise gouvernementale", t: "Actu" },
+    { w: "het rekenblad", f: "la feuille de calcul, le tableur (mot flamand pour Excel)", t: "Réunion data" }
   ]
 };
