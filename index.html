@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>João</title>
-<link rel="manifest" href="manifest.json?v=48">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json?v=50">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,13 @@
 <style>
 #boot{position:fixed;inset:0;z-index:50;background:#07061a;overflow:hidden;transition:opacity .45s}
 #boot.out{opacity:0;pointer-events:none}
+#boot .tsplash{position:absolute;inset:0;z-index:2;background:#1d2350;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+#boot .tsplash img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block}
+#boot .tst{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 11vh);text-align:center;color:#fff}
+#boot .tst b{display:block;font:italic 900 clamp(56px,18vw,96px)/1 "Inter",system-ui,sans-serif;letter-spacing:-.04em;-webkit-text-stroke:3px #111;paint-order:stroke;text-shadow:6px 6px 0 #111;animation:tsIn .5s .15s cubic-bezier(.2,1.4,.4,1) both}
+#boot .tst i{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#ff7a18;border:3px solid #111;box-shadow:3px 3px 0 #111;font:900 26px "Noto Sans JP",sans-serif;font-style:normal;color:#111;margin-bottom:10px}
+#boot .tst span{display:inline-block;margin-top:14px;padding:6px 12px;background:#fff8ec;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font:800 13px "Inter",system-ui,sans-serif}
+@keyframes tsIn{from{transform:scale(1.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
 #boot .city{position:absolute;inset:0;width:100%;height:100%;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{transform:translateY(16px) scale(1.02)}to{transform:none}}
 #boot .burst{animation:spin 30s linear infinite;transform-box:fill-box;transform-origin:center}
@@ -54,10 +61,11 @@
 @keyframes zoom{to{transform:scale(1.25);opacity:0}}
 @media (prefers-reduced-motion:reduce){#boot *{animation:none!important}#boot .sign{opacity:1}}
 </style>
-<link rel="stylesheet" href="styles.css?v=48">
+<link rel="stylesheet" href="styles.css?v=50">
 </head>
 <body>
 <div id="boot">
+  <div class="tsplash" aria-hidden="true"><img src="img/splash.webp" alt="" decoding="async"><div class="tst"><i>巻</i><b>JOÃO</b><span>Le tome de ta vie · écrit par toi</span></div></div>
   <svg class="city" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07061a"/><stop offset=".55" stop-color="#1d0d38"/><stop offset=".8" stop-color="#4a1446"/><stop offset="1" stop-color="#0b0716"/></linearGradient>
@@ -173,38 +181,38 @@
   </div>
 </div>
 
-<script src="data/content.js?v=48"></script>
-<script src="data/boosts.js?v=48"></script>
-<script src="data/surprises.js?v=48"></script>
-<script src="data/lessons.js?v=48"></script>
-<script src="data/lessons-base.js?v=48"></script>
-<script src="data/cursus-sql.js?v=48"></script>
-<script src="data/cursus-py.js?v=48"></script>
-<script src="data/cursus-js.js?v=48"></script>
-<script src="data/cursus-donnee.js?v=48"></script>
-<script src="data/cursus-ia.js?v=48"></script>
-<script src="data/cursus-agents.js?v=48"></script>
-<script src="data/cursus-claude.js?v=48"></script>
-<script src="data/cursus-outils.js?v=48"></script>
-<script src="data/cursus-nl.js?v=48"></script>
-<script src="data/cursus-jp.js?v=48"></script>
-<script src="data/cursus-lake.js?v=48"></script>
-<script src="data/aikido.js?v=48"></script>
-<script src="data/langs.js?v=48"></script>
-<script src="data/arcs.js?v=48"></script>
-<script src="data/interview.js?v=48"></script>
-<script src="data/cases.js?v=48"></script>
-<script src="data/art.js?v=48"></script>
-<script src="app.js?v=48"></script>
-<script src="mosho.js?v=48"></script>
-<script src="arena.js?v=48"></script>
-<script src="daily.js?v=48"></script>
-<script src="keiko.js?v=48"></script>
-<script src="tome.js?v=48"></script>
-<script src="aikido.js?v=48"></script>
-<script src="lang.js?v=48"></script>
-<script src="portrait.js?v=48"></script>
-<script src="music.js?v=48"></script>
-  <script src="sync.js?v=48"></script>
+<script src="data/content.js?v=50"></script>
+<script src="data/boosts.js?v=50"></script>
+<script src="data/surprises.js?v=50"></script>
+<script src="data/lessons.js?v=50"></script>
+<script src="data/lessons-base.js?v=50"></script>
+<script src="data/cursus-sql.js?v=50"></script>
+<script src="data/cursus-py.js?v=50"></script>
+<script src="data/cursus-js.js?v=50"></script>
+<script src="data/cursus-donnee.js?v=50"></script>
+<script src="data/cursus-ia.js?v=50"></script>
+<script src="data/cursus-agents.js?v=50"></script>
+<script src="data/cursus-claude.js?v=50"></script>
+<script src="data/cursus-outils.js?v=50"></script>
+<script src="data/cursus-nl.js?v=50"></script>
+<script src="data/cursus-jp.js?v=50"></script>
+<script src="data/cursus-lake.js?v=50"></script>
+<script src="data/aikido.js?v=50"></script>
+<script src="data/langs.js?v=50"></script>
+<script src="data/arcs.js?v=50"></script>
+<script src="data/interview.js?v=50"></script>
+<script src="data/cases.js?v=50"></script>
+<script src="data/art.js?v=50"></script>
+<script src="app.js?v=50"></script>
+<script src="mosho.js?v=50"></script>
+<script src="arena.js?v=50"></script>
+<script src="daily.js?v=50"></script>
+<script src="keiko.js?v=50"></script>
+<script src="tome.js?v=50"></script>
+<script src="aikido.js?v=50"></script>
+<script src="lang.js?v=50"></script>
+<script src="portrait.js?v=50"></script>
+<script src="music.js?v=50"></script>
+  <script src="sync.js?v=50"></script>
 </body>
 </html>

@@ -1083,3 +1083,29 @@ body.th-sh .t-badge{border:2.5px solid #111;box-shadow:3px 3px 0 #111}
 .t-sheet-art .t-pet img{width:64px!important;height:64px!important;object-position:50% 50%!important;border-radius:50%!important}
 body.th-sh .t-pet{border:2.5px solid #111;box-shadow:3px 3px 0 #111}
 .result .art-pose{display:block;width:min(200px,60%);margin:0 auto 10px;border-radius:12px;border:3px solid #111;box-shadow:4px 4px 0 rgba(0,0,0,.6)}
+/* v5.5 : personnages détourés, fonds colorés (fini le noir) */
+:root{--art-hero:radial-gradient(circle at 50% 30%,rgba(255,154,60,.55),transparent 58%),linear-gradient(165deg,#2a3c86,#141a44 70%);
+  --art-foe:radial-gradient(circle at 50% 42%,rgba(255,122,168,.5),transparent 62%),linear-gradient(160deg,#3b2a7a,#151233)}
+body.th-sh{--art-hero:url(img/burst.webp) center/cover,radial-gradient(circle at 50% 32%,#fff1b8 0,#ffc04d 30%,#ff8a1e 62%,#e8590c);
+  --art-foe:url(img/burst.webp) center/cover,radial-gradient(circle at 50% 40%,#e9f6ff 0,#8fd3ff 38%,#3d7bff 72%,#2a3c86)}
+.t-hero:has(.t-art),.t-sheet-art,img.art-hero,.result .art-pose{background:var(--art-hero)!important}
+.t-foe:has(.t-art),img.art-foe,.t-pet,img.art-mon{background:var(--art-foe)!important}
+.t-pet img.art-mon{background:none!important}
+.t-hero .t-art,.t-sheet-art img{filter:drop-shadow(3px 4px 0 rgba(0,0,0,.35))}
+img.art-mon{object-fit:contain!important;padding:6%;box-sizing:border-box}
+.t-foe .t-art{object-fit:cover}
+/* v5.6 : menu en planche de manga (cases encrées, onglet actif en lignes de vitesse, Kiai en bulle qui crie) */
+.t-nav{border-radius:6px!important;padding:5px!important;gap:5px;background:#111!important;border:3px solid #111!important;box-shadow:5px 5px 0 rgba(0,0,0,.45)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;justify-content:stretch!important}
+.t-nav button:not(.t-kiai){flex:1;border-radius:3px!important;background:#1d2030;color:#cfd2dc;font-style:italic;font-weight:900;min-width:0;padding:6px 2px}
+.t-nav button:not(.t-kiai) b{font-style:normal}
+.t-nav button.on:not(.t-kiai){background:repeating-conic-gradient(from 0deg at 50% 120%,#ff9a2e 0 4deg,#ff7a18 4deg 8deg)!important;color:#111!important;transform:translateY(-3px) rotate(-1.5deg);box-shadow:0 0 0 2.5px #111,3px 3px 0 2.5px #111}
+.t-nav button.on b{color:#111!important}
+.t-nav .t-kiai{flex:none;width:74px!important;height:74px!important;margin:-30px 0 -8px!important;border-radius:0!important;background:#111!important;box-shadow:none!important;clip-path:polygon(50% 0,59% 18%,79% 7%,76% 28%,98% 27%,84% 44%,100% 58%,80% 64%,88% 86%,66% 79%,56% 100%,45% 81%,24% 94%,26% 72%,3% 70%,17% 53%,0 36%,22% 31%,17% 9%,39% 19%);filter:none;transition:transform .2s}
+.t-nav .t-kiai:active{transform:scale(.92) rotate(8deg)}
+.t-nav .t-kiai span{width:62px!important;height:62px!important;border-radius:0!important;clip-path:inherit;background:radial-gradient(circle at 50% 45%,#fff3b0,#ffc23d 45%,#ff7a18)!important;color:#111!important;font-size:22px!important}
+body.th-sh .t-nav{background:#111!important;background-image:none!important}
+body.th-sh .t-nav button:not(.t-kiai){background:#fff8ec url(img/paper.webp);background-size:256px;color:#333}
+/* Bulle du compagnon : en bas à droite, plus petite, l'humeur passe en haut pour libérer le visage */
+.t-pet{top:auto!important;bottom:6px;right:6px}
+.t-sheet-art .t-pet img{width:50px!important;height:50px!important}
+.t-mood{bottom:auto!important;top:6px}
