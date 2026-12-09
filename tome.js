@@ -16,7 +16,11 @@
   const $v = () => document.querySelector("#view");
   const dayN = Math.floor(new Date(T).getTime() / 864e5);
   const START = "2026-11-30"; // lundi de la première semaine d'utilisation : chapitre 1
-  const on = () => !S.classic;
+  // v5.10 : le choix « version classique » reste sur l'appareil (localStorage), il n'est plus synchronisé :
+  // avant, la synchro remettait l'ancien choix au redémarrage et on ne pouvait plus revenir au Tome.
+  const CK = "joao-classic";
+  const on = () => { try { return localStorage.getItem(CK) !== "1"; } catch { return true; } };
+  const setClassic = v => { try { v ? localStorage.setItem(CK, "1") : localStorage.removeItem(CK); } catch {} delete S.classic; APP.save(); setTimeout(() => location.reload(), 150); };
   const tm = () => { S.tome = S.tome || {}; return S.tome; }; // { mission:{d:1}, world:{d:1}, inked:{d:1}, skip:{d:n} }
   const sub = o => (o || {});
 
@@ -322,7 +326,7 @@
     v.querySelector("#tkiosk").onclick = () => { location.hash = "kiosque"; kiosque(); };
     v.querySelector("#ttheme").onclick = () => { S.theme = S.theme === "encre" ? "shonen" : "encre"; APP.save(); theme(); moi(); toast(S.theme === "encre" ? "Thème Encre" : "Thème Shōnen 90"); };
     v.querySelector("#tmusic").onclick = () => { const m = document.querySelector("#music"); if (m) { m.click(); toast(m.classList.contains("on") ? "Musique ✓" : "Musique coupée"); } };
-    v.querySelector("#tclassic").onclick = () => { S.classic = true; APP.save(); location.reload(); };
+    v.querySelector("#tclassic").onclick = () => setClassic(true);
   }
 
   // ---------- 板 Mode kiosque (tablette) ----------
@@ -366,9 +370,10 @@
     if (!on()) {
       // Version classique : un bouton pour revenir au Tome.
       const h = document.querySelector("header.top .row1");
-      if (h && !document.querySelector("#tback")) { const b = document.createElement("button"); b.id = "tback"; b.className = "musicbtn"; b.title = "Revenir au Tome"; b.textContent = "巻"; b.onclick = () => { S.classic = false; APP.save(); location.reload(); }; const f = document.createElement("button"); f.className = "t-backfloat"; f.textContent = "巻 Revenir au Tome"; f.onclick = b.onclick; document.body.appendChild(f); h.insertBefore(b, h.querySelector("#streak")); }
+      if (h && !document.querySelector("#tback")) { const b = document.createElement("button"); b.id = "tback"; b.className = "musicbtn"; b.title = "Revenir au Tome"; b.textContent = "巻"; b.onclick = () => setClassic(false); const f = document.createElement("button"); f.className = "t-backfloat"; f.textContent = "巻 Revenir au Tome"; f.onclick = b.onclick; document.body.appendChild(f); h.insertBefore(b, h.querySelector("#streak")); }
       return;
     }
+    if (S.classic) { delete S.classic; APP.save(); } // ancien choix synchronisé : ignoré, il bloquait le retour au Tome
     document.body.classList.add("tome"); theme(); nav();
   }
   // Thème : « Shōnen 90 » par défaut (demandé par João : look manga des années 90, original), « Encre » = sombre.
