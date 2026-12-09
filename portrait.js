@@ -36,7 +36,7 @@
     // Ton héros (toi, en combattant de shōnen) : son stade suit ton niveau dans l'appli. Ton compagnon se tient à côté.
     const xp = a.xp || { data: 0, build: 0, ia: 0 }, myLv = Math.floor(Math.sqrt(((xp.data || 0) + (xp.build || 0) + (xp.ia || 0)) / 15)) + 1;
     const M = window.MOSHO;
-    const mate = M && a.species ? M.draw(a, myLv, 110) : "";
+    const mate = M && a.species ? (M.art || M.draw)(a, myLv, 110) : "";
     const heroBox = M && M.hero ? `<div class="phero">${M.decor(a.decor || "dojo")}<div class="phero-h">${M.hero(myLv, 170)}</div>${mate ? `<div class="phero-m">${mate}</div>` : ""}</div>` : "";
     const rows = [...((P && P.heat) || []), live()];
     const stats = (P && P.stats) || [];

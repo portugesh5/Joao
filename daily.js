@@ -149,7 +149,7 @@
       if (!R) { D.i++; APP().save(); return show(); }
       const l = R.l, order = shuffle(l.options.map((_, j) => j)), hp = hpBars(D);
       APP().open(`<div class="dfight">
-          <div class="dside" id="dme">${window.MOSHO.draw(a, lv, 72)}<div class="hp"><i style="width:${hp.meHp}%"></i></div></div>
+          <div class="dside" id="dme">${(window.MOSHO.art || window.MOSHO.draw)(a, lv, 72)}<div class="hp"><i style="width:${hp.meHp}%"></i></div></div>
           <div class="vs">VS</div>
           <div class="dside" id="dfoe">${AR().foeSvg(f, 66)}<div class="hp foe"><i style="width:${hp.foeHp}%"></i></div></div>
         </div>

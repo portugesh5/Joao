@@ -1135,3 +1135,28 @@ body.tome .t-li b{color:#111}body.tome .t-li span,body.tome .t-none{color:#555;f
 body.tome .t-parsed .t-chip{background:#fff8ec;border:2px solid #111;color:#111!important}
 body.tome #sheet-body .note{color:#cfd2dc}
 body.tome .t-col .t-none{color:#555!important;opacity:1!important;-webkit-text-fill-color:#555}
+/* v5.8 : habillage manga de TOUS les anciens écrans quand le Tome est actif (sous-menus, feuilles, leçons, actus, carnet, carrière, portrait, aïkido, arène).
+   Une seule couche : couleurs du Tome, encre épaisse, ombres décalées, titres en italique gras. Les écrans gardent leur structure. */
+body.tome{--bg:#141936;--card:#1d2453;--card2:#262f66;--line:#0a0a12;--line2:#0a0a12;--txt:#f6f1e7;--mute:#b9bfd8;--r:8px}
+body.tome .aikiprog,body.tome .arena,body.tome .base,body.tome .bopt,body.tome .care,body.tome .carnet,body.tome .ccard,body.tome .claudebox,body.tome .cvweek,body.tome .daily,body.tome .dexc,body.tome .dexset,body.tome .dfight,body.tome .fighter,body.tome .foecard,body.tome .hnote,body.tome .hp,body.tome .mini,body.tome .power,body.tome .pstep,body.tome .rank,body.tome .result,body.tome .reveal,body.tome .rival,body.tome .row,body.tome .say,body.tome .shopit,body.tome .skill,body.tome .skillpick,body.tome .streak,body.tome .tech,body.tome .tile,body.tome .topo,body.tome .trait,body.tome .wbtn,body.tome .k-card,body.tome .news,body.tome .opt,body.tome details.extra{border:2.5px solid #0a0a12!important;border-radius:8px!important;box-shadow:3px 3px 0 #0a0a12}
+body.tome .row:active,body.tome .opt:active,body.tome .tile:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0a0a12}
+body.tome .opt.ok{background:#1f6b45!important;box-shadow:3px 3px 0 #0a0a12,inset 0 0 0 2px #4cd48a}
+body.tome .opt.ko{background:#6b1f2a!important;opacity:.85}
+body.tome .btn{border:2.5px solid #0a0a12;border-radius:8px;box-shadow:3px 3px 0 #0a0a12;font-family:"Inter",system-ui,sans-serif;font-weight:900;font-style:italic}
+body.tome .btn.ghost,body.tome .chip,body.tome .pill,body.tome .npill,body.tome .ntabs button,body.tome .gtabs button,body.tome .segs button,body.tome .k-filter button,body.tome .nvolets span{background:#fff8ec url(img/paper.webp)!important;background-size:256px!important;color:#111!important;border:2px solid #0a0a12!important;border-radius:6px!important;box-shadow:2px 2px 0 #0a0a12}
+body.tome .ntabs button.on,body.tome .gtabs button.on,body.tome .segs button.on,body.tome .chip.on,body.tome .pill.on,body.tome .k-filter button.on,body.tome .chip.sel,body.tome .pill.sel{background:repeating-conic-gradient(from 0deg at 50% 130%,#ff9a2e 0 5deg,#ff7a18 5deg 10deg)!important;color:#111!important}
+body.tome .ntabs button b,body.tome .ntabs button.on b{color:#111!important}
+body.tome .segs{background:#0a0a12;border:2.5px solid #0a0a12;border-radius:8px;gap:4px}
+body.tome h2.section,body.tome .k-eyebrow{font-family:"Inter",system-ui,sans-serif;font-style:italic;font-weight:900;letter-spacing:.06em;color:#ffb066;text-shadow:2px 2px 0 #0a0a12}
+body.tome h3.lvl,body.tome #sheet-body h3,body.tome .row b,body.tome .k-card h3{font-family:"Inter",system-ui,sans-serif;font-weight:900;font-style:italic;letter-spacing:-.01em}
+body.tome .tagline .kanji,body.tome .row .ico,body.tome .row>.k{border:2px solid #0a0a12;border-radius:6px}
+body.tome input:not([type=checkbox]):not([type=radio]),body.tome textarea,body.tome .nameinput{background:#fff8ec!important;color:#111!important;border:2.5px solid #0a0a12!important;border-radius:6px!important;box-shadow:inset 2px 2px 0 rgba(0,0,0,.12)}
+body.tome input::placeholder,body.tome textarea::placeholder{color:#777!important}
+body.tome pre.mono,body.tome .codeblk{background:#0b0d1c!important;border:2.5px solid #0a0a12;border-radius:6px;box-shadow:3px 3px 0 #0a0a12}
+body.tome .xpbar,body.tome .sbar{border:2px solid #0a0a12;background:#0b0d1c}
+body.tome details>summary{font-style:italic}
+/* Le décor du Tome reste visible derrière les vues longues (carnet, moi) */
+body.tome .k-card{background:var(--card)}
+body.tome .pcard,body.tome .phero,body.tome .pstats,body.tome .ppitch{border:2.5px solid #0a0a12!important;border-radius:8px!important;box-shadow:3px 3px 0 #0a0a12}
+body.tome .phero{background:var(--art-hero)!important}
+body.tome .ptitle,body.tome .pclass{font-family:"Inter",system-ui,sans-serif;font-style:italic;font-weight:900}

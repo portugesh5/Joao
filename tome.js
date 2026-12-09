@@ -309,7 +309,12 @@
     const lazy = (id, box, fn) => { const d = v.querySelector(id); d.ontoggle = () => { if (d.open && !d.dataset.ok) { d.dataset.ok = 1; fn(v.querySelector(box)); APP.track("me:" + id.slice(2)); } }; };
     lazy("#tport", "#tportbox", el => window.PORTRAIT && window.PORTRAIT.view(el));
     lazy("#tcar", "#tcarbox", el => U().radar && U().radar(el));
-    lazy("#taiki", "#taikibox", el => window.AIKI && window.AIKI.view(el));
+    lazy("#taiki", "#taikibox", el => {
+      if (!window.AIKI) return;
+      el.innerHTML = `<div class="gtabs"><button class="on" data-ak="taijutsu">体 Techniques</button><button data-ak="armes">剣 Armes</button></div><div id="takv"></div>`;
+      const show = k => { el.querySelectorAll("[data-ak]").forEach(b => b.classList.toggle("on", b.dataset.ak === k)); window.AIKI.view(el.querySelector("#takv"), k); };
+      el.querySelectorAll("[data-ak]").forEach(b => b.onclick = () => show(b.dataset.ak)); show("taijutsu");
+    });
     if (S.tomeMe === "career") { S.tomeMe = ""; const d = v.querySelector("#tcar"); d.open = true; d.ontoggle(); }
     v.querySelectorAll("[data-voie]").forEach(b => b.onclick = () => window.ARENA.openVoie(b.dataset.voie));
     v.querySelector("#tkiosk").onclick = () => { location.hash = "kiosque"; kiosque(); };
