@@ -1,0 +1,279 @@
+// Refonte du 2026-12-08 (audit validé par João) : Combat du jour en 3 rounds, arcs de 3 semaines,
+// niveau de puissance sur preuves, rival du dimanche, Pokédex de compétences, question d'entretien en anglais.
+(() => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  const APP = () => window.APP, AR = () => window.ARENA;
+  const CU = () => window.CURSUS || {};
+  const today = () => window.APP.today;
+  const pad = n => String(n).padStart(2, "0");
+  const addDays = (day, n) => { const [y, m, d] = day.split("-").map(Number); const x = new Date(y, m - 1, d + n); return `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`; };
+  const diff = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+  const shuffle = arr => arr.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+
+  // ---------- Arcs ----------
+  function goalDone(g, arc) {
+    const st = APP().store, a = st.arena || {};
+    if (g.kind === "exam") return !!(a.exams || {})[g.key];
+    if (g.kind === "cv") return !!(st.cvweek && st.cvweek >= addDays(arc.start, -6)) || (st.notes || []).some(n => n.d >= arc.start);
+    if (g.kind === "proof") return ((st.status || {}).proofs || []).some(p => p.tag === g.tag);
+    return false;
+  }
+  function arcNow() {
+    const A = window.ARCS || [], t = today();
+    for (const arc of A) {
+      if (arc.start > t) return { arc, future: true };
+      if (!arc.goals.every(g => goalDone(g, arc))) return { arc, left: diff(t, arc.end), day: diff(arc.start, t) + 1 };
+    }
+    return { arc: null };
+  }
+  const arcBoost = cid => { const n = arcNow(); return (n.arc && !n.future && n.arc.boost && n.arc.boost[cid]) || 1; };
+  function arcBanner() {
+    const n = arcNow();
+    if (!n.arc) return `<div class="arcban" data-go="voyage"><span class="kanji">${esc(window.ARC_FINAL.k)}</span><div><p class="fsub">Tous les arcs sont terminés</p><h4>${esc(window.ARC_FINAL.n)}</h4></div><span class="chev">›</span></div>`;
+    const arc = n.arc, ok = arc.goals.filter(g => goalDone(g, arc)).length;
+    return `<div class="arcban" data-go="voyage"><span class="kanji">${esc(arc.k)}</span><div style="flex:1"><p class="fsub">Arc en cours · ${n.left >= 0 ? `jour ${n.day}/21 · ${n.left} j restants` : `prolongé de ${-n.left} j`}</p><h4>${esc(arc.n)}</h4>
+      <div class="mini"><i style="width:${ok / arc.goals.length * 100}%"></i></div><p class="fsub">${ok}/${arc.goals.length} objectifs du boss</p></div><span class="chev">›</span></div>`;
+  }
+  function arcMap() {
+    const A = window.ARCS || [], n = arcNow(), cur = n.arc && n.arc.id;
+    const node = arc => {
+      const done = arc.goals.every(g => goalDone(g, arc)), on = arc.id === cur;
+      return `<div class="arcnode ${done ? "done" : on ? "on" : "next"}">
+        <div class="arcdot">${done ? "✓" : esc(arc.k)}</div>
+        <div style="flex:1"><p class="fsub">${esc(arc.start.split("-").reverse().slice(0, 2).join("/"))} → ${esc(arc.end.split("-").reverse().slice(0, 2).join("/"))}${on ? (n.left >= 0 ? ` · ${n.left} j restants` : ` · prolongé de ${-n.left} j`) : ""}</p>
+          <h4>${esc(arc.n)}</h4>
+          ${on || done ? `<div class="arcfoe">${AR() ? AR().foeSvg(arc.foe, 54) : ""}<div><b>${esc(arc.foe.n)}</b><p class="fsub">${esc(arc.foe.t)}</p></div></div>
+          <ul class="goals">${arc.goals.map(g => `<li class="${goalDone(g, arc) ? "ok" : ""}">${goalDone(g, arc) ? "✓" : "○"} ${esc(g.t)}</li>`).join("")}</ul>
+          ${on ? `<p class="note">${esc(arc.rule)} Le Combat du jour puise dans cette voie.</p>` : ""}` : `<p class="fsub">${arc.goals.map(g => esc(g.t)).join(" · ")}</p>`}
+        </div></div>`;
+    };
+    return `<div class="arcmap">${A.map(node).join("")}<div class="arcnode final"><div class="arcdot">${esc(window.ARC_FINAL.k)}</div><div><p class="fsub">Boss final</p><h4>${esc(window.ARC_FINAL.n)}</h4><p class="fsub">${esc(window.ARC_FINAL.t)}</p></div></div></div>`;
+  }
+
+  // ---------- Niveau de puissance : ne monte que sur preuve ----------
+  function power() {
+    const st = APP().store, a = st.arena || {}, ex = a.exams || {}, out = [];
+    Object.entries(CU()).forEach(([cid, c]) => c.grades.forEach((g, gi) => { if (ex[g.key]) out.push({ t: `Grade ${c.name.replace(/^Voie (du |de l'|des |de la |de )/, "")} ${g.name}`, p: [500, 1000, 2000][gi] || 500, d: ex[g.key].d }); }));
+    Object.entries(a.examW || {}).forEach(([k, o]) => { const n = Object.keys(o).length; if (n && !ex[k]) out.push({ t: `${n} script(s) d'examen Master validé(s)`, p: n * 150 }); });
+    const cv = (st.notes || []).length; if (cv) out.push({ t: `${cv} ligne(s) pour ton CV`, p: Math.min(cv, 30) * 60 });
+    const off = (st.offers || []).length; if (off) out.push({ t: `${off} proposition(s) reçue(s) sans chercher`, p: off * 300 });
+    ((st.status || {}).proofs || []).forEach(p => out.push({ t: p.t, p: p.pts || 300, d: p.d }));
+    const iv = Object.keys(st.interview || {}).length; if (iv) out.push({ t: `${iv} réponse(s) d'entretien en anglais`, p: iv * 40 });
+    return { total: out.reduce((s, x) => s + x.p, 0), list: out };
+  }
+  const POWER_RANKS = [[0, "Civil"], [500, "Apprenti"], [1500, "Combattant"], [3000, "Guerrier d'élite"], [6000, "Maître"], [10000, "Légende"]];
+  function powerCard() {
+    const P = power(), r = POWER_RANKS.filter(x => P.total >= x[0]).pop(), nx = POWER_RANKS.find(x => x[0] > P.total);
+    return `<div class="power">
+      <div class="scouter"><span>戦闘力</span><b>${P.total.toLocaleString("fr-BE")}</b><em>${esc(r[1])}</em></div>
+      ${nx ? `<div class="mini"><i style="width:${Math.round((P.total - r[0]) / (nx[0] - r[0]) * 100)}%"></i></div><p class="fsub">Prochain palier : ${esc(nx[1])} à ${nx[0].toLocaleString("fr-BE")}</p>` : ""}
+      <p class="note">Ne monte que sur preuve : grade obtenu, script d'examen validé, ligne de CV, réponse d'entretien, projet publié, proposition reçue. 100 leçons ne valent pas un examen.</p>
+      ${P.list.length ? `<details><summary>D'où vient ta puissance</summary>${P.list.map(x => `<p class="fsub">+${x.p} · ${esc(x.t)}</p>`).join("")}</details>` : ""}
+    </div>`;
+  }
+
+  // ---------- Combat du jour ----------
+  const lessonOf = id => { const L = window.LESSONS || {}; for (const [k, t] of Object.entries(L)) { const l = t.lessons.find(x => x.id === id); if (l) return { k, t, l }; } return null; };
+  function curGrade(cid) {
+    const c = CU()[cid], a = AR()._A(); if (!c) return null;
+    const ex = a.exams || {}, gi = c.grades.findIndex(g => !ex[g.key]);
+    return gi < 0 ? null : { c, g: c.grades[gi], gi };
+  }
+  function resolve(ref) {
+    const p = ref.split(":");
+    if (p[0] === "l") { const f = lessonOf(p[1]); return f && f.l.quiz ? { kind: "l", ...f, cid: f.t.cursus } : null; }
+    if (p[0] === "d") { const c = CU()[p[1]], g = c && c.grades[+p[2]], l = g && (g.drill || [])[+p[3]]; return l ? { kind: "d", l, t: window.LESSONS[g.key], cid: p[1], gi: +p[2], k: g.key } : null; }
+    return null;
+  }
+  function build() {
+    const a = AR()._A(), t = today(), n = arcNow(), cid = (n.arc && !n.future && CU()[n.arc.voie]) ? n.arc.voie : "py";
+    const q = [], used = new Set(), add = (r, ref) => { if (!used.has(ref) && resolve(ref)) { used.add(ref); q.push({ r, ref }); return true; } return false; };
+    // Round 1 : les questions ratées qui reviennent, puis les révisions en retard, puis des rappels de la voie.
+    (a.dretry || []).filter(x => x.due <= t).forEach(x => q.filter(y => y.r === 1).length < 3 && add(1, x.ref));
+    AR().dueList(a).forEach(id => q.filter(y => y.r === 1).length < 3 && add(1, "l:" + id));
+    const cg = curGrade(cid) || curGrade("py");
+    const pool = cg ? cg.c.grades.flatMap(g => g.lessons.filter(l => l.quiz && a.done[l.id])) : [];
+    shuffle(pool).forEach(l => q.filter(y => y.r === 1).length < 3 && add(1, "l:" + l.id));
+    // Round 2 : la suite de la voie de l'arc (2 leçons), ou l'entraînement d'examen si le grade est fini.
+    if (cg) {
+      const next = cg.g.lessons.filter(l => !a.done[l.id]);
+      if (next.length && next[0].quiz) next.slice(0, 2).forEach(l => add(2, "l:" + l.id));
+      const drills = shuffle((cg.g.drill || []).map((_, i) => `d:${cg.c === CU()[cid] ? cid : "py"}:${cg.gi}:${i}`));
+      while (q.filter(y => y.r === 2).length < 2 && drills.length) add(2, drills.shift());
+      // Round 3 : une question d'examen (drill inédit, sinon une leçon difficile du grade).
+      if (!drills.some(d => add(3, d))) shuffle(cg.g.lessons.filter(l => l.quiz && l.lv >= 6)).some(l => add(3, "l:" + l.id));
+    }
+    if (q.length < 3) shuffle(Object.values(window.LESSONS || {}).filter(x => x.cursus && !x.lang).flatMap(x => x.lessons.filter(l => l.quiz && a.done[l.id]))).forEach(l => q.length < 5 && add(q.length < 3 ? 1 : 3, "l:" + l.id));
+    return { d: t, arc: n.arc && !n.future ? n.arc.id : null, cid, q, i: 0, ok: [], done: false };
+  }
+  function state() {
+    const st = APP().store;
+    if (!st.daily || st.daily.d !== today()) { st.daily = build(); APP().save(); }
+    return st.daily;
+  }
+  const foeOf = D => { const arc = (window.ARCS || []).find(x => x.id === D.arc); return arc ? arc.foe : { n: "Ombre de la routine", s: "zzz", c: "#b58cff", k: "cloud", t: "Elle gagne quand tu remets à demain." }; };
+  const need = D => Math.ceil(D.q.length * .6);
+  const ROUNDS = { 1: "Round 1 · Révisions", 2: "Round 2 · La voie de l'arc", 3: "Round 3 · Question d'examen" };
+
+  function card() {
+    if (!AR()) return "";
+    const D = state(), f = foeOf(D), n = D.q.length;
+    const hits = D.ok.filter(Boolean).length;
+    const body = !n ? `<p class="fsub">Pas encore de questions : fais une première leçon dans le Voyage.</p>`
+      : D.done ? `<p class="dres ${D.win ? "win" : ""}">${D.win ? "Victoire" : "Défaite honorable"} · ${hits}/${n} ${D.win ? "✓" : ""}</p><p class="fsub">${D.win ? "Reviens demain : un nouveau monstre t'attend." : "Les questions ratées reviennent demain au round 1."}</p>`
+      : `<p class="fsub">${D.i ? `Reprendre · question ${D.i + 1}/${n}` : `${n} questions · 10 min · ${[1, 2, 3].map(r => D.q.filter(x => x.r === r).length).join(" + ")} par round`}</p><button class="btn big" id="dgo">⚔ ${D.i ? "Reprendre le combat" : "Lancer le combat du jour"}</button>`;
+    return `<div class="dcard ${D.done ? "done" : ""}"><div class="dfoe">${AR().foeSvg(f, 70)}</div><div style="flex:1"><p class="stype">闘 Combat du jour</p><h3>${esc(f.n)}</h3>${body}</div></div>`;
+  }
+  function wireCard(root, after) { const b = root.querySelector("#dgo"); if (b) b.onclick = () => run(after); }
+
+  function hpBars(D) {
+    const n = D.q.length, nd = need(D), hits = D.ok.filter(Boolean).length, miss = D.ok.filter(x => x === false).length;
+    const foeHp = Math.max(0, 100 - hits / nd * 100), meHp = Math.max(4, 100 - miss / (n - nd + 1) * 100);
+    return { foeHp, meHp };
+  }
+  function run(after) {
+    const D = state(), a = AR()._A(), f = foeOf(D), lv = AR().level(a);
+    if (!D.q.length || D.done) return;
+    const show = () => {
+      if (D.i >= D.q.length) return finish();
+      const it = D.q[D.i], R = resolve(it.ref);
+      if (!R) { D.i++; APP().save(); return show(); }
+      const l = R.l, order = shuffle(l.options.map((_, j) => j)), hp = hpBars(D);
+      APP().open(`<div class="dfight">
+          <div class="dside" id="dme">${window.MOSHO.draw(a, lv, 72)}<div class="hp"><i style="width:${hp.meHp}%"></i></div></div>
+          <div class="vs">VS</div>
+          <div class="dside" id="dfoe">${AR().foeSvg(f, 66)}<div class="hp foe"><i style="width:${hp.foeHp}%"></i></div></div>
+        </div>
+        <p class="stype">${ROUNDS[it.r]} · ${D.i + 1}/${D.q.length}</p>
+        <h3>${esc(l.title || (R.kind === "d" ? "Question inédite" : ""))}</h3>
+        ${l.base && R.kind === "l" && it.r === 2 && !a.done[l.id] ? `<div class="base">${esc(l.base)}</div>` : ""}
+        ${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
+        <p class="task">${esc(l.q)}</p>
+        <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div><div id="dfb"></div>`, "--accent");
+      document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => {
+        const good = +b.dataset.o === l.answer;
+        document.querySelectorAll("#sheet-body [data-o]").forEach(x => { x.disabled = true; if (+x.dataset.o === l.answer) x.classList.add("ok"); else if (x === b) x.classList.add("ko"); });
+        const gain = reward(R, it, good, a);
+        D.ok[D.i] = good; D.i++; APP().save();
+        const hp2 = hpBars(D), tgt = document.querySelector(good ? "#sheet-body #dfoe" : "#sheet-body #dme");
+        document.querySelector("#sheet-body #dfoe .hp i").style.width = hp2.foeHp + "%";
+        document.querySelector("#sheet-body #dme .hp i").style.width = hp2.meHp + "%";
+        if (tgt) { tgt.classList.add("hit"); tgt.insertAdjacentHTML("beforeend", `<span class="hitfx">${good ? "バキッ！" : "ドカッ！"}</span>`); }
+        document.querySelector("#sheet-body #dfb").innerHTML = `<p class="note">${good ? "✓ Coup critique !" : "✗ Il encaisse. Cette question revient demain."} ${esc(l.explain || "")}${gain ? ` <b>${esc(gain)}</b>` : ""}</p><button class="btn" id="dnext">${D.i < D.q.length ? "Question suivante" : "Fin du combat"}</button>`;
+        document.querySelector("#sheet-body #dnext").onclick = show;
+      });
+    };
+    const finish = () => {
+      const hits = D.ok.filter(Boolean).length, win = hits >= need(D);
+      D.done = true; D.win = win;
+      a.tokens += win ? 2 : 1; a.food += win ? 2 : 1; a.ryo += win ? 30 : 10;
+      if (win) { a.dwins = (a.dwins || 0) + 1; }
+      APP().markDone("code"); APP().track("daily:" + (win ? "win" : "lose")); APP().save();
+      if (win && window.MOSHO) window.MOSHO.fx("win", "Victoire !", `${hits}/${D.q.length} · ${foeOf(D).n} est battu`);
+      APP().open(`<div class="result ${win ? "win" : ""}"><h3>${win ? "Victoire !" : "Défaite honorable"}</h3>
+        <p>${hits}/${D.q.length} bonnes réponses (il en fallait ${need(D)}). ${win ? "+2 jetons, +2 onigiri, +30 ryō." : "+1 jeton, +1 onigiri, +10 ryō. Les questions ratées reviennent demain."}</p></div>
+        ${bonusHtml()}
+        <button class="btn ghost" data-close>Fermer</button>`, "--accent");
+      wireBonus();
+      if (after) after();
+    };
+    show();
+  }
+  function reward(R, it, good, a) {
+    const t = today(), stat = (CU()[R.cid] || {}).stat;
+    const addXp = n => { if (stat && a.xp[stat] != null) { a.xp[stat] += n; return `+${n} XP`; } return ""; };
+    if (R.kind === "d") {
+      a.dretry = (a.dretry || []).filter(x => x.ref !== it.ref);
+      if (!good) { a.dretry.push({ ref: it.ref, due: addDays(t, 1) }); return ""; }
+      return addXp(10);
+    }
+    const id = R.l.id;
+    if (!good) { a.rev[id] = { due: addDays(t, 1), step: 0 }; return ""; }
+    if (!a.done[id]) { a.done[id] = true; a.rev[id] = { due: addDays(t, 1), step: 0 }; APP().track("lesson:" + id); return addXp(30 * arcBoost(R.cid)); }
+    const r = a.rev[id];
+    if (r && r.due <= t) { const step = (r.step || 0) + 1; if (step >= 3) delete a.rev[id]; else a.rev[id] = { due: addDays(t, [1, 3, 7][step]), step }; }
+    return addXp(5);
+  }
+
+  // ---------- Bonus du jour : une leçon de langue OU la question d'entretien (OU le boost) ----------
+  const IQ = () => window.INTERVIEW || [];
+  const dayIdx = () => Math.floor(new Date(today()).getTime() / 864e5);
+  const iqOfDay = () => IQ().length ? IQ()[dayIdx() % IQ().length] : null;
+  function bonusDone() { const st = APP().store; return !!((st.interview || {})[today()] || (st.days[today()] || []).some(x => x === "nl" || x === "jp")); }
+  function bonusHtml() {
+    const q = iqOfDay(), done = bonusDone();
+    return `<div class="bonus"><p class="stype">🎁 Bonus au choix · 5 min ${done ? "· fait ✓" : ""}</p>
+      <div class="bopts">
+        ${q ? `<button class="bopt" data-bonus="iq"><b>英</b>Question d'entretien en anglais</button>` : ""}
+        <button class="bopt" data-bonus="nl"><b>蘭</b>Une leçon de néerlandais</button>
+        <button class="bopt" data-bonus="jp"><b>日</b>Une leçon de japonais</button>
+      </div><p class="note">Un des trois garde ta série « complète ».</p></div>`;
+  }
+  function wireBonus(root) {
+    (root || document).querySelectorAll("[data-bonus]").forEach(b => b.onclick = () => {
+      const k = b.dataset.bonus; APP().track("bonus:" + k);
+      if (k === "iq") return interview();
+      if (AR()) AR().openVoie(k);
+    });
+  }
+  function interview() {
+    const q = iqOfDay(); if (!q) return;
+    const st = APP().store; st.interview = st.interview || {};
+    const prev = st.interview[today()];
+    APP().open(`<div class="tagline"><span class="kanji">英</span>Interview practice · ${esc(q.cat)}</div>
+      <h3>${esc(q.q)}</h3>
+      <p class="fsub">${esc(q.fr)}</p>
+      <details><summary>Une structure qui marche</summary><p>${esc(q.tip)}</p><p class="fsub">${esc(q.key)}</p></details>
+      <textarea id="iqa" rows="6" placeholder="Answer in English, 4 to 6 sentences. Dictate it with the microphone of your keyboard.">${esc(prev ? prev.a : "")}</textarea>
+      <button class="btn" id="iqok" style="background:var(--ai)">Enregistrer ma réponse</button>
+      <p class="note">Je relis tes réponses le dimanche et je te renvoie un retour dans le Radar (onglet Moi › Carrière).</p>`, "--ai");
+    document.querySelector("#sheet-body #iqok").onclick = () => {
+      const v = document.querySelector("#sheet-body #iqa").value.trim(); if (v.length < 20) return;
+      st.interview[today()] = { id: q.id, q: q.q, a: v }; APP().markDone("en"); APP().track("interview"); APP().save();
+      APP().open(`<div class="result win"><h3>Saved ✓</h3><p>Réponse enregistrée. Retour dimanche. +40 de puissance.</p></div><button class="btn ghost" data-close>Fermer</button>`, "--ai");
+      APP().refresh();
+    };
+  }
+
+  // ---------- Rival du dimanche : toi contre ta semaine passée ----------
+  function weekStats(start) {
+    const st = APP().store, U = st.usage || {}, a = st.arena || {};
+    let lessons = 0, active = 0, daily = 0;
+    for (let i = 0; i < 7; i++) {
+      const d = addDays(start, i), u = U[d] || {};
+      lessons += Object.keys(u).filter(k => k.startsWith("lesson:")).length;
+      daily += (u["daily:win"] || 0) + (u["daily:lose"] || 0);
+      if ((st.days[d] || []).length) active++;
+    }
+    const exams = Object.values(a.exams || {}).filter(e => e.d >= start && e.d <= addDays(start, 6)).length;
+    const iv = Object.keys(st.interview || {}).filter(d => d >= start && d <= addDays(start, 6)).length;
+    return { active, daily, lessons, exams, iv };
+  }
+  function rival() {
+    const t = new Date(today()), mon = addDays(today(), -((t.getDay() + 6) % 7));
+    const me = weekStats(mon), old = weekStats(addDays(mon, -7));
+    const rows = [["Jours actifs", "active"], ["Combats du jour", "daily"], ["Leçons", "lessons"], ["Grades", "exams"], ["Réponses en anglais", "iv"]];
+    const score = rows.reduce((s, [, k]) => s + Math.sign(me[k] - old[k]), 0);
+    return `<div class="rival"><p class="stype">⚔ Rival : toi, la semaine dernière ${new Date(today()).getDay() === 0 ? "· c'est dimanche, verdict !" : ""}</p>
+      ${rows.map(([n, k]) => `<div class="rrow"><span>${n}</span><b class="${me[k] > old[k] ? "up" : me[k] < old[k] ? "down" : ""}">${me[k]}</b><em>${old[k]}</em></div>`).join("")}
+      <p class="fsub">${score > 0 ? "Tu bats ton rival. Garde le rythme, pas l'excès." : score < 0 ? "Ton rival mène. Un combat du jour par jour suffit à le rattraper." : "Égalité. Le prochain combat fait la différence."}</p></div>`;
+  }
+
+  // ---------- Pokédex de compétences : une carte par niveau de voie maîtrisé ----------
+  function dex() {
+    const a = AR() ? AR()._A() : {}, cards = [];
+    Object.entries(CU()).forEach(([cid, c]) => c.grades.forEach((g, gi) => (g.levels || []).forEach((lvName, n) => {
+      const ls = g.lessons.filter(l => l.lv === n + 1); if (!ls.length) return;
+      const ok = ls.every(l => a.done[l.id]), anchored = ok && ls.every(l => !(a.rev || {})[l.id]);
+      cards.push({ cid, c, g, gi, n: lvName, ok, rar: !ok ? 0 : (a.exams || {})[g.key] ? 3 : anchored ? 2 : 1 });
+    })));
+    const got = cards.filter(x => x.ok).length, R = ["", "Commune", "Rare", "Légendaire"];
+    const sets = Object.entries(CU()).map(([cid, c]) => { const cs = cards.filter(x => x.cid === cid); return { c, cid, got: cs.filter(x => x.ok).length, tot: cs.length }; });
+    return `<p class="fsub" style="margin:0 4px 8px">${got}/${cards.length} cartes · commune = niveau réussi, rare = révisions ancrées, légendaire = grade obtenu</p>
+      ${sets.map(s => `<details class="dexset"><summary>${esc(s.c.kanji)} ${esc(s.c.name)} · ${s.got}/${s.tot}${s.got === s.tot && s.tot ? " · série complète 🏆" : ""}</summary>
+        <div class="dexgrid">${cards.filter(x => x.cid === s.cid).map(x => `<div class="dexc r${x.rar}" title="${esc(R[x.rar] || "À découvrir")}"><i>${x.ok ? esc(x.g.kanji) : "?"}</i><span>${x.ok ? esc(x.n) : "???"}</span><em>${esc(x.g.name)}</em></div>`).join("")}</div></details>`).join("")}`;
+  }
+
+  window.DAILY = { card, wireCard, run, arcNow, arcBoost, arcBanner, arcMap, power, powerCard, bonusHtml, wireBonus, interview, rival, dex, goalDone };
+})();

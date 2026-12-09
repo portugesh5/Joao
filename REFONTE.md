@@ -1,4 +1,4 @@
-> **Livré le 2026-12-08.** L'appli décrite ci-dessous est en ligne ; CLAUDE.md décrit désormais l'appli « Infos + Training ». Ce fichier reste comme trace de la décision.
+> **ANNULÉE le 2026-12-09.** Livrée le 2026-12-08, puis retirée à la demande de João : l'appli dépouillée paraissait vide. Retour à la version précédente. Archive seulement, ne pas appliquer.
 
 # Refonte « Infos + Training » (cahier des charges pour Claude Code)
 
