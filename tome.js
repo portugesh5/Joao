@@ -256,10 +256,11 @@
     const me = pagesOf(mon), lastMon = addD(mon, -7), wd = diff(mon, T);
     let shadow = 0; for (let i = 0; i <= wd; i++) if (score(addD(lastMon, i)) >= 2) shadow++;
     let total = 0; for (let d = START; d <= T; d = addD(d, 1)) if (score(d) >= 4) total++;
+    const cov = (a && !a.future && (ART().covers || {})[a.arc.id]) || ART().cover;
     const arcEnd = a && a.arc.end ? a.arc.end.split("-").reverse().slice(0, 2).join("/") : "";
     v.innerHTML = `
       <div class="t-top"><div><small>Écrit par toi, raconté par Claude</small><h1>Le tome</h1></div><span class="t-vol">${pageNo()} pages</span></div>
-      <section class="t-card t-cover"><div class="t-cv ${ART().cover ? "art" : ""}">${ART().cover ? img(ART().cover, "Couverture du tome 1", "t-cvimg") : ""}<b>JOÃO</b><i>壱巻</i>${ART().cover ? "" : hero(130)}</div>
+      <section class="t-card t-cover"><div class="t-cv ${cov ? "art" : ""}">${cov ? img(cov, "Couverture du tome", "t-cvimg") : ""}<b>JOÃO</b><i>壱巻</i>${cov ? "" : hero(130)}</div>
         <div><span class="t-chip" style="color:var(--t-or2)">Tome 1 · Arcs 1 à 4</span><h3>La voie du data lead</h3><p class="fsub">${total} page${total > 1 ? "s" : ""} entièrement encrée${total > 1 ? "s" : ""}. À la fin de l'arc 4, le tome est relié.</p></div></section>
       <section class="t-card"><span class="t-chip" style="color:var(--t-or)">En cours</span><h3>Chapitre ${ch}${a && !a.future ? ` · ${esc(a.arc.n)}` : ""}</h3>
         <div class="t-thumbs">${thumbs(mon)}</div>
@@ -282,7 +283,7 @@
     const badges = V.flatMap(x => (window.CURSUS[x.cid].grades || []).map((g, gi) => ({ x, g, gi, ok: !!(A().exams || {})[g.key] }))).filter(b => b.ok);
     v.innerHTML = `
       <section class="t-sheet">
-        <div class="t-sheet-art">${hero(220)}<span class="t-mood">${e == null ? "Humeur ?" : "Aujourd'hui : " + moodN}</span></div>
+        <div class="t-sheet-art">${hero(220)}${window.MOSHO && window.MOSHO.art ? `<span class="t-pet">${window.MOSHO.art(A(), 1, 74)}</span>` : ""}<span class="t-mood">${e == null ? "Humeur ?" : "Aujourd'hui : " + moodN}</span></div>
         <div class="t-sheet-id"><small>Fiche de personnage</small><h1>João</h1><p>Data lead · couche IA</p>
           <div class="t-power"><span>戦闘力</span><b>${P.total.toLocaleString("fr-BE")}</b><em>${esc(r[1])}</em></div>
           ${nx ? `<div class="t-hp" style="width:100%"><i style="width:${Math.round((P.total - r[0]) / (nx[0] - r[0]) * 100)}%"></i></div><small>Prochain rang : ${esc(nx[1])} à ${nx[0].toLocaleString("fr-BE")}</small>` : ""}

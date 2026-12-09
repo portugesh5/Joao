@@ -186,7 +186,8 @@
       if (win) { a.dwins = (a.dwins || 0) + 1; }
       APP().markDone("code"); APP().track("daily:" + (win ? "win" : "lose")); APP().save();
       if (win && window.MOSHO) window.MOSHO.fx("win", "Victoire !", `${hits}/${D.q.length} · ${foeOf(D).n} est battu`);
-      APP().open(`<div class="result ${win ? "win" : ""}"><h3>${win ? "Victoire !" : "Défaite honorable"}</h3>
+      const AR = window.ART || {}, pose = AR[win ? "win" : "lose"] ? `<img class="art-pose" src="img/${AR[win ? "win" : "lose"]}" alt="" decoding="async">` : "";
+      APP().open(`<div class="result ${win ? "win" : ""}">${pose}<h3>${win ? "Victoire !" : "Défaite honorable"}</h3>
         <p>${hits}/${D.q.length} bonnes réponses (il en fallait ${need(D)}). ${win ? "+60 ryō, +2 onigiri." : "+25 ryō, +1 onigiri. Les questions ratées reviennent demain."}</p></div>
         ${bonusHtml()}
         <button class="btn ghost" data-close>Fermer</button>`, "--accent");

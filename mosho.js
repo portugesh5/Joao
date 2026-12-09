@@ -522,6 +522,13 @@
     const st = Math.max(0, Math.min(6, stOverride ?? a.stage ?? 0));
     return drawMonster(a, lv, size, st);
   }
+  // v5.4 : illustration du compagnon (data/art.js → mosho, lignée Mosho seulement), sinon le dessin SVG.
+  // La garde-robe et l'arène gardent draw() pour que l'équipement reste visible.
+  function art(a, lv, size = 150) {
+    const M = (window.ART || {}).mosho || [], id = a && SPECIES[a.species] ? a.species : "mosho", f = formOf(Math.max(0, Math.min(6, (a && a.stage) || 0)));
+    if (id === "mosho" && M[f]) return `<img class="art-mon" src="img/${esc(M[f])}" alt="${esc((a && a.name) || "Mosho")}" width="${size}" height="${size}" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;display:block;margin:0 auto" decoding="async">`;
+    return draw(a, lv, size);
+  }
   // Le héros de João (onglet João) : son stade suit son niveau dans l'appli.
   function hero(lv, size = 150) {
     // v5.2 : illustration dessinée (data/art.js) selon l'énergie du jour, sinon le dessin SVG.
@@ -700,5 +707,5 @@
     return out;
   }
 
-  window.MOSHO = { init, bonus, draw, hero, decor, fx, wardrobe, unlockedAt, ITEMS, DECORS, SPECIES, ORDER, passive, initCollection, switchTo, checkUnlock, collection, UNLOCK_LV };
+  window.MOSHO = { init, bonus, draw, art, hero, decor, fx, wardrobe, unlockedAt, ITEMS, DECORS, SPECIES, ORDER, passive, initCollection, switchTo, checkUnlock, collection, UNLOCK_LV };
 })();

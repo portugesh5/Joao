@@ -482,10 +482,10 @@
       save();
       if (window.MOSHO) { if (evolved) window.MOSHO.fx("evolve", "Évolution !", `${a.name} devient ${STAGES[a.stage]}`); else if (win) window.MOSHO.fx("win", "Victoire !", `+25 points de rang`); }
       root.querySelector("#end").innerHTML = evolved ? `
-        <div class="result win evo"><div class="evoimg">${window.MOSHO.draw(a, me.lv, 130)}</div>
+        <div class="result win evo"><div class="evoimg">${(window.MOSHO.art || window.MOSHO.draw)(a, me.lv, 130)}</div>
         <h3>Évolution !</h3><p>${esc(a.name)} devient <b>${STAGES[a.stage]}</b>. +80 ryō.</p></div>
         <button class="btn" id="back">Retour</button>` : `
-        <div class="result ${win ? "win" : ""}"><h3>${win ? "Victoire !" : "Défaite…"}</h3>
+        <div class="result ${win ? "win" : ""}">${(window.ART || {})[win ? "win" : "lose"] ? `<img class="art-pose" src="img/${window.ART[win ? "win" : "lose"]}" alt="" decoding="async">` : ""}<h3>${win ? "Victoire !" : "Défaite…"}</h3>
         <p>${win ? "+6 XP, +25 ryō. Le prochain adversaire sera plus coriace." : isBoss ? "Le boss est trop fort pour l'instant. Entraîne ton Mosho et réussis des exercices, puis retente." : "Entraîne-toi au Dojo du code pour monter tes stats, puis reviens."}</p></div>
         <button class="btn" id="back">Retour</button>`;
       root.querySelector("#back").onclick = () => view(root);
