@@ -371,5 +371,5 @@
   function exitTableau() { document.body.classList.remove("k-tableau"); clearInterval(tTimer); try { wake && wake.release(); } catch {} }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && document.body.classList.contains("k-tableau")) keepAwake(); });
 
-  const KEIKO = window.KEIKO = { home, carnet, dojos, tableau, exitTableau, addTask, parseTask, allTasks, widget, mokuso, focus };
+  const KEIKO = window.KEIKO = { home, carnet, dojos, tableau, exitTableau, addTask, parseTask, allTasks, widget, mokuso, focus, CAT, sortT, dueLabel, setTask, examReady };
 })();

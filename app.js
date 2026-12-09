@@ -70,7 +70,7 @@
   sheet.addEventListener("click", e => { if (e.target.closest("[data-close]")) sheet.hidden = true; });
   const close = () => { sheet.hidden = true; };
   let current = "home";
-  const refresh = () => { if (sheet.hidden) { if (document.body.classList.contains("k-tableau") && window.KEIKO) window.KEIKO.tableau(); else if (tabs[current]) tabs[current](); } renderStreak(); };
+  const refresh = () => { if (sheet.hidden) { if (document.body.classList.contains("t-kiosk") && window.TOME) window.TOME.kiosque(); else if (document.body.classList.contains("k-tableau") && window.KEIKO) window.KEIKO.tableau(); else if (tabs[current]) tabs[current](); } renderStreak(); };
   window.APP = { store, save, saveLocal, today, markDone, open, close, track, refresh };
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 
@@ -433,13 +433,19 @@
   // ---------- Navigation ----------
   // v4 Keiko : 稽古 accueil, 帳 carnet, 道場 dojos, 己 moi. L'ancien accueil et Voyage restent dans le code (repli si keiko.js manque).
   const K = () => window.KEIKO;
-  const tabs = { home: () => K() ? K().home() : home(), carnet: () => K() ? K().carnet() : home(), dojos: () => K() ? K().dojos() : voyage(), voyage, me };
-  window.APP.ui = { nextCard, newsLite, openNews, boostOfDay, boostCard, openBoost, offerQuick, openCvWeek, surprise, row, openHabit, tileHtml, wireTiles, weekId, habits, doneToday, C };
+  const tabs = { home: () => K() ? K().home() : home(), carnet: () => K() ? K().carnet() : home(), dojos: () => K() ? K().dojos() : voyage(), voyage, me,
+    // v5 « Le Tome » (tome.js) : 4 vues, la version classique reste accessible (store.classic).
+    page: () => TM().show("page"), combat: () => TM().show("combat"), tome: () => TM().show("tome"), moi: () => TM().show("moi") };
+  const TM = () => window.TOME, tomeOn = () => !!(window.TOME && window.TOME.on());
+  const TOME_MAP = { home: "page", dojos: "combat", voyage: "combat", play: "combat", arena: "combat", me: "moi", radar: "moi" };
+  window.APP.ui = { radar, nextCard, newsLite, openNews, boostOfDay, boostCard, openBoost, offerQuick, openCvWeek, surprise, row, openHabit, tileHtml, wireTiles, weekId, habits, doneToday, C };
   // Anciens noms d'onglets (avant la refonte) : ils mènent au bon endroit.
   const ALIAS = { play: ["dojos"], voyage: ["dojos"], arena: ["me", "hero"], radar: ["me", "career"] };
   function goTab(name) {
     sheet.hidden = true;
     if (window.KEIKO && document.body.classList.contains("k-tableau")) window.KEIKO.exitTableau();
+    if (tomeOn()) { if (name === "radar") store.tomeMe = "career"; if (TOME_MAP[name]) name = TOME_MAP[name]; }
+    else if (["page", "combat", "tome", "moi"].includes(name)) name = { page: "home", combat: "dojos", tome: "home", moi: "me" }[name];
     if (ALIAS[name]) { const [t, sub] = ALIAS[name]; if (sub) store.meTab = sub; name = t; }
     document.querySelectorAll(".tabbar button").forEach(x => x.classList.toggle("active", x.dataset.tab === name));
     current = name; track("tab:" + name);
@@ -545,8 +551,13 @@
   const start = () => {
     renderStreak();
     const qt = new URLSearchParams(location.search).get("tab");
-    if (location.hash === "#tableau" && window.KEIKO) window.KEIKO.tableau(); else goTab(tabs[qt] ? qt : "home");
-    if (window.__bootDone) window.__bootDone(); if (location.hash !== "#tableau") setTimeout(() => surprise(false), 600); };
+    if (window.TOME) window.TOME.init();
+    const kiosk = location.hash === "#tableau" || location.hash === "#kiosque";
+    if (kiosk && tomeOn()) window.TOME.kiosque();
+    else if (kiosk && window.KEIKO) window.KEIKO.tableau(); else goTab(tabs[qt] ? qt : "home");
+    if (window.__bootDone) window.__bootDone();
+    // v5 : en mode Tome, la surprise ne s'ouvre plus d'elle-même (elle est dans la case « Le monde »).
+    if (!kiosk && !tomeOn()) setTimeout(() => surprise(false), 600); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
