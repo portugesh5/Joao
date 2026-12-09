@@ -625,17 +625,27 @@
     if (dr) dr.onclick = () => examDrill(cid, gi, root);
   }
   // Entraînement d'examen : questions inédites du grade (g.drill) + leçons du grade tirées au hasard, avec correction, sans limite.
+  // v5.9 (demandé par João) : correction complète à la fin d'un examen ou d'un entraînement, erreurs d'abord.
+  function recapHtml(log) {
+    const L = log.slice().sort((x, y) => x.ok - y.ok), bad = L.filter(r => !r.ok).length;
+    return `<h2 class="section">Correction · ${bad ? `${bad} erreur${bad > 1 ? "s" : ""} à revoir` : "sans faute"} <span>正</span></h2>` + L.map(r => `<div class="crow ${r.ok ? "ok" : "ko"}">
+      <p class="cq"><b>${r.ok ? "✓" : "✗"}</b> ${esc(r.l.q)}</p>${r.l.code ? `<pre class="codeblk">${esc(r.l.code)}</pre>` : ""}${r.l.ex ? `<p class="fsub">${esc(r.l.ex)}</p>` : ""}
+      ${r.ok ? `<p class="fsub">Ta réponse : <b>${esc(r.l.options[r.pick])}</b></p>` : `<p class="fsub">Ta réponse : <s>${esc(r.l.options[r.pick])}</s></p><p class="fsub">Bonne réponse : <b>${esc(r.l.options[r.l.answer])}</b></p>`}
+      ${r.l.explain ? `<p class="note">${esc(r.l.explain)}</p>` : ""}</div>`).join("");
+  }
   function examDrill(cid, gi, root) {
     const c = CU[cid], g = c.grades[gi], LG = c.lang, mix = a => a.map(x => x).sort(() => Math.random() - .5);
-    const pool = mix(g.drill || []).concat(mix(g.lessons.filter(l => l.quiz && l.lv >= 6)).slice(0, 4), mix(g.lessons.filter(l => l.quiz)));
+    // v5.9 : chaque entraînement tire au hasard dans TOUT le stock (questions d'entraînement + leçons), pour varier.
+    const pool = mix((g.drill || []).concat(g.lessons.filter(l => l.quiz)));
     const items = pool.filter((x, i) => pool.indexOf(x) === i).slice(0, g.exam.items.length);
-    let n = 0, score = 0;
+    let n = 0, score = 0; const log = [];
     window.APP.track("drill:" + g.key);
     const show = () => {
       if (n >= items.length) {
         const ok = score >= g.exam.pass;
         window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>🥋 Entraînement · ${esc(g.name)}</div><h3>${score}/${items.length}</h3>
           <div class="result ${ok ? "win" : ""}"><p>${ok ? `Niveau examen atteint (il faut ${g.exam.pass}). ${(A().examTry || {})[g.key] === window.APP.today ? "Passe le vrai demain, à froid." : "Tu peux tenter le vrai maintenant."}` : `Il en faut ${g.exam.pass} au vrai examen. Relis les corrections et relance un entraînement : les questions changent.`}</p></div>
+          ${recapHtml(log)}
           <button class="btn" id="again">🥋 Encore un</button><button class="btn ghost" id="back">Retour à la voie</button>`, g.color);
         document.querySelector("#sheet-body #again").onclick = () => examDrill(cid, gi, root);
         document.querySelector("#sheet-body #back").onclick = () => openVoie(cid, root, gi);
@@ -651,7 +661,7 @@
         <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div><div id="fb"></div>`, g.color);
       document.querySelectorAll("#sheet-body [data-sayx]").forEach(b => b.onclick = () => window.LANG && window.LANG.say(LG, b.dataset.sayx));
       document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => {
-        const good = +b.dataset.o === l.answer; if (good) score++;
+        const good = +b.dataset.o === l.answer; if (good) score++; log.push({ l, pick: +b.dataset.o, ok: good });
         document.querySelectorAll("#sheet-body [data-o]").forEach(x => { x.disabled = true; if (+x.dataset.o === l.answer) x.classList.add("ok"); else if (x === b) x.classList.add("ko"); });
         const fb = document.querySelector("#sheet-body #fb");
         fb.innerHTML = `<p class="note">${good ? "✓ Juste." : "✗ Pas cette fois."} ${esc(l.explain || "")}</p><button class="btn" id="next">${n + 1 < items.length ? "Suivante" : "Résultat"}</button>`;
@@ -671,15 +681,17 @@
     return `<div class="result win"><h3>${last ? "Diplôme de maître !" : "Grade obtenu !"}</h3><p>${esc(g.name)} · ${esc(g.verb)} validé. ${a.xp[c.stat] != null ? "+150 XP, " : ""}+250 ryō.${last ? "" : ` Le grade ${esc(c.grades[gi + 1].name)} t'attend : ${esc(c.grades[gi + 1].verb.toLowerCase())}.`}</p></div>`;
   }
   function examQuiz(cid, gi, root) {
-    const c = CU[cid], g = c.grades[gi], items = g.exam.items.map(x => x).sort(() => Math.random() - .5), LG = c.lang;
-    let n = 0, score = 0;
+    const c = CU[cid], g = c.grades[gi], LG = c.lang;
+    // v5.9 : examen varié, 12 questions tirées dans les questions d'examen ET d'entraînement, ordre et réponses mélangés.
+    const mixd = (g.exam.items.concat(g.drill || [])).map(x => x).sort(() => Math.random() - .5), items = mixd.filter((x, i) => mixd.indexOf(x) === i).slice(0, g.exam.items.length);
+    let n = 0, score = 0; const log = [];
     const a0 = A(); a0.examTry = a0.examTry || {}; a0.examTry[g.key] = window.APP.today; save();
     const show = () => {
       if (n >= items.length) {
         const ok = score >= g.exam.pass;
         if (!ok) { const af = A(); af.examFail = af.examFail || {}; af.examFail[g.key] = { d: window.APP.today, s: score }; save(); }
         const res = ok ? gradeWon(cid, gi, root, score) : `<div class="result"><h3>Pas encore</h3><p>${score}/${items.length}. Il en faut ${g.exam.pass}. Retente demain. D'ici là, l'entraînement d'examen (questions inédites, avec correction) est ouvert dans la voie.</p></div>`;
-        window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>📜 Examen · ${esc(g.name)}</div><h3>Résultat : ${score}/${items.length}</h3>${res}<button class="btn ghost" id="back">Retour à la voie</button>`, g.color);
+        window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>📜 Examen · ${esc(g.name)}</div><h3>Résultat : ${score}/${items.length}</h3>${res}${recapHtml(log)}<button class="btn ghost" id="back">Retour à la voie</button>`, g.color);
         document.querySelector("#sheet-body #back").onclick = () => openVoie(cid, root, ok && gi + 1 < c.grades.length ? gi + 1 : gi);
         return;
       }
@@ -691,9 +703,9 @@
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>
         <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div>
-        <p class="note">Pas de correction pendant l'examen : une seule réponse par question.</p>`, g.color);
+        <p class="note">Une seule réponse par question. La correction complète arrive à la fin.</p>`, g.color);
       document.querySelectorAll("#sheet-body [data-sayx]").forEach(b => b.onclick = () => window.LANG && window.LANG.say(LG, b.dataset.sayx));
-      document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => { if (+b.dataset.o === l.answer) score++; n++; show(); });
+      document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => { const ok = +b.dataset.o === l.answer; if (ok) score++; log.push({ l, pick: +b.dataset.o, ok }); n++; show(); });
     };
     show();
   }

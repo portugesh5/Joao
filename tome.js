@@ -187,7 +187,7 @@
     b.querySelector("#tcarnet").onclick = () => { APP.close(); APP.goTab("carnet"); };
     const R = window.SpeechRecognition || window.webkitSpeechRecognition, mic = b.querySelector("#tmic");
     mic.onclick = () => {
-      if (!R) { toast("Dictée indisponible ici : utilise le micro du clavier"); inp.focus(); return; }
+      if (!R) { pp.innerHTML = `<p class="note t-hint">Ton navigateur ne fait pas la dictée intégrée (c'est le cas de Samsung Internet, Firefox ou Brave). Le champ est ouvert : touche le 🎤 de ton clavier et parle, c'est le même résultat. Pour la dictée directe, ouvre l'appli dans Chrome.</p>`; inp.focus(); return; }
       try {
         const r = new R(); r.lang = "fr-FR"; r.interimResults = true; mic.classList.add("rec");
         r.onresult = e => { inp.value = [...e.results].map(x => x[0].transcript).join(""); prev(); };
@@ -233,10 +233,12 @@
       <details class="t-more" id="tfight"><summary>Arène libre et ton compagnon</summary><div id="tfighter"></div></details>`;
     if (D) D.wireCard(v, () => combat());
     v.querySelectorAll("[data-voie]").forEach(b => b.onclick = () => { APP.track("tome:voie:" + b.dataset.voie); window.ARENA.openVoie(b.dataset.voie); });
-    const dj = v.querySelector("#tdojod"), dojo = () => { if (!dj.dataset.ok && window.ARENA) { dj.dataset.ok = 1; window.ARENA.view(v.querySelector("#tdojo"), "dojo"); } };
+    // v5.9 : rendu robuste (on refait le rendu si la boîte est vide, et une erreur s'affiche au lieu d'une case vide)
+    const fill = (el, part) => { if (!el || el.children.length || !window.ARENA) return; try { window.ARENA.view(el, part); if (!el.children.length) throw new Error("rendu vide"); } catch (e) { el.innerHTML = `<p class="note">Oups, cette partie n'a pas pu s'afficher (${esc(e.message)}). Ferme et rouvre, ou envoie une capture à Claude.</p>`; } };
+    const dj = v.querySelector("#tdojod"), dojo = () => fill(v.querySelector("#tdojo"), "dojo");
     dj.ontoggle = () => { if (dj.open) dojo(); };
     const tr = v.querySelector("#trev"); if (tr) tr.onclick = () => { dojo(); const r = v.querySelector("#tdojo #rev"); if (r) r.click(); };
-    const fd = v.querySelector("#tfight"); fd.ontoggle = () => { if (fd.open && !fd.dataset.ok) { fd.dataset.ok = 1; window.ARENA.view(v.querySelector("#tfighter"), "fighter"); APP.track("tome:arena"); } };
+    const fd = v.querySelector("#tfight"); fd.ontoggle = () => { if (fd.open) { fill(v.querySelector("#tfighter"), "fighter"); APP.track("tome:arena"); } };
   }
 
   // ---------- 巻 Le tome ----------
@@ -364,7 +366,7 @@
     if (!on()) {
       // Version classique : un bouton pour revenir au Tome.
       const h = document.querySelector("header.top .row1");
-      if (h && !document.querySelector("#tback")) { const b = document.createElement("button"); b.id = "tback"; b.className = "musicbtn"; b.title = "Revenir au Tome"; b.textContent = "巻"; b.onclick = () => { S.classic = false; APP.save(); location.reload(); }; h.insertBefore(b, h.querySelector("#streak")); }
+      if (h && !document.querySelector("#tback")) { const b = document.createElement("button"); b.id = "tback"; b.className = "musicbtn"; b.title = "Revenir au Tome"; b.textContent = "巻"; b.onclick = () => { S.classic = false; APP.save(); location.reload(); }; const f = document.createElement("button"); f.className = "t-backfloat"; f.textContent = "巻 Revenir au Tome"; f.onclick = b.onclick; document.body.appendChild(f); h.insertBefore(b, h.querySelector("#streak")); }
       return;
     }
     document.body.classList.add("tome"); theme(); nav();

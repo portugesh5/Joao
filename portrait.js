@@ -56,11 +56,12 @@
         ${stats.length ? `<div class="pstats">${stats.map(s => `<div class="pstat"><span>${esc(s.k)}</span><b>${esc(s.n)}</b><div class="pbar"><i style="width:${Math.max(4, Math.min(100, s.v))}%"></i></div><em>${s.v}</em></div>`).join("")}</div>` : ""}
       </section>
 
-      <h2 class="section">Heatmap <span>熱</span></h2>
+      <details class="extra hmap"><summary>熱 Le détail compétence par compétence (heatmap)</summary>
       <div class="hlegend">${LABELS.map((l, i) => i ? `<span><i style="background:${COLORS[i]}"></i>${l}</span>` : "").join("")}</div>
       <p class="note">Touche une case pour voir pourquoi.</p>
       <div id="hnote" class="hnote" hidden></div>
       ${rows.map(row).join("")}
+      </details>
 
       ${P ? `
       <h2 class="section">Forces <span>強</span></h2>${items(P.forces, "up")}

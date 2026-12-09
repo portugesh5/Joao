@@ -1160,3 +1160,13 @@ body.tome .k-card{background:var(--card)}
 body.tome .pcard,body.tome .phero,body.tome .pstats,body.tome .ppitch{border:2.5px solid #0a0a12!important;border-radius:8px!important;box-shadow:3px 3px 0 #0a0a12}
 body.tome .phero{background:var(--art-hero)!important}
 body.tome .ptitle,body.tome .pclass{font-family:"Inter",system-ui,sans-serif;font-style:italic;font-weight:900}
+.t-backfloat{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;background:#ff7a18;color:#111;border:2.5px solid #111;border-radius:8px;box-shadow:3px 3px 0 #111;font:italic 900 14px Inter,system-ui,sans-serif;padding:10px 14px;cursor:pointer}
+details.hmap{margin-top:16px;padding:12px}
+body.tome .t-hint{background:#fff8ec;color:#111!important;border:2.5px solid #111;border-radius:6px;padding:10px 12px;box-shadow:3px 3px 0 #111}
+body.tome .t-hint{background:#fff8ec;color:#111!important;border:2.5px solid #111;border-radius:6px;padding:10px 12px;box-shadow:3px 3px 0 #111}
+.crow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.crow.ko{border-left:5px solid #ff6b6b}.crow.ok{border-left:5px solid #4cd48a;opacity:.85}
+.crow .cq{margin:0 0 6px;font-weight:700}.crow .cq b{margin-right:4px}
+.crow s{opacity:.7}
+body.tome .crow{border:2.5px solid #0a0a12;border-radius:8px;box-shadow:3px 3px 0 #0a0a12}
+body.tome .crow.ko{border-left:7px solid #ff6b6b}body.tome .crow.ok{border-left:7px solid #4cd48a}
