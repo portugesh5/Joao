@@ -1109,3 +1109,29 @@ body.th-sh .t-nav button:not(.t-kiai){background:#fff8ec url(img/paper.webp);bac
 .t-pet{top:auto!important;bottom:6px;right:6px}
 .t-sheet-art .t-pet img{width:50px!important;height:50px!important}
 .t-mood{bottom:auto!important;top:6px}
+/* v5.7 : feuilles du Tome en planche encrée (toutes), et Kiai en bulle qui crie */
+body.tome .sheet-backdrop{background:rgba(10,12,30,.55);backdrop-filter:blur(3px)}
+body.tome .sheet-panel{background:linear-gradient(180deg,#1f2659,#141936 120px);border:3px solid #111;border-bottom:0;border-radius:10px 10px 0 0;box-shadow:0 -6px 0 #ff7a18,0 -9px 0 #111}
+body.tome .sheet-grip{background:#111;height:5px;width:46px}
+body.tome .sheet-close{background:#fff8ec;color:#111;border:2.5px solid #111;border-radius:6px;box-shadow:2px 2px 0 #111}
+body.tome #sheet-body .tagline{color:#ff7a18;font-style:italic;font-weight:900;font-size:15px}
+body.tome #sheet-body .tagline .kanji{background:#111;color:#ffc23d;border-radius:4px}
+/* Kiai */
+body.tome .t-mic{width:128px;height:128px;border-radius:0;color:#111;font-size:40px;background:#111;clip-path:polygon(50% 0,59% 18%,79% 7%,76% 28%,98% 27%,84% 44%,100% 58%,80% 64%,88% 86%,66% 79%,56% 100%,45% 81%,24% 94%,26% 72%,3% 70%,17% 53%,0 36%,22% 31%,17% 9%,39% 19%);position:relative}
+body.tome .t-mic:before{content:"";position:absolute;inset:7px;clip-path:inherit;background:radial-gradient(circle at 50% 45%,#fff3b0,#ffc23d 45%,#ff7a18);z-index:0}
+body.tome .t-mic{isolation:isolate}
+body.tome .t-mic::after{content:"声";position:absolute;inset:0;display:grid;place-items:center;font:900 40px "Noto Sans JP",sans-serif;color:#111}
+body.tome .t-mic.rec{animation:tshout .5s ease-in-out infinite alternate}
+@keyframes tshout{to{transform:scale(1.08) rotate(6deg)}}
+body.tome .t-field input{background:#fff8ec;border:2.5px solid #111;border-radius:6px;color:#111;box-shadow:3px 3px 0 #111;font-weight:600}
+body.tome .t-field input::placeholder{color:#777}
+body.tome .t-field .t-cta{border-radius:6px;background:#ff7a18;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font-size:20px}
+body.tome .t-cols{gap:8px}
+body.tome .t-col{background:#fff8ec url(img/paper.webp);background-size:256px;border:2.5px solid #111;border-radius:4px;box-shadow:3px 3px 0 #111;border-top:7px solid var(--kc)}
+body.tome .t-col h4{color:#111}
+body.tome .t-col h4 i{color:var(--kc);-webkit-text-stroke:.4px #111}
+body.tome .t-li{border-left-color:var(--kc)}
+body.tome .t-li b{color:#111}body.tome .t-li span,body.tome .t-none{color:#555;font-style:italic}
+body.tome .t-parsed .t-chip{background:#fff8ec;border:2px solid #111;color:#111!important}
+body.tome #sheet-body .note{color:#cfd2dc}
+body.tome .t-col .t-none{color:#555!important;opacity:1!important;-webkit-text-fill-color:#555}
