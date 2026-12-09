@@ -524,6 +524,9 @@
   }
   // Le héros de João (onglet João) : son stade suit son niveau dans l'appli.
   function hero(lv, size = 150) {
+    // v5.2 : illustration dessinée (data/art.js) selon l'énergie du jour, sinon le dessin SVG.
+    const H = (window.ART || {}).hero || [];
+    if (H.length) { const st = window.APP && window.APP.store, e = st && st.energy ? st.energy[window.APP.today] : null, src = H[e ?? 1] || H[1] || H[0]; return `<img class="art-hero" src="img/${esc(src)}" alt="João" width="${size}" height="${Math.round(size * 4 / 3)}" style="width:${size}px;height:auto;border-radius:12px;display:block;margin:0 auto" decoding="async">`; }
     const st = lv >= 20 ? 6 : lv >= 15 ? 5 : lv >= 11 ? 4 : lv >= 8 ? 3 : lv >= 5 ? 2 : lv >= 3 ? 1 : 0;
     return drawHero({ name: "João", eq: {} }, lv, size, st);
   }

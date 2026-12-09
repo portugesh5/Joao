@@ -191,6 +191,9 @@
   }
 
   function foeSvg(f, size = 120) {
+    // v5.2 : illustration dessinée du boss d'arc (data/art.js) si elle existe.
+    const AF = (window.ART || {}).foe || {}, arc = (window.ARCS || []).find(x => x.foe && f && x.foe.n === f.n);
+    if (arc && AF[arc.id]) return `<img class="art-foe" src="img/${esc(AF[arc.id])}" alt="${esc(f.n)}" width="${size}" height="${size}" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;display:block" decoding="async">`;
     // Rendu moderne : dégradé de volume, contour teinté, regard en amande lumineux
     const u = Math.random().toString(36).slice(2, 7), ink = "#14101c";
     const mix = (hex, t) => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, m = v => Math.round(t > 0 ? v + (255 - v) * t : v * (1 + t)); return `rgb(${m(r)},${m(g)},${m(b)})`; };

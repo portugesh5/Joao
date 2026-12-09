@@ -201,6 +201,16 @@
   const rerenderBehind = () => { const v = $v(); if (v && cur === "page") page(); };
 
   // ---------- 戦 Combat ----------
+  // Les voies (code puis langues), état calculé depuis la progression réelle.
+  function voies() {
+    const CU = window.CURSUS || {}, a = A(), done = a.done || {}, ex = a.exams || {};
+    const order = ["py", "sql", "donnee", "ia", "agents", "claude", "outils", "lake", "js", "nl", "jp"];
+    return [...order.filter(id => CU[id]), ...Object.keys(CU).filter(id => !order.includes(id))].map(cid => {
+      const c = CU[cid], passed = c.grades.filter(g => ex[g.key]).length, g = c.grades.find(x => !ex[x.key]);
+      const d = g ? g.lessons.filter(l => done[l.id]).length : 0, tot = g ? g.lessons.length : 1;
+      return { cid, k: c.kanji, n: c.name.replace(/^Voie (du |de l'|des |de la |de )/, ""), color: c.color || "#ffb066", g: g ? g.name : "", done: d, total: tot, pct: g ? Math.round(d / tot * 100) : 100, passed, master: !g, ready: !!g && d >= tot && g.exam && g.exam.kind === "quiz" };
+    });
+  }
   function combat() {
     const v = $v(), a = arc(), D = window.DAILY;
     const f = a ? a.arc.foe : null;
@@ -214,11 +224,18 @@
         ${a.arc.mission ? `<details class="t-mission"><summary>La mission · ${esc(a.arc.mission.client)}</summary><p>${esc(a.arc.mission.brief)}</p></details>` : ""}
       </section>` : ""}
       ${D ? `<section class="t-slot">${D.card()}</section>` : ""}
-      <p class="t-h2">Tes voies</p>
-      <div id="tdojo"></div>
+      ${(() => { const n = window.ARENA ? window.ARENA.dueList(A()).length : 0; return n ? `<button class="t-card t-rowb" id="trev"><b>復</b><span><strong>Révisions du jour · ${n}</strong><small>Ce que tu as appris revient au bon moment : 1, 3 puis 7 jours</small></span>›</button>` : ""; })()}
+      <p class="t-h2">Tes techniques · ${voies().length} voies</p>
+      <div class="t-voies">${voies().map(x => `<button class="t-voie ${x.ready ? "ready" : ""} ${x.master ? "master" : ""}" data-voie="${x.cid}" style="--vc:${x.color}">
+        <b>${esc(x.k)}</b><span>${esc(x.n)}</span><em>${x.master ? "免許皆伝" : esc(x.g)}</em>
+        <i class="t-vbar"><i style="width:${x.pct}%"></i></i><small>${x.ready ? "🥋 Examen prêt" : x.master ? "Maîtrisée" : `${x.done}/${x.total}`}${x.passed ? ` · ${"★".repeat(x.passed)}` : ""}</small></button>`).join("")}</div>
+      <details class="t-more" id="tdojod"><summary>Dojo complet : quête, défis SQL et Python, anciens parcours</summary><div id="tdojo"></div></details>
       <details class="t-more" id="tfight"><summary>Arène libre et ton compagnon</summary><div id="tfighter"></div></details>`;
     if (D) D.wireCard(v, () => combat());
-    if (window.ARENA) window.ARENA.view(v.querySelector("#tdojo"), "dojo");
+    v.querySelectorAll("[data-voie]").forEach(b => b.onclick = () => { APP.track("tome:voie:" + b.dataset.voie); window.ARENA.openVoie(b.dataset.voie); });
+    const dj = v.querySelector("#tdojod"), dojo = () => { if (!dj.dataset.ok && window.ARENA) { dj.dataset.ok = 1; window.ARENA.view(v.querySelector("#tdojo"), "dojo"); } };
+    dj.ontoggle = () => { if (dj.open) dojo(); };
+    const tr = v.querySelector("#trev"); if (tr) tr.onclick = () => { dojo(); const r = v.querySelector("#tdojo #rev"); if (r) r.click(); };
     const fd = v.querySelector("#tfight"); fd.ontoggle = () => { if (fd.open && !fd.dataset.ok) { fd.dataset.ok = 1; window.ARENA.view(v.querySelector("#tfighter"), "fighter"); APP.track("tome:arena"); } };
   }
 
@@ -255,25 +272,45 @@
       <section class="t-card t-medal"><div class="t-m">${esc(a ? a.arc.k : "壱")}</div><div><h3>Médaille d'arc à imprimer</h3><p class="fsub">Fin d'arc${arcEnd ? ` (${arcEnd})` : ""} : Claude te prépare un fichier 3MF pour ta P2S. Un vrai trophée sur ton bureau.</p></div></section>`;
   }
 
-  // ---------- 己 Moi ----------
+  // ---------- 己 Moi : ta fiche de personnage (v5.3, refaite à la demande de João) ----------
+  const RANKS = [[0, "Civil"], [500, "Apprenti"], [1500, "Combattant"], [3000, "Guerrier d'élite"], [6000, "Maître"], [10000, "Légende"]];
   function moi() {
-    const v = $v(), D = window.DAILY, seg = S.tomeMe || "proofs";
+    const v = $v(), D = window.DAILY, P = D ? D.power() : { total: 0, list: [] }, r = RANKS.filter(x => P.total >= x[0]).pop(), nx = RANKS.find(x => x[0] > P.total);
+    const V = voies(), grades = V.reduce((n, x) => n + x.passed, 0), ready = V.filter(x => x.ready);
+    let inked = 0; for (let d = START; d <= T; d = addD(d, 1)) if (score(d) >= 4) inked++;
+    const e = energy(), moodN = ["à plat", "en forme", "en feu"][e ?? 1];
+    const badges = V.flatMap(x => (window.CURSUS[x.cid].grades || []).map((g, gi) => ({ x, g, gi, ok: !!(A().exams || {})[g.key] }))).filter(b => b.ok);
     v.innerHTML = `
-      <div class="t-top"><div><small>Fiche de personnage</small><h1>João</h1></div><span class="t-vol">Data lead · couche IA</span></div>
-      <div class="segs">${[["proofs", "段 Preuves"], ["portrait", "己 Portrait"], ["career", "履 Carrière"]].map(([id, l]) => `<button data-seg="${id}" class="${id === seg ? "on" : ""}">${l}</button>`).join("")}</div>
-      <div id="tme"></div>
-      <p class="t-h2">Réglages</p>
+      <section class="t-sheet">
+        <div class="t-sheet-art">${hero(220)}<span class="t-mood">${e == null ? "Humeur ?" : "Aujourd'hui : " + moodN}</span></div>
+        <div class="t-sheet-id"><small>Fiche de personnage</small><h1>João</h1><p>Data lead · couche IA</p>
+          <div class="t-power"><span>戦闘力</span><b>${P.total.toLocaleString("fr-BE")}</b><em>${esc(r[1])}</em></div>
+          ${nx ? `<div class="t-hp" style="width:100%"><i style="width:${Math.round((P.total - r[0]) / (nx[0] - r[0]) * 100)}%"></i></div><small>Prochain rang : ${esc(nx[1])} à ${nx[0].toLocaleString("fr-BE")}</small>` : ""}
+        </div>
+      </section>
+      <div class="t-stats">
+        <div><b>${lvl()}</b><span>Niveau</span></div><div><b>${grades}</b><span>Grades</span></div><div><b>${inked}</b><span>Pages encrées</span></div><div><b>${pageNo()}</b><span>Pages</span></div>
+      </div>
+      ${ready.length ? `<button class="t-card t-rowb hot" data-voie="${ready[0].cid}"><b>🥋</b><span><strong>Passage de grade prêt : ${esc(ready[0].n)} ${esc(ready[0].g)}</strong><small>Il fait monter ta puissance de 500. Le jour où tu es en feu.</small></span>›</button>` : ""}
+      <section class="t-card"><h3>Tes ceintures</h3>
+        <div class="t-badges">${badges.length ? badges.map(b => `<div class="t-badge" style="--vc:${b.x.color}"><b>${esc(b.g.kanji || b.x.k)}</b><span>${esc(b.x.n)}</span><em>${esc(b.g.name)}</em></div>`).join("") : `<p class="fsub">Pas encore de grade. Le premier est à portée : ${ready.length ? esc(ready[0].n) + " " + esc(ready[0].g) : "termine les 30 leçons d'une voie"}.</p>`}</div></section>
+      <section class="t-card"><h3>D'où vient ta puissance</h3><p class="fsub small">Elle ne monte que sur preuve : grade, livrable publié, ligne de CV, réponse d'entretien. 100 leçons ne valent pas un examen.</p>
+        ${P.list.length ? P.list.map(x => `<p class="t-proof"><b>+${x.p}</b>${esc(x.t)}</p>`).join("") : `<p class="fsub">Rien encore : ton premier grade sera ta première preuve.</p>`}</section>
+      <details class="t-more" id="tport"><summary>己 Ton portrait par Claude (forces, faiblesses, quête)</summary><div id="tportbox"></div></details>
+      <details class="t-more" id="tcar"><summary>履 Carrière, CV et lien avec Claude (synchro)</summary><div id="tcarbox"></div></details>
       <details class="t-more" id="taiki"><summary>合 Aïkido : techniques, carnet, vidéos</summary><div id="taikibox"></div></details>
-      <button class="t-card t-rowb" id="tkiosk"><b>板</b><span><strong>Mode kiosque (tablette)</strong><small>Ta page du jour en grand, tes missions, l'horloge. Écran toujours allumé.</small></span>›</button>
-      <button class="t-card t-rowb" id="ttheme"><b>色</b><span><strong>Thème : ${S.theme === "encre" ? "Encre (sombre)" : "Shōnen 90 (couleurs vives)"}</strong><small>Touche pour passer en ${S.theme === "encre" ? "Shōnen 90" : "Encre"}</small></span>›</button>
-      <button class="t-card t-rowb" id="tmusic"><b>楽</b><span><strong>Musique de fond</strong><small>Koto et gamme japonaise, générée en direct</small></span>›</button>
-      <button class="t-card t-rowb" id="tclassic"><b>旧</b><span><strong>Version classique (v4 Keiko)</strong><small>Tout l'ancien contenu, le temps du bêta-test. Rien n'est supprimé.</small></span>›</button>`;
-    v.querySelectorAll("[data-seg]").forEach(b => b.onclick = () => { S.tomeMe = b.dataset.seg; APP.saveLocal(); APP.track("me:" + b.dataset.seg); moi(); });
-    const box = v.querySelector("#tme");
-    if (seg === "portrait" && window.PORTRAIT) window.PORTRAIT.view(box);
-    else if (seg === "career" && U().radar) U().radar(box);
-    else box.innerHTML = D ? `<p class="fsub" style="margin:10px 2px">Le seul score qui compte : ce que tu peux montrer en entretien.</p>${D.powerCard()}` : "";
-    const ad = v.querySelector("#taiki"); ad.ontoggle = () => { if (ad.open && !ad.dataset.ok && window.AIKI) { ad.dataset.ok = 1; window.AIKI.view(v.querySelector("#taikibox")); } };
+      <div class="t-settings">
+        <button id="ttheme">色 ${S.theme === "encre" ? "Thème Encre" : "Thème Shōnen 90"}</button>
+        <button id="tmusic">楽 Musique</button>
+        <button id="tkiosk">板 Kiosque</button>
+        <button id="tclassic">旧 Version classique</button>
+      </div>`;
+    const lazy = (id, box, fn) => { const d = v.querySelector(id); d.ontoggle = () => { if (d.open && !d.dataset.ok) { d.dataset.ok = 1; fn(v.querySelector(box)); APP.track("me:" + id.slice(2)); } }; };
+    lazy("#tport", "#tportbox", el => window.PORTRAIT && window.PORTRAIT.view(el));
+    lazy("#tcar", "#tcarbox", el => U().radar && U().radar(el));
+    lazy("#taiki", "#taikibox", el => window.AIKI && window.AIKI.view(el));
+    if (S.tomeMe === "career") { S.tomeMe = ""; const d = v.querySelector("#tcar"); d.open = true; d.ontoggle(); }
+    v.querySelectorAll("[data-voie]").forEach(b => b.onclick = () => window.ARENA.openVoie(b.dataset.voie));
     v.querySelector("#tkiosk").onclick = () => { location.hash = "kiosque"; kiosque(); };
     v.querySelector("#ttheme").onclick = () => { S.theme = S.theme === "encre" ? "shonen" : "encre"; APP.save(); theme(); moi(); toast(S.theme === "encre" ? "Thème Encre" : "Thème Shōnen 90"); };
     v.querySelector("#tmusic").onclick = () => { const m = document.querySelector("#music"); if (m) { m.click(); toast(m.classList.contains("on") ? "Musique ✓" : "Musique coupée"); } };

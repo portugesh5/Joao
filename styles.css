@@ -1015,3 +1015,66 @@ body.th-sh .t-foe:has(.t-art){border-color:#111}
 .t-arc .t-foe.big:has(.t-art){width:132px;height:132px;right:8px;top:12px}
 .t-cv.art{background:#0a0a0e}
 .t-cv.art b,.t-cv.art i{text-shadow:2px 2px 0 #000}
+/* v5.3 décor dessiné (Gemini) : fonds jour/nuit, papier manga, explosion de page encrée */
+body.th-sh #app:before{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(14,20,50,.65) 100%),url(img/bg-day.webp) center top/cover no-repeat,#1f2547}
+body.tome:not(.th-sh) #app:before{background:linear-gradient(180deg,rgba(10,10,14,.35),rgba(10,10,14,.55)),url(img/bg-night.webp) center top/cover no-repeat,#0a0a0e}
+body.th-sh .t-pn:not(.done),body.th-sh .t-card,body.th-sh .t-suivre,body.th-sh .t-nav{background-image:url(img/paper.webp);background-size:256px}
+body.th-sh .t-inked>div{background:url(img/burst.webp) center/min(92vw,520px) no-repeat;padding:min(22vw,130px) 20px}
+body.th-sh .t-inked{background:radial-gradient(circle,rgba(255,248,236,.96),rgba(255,159,28,.92))}
+body.th-sh .t-inked span{color:#111;text-shadow:none;font-weight:700}
+body.th-sh.t-kiosk #app:before{background:linear-gradient(90deg,rgba(14,20,50,.2),rgba(14,20,50,.7)),url(img/bg-day.webp) left top/cover no-repeat}
+body.th-sh .t-kclock>span{color:#fff;text-shadow:2px 2px 0 #111}
+body.th-sh .t-inked p{color:#111;text-shadow:2px 2px 0 #fff}
+body.th-sh .t-inked b{color:#111;-webkit-text-stroke:0;text-shadow:3px 3px 0 #ff9f1c}
+/* v5.3 Combat : grille des voies, et Moi : fiche de personnage */
+.t-voies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.t-voie{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 6px 9px;border-radius:14px;background:rgba(20,21,28,.82);border:1.5px solid rgba(255,255,255,.1);color:#f3efe6;cursor:pointer;text-align:center;min-height:116px}
+.t-voie b{font:900 22px var(--t-jp);color:var(--vc)}
+.t-voie span{font:800 12px var(--t-disp);line-height:1.15}
+.t-voie em{font-style:normal;font-size:10.5px;color:#9ea3b3}
+.t-vbar{display:block;width:80%;height:5px;border-radius:5px;background:rgba(255,255,255,.12);margin:5px 0 2px;overflow:hidden}
+.t-vbar i{display:block;height:100%;background:var(--vc);border-radius:5px}
+.t-voie small{font:700 10px Inter,sans-serif;color:#cfd2dc}
+.t-voie.ready{border-color:#ffb066;box-shadow:0 0 0 2px rgba(255,138,30,.35),0 0 18px rgba(255,138,30,.35)}
+.t-voie.ready small{color:#ffb066}
+body.th-sh .t-voie{background:#fff8ec url(img/paper.webp);background-size:256px;border:2.5px solid #111;box-shadow:3px 3px 0 #111;color:#111}
+body.th-sh .t-voie b{-webkit-text-stroke:.6px #111}
+body.th-sh .t-voie em,body.th-sh .t-voie small{color:#444}
+body.th-sh .t-vbar{background:#ddd;border:1.5px solid #111;height:8px}
+body.th-sh .t-voie.ready{background:radial-gradient(circle at 50% 30%,#ffd166,#ff9f1c);box-shadow:3px 3px 0 #111}
+body.th-sh .t-voie.ready small{color:#111;font-weight:900}
+.t-rowb.hot{border-color:#ff8a1e!important;box-shadow:0 0 0 2px rgba(255,138,30,.4)}
+body.th-sh .t-rowb.hot{background:radial-gradient(circle at 20% 50%,#ffd166,#ff9f1c 70%)!important;box-shadow:4px 4px 0 #111}
+.t-sheet{display:grid;grid-template-columns:44% 1fr;gap:12px;align-items:end;margin-bottom:12px}
+.t-sheet-art{position:relative;border:3px solid #f3efe6;border-radius:6px;overflow:hidden;background:#0a0a0e;aspect-ratio:3/4}
+.t-sheet-art img{width:100%!important;height:100%!important;object-fit:cover;object-position:50% 10%;border-radius:0!important}
+.t-mood{position:absolute;left:6px;bottom:6px;font:800 10.5px Inter,sans-serif;background:rgba(0,0,0,.65);color:#fff;padding:4px 8px;border-radius:999px}
+.t-sheet-id small{color:#9ea3b3;font:600 12px Inter,sans-serif}
+.t-sheet-id h1{margin:0;font:900 34px/1 var(--t-disp);color:#f3efe6;letter-spacing:-.03em}
+.t-sheet-id>p{margin:2px 0 10px;color:#cfd2dc;font:600 13px Inter,sans-serif}
+.t-power{display:flex;flex-direction:column;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.45);border:1.5px solid rgba(255,176,102,.5);margin-bottom:8px}
+.t-power span{font:900 11px var(--t-jp);color:#ffb066;letter-spacing:.1em}
+.t-power b{font:900 30px/1.05 var(--t-disp);color:#fff}
+.t-power em{font-style:normal;font:800 12px Inter,sans-serif;color:#ffb066}
+.t-sheet-id>small:last-child{display:block;margin-top:5px;font-size:11px}
+.t-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.t-stats div{text-align:center;padding:10px 4px;border-radius:14px;background:rgba(20,21,28,.82);border:1px solid rgba(255,255,255,.1)}
+.t-stats b{display:block;font:900 22px var(--t-disp);color:#f3efe6}
+.t-stats span{font:700 10.5px Inter,sans-serif;color:#9ea3b3}
+.t-badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.t-badge{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:50% 50% 14px 14px;background:radial-gradient(circle at 50% 30%,#fff3,transparent 60%),conic-gradient(#c9a25a,#f6dc9a,#a87a2a,#f6dc9a,#c9a25a);color:#3a2608;text-align:center}
+.t-badge b{font:900 24px var(--t-jp)}.t-badge span{font:900 11px Inter,sans-serif}.t-badge em{font-style:normal;font-size:10px;font-weight:700}
+.t-proof{display:flex;gap:10px;align-items:baseline;margin:8px 0 0;font:600 13px Inter,sans-serif}
+.t-proof b{flex:none;font:900 13px var(--t-disp);color:#ff8a1e;min-width:46px}
+.t-settings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.t-settings button{padding:12px;border-radius:14px;background:rgba(20,21,28,.82);border:1px solid rgba(255,255,255,.1);color:#f3efe6;font:800 12.5px Inter,sans-serif;cursor:pointer;min-height:46px}
+body.th-sh .t-sheet-art{border-color:#111;box-shadow:5px 5px 0 #111}
+body.th-sh .t-sheet-id small,body.th-sh .t-sheet-id>p{color:#fff;text-shadow:1px 1px 0 #111}
+body.th-sh .t-sheet-id h1{color:#fff;font-style:italic;-webkit-text-stroke:1.5px #111;text-shadow:3px 3px 0 #111}
+body.th-sh .t-power{background:#fff8ec url(img/paper.webp);background-size:256px;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+body.th-sh .t-power span,body.th-sh .t-power em{color:#e85d04}
+body.th-sh .t-power b{color:#111;font-style:italic}
+body.th-sh .t-stats div,body.th-sh .t-settings button{background:#fff8ec url(img/paper.webp);background-size:256px;border:2.5px solid #111;box-shadow:3px 3px 0 #111;color:#111}
+body.th-sh .t-stats b{color:#111;font-style:italic}body.th-sh .t-stats span{color:#444}
+body.th-sh .t-proof{color:#111}
+body.th-sh .t-badge{border:2.5px solid #111;box-shadow:3px 3px 0 #111}
