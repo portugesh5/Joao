@@ -212,7 +212,7 @@ textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offs
 .fighterbox{display:grid;place-items:end center;min-height:130px}
 .fighterbox.hit{animation:hit .35s}
 @keyframes hit{25%{transform:translateX(-8px);filter:brightness(2)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
-.vs{font-family:"Outfit";font-weight:700;font-size:22px;color:var(--accent);align-self:center}
+.vs{font-family:"Outfit",system-ui,sans-serif;font-weight:700;font-size:22px;color:var(--accent);align-self:center}
 .hp i{background:linear-gradient(90deg,#4cd48a,#9ff0b9)}.hp.foe i{background:linear-gradient(90deg,#ff6b6b,#ffa3a3)}
 .log{margin-top:12px;max-height:200px;overflow:auto;font-size:14px;font-weight:600}
 .log p{padding:6px 2px;border-bottom:1px solid var(--line)}.log .good{color:#ffc58a}.log .bad{color:var(--mute)}
@@ -502,7 +502,7 @@ details.more p{margin-top:6px;color:#d9d7d2}
 .pstep.hot{border-color:var(--fin)}.pstep.hot>i{background:var(--fin);color:#0c1a12}
 .pstep .chev{margin-left:auto;color:var(--mute);font-size:20px}
 .dcard{display:flex;gap:12px;align-items:center}
-.dcard h3{font-family:"Outfit";font-size:19px;margin:2px 0 4px}
+.dcard h3{font-family:"Outfit",system-ui,sans-serif;font-size:19px;margin:2px 0 4px}
 .dfoe{flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
 .dres{font-weight:900;font-size:16px}.dres.win{color:var(--fin)}
 .stype{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
@@ -547,3 +547,103 @@ details.extra>summary{color:var(--txt);font-weight:800}
 p.cvq{margin-top:14px}
 .cvweek .chip.on{background:color-mix(in srgb,var(--fin) 30%,transparent);border-color:var(--fin)}
 .pstep,.pstep .dcard,.pstep .bonus{text-align:left}
+
+/* ==========================================================================
+   v3 · couche design « app pro » (2026-12-09, demandée par João)
+   Principes : une seule échelle d'espacements (4/8/12/16/24), des cartes en
+   verre sombre avec bord lumineux discret, une typo système nette pour le texte,
+   Outfit pour les titres, des boutons qui ont du relief, des états clairs.
+   ========================================================================== */
+:root{
+  --bg:#0a0c12; --card:#141821; --card2:#1c212d; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --txt:#f5f3ef; --mute:#9ba0b0; --accent:#ff8a1e; --accent2:#ffb347; --blue:#4c8dff;
+  --r:18px; --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -12px rgba(0,0,0,.65);
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"M PLUS Rounded 1c",system-ui,sans-serif;
+}
+html,body{font-family:var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:
+  radial-gradient(900px 500px at 0% -10%,rgba(255,138,30,.10),transparent 60%),
+  radial-gradient(800px 500px at 100% 0%,rgba(76,141,255,.10),transparent 60%),
+  var(--bg) fixed}
+.kanji,.ico,.streak i,.pstep>i,.arcdot,.tile::after{font-family:"M PLUS Rounded 1c","Hiragino Sans","Noto Sans JP",sans-serif}
+
+/* En-tête : plus compact, la date et le salut alignés */
+.top{padding-bottom:8px}
+.top::before{opacity:.7}
+.hello{font-size:28px}
+.kata{font-weight:700;opacity:.9}
+.streak{box-shadow:var(--shadow);background:linear-gradient(180deg,var(--card2),var(--card))}
+
+/* Titres de section : petits, lisibles, avec le kanji en filigrane */
+h2.section{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin:28px 4px 10px}
+h2.section span{font-size:12px;opacity:.6;letter-spacing:0}
+
+/* Cartes : même famille partout */
+.row,.pstep,.dayref,details.extra,.foecard,.fighter,.tile,.daily,.result,.power,.rival,.voie,.segs,.care,.rank,.quest{
+  border:1px solid var(--line)!important;box-shadow:var(--shadow);border-radius:var(--r)}
+.row,.pstep,.dayref,details.extra,.foecard,.daily,.rival,.power{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--card)}
+.row:active,.dayref:active,.pstep:active{transform:scale(.985)}
+.row h4,.dayref h4{font-weight:700;letter-spacing:-.005em}
+.row p,.dayref .fsub{line-height:1.4}
+.dayref{margin-top:12px}
+.dayref .kanji{border-radius:12px;width:40px;height:40px;font-size:19px;box-shadow:0 6px 16px -6px rgba(255,138,30,.6)}
+.chev{opacity:.6}
+
+/* Carte vedette : Combat du jour */
+.pstep.main{padding:16px;border:1px solid rgba(255,138,30,.35)!important;
+  background:radial-gradient(120% 140% at 0% 0%,rgba(255,138,30,.20),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(76,141,255,.14),transparent 55%),var(--card)!important;
+  box-shadow:0 18px 40px -18px rgba(255,138,30,.45),var(--shadow)}
+.pstep.main>i{display:none}
+.dcard{gap:14px}
+.dcard .stype{text-align:left!important;color:var(--accent)!important;font-size:11px!important;letter-spacing:.12em}
+.dcard h3{font-size:21px;letter-spacing:-.01em}
+.dfoe{flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+
+/* Boutons : relief, état pressé, focus visible */
+.btn{font-family:var(--ui);font-weight:700;letter-spacing:.005em;border-radius:14px;min-height:46px;transition:transform .12s,filter .12s,box-shadow .12s}
+.btn.big{background:linear-gradient(180deg,#ffa043,#ff7a12)!important;color:#1d0e02!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 24px -10px rgba(255,122,18,.75)}
+.btn.big:disabled{filter:grayscale(.6);box-shadow:none}
+.btn.ghost{border-color:var(--line2)!important;background:rgba(255,255,255,.03)!important}
+.btn:focus-visible,.opt:focus-visible,.row:focus-visible,.tabbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Réponses : lisibles, nettes, avec retour visuel */
+.opt{font-family:var(--ui);font-weight:600;border-radius:14px;border-color:var(--line2);background:var(--card2);line-height:1.4;transition:border-color .12s,background .12s,transform .1s}
+.opt:active{transform:scale(.985)}
+.opt.ok{border-color:#3ecf7e;background:rgba(62,207,126,.14);box-shadow:0 0 0 3px rgba(62,207,126,.12)}
+.opt.ko{border-color:#ff5d5d;background:rgba(255,93,93,.10)}
+.codeopts .opt,.opts .opt{white-space:pre-line}
+.task{font-weight:700;font-size:16px;line-height:1.4}
+.base{background:rgba(255,255,255,.04);border:1px solid var(--line);line-height:1.55}
+.codeblk{border-radius:14px;background:#07090e;border-color:var(--line2);font-size:13.5px}
+
+/* Aïkido en un geste : les ressentis sur une ligne */
+.aikin{align-items:flex-start}
+.feelrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.feelrow .opt.feel{flex:0 0 auto;min-height:40px;padding:8px 12px;font-size:18px;line-height:1}
+.feelrow .opt.feel[data-feel="-1"]{font-size:13px;font-weight:700;color:var(--mute)}
+
+/* Mission d'arc */
+.mission{margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(255,122,168,.10),rgba(76,141,255,.08));border:1px solid rgba(255,122,168,.25)}
+.mission .stype{text-align:left!important;color:#ff9cc0!important;font-size:11px!important}
+.mission p{font-size:13.5px;line-height:1.5;margin-top:6px}
+
+/* Barre d'onglets : verre, onglet actif en orange */
+.tabbar{background:rgba(18,21,30,.72)!important;border:1px solid var(--line2)!important;box-shadow:0 12px 40px -10px rgba(0,0,0,.8)}
+.tabbar button{font-family:var(--ui);font-weight:600;transition:background .2s,color .2s}
+.tabbar button.active{background:linear-gradient(180deg,#ffa043,#ff7a12)!important;color:#1d0e02!important}
+.segs button{font-family:var(--ui);font-weight:600}
+.segs button.on{background:var(--txt)}
+
+/* Feuilles : fond flouté, panneau plus net */
+.sheet-backdrop{background:rgba(4,5,9,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sheet-panel{background:linear-gradient(180deg,#1a1f2a,var(--card) 120px);border-color:var(--line2)!important;box-shadow:0 -20px 60px -20px rgba(0,0,0,.8)}
+
+/* Pas de saut de mise en page : les dessins SVG réservent leur place */
+.dfoe svg,.foecard svg,.fav svg,.fighterbox svg{display:block}
+details.extra>summary{list-style:none;display:flex;align-items:center;gap:8px}
+details.extra>summary::-webkit-details-marker{display:none}
+details.extra>summary::after{content:"›";margin-left:auto;transition:transform .2s;color:var(--mute);font-size:20px}
+details.extra[open]>summary::after{transform:rotate(90deg)}
+.foot{opacity:.7}
+@media (prefers-reduced-motion:reduce){.btn,.opt,.row,.tabbar button{transition:none}}

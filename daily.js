@@ -44,6 +44,7 @@
           <h4>${esc(arc.n)}</h4>
           ${on || done ? `<div class="arcfoe">${AR() ? AR().foeSvg(arc.foe, 54) : ""}<div><b>${esc(arc.foe.n)}</b><p class="fsub">${esc(arc.foe.t)}</p></div></div>
           <ul class="goals">${arc.goals.map(g => `<li class="${goalDone(g, arc) ? "ok" : ""}">${goalDone(g, arc) ? "✓" : "○"} ${esc(g.t)}</li>`).join("")}</ul>
+          ${arc.mission ? `<div class="mission"><p class="stype">任務 Mission · ${esc(arc.mission.client)}</p><p>${esc(arc.mission.brief)}</p><p class="fsub">🎯 ${esc(arc.mission.livrable)}</p></div>` : ""}
           ${on ? `<p class="note">${esc(arc.rule)} Le Combat du jour puise dans cette voie.</p>` : ""}` : `<p class="fsub">${arc.goals.map(g => esc(g.t)).join(" · ")}</p>`}
         </div></div>`;
     };
@@ -82,6 +83,7 @@
   function resolve(ref) {
     const p = ref.split(":");
     if (p[0] === "l") { const f = lessonOf(p[1]); return f && f.l.quiz ? { kind: "l", ...f, cid: f.t.cursus } : null; }
+    if (p[0] === "c") { const l = (window.CASES || []).find(x => x.id === p[1]); return l ? { kind: "c", l: { ...l, base: l.sit }, cid: null } : null; }
     if (p[0] === "d") { const c = CU()[p[1]], g = c && c.grades[+p[2]], l = g && (g.drill || [])[+p[3]]; return l ? { kind: "d", l, t: window.LESSONS[g.key], cid: p[1], gi: +p[2], k: g.key } : null; }
     return null;
   }
@@ -89,11 +91,12 @@
     const a = AR()._A(), t = today(), n = arcNow(), cid = (n.arc && !n.future && CU()[n.arc.voie]) ? n.arc.voie : "py";
     const q = [], used = new Set(), add = (r, ref) => { if (!used.has(ref) && resolve(ref)) { used.add(ref); q.push({ r, ref }); return true; } return false; };
     // Round 1 : les questions ratées qui reviennent, puis les révisions en retard, puis des rappels de la voie.
-    (a.dretry || []).filter(x => x.due <= t).forEach(x => q.filter(y => y.r === 1).length < 3 && add(1, x.ref));
-    AR().dueList(a).forEach(id => q.filter(y => y.r === 1).length < 3 && add(1, "l:" + id));
+    const R1 = 2;
+    (a.dretry || []).filter(x => x.due <= t).forEach(x => q.filter(y => y.r === 1).length < R1 && add(1, x.ref));
+    AR().dueList(a).forEach(id => q.filter(y => y.r === 1).length < R1 && add(1, "l:" + id));
     const cg = curGrade(cid) || curGrade("py");
     const pool = cg ? cg.c.grades.flatMap(g => g.lessons.filter(l => l.quiz && a.done[l.id])) : [];
-    shuffle(pool).forEach(l => q.filter(y => y.r === 1).length < 3 && add(1, "l:" + l.id));
+    shuffle(pool).forEach(l => q.filter(y => y.r === 1).length < R1 && add(1, "l:" + l.id));
     // Round 2 : la suite de la voie de l'arc (2 leçons), ou l'entraînement d'examen si le grade est fini.
     if (cg) {
       const next = cg.g.lessons.filter(l => !a.done[l.id]);
@@ -103,6 +106,12 @@
       // Round 3 : une question d'examen (drill inédit, sinon une leçon difficile du grade).
       if (!drills.some(d => add(3, d))) shuffle(cg.g.lessons.filter(l => l.quiz && l.lv >= 6)).some(l => add(3, "l:" + l.id));
     }
+    // v3 : round 4, un cas de mission (data migration, qualité, IA, conformité), en rotation sans répétition.
+    const cs = window.CASES || [];
+    if (cs.length) { const seen = a.caseSeen || []; const fresh = cs.filter(c => !seen.includes(c.id)); add(4, "c:" + (fresh.length ? fresh[0] : shuffle(cs)[0]).id); }
+    // v3 : round 5, une question de langue (néerlandais les jours pairs, japonais les jours impairs) : la suite de la voie.
+    const lg = (Math.floor(new Date(t).getTime() / 864e5) % 2) ? "jp" : "nl", lc = curGrade(lg);
+    if (lc) { const nx = lc.g.lessons.find(l => l.quiz && !l.speak && !a.done[l.id]) || shuffle(lc.g.lessons.filter(l => l.quiz && !l.speak))[0]; if (nx) add(5, "l:" + nx.id); }
     if (q.length < 3) shuffle(Object.values(window.LESSONS || {}).filter(x => x.cursus && !x.lang).flatMap(x => x.lessons.filter(l => l.quiz && a.done[l.id]))).forEach(l => q.length < 5 && add(q.length < 3 ? 1 : 3, "l:" + l.id));
     return { d: t, arc: n.arc && !n.future ? n.arc.id : null, cid, q, i: 0, ok: [], done: false };
   }
@@ -113,7 +122,7 @@
   }
   const foeOf = D => { const arc = (window.ARCS || []).find(x => x.id === D.arc); return arc ? arc.foe : { n: "Ombre de la routine", s: "zzz", c: "#b58cff", k: "cloud", t: "Elle gagne quand tu remets à demain." }; };
   const need = D => Math.ceil(D.q.length * .6);
-  const ROUNDS = { 1: "Round 1 · Révisions", 2: "Round 2 · La voie de l'arc", 3: "Round 3 · Question d'examen" };
+  const ROUNDS = { 1: "Round 1 · Révisions", 2: "Round 2 · La voie de l'arc", 3: "Round 3 · Question d'examen", 4: "Round 4 · Cas de mission", 5: "Round 5 · Langue" };
 
   function card() {
     if (!AR()) return "";
@@ -121,7 +130,7 @@
     const hits = D.ok.filter(Boolean).length;
     const body = !n ? `<p class="fsub">Pas encore de questions : fais une première leçon dans le Voyage.</p>`
       : D.done ? `<p class="dres ${D.win ? "win" : ""}">${D.win ? "Victoire" : "Défaite honorable"} · ${hits}/${n} ${D.win ? "✓" : ""}</p><p class="fsub">${D.win ? "Reviens demain : un nouveau monstre t'attend." : "Les questions ratées reviennent demain au round 1."}</p>`
-      : `<p class="fsub">${D.i ? `Reprendre · question ${D.i + 1}/${n}` : `${n} questions · 10 min · ${[1, 2, 3].map(r => D.q.filter(x => x.r === r).length).join(" + ")} par round`}</p><button class="btn big" id="dgo">⚔ ${D.i ? "Reprendre le combat" : "Lancer le combat du jour"}</button>`;
+      : `<p class="fsub">${D.i ? `Reprendre · question ${D.i + 1}/${n}` : `${n} questions · 10 min · ${[1, 2, 3, 4, 5].map(r => D.q.filter(x => x.r === r).length).filter(Boolean).join(" + ")} par round`}</p><button class="btn big" id="dgo">⚔ ${D.i ? "Reprendre le combat" : "Lancer le combat du jour"}</button>`;
     return `<div class="dcard ${D.done ? "done" : ""}"><div class="dfoe">${AR().foeSvg(f, 70)}</div><div style="flex:1"><p class="stype">闘 Combat du jour</p><h3>${esc(f.n)}</h3>${body}</div></div>`;
   }
   function wireCard(root, after) { const b = root.querySelector("#dgo"); if (b) b.onclick = () => run(after); }
@@ -146,13 +155,19 @@
         </div>
         <p class="stype">${ROUNDS[it.r]} · ${D.i + 1}/${D.q.length}</p>
         <h3>${esc(l.title || (R.kind === "d" ? "Question inédite" : ""))}</h3>
-        ${l.base && R.kind === "l" && it.r === 2 && !a.done[l.id] ? `<div class="base">${esc(l.base)}</div>` : ""}
+        ${R.kind === "c" ? `<p class="fsub">${esc((window.CASE_CATS || {})[l.cat] || "Cas")}</p><div class="base">${esc(l.sit)}</div>` : ""}
+        ${l.base && R.kind === "l" && (it.r === 2 || it.r === 5) && !a.done[l.id] ? `<div class="base">${esc(l.base)}</div>` : ""}
+        ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${R.cid === "nl" || R.cid === "jp" ? `<button class="say big" id="dsay">🔊 Écouter</button>` : ""}` : ""}
         ${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>
-        <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div><div id="dfb"></div>`, "--accent");
+        <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div>
+        ${(a.hints || 0) > 0 && l.options.length > 2 ? `<button class="btn ghost" id="dhint">💡 Utiliser un indice (${a.hints})</button>` : ""}<div id="dfb"></div>`, "--accent");
+      const sy = document.querySelector("#sheet-body #dsay"); if (sy) sy.onclick = () => window.LANG && window.LANG.say(R.cid, l.ex);
+      const hb = document.querySelector("#sheet-body #dhint");
+      if (hb) hb.onclick = () => { const wrong = [...document.querySelectorAll("#sheet-body [data-o]")].filter(x => +x.dataset.o !== l.answer && !x.disabled); if (!wrong.length) return; const w = wrong[Math.floor(Math.random() * wrong.length)]; w.disabled = true; w.style.opacity = ".3"; a.hints--; APP().save(); APP().track("hint"); hb.remove(); };
       document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => {
-        const good = +b.dataset.o === l.answer;
+        const good = +b.dataset.o === l.answer; const hb2 = document.querySelector("#sheet-body #dhint"); if (hb2) hb2.remove();
         document.querySelectorAll("#sheet-body [data-o]").forEach(x => { x.disabled = true; if (+x.dataset.o === l.answer) x.classList.add("ok"); else if (x === b) x.classList.add("ko"); });
         const gain = reward(R, it, good, a);
         D.ok[D.i] = good; D.i++; APP().save();
@@ -167,12 +182,12 @@
     const finish = () => {
       const hits = D.ok.filter(Boolean).length, win = hits >= need(D);
       D.done = true; D.win = win;
-      a.tokens += win ? 2 : 1; a.food += win ? 2 : 1; a.ryo += win ? 30 : 10;
+      a.food += win ? 2 : 1; a.ryo += win ? 60 : 25;
       if (win) { a.dwins = (a.dwins || 0) + 1; }
       APP().markDone("code"); APP().track("daily:" + (win ? "win" : "lose")); APP().save();
       if (win && window.MOSHO) window.MOSHO.fx("win", "Victoire !", `${hits}/${D.q.length} · ${foeOf(D).n} est battu`);
       APP().open(`<div class="result ${win ? "win" : ""}"><h3>${win ? "Victoire !" : "Défaite honorable"}</h3>
-        <p>${hits}/${D.q.length} bonnes réponses (il en fallait ${need(D)}). ${win ? "+2 jetons, +2 onigiri, +30 ryō." : "+1 jeton, +1 onigiri, +10 ryō. Les questions ratées reviennent demain."}</p></div>
+        <p>${hits}/${D.q.length} bonnes réponses (il en fallait ${need(D)}). ${win ? "+60 ryō, +2 onigiri." : "+25 ryō, +1 onigiri. Les questions ratées reviennent demain."}</p></div>
         ${bonusHtml()}
         <button class="btn ghost" data-close>Fermer</button>`, "--accent");
       wireBonus();
@@ -183,6 +198,13 @@
   function reward(R, it, good, a) {
     const t = today(), stat = (CU()[R.cid] || {}).stat;
     const addXp = n => { if (stat && a.xp[stat] != null) { a.xp[stat] += n; return `+${n} XP`; } return ""; };
+    if (R.kind === "c") {
+      a.caseSeen = [...(a.caseSeen || []).filter(x => x !== R.l.id), R.l.id];
+      a.dretry = (a.dretry || []).filter(x => x.ref !== it.ref);
+      if (!good) { a.dretry.push({ ref: it.ref, due: addDays(t, 1) }); return ""; }
+      const k = R.l.cat === "ia" ? "ia" : "data"; a.xp[k] += 15; return "+15 XP";
+    }
+    if (R.cid === "nl" || R.cid === "jp") APP().markDone(R.cid);
     if (R.kind === "d") {
       a.dretry = (a.dretry || []).filter(x => x.ref !== it.ref);
       if (!good) { a.dretry.push({ ref: it.ref, due: addDays(t, 1) }); return ""; }
@@ -275,5 +297,22 @@
         <div class="dexgrid">${cards.filter(x => x.cid === s.cid).map(x => `<div class="dexc r${x.rar}" title="${esc(R[x.rar] || "À découvrir")}"><i>${x.ok ? esc(x.g.kanji) : "?"}</i><span>${x.ok ? esc(x.n) : "???"}</span><em>${esc(x.g.name)}</em></div>`).join("")}</div></details>`).join("")}`;
   }
 
-  window.DAILY = { card, wireCard, run, arcNow, arcBoost, arcBanner, arcMap, power, powerCard, bonusHtml, wireBonus, interview, rival, dex, goalDone };
+  // ---------- v3 : rappel aïkido en un geste (ressenti du cours, ou « pas de cours ») ----------
+  const FEEL = ["😣", "😕", "🙂", "😃", "🔥"];
+  function aikiNudge() {
+    const st = APP().store, t = today(), log = ((st.aiki || {}).log || []);
+    if (st.aikiAsk === t || log.some(e => e.d === t)) return "";
+    return `<div class="dayref aikin"><span class="kanji" style="--c:var(--aiki)">合</span><div style="flex:1"><p class="fsub">Aïkido · 1 geste</p><h4>Cours aujourd'hui ? Ton ressenti :</h4>
+      <div class="feelrow">${FEEL.map((f, i) => `<button class="opt feel" data-feel="${i}">${f}</button>`).join("")}<button class="opt feel" data-feel="-1">Pas de cours</button></div></div></div>`;
+  }
+  function wireAiki(root, after) {
+    root.querySelectorAll("[data-feel]").forEach(b => b.onclick = () => {
+      const st = APP().store, r = +b.dataset.feel;
+      st.aikiAsk = today();
+      if (r >= 0) { st.aiki = st.aiki || { st: {}, ts: {} }; st.aiki.log = st.aiki.log || []; st.aiki.log.push({ d: today(), ids: [], r, n: "" }); APP().markDone("aiki"); APP().track("aiki-log"); }
+      APP().save(); if (after) after();
+    });
+  }
+
+  window.DAILY = { aikiNudge, wireAiki, card, wireCard, run, arcNow, arcBoost, arcBanner, arcMap, power, powerCard, bonusHtml, wireBonus, interview, rival, dex, goalDone };
 })();

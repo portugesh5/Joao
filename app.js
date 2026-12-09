@@ -149,27 +149,47 @@
     if (id === "daily") return !!(store.daily && store.daily.d === today && store.daily.done);
     return false;
   }
+  // v3 : noter une proposition reçue en 2 touches (avant : saisie libre, jamais utilisée).
+  function offerQuick() {
+    const K = [["Recruteur (LinkedIn, mail)", "recruteur"], ["Contact de mon réseau", "réseau"], ["Interne (autre équipe, promotion)", "interne"], ["Client ou partenaire", "client"]];
+    open(`<div class="tagline"><span class="kanji">📩</span>Proposition reçue</div><h3>D'où vient-elle ?</h3>
+      <div class="opts">${K.map(([l, k]) => `<button class="opt" data-ok="${k}">${esc(l)}</button>`).join("")}</div>
+      <p class="note">Chaque proposition reçue sans chercher est un signal de ta valeur sur le marché : +300 de puissance.</p>`, "--accent");
+    document.querySelectorAll("#sheet-body [data-ok]").forEach(b => b.onclick = () => {
+      store.offers = store.offers || []; store.offers.push({ d: today, note: b.dataset.ok, src: b.dataset.ok }); save(); track("offer");
+      close(); if (window.MOSHO) window.MOSHO.fx("win", "Signal +1", "Le marché vient vers toi"); home();
+    });
+  }
   function home() {
     const D = window.DAILY, fri = now.getDay() === 5;
     const b = boostOfDay();
+    // v3 (validée par João le 2026-12-09) : ordre fixe Combat du jour, prochain pas, actu ; le reste replié.
     view.innerHTML = `
-      ${D ? D.arcBanner() : ""}
-      <h2 class="section">Ton plan du jour <span>今日</span></h2>
+      <h2 class="section">Aujourd'hui <span>今日</span></h2>
       <div class="plan">
-        <div class="pstep ${planDone("surprise") ? "ok" : ""}" id="dayref"><i>${planDone("surprise") ? "✓" : "1"}</i><div><b>Surprise du jour</b><p class="fsub">10 secondes</p></div><span class="chev">›</span></div>
-        <div class="pstep main ${planDone("daily") ? "ok" : ""}"><i>${planDone("daily") ? "✓" : "2"}</i><div style="flex:1">${D ? D.card() : ""}</div></div>
-        <div class="pstep"><i>3</i><div style="flex:1">${D ? D.bonusHtml() : ""}</div></div>
+        <div class="pstep main ${planDone("daily") ? "ok" : ""}"><i>${planDone("daily") ? "✓" : "闘"}</i><div style="flex:1">${D ? D.card() : ""}</div></div>
         ${fri && store.cvweek !== weekId(now) ? `<div class="pstep hot" id="cvgo"><i>履</i><div><b>Vendredi : ton CV en 3 questions</b><p class="fsub">30 secondes, à choix</p></div><span class="chev">›</span></div>` : ""}
       </div>
       ${nextCard()}
-      ${b ? `<details class="extra"><summary>⚡ Mission bonus : ${esc(b.t)} · ${b.min} min${boostDone(b) ? " ✓" : ""}</summary>${boostCard()}</details>` : ""}
+      ${D && D.aikiNudge ? D.aikiNudge() : ""}
       ${newsLite()}
+      <details class="extra"><summary>Plus pour aujourd'hui : surprise, bonus, arc, carrière</summary>
+        <div class="plan">
+          <div class="pstep ${planDone("surprise") ? "ok" : ""}" id="dayref"><i>${planDone("surprise") ? "✓" : "驚"}</i><div><b>Surprise du jour</b><p class="fsub">10 secondes</p></div><span class="chev">›</span></div>
+          <div class="pstep"><i>贈</i><div style="flex:1">${D ? D.bonusHtml() : ""}</div></div>
+        </div>
+        ${b ? `<p class="fsub" style="margin:8px 4px">⚡ Mission bonus : ${esc(b.t)} · ${b.min} min${boostDone(b) ? " ✓" : ""}</p>${boostCard()}` : ""}
+        ${D ? D.arcBanner() : ""}
+        <div class="dayref" id="offquick"><span class="kanji" style="--c:var(--accent)">📩</span><div><p class="fsub">Carrière · 1 geste</p><h4>J'ai reçu une proposition sans chercher</h4></div><span class="chev">›</span></div>
+      </details>
       <p class="foot">Le reste (voies, langues, aïkido, bibliothèque) est dans 道 Voyage. Mis à jour le ${C.updated}.</p>`;
     view.querySelector("#dayref").onclick = () => surprise(true);
     if (D) { D.wireCard(view, () => { renderStreak(); }); D.wireBonus(view); }
     view.querySelectorAll("[data-go]").forEach(el => el.onclick = () => goTab(el.dataset.go));
     const bref = view.querySelector("#boostref"); if (bref) bref.onclick = () => openBoost();
     const cg = view.querySelector("#cvgo"); if (cg) cg.onclick = () => openCvWeek();
+    const oq = view.querySelector("#offquick"); if (oq) oq.onclick = () => offerQuick();
+    if (D && D.wireAiki) D.wireAiki(view, home);
     const an = view.querySelector("#allnews"); if (an) an.onclick = openNews;
     view.querySelectorAll("[data-next]").forEach(el => el.onclick = () => { track("next:" + el.dataset.next); if (window.ARENA) window.ARENA.openVoie(el.dataset.next); });
   }
@@ -495,7 +515,7 @@
       if (idx < 0) { store.seen = []; idx = dayIndex % S.length; }
       item = S[idx];
       store.seen.push(idx); store.surpriseIdx = idx;
-      if (item.tokens && window.APP.store) { const a = store.arena || (store.arena = { xp: { data: 0, build: 0, ia: 0 }, done: {}, tokens: 1, wins: 0, losses: 0, lastFree: "" }); a.tokens += item.tokens; }
+      if (item.tokens && window.APP.store) { const a = store.arena || (store.arena = { xp: { data: 0, build: 0, ia: 0 }, done: {}, tokens: 1, wins: 0, losses: 0, lastFree: "" }); a.ryo = (a.ryo || 0) + item.tokens * 15; }
     }
     store.surpriseDay = today; save(); track("surprise");
     open(`<div class="surprise">

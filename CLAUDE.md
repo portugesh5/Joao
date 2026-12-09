@@ -2,7 +2,15 @@
 
 Claude construit et entretient cette appli pour João. Elle doit le surprendre chaque jour et l'aider à progresser en data et en IA.
 
-> **Refonte « Infos + Training » ANNULÉE le 2026-12-09 à la demande de João** (« tout est vide ») : l'appli est revenue à la version précédente (Arène, Mosho, Combat du jour, arcs, Voyage, Moi). `REFONTE.md` est une archive : ne l'applique pas. Une nouvelle proposition de refonte est en cours de validation avec João : n'ajoute ni ne retire de fonctionnalité en attendant, le passage quotidien se limite au contenu (actu, surprises, mots, défis, voies via leurs générateurs).
+> **v3 validée par João le 2026-12-09 (7 décisions « Oui », doc « App João v3 : proposition »)** : la refonte « Infos + Training » est annulée et `REFONTE.md` est une archive. La v3 garde tout le jeu et le branche sur son objectif :
+> 1. Cas de mission (`data/cases.js`, GÉNÉRÉ par `tools/cases.py` : SQL vérifié sur SQL_SEED, Python exécuté, sources réglementaires en tête) : chaque combat libre commence par un cas (juste = +25 % d'attaque, faux = −10 %), et le Combat du jour a un round 4 « Cas de mission ». Ajouter des cas via le script, jamais à la main.
+> 2. Difficulté : `foe()` se cale sur la VRAIE force du Mosho (entraînement, objets, humeur), cible ~56-60 % avant le bonus du cas, soit ~62 % au total.
+> 3. Évolution sur preuve : Sage = 1 grade obtenu, Légendaire = 3 grades (`GRADES_FOR`, arena.js).
+> 4. Une seule monnaie : les jetons ont été convertis en ryō (5 par jeton, `a.oneCur`). Combat libre 15 ryō, boss 40, Combat du jour +60/+25, grade +250. Boutique : indice (20, utilisable au Combat du jour) et seconde chance d'examen (150, une fois par jour et par grade).
+> 5. Arcs = missions fictives (`mission` dans data/arcs.js) ; boss final = livrable publié sur la vitrine (goal proof, tag `mission-arcN` ou `vitrine` pour l'arc 2), que Claude ajoute dans status.json → proofs une fois publié. Arc 4 « La grande migration » (Chimère du Mapping, voie donnee).
+> 6. Combat du jour : round 5 langue (nl les jours pairs, jp les impairs) ; accueil : rappel aïkido en un geste (ressenti ou « pas de cours », va dans aiki.log).
+> 7. Accueil : Combat du jour, prochain pas, aïkido, actu ; le reste replié (surprise, bonus, arc, « J'ai reçu une proposition » en 2 touches).
+> Design v3 : couche « app pro » en fin de styles.css (cartes, boutons, onglets, feuilles), polices Google chargées sans bloquer, écran de démarrage raccourci. Garder ce style pour tout nouvel écran.
 
 ## Architecture
 - PWA statique servie par GitHub Pages depuis `main` (dépôt PUBLIC portugesh5/Joao). Aucun build.

@@ -7,17 +7,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>João</title>
-<link rel="manifest" href="manifest.json?v=38">
+<link rel="manifest" href="manifest.json?v=39">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap">
+<!-- v3 : polices chargées sans bloquer l'affichage (avant, l'écran restait vide tant que Google Fonts ne répondait pas) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap"></noscript>
 <style>
 #boot{position:fixed;inset:0;z-index:50;background:#07061a;overflow:hidden;transition:opacity .45s}
 #boot.out{opacity:0;pointer-events:none}
-#boot .city{position:absolute;inset:0;width:100%;height:100%;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{transform:translateY(40px) scale(1.06);filter:brightness(.4)}to{transform:none;filter:none}}
+#boot .city{position:absolute;inset:0;width:100%;height:100%;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(16px) scale(1.02)}to{transform:none}}
 #boot .burst{animation:spin 30s linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 #boot .sun{animation:pulse 2.2s ease-in-out infinite;transform-origin:200px 360px;transform-box:view-box}
@@ -52,7 +54,7 @@
 @keyframes zoom{to{transform:scale(1.25);opacity:0}}
 @media (prefers-reduced-motion:reduce){#boot *{animation:none!important}#boot .sign{opacity:1}}
 </style>
-<link rel="stylesheet" href="styles.css?v=38">
+<link rel="stylesheet" href="styles.css?v=39">
 </head>
 <body>
 <div id="boot">
@@ -116,7 +118,7 @@
   var mt = setInterval(function () { var m = document.getElementById("bootmsg"); if (m && !m.dataset.stuck) m.textContent = msgs[++mi % msgs.length]; }, 900);
   var t = setInterval(function () { p = Math.min(92, p + (95 - p) * 0.12); f.style.width = p + "%"; }, 120);
   window.__bootDone = function () {
-    var wait = Math.max(150, 1700 - (Date.now() - t0));
+    var wait = Math.max(100, 900 - (Date.now() - t0));
     setTimeout(function () {
       clearInterval(t); clearInterval(mt); f.style.width = "100%";
       var b = document.getElementById("boot"); if (!b) return;
@@ -169,34 +171,35 @@
   </div>
 </div>
 
-<script src="data/content.js?v=38"></script>
-<script src="data/boosts.js?v=38"></script>
-<script src="data/surprises.js?v=38"></script>
-<script src="data/lessons.js?v=38"></script>
-<script src="data/lessons-base.js?v=38"></script>
-<script src="data/cursus-sql.js?v=38"></script>
-<script src="data/cursus-py.js?v=38"></script>
-<script src="data/cursus-js.js?v=38"></script>
-<script src="data/cursus-donnee.js?v=38"></script>
-<script src="data/cursus-ia.js?v=38"></script>
-<script src="data/cursus-agents.js?v=38"></script>
-<script src="data/cursus-claude.js?v=38"></script>
-<script src="data/cursus-outils.js?v=38"></script>
-<script src="data/cursus-nl.js?v=38"></script>
-<script src="data/cursus-jp.js?v=38"></script>
-<script src="data/cursus-lake.js?v=38"></script>
-<script src="data/aikido.js?v=38"></script>
-<script src="data/langs.js?v=38"></script>
-<script src="data/arcs.js?v=38"></script>
-<script src="data/interview.js?v=38"></script>
-<script src="app.js?v=38"></script>
-<script src="mosho.js?v=38"></script>
-<script src="arena.js?v=38"></script>
-<script src="daily.js?v=38"></script>
-<script src="aikido.js?v=38"></script>
-<script src="lang.js?v=38"></script>
-<script src="portrait.js?v=38"></script>
-<script src="music.js?v=38"></script>
-  <script src="sync.js?v=38"></script>
+<script src="data/content.js?v=39"></script>
+<script src="data/boosts.js?v=39"></script>
+<script src="data/surprises.js?v=39"></script>
+<script src="data/lessons.js?v=39"></script>
+<script src="data/lessons-base.js?v=39"></script>
+<script src="data/cursus-sql.js?v=39"></script>
+<script src="data/cursus-py.js?v=39"></script>
+<script src="data/cursus-js.js?v=39"></script>
+<script src="data/cursus-donnee.js?v=39"></script>
+<script src="data/cursus-ia.js?v=39"></script>
+<script src="data/cursus-agents.js?v=39"></script>
+<script src="data/cursus-claude.js?v=39"></script>
+<script src="data/cursus-outils.js?v=39"></script>
+<script src="data/cursus-nl.js?v=39"></script>
+<script src="data/cursus-jp.js?v=39"></script>
+<script src="data/cursus-lake.js?v=39"></script>
+<script src="data/aikido.js?v=39"></script>
+<script src="data/langs.js?v=39"></script>
+<script src="data/arcs.js?v=39"></script>
+<script src="data/interview.js?v=39"></script>
+<script src="data/cases.js?v=39"></script>
+<script src="app.js?v=39"></script>
+<script src="mosho.js?v=39"></script>
+<script src="arena.js?v=39"></script>
+<script src="daily.js?v=39"></script>
+<script src="aikido.js?v=39"></script>
+<script src="lang.js?v=39"></script>
+<script src="portrait.js?v=39"></script>
+<script src="music.js?v=39"></script>
+  <script src="sync.js?v=39"></script>
 </body>
 </html>
