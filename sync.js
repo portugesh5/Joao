@@ -52,7 +52,7 @@
   function weight(x) {
     const ar = x.arena || {}, xp = ar.xp || {};
     return (xp.data || 0) + (xp.build || 0) + (xp.ia || 0) + 5 * Object.keys(ar.done || {}).length + 3 * (ar.wins || 0) + 3 * (ar.stage || 0)
-      + 10 * (x.notes || []).length + 2 * Object.keys(x.days || {}).length + 5 * Object.keys((x.aiki && x.aiki.st) || {}).length;
+      + 10 * (x.notes || []).length + 2 * Object.keys(x.days || {}).length + 5 * Object.keys((x.aiki && x.aiki.st) || {}).length + 2 * (x.tasks || []).length + Object.keys(x.energy || {}).length;
   }
 
   // Au démarrage : récupère le journal le plus récent (autre appareil) et le mot de Claude.

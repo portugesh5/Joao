@@ -10,7 +10,10 @@
   const track = key => {
     store.usage = store.usage || {};
     const d = store.usage[dayKey(new Date())] = store.usage[dayKey(new Date())] || {};
-    d[key] = (d[key] || 0) + 1; save();
+    d[key] = (d[key] || 0) + 1;
+    // v4 : l'appli apprend ton rythme (heures d'activité), pour Keiko et la revue du dimanche.
+    store.hours = store.hours || {}; const hh = new Date().getHours(); store.hours[hh] = (store.hours[hh] || 0) + 1;
+    save();
   };
 
   const now = new Date();
@@ -67,7 +70,7 @@
   sheet.addEventListener("click", e => { if (e.target.closest("[data-close]")) sheet.hidden = true; });
   const close = () => { sheet.hidden = true; };
   let current = "home";
-  const refresh = () => { if (sheet.hidden && tabs[current]) tabs[current](); renderStreak(); };
+  const refresh = () => { if (sheet.hidden) { if (document.body.classList.contains("k-tableau") && window.KEIKO) window.KEIKO.tableau(); else if (tabs[current]) tabs[current](); } renderStreak(); };
   window.APP = { store, save, saveLocal, today, markDone, open, close, track, refresh };
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 
@@ -428,11 +431,15 @@
   }
 
   // ---------- Navigation ----------
-  const tabs = { home, voyage, me };
+  // v4 Keiko : 稽古 accueil, 帳 carnet, 道場 dojos, 己 moi. L'ancien accueil et Voyage restent dans le code (repli si keiko.js manque).
+  const K = () => window.KEIKO;
+  const tabs = { home: () => K() ? K().home() : home(), carnet: () => K() ? K().carnet() : home(), dojos: () => K() ? K().dojos() : voyage(), voyage, me };
+  window.APP.ui = { nextCard, newsLite, openNews, boostOfDay, boostCard, openBoost, offerQuick, openCvWeek, surprise, row, openHabit, tileHtml, wireTiles, weekId, habits, doneToday, C };
   // Anciens noms d'onglets (avant la refonte) : ils mènent au bon endroit.
-  const ALIAS = { play: ["voyage"], arena: ["me", "hero"], radar: ["me", "career"] };
+  const ALIAS = { play: ["dojos"], voyage: ["dojos"], arena: ["me", "hero"], radar: ["me", "career"] };
   function goTab(name) {
     sheet.hidden = true;
+    if (window.KEIKO && document.body.classList.contains("k-tableau")) window.KEIKO.exitTableau();
     if (ALIAS[name]) { const [t, sub] = ALIAS[name]; if (sub) store.meTab = sub; name = t; }
     document.querySelectorAll(".tabbar button").forEach(x => x.classList.toggle("active", x.dataset.tab === name));
     current = name; track("tab:" + name);
@@ -535,7 +542,11 @@
   $("#streak").onclick = () => surprise(true);
 
   // Les autres modules (Arène, Combat du jour) se chargent après app.js : on attend qu'ils soient là.
-  const start = () => { renderStreak(); home(); if (window.__bootDone) window.__bootDone(); setTimeout(() => surprise(false), 600); };
+  const start = () => {
+    renderStreak();
+    const qt = new URLSearchParams(location.search).get("tab");
+    if (location.hash === "#tableau" && window.KEIKO) window.KEIKO.tableau(); else goTab(tabs[qt] ? qt : "home");
+    if (window.__bootDone) window.__bootDone(); if (location.hash !== "#tableau") setTimeout(() => surprise(false), 600); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
