@@ -409,13 +409,13 @@
   function nav() {
     if (document.querySelector(".t-nav")) return;
     const n = document.createElement("nav"); n.className = "t-nav";
-    n.innerHTML = `<button data-t="page"><b>頁</b>La page</button><button data-t="combat"><b>戦</b>Combat</button><button class="t-kiai" id="tkiai" aria-label="Kiai : dicter une mission"><span>声</span></button><button data-t="tome"><b>巻</b>Le tome</button><button data-t="moi"><b>己</b>Moi</button>`;
+    n.innerHTML = `<button data-t="page"><b>頁</b>La page</button><button data-t="combat"><b>戦</b>Combat</button><button data-t="cours"><b>学</b>Cours</button><button class="t-kiai" id="tkiai" aria-label="Kiai : dicter une mission"><span>声</span></button><button data-t="tome"><b>巻</b>Le tome</button><button data-t="moi"><b>己</b>Moi</button>`;
     document.body.appendChild(n);
     n.querySelectorAll("[data-t]").forEach(b => b.onclick = () => APP.goTab(b.dataset.t));
     n.querySelector("#tkiai").onclick = () => kiai(true);
   }
   function mark(name) { cur = name; document.querySelectorAll(".t-nav [data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === name)); }
-  const VIEWS = { page, combat, tome, moi };
+  const VIEWS = { page, combat, tome, moi, cours: () => { const v = $v(); if (window.COURS) window.COURS.view(v); window.scrollTo(0, 0); } };
   window.TOME_ARCWIN = arcVictory;
   function show(name) { if (document.body.classList.contains("t-kiosk")) document.body.classList.remove("t-kiosk"); mark(name); VIEWS[name](); }
   function rerender() { if (document.body.classList.contains("t-kiosk")) return kiosque(); (VIEWS[cur] || page)(); }

@@ -466,7 +466,7 @@
   const K = () => window.KEIKO;
   const tabs = { home: () => K() ? K().home() : home(), carnet: () => K() ? K().carnet() : home(), dojos: () => K() ? K().dojos() : voyage(), voyage, me,
     // v5 « Le Tome » (tome.js) : 4 vues, la version classique reste accessible (store.classic).
-    page: () => TM().show("page"), combat: () => TM().show("combat"), tome: () => TM().show("tome"), moi: () => TM().show("moi") };
+    page: () => TM().show("page"), combat: () => TM().show("combat"), tome: () => TM().show("tome"), moi: () => TM().show("moi"), cours: () => tomeOn() ? TM().show("cours") : (window.COURS && window.COURS.view(document.querySelector("#view") || document.body)) };
   const TM = () => window.TOME, tomeOn = () => !!(window.TOME && window.TOME.on());
   const TOME_MAP = { home: "page", dojos: "combat", voyage: "combat", play: "combat", arena: "combat", me: "moi", radar: "moi" };
   // v6 (demandé par João) : les tables lues par une question sont affichées avant la requête, pour ne jamais répondre à l'aveugle.

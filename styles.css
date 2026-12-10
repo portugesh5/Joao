@@ -1436,3 +1436,31 @@ body:not(.th-kit):not(.th-sh) .isl{color:#eef}
 .t-chapter .t-story{font-size:1.02rem;line-height:1.6;border-left:4px solid var(--t-or,#ff8a3d);padding-left:12px}
 .t-chq{margin:16px 0;padding:12px 14px;border:2px solid currentColor;border-radius:14px;background:rgba(80,140,255,.08)}.t-chq p{margin:.3em 0 .7em}
 .t-chapter .btn.ghost{margin-top:8px;width:100%}
+/* v73 : 学 Cours et 🛠 Pratique (cours.js) */
+.cr-mode{display:flex;gap:6px;margin:0 0 10px}.cr-mode button{flex:1;padding:10px;border-radius:12px;border:2px solid currentColor;background:none;color:inherit;font:800 14px Inter,system-ui,sans-serif;opacity:.55;cursor:pointer}.cr-mode button.on{opacity:1;background:rgba(255,138,30,.14)}
+.cr-tabs{display:flex;gap:6px;margin:0 0 12px}.cr-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:2px solid rgba(127,127,127,.35);background:none;color:inherit;font:700 12px Inter,system-ui,sans-serif;cursor:pointer}
+.cr-tabs button b{font:900 16px "Space Grotesk",Inter,sans-serif}.cr-tabs button small{opacity:.6}.cr-tabs button.on{border-color:#ff8a1e;background:rgba(255,138,30,.12)}
+.cr-list{display:flex;flex-direction:column;gap:8px}
+.cr-f{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-radius:14px;border:2px solid rgba(127,127,127,.3);background:rgba(127,127,127,.06);color:inherit;cursor:pointer;font:inherit}
+.cr-f i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:900 14px Inter,sans-serif;font-style:normal;background:#ff8a1e;color:#111}.cr-f.seen i{background:#5b9bff;color:#fff}
+.cr-f span{flex:1;display:flex;flex-direction:column;gap:2px}.cr-f small{opacity:.65;font-size:12px}.cr-f em{font-style:normal;font-weight:900;opacity:.7}
+.cr-idea{font-size:15.5px;line-height:1.55}.cr-pont{padding:10px 12px;border-radius:12px;background:rgba(91,155,255,.12);border-left:4px solid #5b9bff;font-size:14px}.cr-pont b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b9bff}
+.cr-ex{margin:16px 0;padding-top:12px;border-top:1px dashed rgba(127,127,127,.4)}
+.cr-lab{margin:8px 0 4px;font:800 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.cr-code{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:2px solid #23283a;background:#11131c;color:#e9ecf5;font:500 13.5px/1.5 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;resize:vertical;tab-size:2;white-space:pre;overflow:auto}
+.cr-btns{display:flex;gap:8px;margin:8px 0}.cr-btns .btn{flex:1;margin:0}
+.cr-note{font-size:14px;line-height:1.5}.cr-note code{background:rgba(127,127,127,.18);padding:1px 5px;border-radius:5px}
+.cr-out{margin:0;padding:10px 12px;border-radius:12px;background:#0b1a12;color:#b9f5cf;font:500 13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}.cr-out.err{background:#2a0f12;color:#ffb3b8}.cr-out.empty{background:none;color:inherit;opacity:.7}
+.cr-tw{overflow-x:auto;border-radius:12px;border:2px solid #23283a}.cr-t{border-collapse:collapse;width:100%;font:500 13px ui-monospace,Menlo,monospace;background:#11131c;color:#e9ecf5}
+.cr-t th{background:#1d2232;color:#ffb066;text-align:left;padding:6px 8px;white-space:nowrap}.cr-t td{padding:6px 8px;border-top:1px solid #23283a;white-space:nowrap}.cr-t td.nul{color:#8a8fa3;font-style:italic}
+.cr-n{font-size:12px;opacity:.65;margin:4px 0}
+.cr-res.flash{animation:crflash .6s}@keyframes crflash{from{transform:scale(.98);filter:brightness(1.6)}to{transform:none;filter:none}}
+.cr-essai{margin:16px 0;padding:12px 14px;border-radius:14px;border:2px dashed #ff8a1e}.cr-essai b{color:#ff8a1e}.cr-essai p{margin:.3em 0 0}
+.cr-dbtn{display:flex;flex-direction:column;gap:2px}.cr-dbtn small{font-weight:600;opacity:.8;font-size:12px}
+.cr-nav{display:flex;justify-content:space-between;gap:8px;margin:10px 0}.cr-nav .btn{flex:1;margin:0;font-size:13px}
+.cr-tests{list-style:none;padding:0;margin:10px 0}.cr-tests li{padding:6px 10px;border-radius:10px;margin:4px 0;font-weight:700}.cr-tests li.ok{background:rgba(70,200,120,.16);color:#2f9e5c}.cr-tests li.ko{background:rgba(255,90,90,.14);color:#e0484f}
+.cr-win{font-weight:800;color:#2f9e5c}
+.cr-hint{margin:10px 0}.cr-hint summary{cursor:pointer;font-weight:700}
+.cr-bar{height:10px;border-radius:6px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:10px}.cr-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a1e,#5b9bff)}
+body.th-sh .cr-f,body.th-sh .cr-tabs button,body.th-sh .cr-mode button{border-color:#111}
+.t-nav button{min-width:0!important;padding-left:6px!important;padding-right:6px!important}

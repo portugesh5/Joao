@@ -132,8 +132,10 @@
       <p class="fsub">${s.all} leçon${s.all > 1 ? "s" : ""} réussie${s.all > 1 ? "s" : ""} · ${s.wins} combat${s.wins > 1 ? "s" : ""} gagné${s.wins > 1 ? "s" : ""}</p>
       <p class="isl-champ">${champArt(cid, 46)}<span><b>${esc(champ(cid).n)}</b><small>${esc(champ(cid).t)} · ${s.master ? "battu à chaque grade" : `t'attend au grade ${esc(s.g ? s.g.name : "")}`}</small></span></p>
       <button class="btn big" id="iwild">⚔ Combat sauvage</button>
+      ${(window.COURS_DATA || {})[cid] ? `<button class="btn ghost" id="icours">学 Le cours de l'île (exemples en direct)</button>` : ""}
       <button class="btn ghost" id="ivoie">${s.ready ? `🏆 Défier ${esc(champ(cid).n)}` : "Continuer la voie"}</button></div>`, "--accent");
     document.querySelector("#sheet-body #iwild").onclick = () => battle(cid);
+    const ic = document.querySelector("#sheet-body #icours"); if (ic) ic.onclick = () => { APP().store.coursVoie = cid; APP().close(); APP().goTab && APP().goTab("cours"); };
     document.querySelector("#sheet-body #ivoie").onclick = () => AR().openVoie(cid);
   }
 
