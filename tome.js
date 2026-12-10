@@ -257,8 +257,9 @@
       <div class="t-voies">${voies().map(x => `<button class="t-voie ${x.ready ? "ready" : ""} ${x.master ? "master" : ""}" data-voie="${x.cid}" style="--vc:${x.color}">
         <b>${esc(x.k)}</b><span>${esc(x.n)}</span><em>${x.master ? "免許皆伝" : esc(x.g)}</em>
         <i class="t-vbar"><i style="width:${x.pct}%"></i></i><small>${x.ready ? "🥋 Examen prêt" : x.master ? "Maîtrisée" : `${x.done}/${x.total}`}${x.passed ? ` · ${"★".repeat(x.passed)}` : ""}</small></button>`).join("")}</div>
-      <details class="t-more" id="tdojod"><summary>Dojo complet : quête, défis SQL et Python, anciens parcours</summary><div id="tdojo"></div></details>
-      <details class="t-more" id="tfight"><summary>Arène libre et ton compagnon</summary><div id="tfighter"></div></details>`;
+      <!-- v6.4 (demandé par João le 2026-12-10 : « n'ont plus lieu d'être ») : masqués, pas supprimés. #tdojo sert encore au bouton Révisions. -->
+      <details class="t-more" id="tdojod" hidden><summary>Dojo complet : quête, défis SQL et Python, anciens parcours</summary><div id="tdojo"></div></details>
+      <details class="t-more" id="tfight" hidden><summary>Arène libre et ton compagnon</summary><div id="tfighter"></div></details>`;
     if (D) D.wireCard(v, () => combat());
     if (window.DAILY && window.DAILY.wireGoals) window.DAILY.wireGoals(v);
     setTimeout(arcVictory, 900);
