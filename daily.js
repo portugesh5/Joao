@@ -49,7 +49,7 @@
           ${on ? `<p class="note">${esc(arc.rule)} Le Combat du jour puise dans cette voie.</p>` : ""}` : `<p class="fsub">${arc.goals.map(g => esc(g.t)).join(" · ")}</p>`}
         </div></div>`;
     };
-    return `<div class="arcmap">${A.map(node).join("")}<div class="arcnode final"><div class="arcdot">${esc(window.ARC_FINAL.k)}</div><div><p class="fsub">Boss final</p><h4>${esc(window.ARC_FINAL.n)}</h4><p class="fsub">${esc(window.ARC_FINAL.t)}</p></div></div></div>`;
+    return `<div class="arcmap">${A.map(node).join("")}<div class="arcnode final"><div class="arcdot">${(window.ART || {}).bossFinal ? `<img src="img/${esc(window.ART.bossFinal)}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:50%">` : esc(window.ARC_FINAL.k)}</div><div><p class="fsub">Boss final</p><h4>${esc(window.ARC_FINAL.n)}</h4><p class="fsub">${esc(window.ARC_FINAL.t)}</p></div></div></div>`;
   }
 
   // ---------- Objectifs du boss : chacun s'ouvre en un geste (v6.2) ----------
