@@ -22,5 +22,7 @@ window.ART = {
   bossFinal: "boss-final.webp",
   // Vue de dos en combat (prompts dans joao-data gemini-prompts.md) : ajoute ici chaque île dont les 3 images back-*.webp sont dans img/.
   // py = back-mosho-*, nl et jp = back-lang-*. Absente = la face retournée.
+  // v70 : bestiaire sauvage de l'Archipel (isles.js WILD), une image par monstre : wild-<id>.webp. Ajoute l'id quand l'image est dans img/.
+  wild: Object.fromEntries([].map(k => [k, `wild-${k}.webp`])),
   isleBack: Object.fromEntries([].map(k => [k, [0, 1, 2].map(i => `back-${k === "py" ? "mosho" : k === "nl" || k === "jp" ? "lang" : k}-${i}.webp`)]))
 };

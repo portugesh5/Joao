@@ -134,10 +134,37 @@
     const g = s.g || s.c.grades[0];
     return shuffle(learned.concat(g.lessons.filter(l => ok(l) && l.lv <= 2)));
   }
+  // v70 : bestiaire sauvage de l'Archipel (11 monstres originaux, 3 niveaux). Image : ART.wild[id], sinon dessin SVG de secours (k).
+  // tier 1 commun (3 coups), 2 rare (4 coups), 3 élite (5 coups). Plus fort = plus de ryō.
+  const WILD = [
+    { id: "doublonnet", tier: 1, n: "Doublonnet", c: "#6b9bff", k: "twins", t: "Une gelée qui se coupe en deux dès qu'on la regarde." },
+    { id: "nullard", tier: 1, n: "Nullard", c: "#9a978f", k: "ghost", t: "Un fantôme avec un trou à la place du ventre." },
+    { id: "coquillard", tier: 1, n: "Coquillard", c: "#ffd166", k: "bug", t: "Un scarabée dont les taches ne sont jamais au bon endroit." },
+    { id: "formatox", tier: 1, n: "Formatox", c: "#7ed957", k: "slime", t: "Un caméléon qui change de format à chaque ligne." },
+    { id: "orphelune", tier: 2, n: "Orphelune", c: "#c0a0ff", k: "bat", t: "Une phalène perdue qui cherche sa clé parente." },
+    { id: "encodrak", tier: 2, n: "Encodrak", c: "#4fd1d9", k: "bug", t: "Un lézard en pixels brouillés, accents illisibles." },
+    { id: "fuitarde", tier: 2, n: "Fuitarde", c: "#ff7aa8", k: "jelly", t: "Une méduse qui laisse fuir des données personnelles." },
+    { id: "derivore", tier: 2, n: "Dérivore", c: "#9ad1ff", k: "kraken", t: "Une anguille qui dérive en silence, mois après mois." },
+    { id: "hallucinox", tier: 3, n: "Hallucinox", c: "#b58cff", k: "cloud", t: "Un renard mirage : sûr de lui, et faux." },
+    { id: "silotaure", tier: 3, n: "Silotaure", c: "#ff9a52", k: "golem", t: "Un taureau cuirassé de silos qui ne se parlent pas." },
+    { id: "mainframor", tier: 3, n: "Mainframor", c: "#ffd166", k: "mainframe", t: "Une vieille machine kraken. Elle était là avant toi." }
+  ];
+  const TIER = { 1: { n: "Commun", hit: 34, ryo: 15 }, 2: { n: "Rare", hit: 25, ryo: 20 }, 3: { n: "Élite", hit: 20, ryo: 30 } };
+  // Le niveau de l'adversaire suit la forme de ton compagnon et la taille du paquet de questions (assez de questions pour le battre).
+  function wildFor(s, n) {
+    const max = Math.min(1 + (s.form || 0) + (s.lv >= 8 ? 1 : 0), n >= 7 ? 3 : n >= 5 ? 2 : 1, 3);
+    const r = Math.random(), t = max === 1 ? 1 : max === 2 ? (r < .6 ? 1 : 2) : (r < .4 ? 1 : r < .8 ? 2 : 3);
+    const L = WILD.filter(w => w.tier === t); return L[Math.floor(Math.random() * L.length)];
+  }
+  function wildArt(w, size) {
+    const W = ((window.ART || {}).wild || {})[w.id];
+    if (W) return `<img class="isl-img wild" src="img/${esc(W)}" alt="${esc(w.n)}" style="width:${size}px;height:${size}px">`;
+    return AR() ? AR().foeSvg({ n: w.n, s: "", c: w.c, k: w.k }, size) : "";
+  }
   function battle(cid) {
     const s = state(cid), P = pool(s), a = A(), B = AR() && AR().beasts ? AR().beasts() : [];
     if (!P.length) return;
-    const foe = B.length ? B[Math.floor(Math.random() * Math.min(B.length, 12))] : { n: "Monstre sauvage", s: "?", c: "#888", k: "ghost" };
+    const foe = wildFor(s, P.length), TI = TIER[foe.tier];
     const sp = (M() && M().SPECIES[s.sp]) || { n: "Compagnon" };
     const flv = Math.max(1, s.lv + Math.floor(Math.random() * 3) - 1);
     let me = 100, fh = 100, i = 0; const log = [];
@@ -148,12 +175,12 @@
       const l = P[i], order = shuffle(l.options.map((_, j) => j));
       APP().open(`<div class="pk">
         <div class="pk-field">
-          <div class="pk-box foe"><b>${esc(foe.n)}</b><span>Niv. ${flv}</span><i class="pk-hp ${hpc(fh)}"><i style="width:${fh}%"></i></i></div>
-          <div class="pk-foe" id="pkf">${AR() ? AR().foeSvg(foe, 96) : ""}</div>
+          <div class="pk-box foe"><b>${esc(foe.n)}</b><span>${TI.n} · Niv. ${flv + (foe.tier - 1) * 2}</span><i class="pk-hp ${hpc(fh)}"><i style="width:${fh}%"></i></i></div>
+          <div class="pk-foe" id="pkf">${wildArt(foe, 96)}</div>
           <div class="pk-me" id="pkm">${mon(s, 110, true)}</div>
           <div class="pk-box me"><b>${esc(sp.n)}</b><span>Niv. ${s.lv}</span><i class="pk-hp ${hpc(me)}"><i style="width:${me}%"></i></i><small>${me} / 100</small></div>
         </div>
-        <div class="pk-q"><p class="stype">${i === 0 ? `Un ${esc(foe.n)} sauvage apparaît !` : `Tour ${i + 1}`} · Que fait ${esc(sp.n)} ?</p>
+        <div class="pk-q"><p class="stype">${i === 0 ? `Un ${esc(foe.n)} sauvage apparaît ! ${foe.tier > 1 ? `(${TI.n.toLowerCase()})` : ""}` : `Tour ${i + 1}`} · Que fait ${esc(sp.n)} ?</p>
           ${l.title ? `<h4>${esc(l.title)}</h4>` : ""}${window.QCODE ? window.QCODE(l) : ""}
           ${l.want ? `<p class="fsub">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
           <p class="task">${esc(l.q)}</p></div>
@@ -162,7 +189,7 @@
       document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => {
         const good = +b.dataset.o === l.answer; log.push({ l, ok: good }); i++;
         document.querySelectorAll("#sheet-body [data-o]").forEach(x => { x.disabled = true; if (+x.dataset.o === l.answer) x.classList.add("ok"); else if (x === b) x.classList.add("ko"); });
-        if (good) fh = Math.max(0, fh - 25); else me = Math.max(0, me - 34);
+        if (good) fh = Math.max(0, fh - TI.hit); else me = Math.max(0, me - 34);
         if (!good) { a.rev = a.rev || {}; if (a.done && a.done[l.id]) a.rev[l.id] = { due: today(), step: 0 }; }
         const t = document.querySelector(good ? "#sheet-body #pkf" : "#sheet-body #pkm");
         if (t) { t.classList.add("hit"); t.insertAdjacentHTML("beforeend", `<span class="hitfx">${good ? "バキッ！" : "ドカッ！"}</span>`); }
@@ -177,13 +204,13 @@
       const win = fh <= 0 || (me > 0 && fh < me);
       a.isle = a.isle || {}; const I = a.isle[cid] = a.isle[cid] || { w: 0 };
       const paid = I.pd === today() ? I.pn || 0 : 0;
-      if (win) { I.w = (I.w || 0) + 1; if (paid < 3) { a.ryo = (a.ryo || 0) + 15; I.pd = today(); I.pn = paid + 1; } }
+      if (win) { I.w = (I.w || 0) + 1; if (paid < 3) { a.ryo = (a.ryo || 0) + TI.ryo; I.pd = today(); I.pn = paid + 1; } }
       APP().track("isle:" + (win ? "win" : "lose") + ":" + cid); APP().save();
       const s2 = state(cid), lvUp = s2.lv > s.lv;
       if (win && M()) M().fx(lvUp ? "levelup" : "win", lvUp ? `${sp.n} passe niveau ${s2.lv} !` : "Victoire !", foe.n);
       APP().open(`<div class="result ${win ? "win" : ""}"><div class="isl-big">${mon(s2, 130)}</div>
         <h3>${win ? `${esc(foe.n)} est K.O. !` : `${esc(sp.n)} est K.O.…`}</h3>
-        <p>${log.filter(x => x.ok).length}/${log.length} bonnes réponses. ${win ? (paid < 3 ? "+15 ryō. " : "") + (lvUp ? `${esc(sp.n)} passe niveau ${s2.lv} !` : "") : "Les notions ratées reviennent dans tes révisions du jour."}</p>
+        <p>${log.filter(x => x.ok).length}/${log.length} bonnes réponses. ${win ? (paid < 3 ? `+${TI.ryo} ryō. ` : "") + (lvUp ? `${esc(sp.n)} passe niveau ${s2.lv} !` : "") : "Les notions ratées reviennent dans tes révisions du jour."}</p>
         <p class="fsub">Pour faire évoluer ${esc(sp.n)} : ${s2.master ? "il est déjà légendaire." : `décroche le grade ${esc(s2.g ? s2.g.name : "")} de cette voie.`}</p></div>
         <button class="btn" id="pkagain">⚔ Encore un combat</button><button class="btn ghost" data-close>Retour à l'archipel</button>`, "--accent");
       document.querySelector("#sheet-body #pkagain").onclick = () => battle(cid);
@@ -191,5 +218,5 @@
     show();
   }
 
-  window.ISLES = { map, wire, open, battle, state, PAIR, CHAMPS, champ, champArt, champHead };
+  window.ISLES = { map, wire, open, battle, state, PAIR, CHAMPS, champ, champArt, champHead, WILD, TIER };
 })();
