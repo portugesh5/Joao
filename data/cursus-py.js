@@ -801,6 +801,50 @@ window.CURSUS.py = {
      ],
      "answer": 0,
      "explain": "continue saute la ligne vide sans planter : int(\"\") aurait levé une erreur. C'est ton WHERE col <> '' avant le CAST."
+    },
+    {
+     "code": "print(7 // 2, 7 % 2, 7 / 2)",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "3 1 3.5",
+      "3.5 1 3.5",
+      "3 1 3"
+     ],
+     "answer": 0,
+     "explain": "// donne la division entière (3), % le reste (1), / la division normale (3.5). En SQL, 7 / 2 entre deux entiers donne souvent 3 : attention aux moyennes."
+    },
+    {
+     "code": "ligne = \"BE;1000;Bruxelles\"\nmorceaux = ligne.split(\";\")\nprint(len(morceaux), morceaux[1])",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "3 1000",
+      "3 BE",
+      "2 1000"
+     ],
+     "answer": 0,
+     "explain": "split(\";\") coupe en 3 morceaux numérotés 0, 1, 2 : morceaux[1] est le 2e, 1000. C'est la lecture d'un CSV ligne par ligne."
+    },
+    {
+     "code": "stock = 3\nwhile stock > 0:\n    stock = stock - 1\nprint(stock)",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "0",
+      "1",
+      "-1"
+     ],
+     "answer": 0,
+     "explain": "La boucle tourne tant que stock > 0 : 3, 2, 1, puis s'arrête quand stock vaut 0. print est hors de la boucle, il n'affiche qu'une fois."
+    },
+    {
+     "code": "age = 17\npays = \"BE\"\nprint(age >= 18 or pays == \"BE\", age >= 18 and pays == \"BE\")",
+     "q": "Qu'affiche ce code ?",
+     "options": [
+      "True False",
+      "False False",
+      "True True"
+     ],
+     "answer": 0,
+     "explain": "or : une seule condition vraie suffit (pays == \"BE\"). and : il faut les deux, et age >= 18 est faux. Même logique que OR et AND dans un WHERE."
     }
    ]
   },

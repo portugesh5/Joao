@@ -374,6 +374,27 @@ for v in lignes:
 print(total)
 """, ["15", "Une erreur", "105"], 0, "continue saute la ligne vide sans planter : int(\"\") aurait levé une erreur. C'est ton WHERE col <> '' avant le CAST.")
 
+# Renfort du 2026-12-10 (examen Débutant raté à 8/12 le 2026-12-09) : 4 QCM de plus sur la division, les textes, la boucle while et les booléens.
+xd("""
+print(7 // 2, 7 % 2, 7 / 2)
+""", ["3 1 3.5", "3.5 1 3.5", "3 1 3"], 0, "// donne la division entière (3), % le reste (1), / la division normale (3.5). En SQL, 7 / 2 entre deux entiers donne souvent 3 : attention aux moyennes.")
+xd("""
+ligne = "BE;1000;Bruxelles"
+morceaux = ligne.split(";")
+print(len(morceaux), morceaux[1])
+""", ["3 1000", "3 BE", "2 1000"], 0, "split(\";\") coupe en 3 morceaux numérotés 0, 1, 2 : morceaux[1] est le 2e, 1000. C'est la lecture d'un CSV ligne par ligne.")
+xd("""
+stock = 3
+while stock > 0:
+    stock = stock - 1
+print(stock)
+""", ["0", "1", "-1"], 0, "La boucle tourne tant que stock > 0 : 3, 2, 1, puis s'arrête quand stock vaut 0. print est hors de la boucle, il n'affiche qu'une fois.")
+xd("""
+age = 17
+pays = "BE"
+print(age >= 18 or pays == "BE", age >= 18 and pays == "BE")
+""", ["True False", "False False", "True True"], 0, "or : une seule condition vraie suffit (pays == \"BE\"). and : il faut les deux, et age >= 18 est faux. Même logique que OR et AND dans un WHERE.")
+
 # ---------------- Grade 2 : compléter ----------------
 LV2 = ["Texte : découper et recoller", "Valeurs vides", "Boucles plus fines", "Une table en Python", "Compter et grouper",
        "Trier", "Fonctions utiles", "Erreurs et validation", "Ensembles et réconciliation", "pandas, ton SQL en Python"]
