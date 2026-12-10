@@ -58,7 +58,9 @@ window.LANGS = {
     { w: "大掃除", r: "ōsōji", f: "le grand ménage de fin d'année", t: "Culture" },
     { w: "漢字", r: "kanji", f: "le kanji, caractère chinois (今年の漢字 : le kanji de l'année)", t: "Culture" },
     { w: "予算", r: "yosan", f: "le budget", t: "Actu" },
-    { w: "花札", r: "hanafuda", f: "les cartes à fleurs (le premier produit de Nintendo)", t: "Culture" }
+    { w: "花札", r: "hanafuda", f: "les cartes à fleurs (le premier produit de Nintendo)", t: "Culture" },
+    { w: "照合", r: "shōgō", f: "le rapprochement, la réconciliation (de données)", t: "Travail" },
+    { w: "数独", r: "sūdoku", f: "le sudoku (« chiffre seul »)", t: "Culture" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -136,6 +138,8 @@ window.LANGS = {
     { w: "de oplichting", f: "l'arnaque, l'escroquerie", t: "Actu" },
     { w: "de inflatie", f: "l'inflation", t: "Actu" },
     { w: "de regeringscrisis", f: "la crise gouvernementale", t: "Actu" },
-    { w: "het rekenblad", f: "la feuille de calcul, le tableur (mot flamand pour Excel)", t: "Réunion data" }
+    { w: "het rekenblad", f: "la feuille de calcul, le tableur (mot flamand pour Excel)", t: "Réunion data" },
+    { w: "de betoging", f: "la manifestation (dans la rue)", t: "Actu" },
+    { w: "de schadeclaim", f: "la déclaration de sinistre (assurance)", t: "Travail" }
   ]
 };

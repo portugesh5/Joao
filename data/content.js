@@ -1,17 +1,17 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-09",
+  updated: "2026-12-10",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
-      title: "Agents IA : la qualité des données bloque tout",
-      teaser: "76 % des responsables data le disent.",
+      title: "Assurance : les agents IA passent en production",
+      teaser: "Sinistres, souscription, onboarding : où ils sont déjà.",
       items: [
-        { h: "Le chiffre", p: "Enquête de The Modern Data Company (août 2026, plus de 540 réponses, 66 pays) : 75,9 % citent la qualité et la confiance dans les données parmi les 3 premiers freins aux agents IA. Seuls 8,4 % jugent leurs données assez fiables pour la production. Source : IT Brief, 20 août 2026." },
-        { h: "Le contexte manque", p: "63,5 % citent l'absence de contexte et de lignage (d'où vient la donnée, qui l'a transformée). 60,9 % disent qu'une couche de contexte fiable est indispensable, mais 16 % seulement en construisent une vraiment." },
-        { h: "Explicable ou rien", p: "65,1 % exigent que les décisions de l'IA soient explicables, mais 39 % seulement gardent une piste d'audit ou un lien vers la donnée source. C'est l'écart entre l'envie et la réalité." },
-        { h: "Pour toi", p: "Réconciliation, règles de qualité, lignage d'une migration : c'est exactement ce qui manque pour mettre un agent en production. Une phrase pour ton CV : « je rends les données prêtes pour l'IA »." }
+        { h: "Où ils travaillent", p: "Capgemini (World Cloud Report in Financial Services 2026, plus de 1 000 répondants, cité par Computer Weekly) : chez les assureurs, les agents servent d'abord au service client (70 %), à la souscription (68 %), aux sinistres (65 %) et à l'onboarding (58 %)." },
+        { h: "Mais rarement à grande échelle", p: "Selon la même étude, seulement 10 % des banques et assureurs déploient des agents à grande échelle, et 48 % des banques créent des rôles pour superviser l'IA. Le goulot, ce n'est pas le modèle : c'est la donnée et le contrôle." },
+        { h: "Les leaders accélèrent", p: "CIO Dive (6 novembre 2026) : Allstate dit que 97 % de ses employés sont certifiés IA et prépare son propre agent pour 2027 ; Manulife vise 1 milliard de dollars de valeur IA d'ici 2027 et a donné Copilot à plus de 30 000 personnes." },
+        { h: "Pour toi", p: "Un agent qui traite un sinistre lit des données migrées : si la police, le client ou la garantie sont mal mappés, il se trompe en série. Ta phrase d'entretien : « I make insurance data reliable enough for AI agents to act on it »." }
       ]},
     { id: "psy", label: "Psycho", sfx: "ピカッ", icon: "心", color: "--psy",
       title: "Rater un examen, c'est de l'entraînement",
