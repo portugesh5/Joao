@@ -39,7 +39,7 @@ window.ARCS = [
     mission: { client: "Assureur vie (fictif)", brief: "Bascule complète d'un portefeuille de contrats vers un nouveau système, avec données personnelles. Ta mission : le plan de migration (approche, mapping, rejets, critères de go/no-go, RGPD, plan de retour arrière).", livrable: "Un plan de migration d'une page, publié sur ta vitrine : ta pièce maîtresse d'entretien" },
     goals: [
       { t: "Grade Donnée Débutant", kind: "exam", key: "vdo1" },
-      { t: "Grade SQL Intermédiaire", kind: "exam", key: "vsql2" },
+      { t: "Grade Donnée Intermédiaire", kind: "exam", key: "vdo2" },
       { t: "Mission : préparer la bascule (5 cas, 4 justes)", kind: "mission", cats: ["migration", "rgpd"], tag: "mission-arc4" }
     ] }
 ];

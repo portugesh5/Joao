@@ -56,12 +56,22 @@
     const d = g ? g.lessons.filter(l => done[l.id]).length : 0, tot = g ? g.lessons.length : 1;
     const all = c.grades.reduce((n, x) => n + x.lessons.filter(l => done[l.id]).length, 0);
     const lang = !!c.lang, need2 = lang ? 3 : 2;
-    const form = passed >= need2 ? 2 : passed >= 1 ? 1 : 0, master = !g;
+    // v7.2 (João : « l'évolution sera trop rapide ») : une forme demande le grade ET des notions ancrées (révisées au moins 2 fois).
+    // Langues : leurs mots vont dans les cartes, pas dans les révisions : l'ancrage y est compté comme acquis.
+    const rev = a.rev || {}, anch = gs => { const L = gs.flatMap(x => x.lessons.filter(l => done[l.id])); return { n: L.filter(l => lang || !rev[l.id] || (rev[l.id].step || 0) >= 2).length, t: Math.max(1, gs.reduce((k, x) => k + x.lessons.length, 0)) }; };
+    const A1 = anch(c.grades.slice(0, 1)), A2 = anch(c.grades.slice(0, need2)), AL = anch(c.grades);
+    const ok1 = passed >= 1 && A1.n / A1.t >= .5, ok2 = passed >= need2 && A2.n / A2.t >= .6;
+    // Une forme atteinte ne se perd jamais (les formes gagnées avant la v7.2, à l'ancienne règle, sont gardées).
+    a.isle = a.isle || {}; const IS = a.isle[cid] = a.isle[cid] || { w: 0 };
+    if (IS.fm == null) IS.fm = passed >= need2 ? 2 : passed >= 1 ? 1 : 0;
+    const form = Math.max(IS.fm, ok2 ? 2 : ok1 ? 1 : 0), master = !g && AL.n / AL.t >= .7;
+    IS.fm = form;
+    const anchor = form === 0 ? { ...A1, need: Math.ceil(A1.t * .5) } : form === 1 ? { ...A2, need: Math.ceil(A2.t * .6) } : { ...AL, need: Math.ceil(AL.t * .7) };
     // stade 0-6 pour le dessin SVG : bébé 0-1, évolution 2-4, finale 5-6 (formOf de mosho.js)
     const stage = master ? 6 : form === 2 ? 5 : form === 1 ? 2 + Math.min(2, Math.floor(d / tot * 3)) : (d / tot >= .5 ? 1 : 0);
-    const isle = (a.isle || {})[cid] || {}, wins = isle.w || 0;
-    return { cid, c, sp: PAIR[cid] || "mosho", passed, g, d, tot, pct: g ? Math.round(d / tot * 100) : 100, all, form, stage, master, wins,
-      lv: 1 + Math.floor((all + wins * 2) / 3), ready: !!g && d >= tot && g.exam && g.exam.kind === "quiz", fog: !all && !passed };
+    const wins = IS.w || 0;
+    return { cid, c, sp: PAIR[cid] || "mosho", passed, g, d, tot, anchor, need2, pct: g ? Math.round(d / tot * 100) : 100, all, form, stage, master, wins,
+      lv: 1 + Math.floor((all + anchor.n * 2 + wins) / 4), ready: !!g && d >= tot && g.exam && g.exam.kind === "quiz", fog: !all && !passed };
   }
   const list = () => [...ORDER.filter(id => CU()[id]), ...Object.keys(CU()).filter(id => !ORDER.includes(id))].map(state);
   const short = c => c.name.replace(/^Voie (du |de l'|des |de la |de )/, "");
@@ -111,7 +121,8 @@
 
   function open(cid) {
     const s = state(cid), sp = (M() && M().SPECIES[s.sp]) || { n: "?", type: "", k: "" };
-    const nextForm = s.master ? "Légendaire : rien au-dessus." : s.form === 2 ? "Dernière étape : maîtriser la voie pour la forme légendaire." : s.form === 1 ? `Forme finale au grade suivant (${esc(s.g ? s.g.name : "")}).` : `2e forme dès ton grade ${esc(s.g ? s.g.name : "Débutant")}.`;
+    const gNeed = s.form === 0 ? 1 : s.form === 1 ? s.need2 : s.c.grades.length, gOk = s.passed >= gNeed, aOk = s.anchor.n >= s.anchor.need;
+    const nextForm = s.master ? "Légendaire : rien au-dessus." : `Pour ${s.form === 2 ? "la forme légendaire" : s.form === 1 ? "la forme finale" : "la 2e forme"} : ${gOk ? "✓ grade" : `grade ${esc((s.c.grades[gNeed - 1] || {}).name || "")}`} · ${aOk ? "✓ ancrage" : `ancrage ${s.anchor.n}/${s.anchor.need} notions (révisées 2 fois : révisions du jour ou combats sauvages)`}.`;
     APP().open(`<div class="isl-sheet" style="--vc:${s.c.color || "#ffb066"}">
       <p class="stype">${esc(s.c.kanji || "")} Île ${esc(short(s.c))}</p>
       <div class="isl-big">${mon(s, 170)}</div>
@@ -130,7 +141,8 @@
   function pool(s) {
     const a = A(), done = a.done || {}, ok = l => l.quiz && !l.speak && l.options && l.options.length > 1;
     const learned = s.c.grades.flatMap(g => g.lessons.filter(l => done[l.id] && ok(l)).concat((a.exams || {})[g.key] ? (g.drill || []).filter(ok) : []));
-    if (learned.length >= 4) return shuffle(learned);
+    const due = l => a.rev && a.rev[l.id] && a.rev[l.id].due <= today();
+    if (learned.length >= 4) { const L = shuffle(learned); return L.filter(due).concat(L.filter(l => !due(l))); }
     const g = s.g || s.c.grades[0];
     return shuffle(learned.concat(g.lessons.filter(l => ok(l) && l.lv <= 2)));
   }
@@ -191,12 +203,17 @@
         document.querySelectorAll("#sheet-body [data-o]").forEach(x => { x.disabled = true; if (+x.dataset.o === l.answer) x.classList.add("ok"); else if (x === b) x.classList.add("ko"); });
         if (good) fh = Math.max(0, fh - TI.hit); else me = Math.max(0, me - 34);
         if (!good) { a.rev = a.rev || {}; if (a.done && a.done[l.id]) a.rev[l.id] = { due: today(), step: 0 }; }
+        else if (a.rev && a.rev[l.id] && a.rev[l.id].due <= today()) {
+          const st = (a.rev[l.id].step || 0) + 1, STEPS = [1, 3, 7];
+          if (st >= STEPS.length) delete a.rev[l.id]; else { const [y, m, dd] = today().split("-").map(Number), x = new Date(y, m - 1, dd + STEPS[st]); a.rev[l.id] = { due: `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`, step: st }; }
+          l._rev = true;
+        }
         const t = document.querySelector(good ? "#sheet-body #pkf" : "#sheet-body #pkm");
         if (t) { t.classList.add("hit"); t.insertAdjacentHTML("beforeend", `<span class="hitfx">${good ? "バキッ！" : "ドカッ！"}</span>`); }
         document.querySelector(`#sheet-body .pk-box.${good ? "foe" : "me"} .pk-hp`).className = `pk-hp ${hpc(good ? fh : me)}`;
         document.querySelector(`#sheet-body .pk-box.${good ? "foe" : "me"} .pk-hp i`).style.width = (good ? fh : me) + "%";
         vib(good ? [15, 30, 15] : 40);
-        document.querySelector("#sheet-body #pkfb").innerHTML = `<p class="note">${good ? `✓ ${esc(sp.n)} attaque ! C'est super efficace.` : `✗ ${esc(foe.n)} riposte. Cette notion revient dans tes révisions.`} ${esc(l.explain || "")}</p><button class="btn" id="pknext">${fh <= 0 || me <= 0 ? "Fin du combat" : "Continuer"}</button>`;
+        document.querySelector("#sheet-body #pkfb").innerHTML = `<p class="note">${good ? `✓ ${esc(sp.n)} attaque ! C'est super efficace.${l._rev ? " Révision comptée : cette notion s'ancre." : ""}` : `✗ ${esc(foe.n)} riposte. Cette notion revient dans tes révisions.`} ${esc(l.explain || "")}</p><button class="btn" id="pknext">${fh <= 0 || me <= 0 ? "Fin du combat" : "Continuer"}</button>`;
         document.querySelector("#sheet-body #pknext").onclick = show;
       });
     };
