@@ -307,7 +307,7 @@
       <details class="t-more" id="tcar"><summary>履 Carrière, CV et lien avec Claude (synchro)</summary><div id="tcarbox"></div></details>
       <details class="t-more" id="taiki"><summary>合 Aïkido : techniques, carnet, vidéos</summary><div id="taikibox"></div></details>
       <div class="t-settings">
-        <button id="ttheme">色 ${S.theme === "encre" ? "Thème Encre" : "Thème Shōnen 90"}</button>
+        <button id="ttheme">色 ${THEMES[thName()]}</button>
         <button id="tmusic">楽 Musique</button>
         <button id="tkiosk">板 Kiosque</button>
         <button id="tclassic">旧 Version classique</button>
@@ -324,7 +324,7 @@
     if (S.tomeMe === "career") { S.tomeMe = ""; const d = v.querySelector("#tcar"); d.open = true; d.ontoggle(); }
     v.querySelectorAll("[data-voie]").forEach(b => b.onclick = () => window.ARENA.openVoie(b.dataset.voie));
     v.querySelector("#tkiosk").onclick = () => { location.hash = "kiosque"; kiosque(); };
-    v.querySelector("#ttheme").onclick = () => { S.theme = S.theme === "encre" ? "shonen" : "encre"; APP.save(); theme(); moi(); toast(S.theme === "encre" ? "Thème Encre" : "Thème Shōnen 90"); };
+    v.querySelector("#ttheme").onclick = () => { const k = Object.keys(THEMES); S.theme = k[(k.indexOf(thName()) + 1) % k.length]; APP.save(); theme(); moi(); toast(THEMES[S.theme]); };
     v.querySelector("#tmusic").onclick = () => { const m = document.querySelector("#music"); if (m) { m.click(); toast(m.classList.contains("on") ? "Musique ✓" : "Musique coupée"); } };
     v.querySelector("#tclassic").onclick = () => setClassic(true);
   }
@@ -377,10 +377,15 @@
     document.body.classList.add("tome"); theme(); nav();
   }
   // Thème : « Shōnen 90 » par défaut (demandé par João : look manga des années 90, original), « Encre » = sombre.
+  // v6 : 3 thèmes. « kit » (défaut, d'après la planche de styles Gemini), « shonen » (v5.1), « encre » (sombre).
+  const THEMES = { kit: "Thème Kit", shonen: "Thème Shōnen 90", encre: "Thème Encre" };
+  const thName = () => THEMES[S.theme] ? S.theme : "kit";
   function theme() {
-    const sh = S.theme !== "encre";
-    document.body.classList.toggle("th-sh", sh);
-    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = sh ? "#ff8a1e" : "#0a0a0e";
+    if (!S.themeV6) { S.themeV6 = 1; S.theme = "kit"; APP.save(); } // une fois : tout le monde passe au nouveau style
+    const t = thName();
+    document.body.classList.toggle("th-kit", t === "kit");
+    document.body.classList.toggle("th-sh", t === "shonen");
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "kit" ? "#2f5fa7" : t === "shonen" ? "#ff8a1e" : "#0a0a0e";
   }
 
   window.TOME = { on, init, show, rerender, page, combat, tome, moi, kiai, kiosque, exitKiosque, cases, score, toast, get cur() { return cur; } };

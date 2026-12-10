@@ -1170,3 +1170,123 @@ body.tome .t-hint{background:#fff8ec;color:#111!important;border:2.5px solid #11
 .crow s{opacity:.7}
 body.tome .crow{border:2.5px solid #0a0a12;border-radius:8px;box-shadow:3px 3px 0 #0a0a12}
 body.tome .crow.ko{border-left:7px solid #ff6b6b}body.tome .crow.ok{border-left:7px solid #4cd48a}
+
+/* ========== v6 thème « Kit » (body.tome.th-kit, défaut) : d'après la planche de styles Gemini de João (2026-12-10) ==========
+   Fond crème quadrillé, cartes blanches cerclées de bleu marine, bandeaux bleus, gros boutons orange en pilule,
+   réponses vertes et rouges pleines, barre du bas blanche avec bouton central orange. */
+body.tome.th-kit{--k-navy:#1f2b4a;--k-blue:#2f5fa7;--k-or:#ff7a1a;--k-or2:#f25c05;--k-cream:#f7f2e7;--k-green:#4cc66a;--k-red:#e85454;--k-yel:#ffc93c;
+  --t-ink:#fff;--t-pap:#fff;--t-line:#1f2b4a;--t-mut:#5d6780;--t-or2:#e86a10;
+  --bg:#f7f2e7;--card:#fff;--card2:#f6f1e6;--line:#1f2b4a;--line2:#1f2b4a;--txt:#1f2b4a;--mute:#5d6780;--r:14px;
+  --k-shadow:0 3px 0 rgba(31,43,74,.22);--art-hero:radial-gradient(circle at 50% 35%,#fff6dc,#ffd98a 45%,#ffb347 80%);--art-foe:radial-gradient(circle at 50% 40%,#eef5ff,#b9d4ff 55%,#7ea6e8);
+  background:var(--k-cream);color:var(--k-navy)}
+body.tome.th-kit #app:before{background:linear-gradient(rgba(31,43,74,.055) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(31,43,74,.055) 1px,transparent 1px) 0 0/28px 28px,var(--k-cream)!important}
+body.th-kit,body.th-kit #sheet-body p,body.th-kit #sheet-body li{color:var(--k-navy)}
+/* Bandeau du haut : la barre bleue de la maquette */
+body.th-kit .t-top{background:var(--k-blue);border:2px solid var(--k-navy);border-radius:16px;padding:12px 14px;box-shadow:var(--k-shadow);margin:0 0 14px;align-items:center}
+body.th-kit .t-top small{color:#d6e2f7}
+body.th-kit .t-top h1{color:#fff;font:900 24px/1.05 var(--t-disp);text-transform:uppercase;letter-spacing:.01em}
+body.th-kit .t-vol{background:#fff;color:var(--k-navy);border:2px solid var(--k-navy);letter-spacing:.06em}
+/* Cartes */
+body.th-kit .t-page{background:none;padding:0;gap:10px;box-shadow:none}
+body.th-kit .t-pn,body.th-kit .t-card,body.th-kit .t-more,body.th-kit .t-suivre,body.th-kit .t-arc,body.th-kit .t-voie,body.th-kit .t-stats div,body.th-kit .t-power,body.th-kit .t-settings button,body.th-kit .t-col,body.th-kit .crow{background:#fff!important;color:var(--k-navy)!important;border:2px solid var(--k-navy)!important;border-radius:16px!important;box-shadow:var(--k-shadow)!important}
+body.th-kit .t-pn:before,body.th-kit .t-speed{display:none}
+body.th-kit .t-pn p,body.th-kit .t-arc>p,body.th-kit .t-mission p,body.th-kit .t-story,body.th-kit .t-li b{color:#3b4766!important}
+body.th-kit .t-pn.done{background:linear-gradient(160deg,#fff3e3,#fff 60%)!important}
+body.th-kit .t-pn.b2.done{background:linear-gradient(160deg,#e9f1ff,#fff 60%)!important}
+body.th-kit .t-pn.b3.done{background:linear-gradient(160deg,#ffeef4,#fff 60%)!important}
+body.th-kit .t-lab{color:var(--k-blue)!important}body.th-kit .t-lab b{color:var(--k-or2)}
+body.th-kit .t-ono{-webkit-text-stroke:2px var(--k-or)}
+body.th-kit .t-pn h3,body.th-kit .t-card h3,body.th-kit .t-arc h2{color:var(--k-navy);font-style:normal;text-transform:uppercase;letter-spacing:.01em}
+body.th-kit .t-arc{background:linear-gradient(180deg,#fff,#fff6ea)!important}
+body.th-kit .t-arc h2{color:var(--k-navy);text-shadow:none}
+body.th-kit .t-goals li span{border:2px solid var(--k-navy);border-radius:5px}
+body.th-kit .t-goals li.ok span{background:var(--k-green);border-color:var(--k-navy);color:#fff}
+body.th-kit .t-goals li.ok{color:var(--t-mut)}
+body.th-kit .t-chip{background:#eef3fb;color:var(--k-navy)!important;border:1.5px solid var(--k-navy)}
+body.th-kit .t-foen{color:#c2185b!important}
+body.th-kit .t-hp,body.th-kit .t-bar,body.th-kit .t-vbar,body.th-kit .xpbar,body.th-kit .sbar,body.th-kit .mini{background:#e9e3d6!important;border:2px solid var(--k-navy)!important;height:12px;border-radius:99px}
+body.th-kit .t-hp i,body.th-kit .t-bar i,body.th-kit .t-vbar i,body.th-kit .mini i{background:repeating-linear-gradient(-45deg,#ffb347 0 8px,#ff7a1a 8px 16px)!important}
+/* Bulle du Sensei : bulle blanche à queue, comme la maquette */
+body.th-kit .t-bub,body.th-kit .t-narr{background:#fff!important;color:var(--k-navy)!important;border:2px solid var(--k-navy);border-radius:16px 16px 16px 4px;box-shadow:var(--k-shadow)}
+body.th-kit .t-bub small{color:var(--k-or2)}body.th-kit .t-narr small{color:var(--k-blue)}
+body.th-kit .t-moods button{background:#fff;color:var(--k-navy);border:2px solid var(--k-navy);border-radius:14px;box-shadow:var(--k-shadow)}
+body.th-kit .t-moods button.on{background:var(--k-or);color:#fff;border-color:var(--k-navy)}
+/* Boutons : pilule orange dégradée (principal), pilule blanche cerclée (secondaire) */
+body.th-kit .t-cta,body.th-kit .btn:not(.ghost),body.th-kit .t-field .t-cta{background:linear-gradient(180deg,#ff9a3c,var(--k-or) 55%,var(--k-or2))!important;color:#fff!important;border:2px solid #b8460a!important;border-radius:999px!important;box-shadow:0 4px 0 #b8460a!important;font:900 14px var(--t-disp)!important;font-style:normal!important;text-transform:uppercase;letter-spacing:.04em;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+body.th-kit .t-cta:active,body.th-kit .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b8460a!important}
+body.th-kit .t-ghost,body.th-kit .btn.ghost{background:#fff!important;color:var(--k-navy)!important;border:2px solid var(--k-navy)!important;border-radius:999px!important;box-shadow:var(--k-shadow)!important;font-style:normal!important}
+/* Pastilles et onglets : pilules, sélection bleu marine plein */
+body.th-kit .chip,body.th-kit .pill,body.th-kit .npill,body.th-kit .ntabs button,body.th-kit .gtabs button,body.th-kit .segs button,body.th-kit .k-filter button,body.th-kit .nvolets span{background:#fff!important;color:var(--k-navy)!important;border:1.5px solid var(--k-navy)!important;border-radius:999px!important;box-shadow:none!important;font-style:normal}
+body.th-kit .ntabs button.on,body.th-kit .gtabs button.on,body.th-kit .segs button.on,body.th-kit .chip.on,body.th-kit .pill.on,body.th-kit .k-filter button.on,body.th-kit .chip.sel,body.th-kit .pill.sel{background:var(--k-navy)!important;color:#fff!important}
+body.th-kit .ntabs button.on b{color:#fff!important}
+body.th-kit .segs{background:#fff;border:1.5px solid var(--k-navy)}
+/* Anciens écrans (feuilles, leçons, actus, carnet...) : cartes blanches cerclées */
+body.tome.th-kit .aikiprog,body.tome.th-kit .arena,body.tome.th-kit .base,body.tome.th-kit .bopt,body.tome.th-kit .care,body.tome.th-kit .carnet,body.tome.th-kit .ccard,body.tome.th-kit .claudebox,body.tome.th-kit .cvweek,body.tome.th-kit .daily,body.tome.th-kit .dexc,body.tome.th-kit .dexset,body.tome.th-kit .dfight,body.tome.th-kit .fighter,body.tome.th-kit .foecard,body.tome.th-kit .hnote,body.tome.th-kit .hp,body.tome.th-kit .power,body.tome.th-kit .pstep,body.tome.th-kit .rank,body.tome.th-kit .result,body.tome.th-kit .reveal,body.tome.th-kit .rival,body.tome.th-kit .row,body.tome.th-kit .say,body.tome.th-kit .shopit,body.tome.th-kit .skill,body.tome.th-kit .skillpick,body.tome.th-kit .streak,body.tome.th-kit .tech,body.tome.th-kit .tile,body.tome.th-kit .topo,body.tome.th-kit .trait,body.tome.th-kit .wbtn,body.tome.th-kit .k-card,body.tome.th-kit .news,body.tome.th-kit .opt,body.tome.th-kit details.extra,body.tome.th-kit .pcard,body.tome.th-kit .phero,body.tome.th-kit .pstats,body.tome.th-kit .ppitch{background:#fff!important;color:var(--k-navy)!important;border:2px solid var(--k-navy)!important;border-radius:14px!important;box-shadow:var(--k-shadow)!important}
+body.th-kit .opt{font-weight:800}
+body.tome.th-kit .opt.ok{background:var(--k-green)!important;color:#fff!important}
+body.tome.th-kit .opt.ko{background:var(--k-red)!important;color:#fff!important;opacity:1}
+body.th-kit .crow.ko{border-left:8px solid var(--k-red)!important}body.th-kit .crow.ok{border-left:8px solid var(--k-green)!important}
+body.th-kit h2.section,body.th-kit .k-eyebrow{color:var(--k-blue);text-shadow:none;font-style:normal}
+body.th-kit h3.lvl,body.th-kit #sheet-body h3,body.th-kit .row b,body.th-kit .k-card h3{color:var(--k-navy);font-style:normal}
+body.th-kit .fsub,body.th-kit .note,body.th-kit .row p,body.th-kit .row small{color:var(--t-mut)!important}
+body.th-kit pre.mono,body.th-kit .codeblk{background:#1f2b4a!important;color:#f3f6ff;border:2px solid var(--k-navy);border-radius:12px;box-shadow:var(--k-shadow)}
+body.th-kit input:not([type=checkbox]):not([type=radio]),body.th-kit textarea{background:#fff!important;color:var(--k-navy)!important;border:2px solid var(--k-navy)!important;border-radius:12px!important;box-shadow:none}
+/* Feuilles du bas */
+body.tome.th-kit .sheet-backdrop{background:rgba(31,43,74,.45)}
+body.tome.th-kit .sheet-panel{background:var(--k-cream);border:2px solid var(--k-navy);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -4px 0 rgba(31,43,74,.15)}
+body.tome.th-kit .sheet-grip{background:#c9c2b2}
+body.tome.th-kit .sheet-close{background:#fff;color:var(--k-navy);border:2px solid var(--k-navy);border-radius:50%;box-shadow:var(--k-shadow)}
+body.tome.th-kit #sheet-body .tagline{color:var(--k-blue);font-style:normal;text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+body.tome.th-kit #sheet-body .tagline .kanji{background:var(--k-navy);color:#fff}
+/* Barre du bas : blanche, icônes marine, bouton central orange rond */
+body.th-kit .t-nav{background:#fff!important;border:2px solid var(--k-navy)!important;border-radius:20px!important;box-shadow:0 4px 0 rgba(31,43,74,.25)!important;padding:6px!important}
+body.th-kit .t-nav button:not(.t-kiai){background:none!important;color:var(--k-navy)!important;font-style:normal;font-weight:700;box-shadow:none!important;transform:none!important}
+body.th-kit .t-nav button:not(.t-kiai) b{color:var(--k-navy)!important}
+body.th-kit .t-nav button.on:not(.t-kiai){color:var(--k-blue)!important;background:#eef3fb!important;border-radius:14px!important}
+body.th-kit .t-nav button.on:not(.t-kiai) b{color:var(--k-blue)!important}
+body.th-kit .t-nav .t-kiai{clip-path:none!important;border-radius:50%!important;width:64px!important;height:64px!important;margin:-30px 4px 0!important;background:#fff!important;border:2px solid var(--k-navy)!important;box-shadow:0 4px 0 rgba(31,43,74,.25)!important}
+body.th-kit .t-nav .t-kiai span{clip-path:none!important;border-radius:50%!important;width:54px!important;height:54px!important;background:linear-gradient(180deg,#ff9a3c,var(--k-or2))!important;color:#fff!important}
+/* Kiai */
+body.th-kit .t-mic{clip-path:none!important;border-radius:50%!important;background:#fff!important;border:2px solid var(--k-navy)!important;box-shadow:0 5px 0 rgba(31,43,74,.25)!important}
+body.th-kit .t-mic:before{clip-path:none;border-radius:50%;inset:8px;background:linear-gradient(180deg,#ff9a3c,var(--k-or2))}
+body.th-kit .t-mic::after{color:#fff}
+body.th-kit .t-col{border-top:6px solid var(--kc)!important}
+body.th-kit .t-hint{background:#fff;color:var(--k-navy)!important;border:2px solid var(--k-navy);box-shadow:var(--k-shadow)}
+/* Moi */
+body.th-kit .t-sheet-id small,body.th-kit .t-sheet-id>p{color:var(--t-mut);text-shadow:none}
+body.th-kit .t-sheet-id h1{color:var(--k-navy);-webkit-text-stroke:0;text-shadow:none;font-style:normal;text-transform:uppercase}
+body.th-kit .t-sheet-art{border:2px solid var(--k-navy);border-radius:18px;box-shadow:var(--k-shadow)}
+body.th-kit .t-power span,body.th-kit .t-power em{color:var(--k-or2)}body.th-kit .t-power b{color:var(--k-navy);font-style:normal}
+body.th-kit .t-stats b{color:var(--k-navy);font-style:normal}body.th-kit .t-stats span{color:var(--t-mut)}
+body.th-kit .t-badge{border:2px solid var(--k-navy);box-shadow:var(--k-shadow)}
+body.th-kit .t-proof{color:var(--k-navy)}
+body.th-kit .t-rowb.hot{background:linear-gradient(180deg,#fff3dc,#ffe2b0)!important}
+body.th-kit .t-voie.ready{background:linear-gradient(180deg,#fff3dc,#ffd998)!important}
+body.th-kit .t-voie b{-webkit-text-stroke:0}
+body.th-kit .t-voie em,body.th-kit .t-voie small{color:var(--t-mut)}
+body.th-kit .t-hero:has(.t-art),body.th-kit .t-foe:has(.t-art){border:2px solid var(--k-navy)!important;box-shadow:var(--k-shadow)!important}
+body.th-kit .t-hero:has(.t-art){border-radius:14px}
+body.th-kit #tdojo{background:transparent;border:0;box-shadow:none;padding:0}
+body.th-kit .t-slot{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+body.th-kit .t-th{border:2px solid var(--k-navy)}body.th-kit .t-th.none{background:#fff}body.th-kit .t-th.today{background:#fff}
+body.th-kit .t-vs em{color:var(--k-or2)}
+body.th-kit .t-suivre b{color:var(--k-navy)}body.th-kit .t-suivre b.k{color:var(--k-or2)}
+body.th-kit .t-ink span{color:var(--t-mut)}
+body.th-kit .t-toast{background:#fff;color:var(--k-navy);border:2px solid var(--k-navy)}
+body.th-kit .t-backfloat{border-radius:999px}
+body.th-kit .t-pet{border:2px solid var(--k-navy);box-shadow:var(--k-shadow)}
+body.th-kit .t-mood{background:var(--k-navy)}
+/* Kit : carnet (keiko) et boîte de synchro */
+body.th-kit{--glass:#fff;--gline:#1f2b4a}
+body.tome.th-kit .k-widget,body.tome.th-kit .k-task,body.tome.th-kit .k-col,body.tome.th-kit .k-capture,body.tome.th-kit .k-mokuso{background:#fff!important;color:var(--k-navy)!important;border:2px solid var(--k-navy)!important;border-radius:14px!important;box-shadow:var(--k-shadow)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.th-kit .k-task{border-left:7px solid var(--kc,var(--k-or))!important}
+body.th-kit .k-tbody p,body.th-kit .k-ti,body.th-kit .k-colh{color:var(--k-navy)!important}
+body.th-kit .k-ti small,body.th-kit .k-widget header,body.th-kit .k-more,body.th-kit .k-capture p,body.th-kit .k-mokuso p:not(.k-eyebrow){color:var(--t-mut)!important}
+body.th-kit .k-chip{background:#eef3fb;color:var(--k-navy);border:1.5px solid var(--k-navy)}
+body.th-kit .k-del{color:var(--t-mut)}
+body.th-kit .k-kiai{background:#fff;border:2px dashed var(--k-navy)}body.th-kit .k-kiai span{color:var(--k-or2)}
+body.th-kit .claudebox p,body.th-kit .claudebox,body.th-kit .k-capture .note{color:#3b4766!important}
+body.th-kit .k-link{color:var(--k-blue)}
+body.th-kit .k-card p,body.th-kit .k-capture p{color:#3b4766!important;opacity:1!important}
+body.th-kit .k-check{border:2px solid var(--k-navy)!important;background:#fff!important;border-radius:6px!important}
+body.th-kit .k-task.done .k-check{background:var(--k-green)!important}
