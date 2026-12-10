@@ -176,9 +176,33 @@
     q("#tnews") && (q("#tnews").onclick = () => { world(); U().openNews(); });
     q("#tsurp") && (q("#tsurp").onclick = () => { world(); U().surprise(true); });
     q("#tfact") && (q("#tfact").onclick = () => { world(); openFact(F); });
-    v.querySelectorAll("[data-kiai]").forEach(b => b.onclick = kiai);
+    v.querySelectorAll("[data-kiai]").forEach(b => b.onclick = () => kiai(true));
     v.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => APP.goTab(b.dataset.tab));
-    setTimeout(arcVictory, 900);
+    setTimeout(afterPage, 900);
+  }
+  const sheetOpen = () => !!document.querySelector("#sheet:not([hidden])");
+  function afterPage() { if (sheetOpen()) return; arcVictory(); if (!sheetOpen()) chapterSheet(); streakGift(); }
+  // Chapitre du lundi (v69) : le dernier chapitre écrit par Claude pour une semaine finie s'ouvre une fois, comme une page de manga.
+  function chapterSheet() {
+    const mon = monday(T), C = ((S.status || {}).chapters || []).filter(c => c.w && c.w < mon).sort((x, y) => y.w.localeCompare(x.w))[0];
+    S.chapSeen = S.chapSeen || {};
+    if (!C || S.chapSeen[C.w] || energy() == null) return; // après le salut du matin
+    S.chapSeen[C.w] = T; APP.track("chapter:seen"); APP.save();
+    APP.open(`<div class="t-chapter"><p class="stype">巻 Le tome · semaine du ${esc(C.w.split("-").reverse().slice(0, 2).join("/"))}</p>
+      <h2>${esc(C.n)}</h2><p class="t-story">${esc(C.t)}</p>
+      ${C.q ? `<div class="t-chq"><b>La question du mangaka</b><p>${esc(C.q)}</p><button class="btn" id="tchq">J'y réponds (3 questions, 2 min)</button></div>` : ""}
+      <button class="btn big ghost" data-close>Tourner la page ▸</button></div>`, "--accent");
+    const b = document.querySelector("#tchq"); b && (b.onclick = () => { APP.close(); U() && U().openWorkReview && U().openWorkReview(); });
+  }
+  // Série (v69) : un cadeau tous les 3 jours d'affilée, une fois par palier ; la série cassée remet les paliers à zéro.
+  function streakGift() {
+    const n = APP.streak ? APP.streak().n : 0, m = Math.floor(n / 3) * 3, a = A();
+    if (S.streakGift == null || n < S.streakGift) { S.streakGift = m; APP.save(); return; }
+    if (m < 3 || m <= S.streakGift || !a) return;
+    S.streakGift = m;
+    const ryo = Math.min(30 + (m - 3) * 5, 100); a.ryo = (a.ryo || 0) + ryo; if (m % 7 === 0 || m % 9 === 0) a.food = (a.food || 0) + 2;
+    APP.track("streak:gift:" + m); APP.save(); vib([20, 40, 20]);
+    toast(`🔥 ${m} jours d'affilée : +${ryo} ryō${m % 7 === 0 || m % 9 === 0 ? " et 2 onigiri" : ""}. Prochain cadeau à ${m + 3}.`);
   }
   function world() { tm().world = { ...sub(tm().world), [T]: 1 }; APP.track("news:tome"); APP.save(); setTimeout(checkInk, 300); }
   function openFact(F) {
@@ -196,12 +220,13 @@
   }
 
   // ---------- 声 Kiai : dicter une mission ----------
-  function kiai() {
+  function kiai(o) {
+    const listen = o === true || (o && o.listen);
     const CAT = K().CAT, all = openTasks();
     const cols = Object.keys(CAT).map(k => { const L = K().sortT(all.filter(x => x.cat === k)); return `<div class="t-col" style="--kc:${CAT[k].c}"><h4><span><i>${CAT[k].k}</i> ${CAT[k].n}</span><span>${L.length}</span></h4>
       ${L.slice(0, 4).map(x => `<button class="t-li" data-tdone="${x.id}" title="Marquer comme fait"><b>${x.src === "claude" ? "✦ " : ""}${esc(x.t)}</b><span>${esc(K().dueLabel(x))}</span></button>`).join("") || `<p class="t-none">Rien. Respire.</p>`}</div>`; }).join("");
     APP.open(`<div class="tagline"><span class="kanji">声</span>Kiai · vide ta tête</div>
-      <p class="fsub">Appuie et parle : « Kizuna, acheter du filament PETG samedi ». L'appli range et date. Tu peux aussi me dire dans Claude : « ajoute une tâche dans l'app ».</p>
+      <p class="fsub">Le 声 écoute dès l'ouverture : parle, la mission se range toute seule (« Kizuna, acheter du filament PETG samedi »). Faux ? Touche-la ci-dessous, elle sort de la liste. Tu peux aussi me dire dans Claude : « ajoute une tâche dans l'app ».</p>
       <button class="t-mic" id="tmic" aria-label="Dicter">声</button>
       <form class="t-field" id="tform"><input id="tin" autocomplete="off" enterkeyhint="done" placeholder="ou écris : Travail : envoyer le devis vendredi"><button class="t-cta" aria-label="Ajouter">＋</button></form>
       <div class="t-parsed" id="tpp"></div>
@@ -218,13 +243,15 @@
       if (!R) { pp.innerHTML = `<p class="note t-hint">Ton navigateur ne fait pas la dictée intégrée (c'est le cas de Samsung Internet, Firefox ou Brave). Le champ est ouvert : touche le 🎤 de ton clavier et parle, c'est le même résultat. Pour la dictée directe, ouvre l'appli dans Chrome.</p>`; inp.focus(); return; }
       try {
         const r = new R(); r.lang = "fr-FR"; r.interimResults = true; mic.classList.add("rec");
-        r.onresult = e => { inp.value = [...e.results].map(x => x[0].transcript).join(""); prev(); };
-        r.onend = () => { mic.classList.remove("rec"); if (inp.value.trim()) inp.focus(); };
+        let fin = false;
+        r.onresult = e => { inp.value = [...e.results].map(x => x[0].transcript).join(""); fin = [...e.results].every(x => x.isFinal); prev(); };
+        r.onend = () => { mic.classList.remove("rec"); if (fin && inp.value.trim()) b.querySelector("#tform").requestSubmit(); else if (inp.value.trim()) inp.focus(); };
         r.onerror = () => { mic.classList.remove("rec"); toast("Micro refusé : autorise-le, ou écris"); };
         r.start(); APP.track("kiai:voice");
       } catch { mic.classList.remove("rec"); inp.focus(); }
     };
     APP.track("kiai:open");
+    if (listen && R) mic.onclick();
   }
   const rerenderBehind = () => { const v = $v(); if (v && cur === "page") page(); };
 
@@ -385,7 +412,7 @@
     n.innerHTML = `<button data-t="page"><b>頁</b>La page</button><button data-t="combat"><b>戦</b>Combat</button><button class="t-kiai" id="tkiai" aria-label="Kiai : dicter une mission"><span>声</span></button><button data-t="tome"><b>巻</b>Le tome</button><button data-t="moi"><b>己</b>Moi</button>`;
     document.body.appendChild(n);
     n.querySelectorAll("[data-t]").forEach(b => b.onclick = () => APP.goTab(b.dataset.t));
-    n.querySelector("#tkiai").onclick = kiai;
+    n.querySelector("#tkiai").onclick = () => kiai(true);
   }
   function mark(name) { cur = name; document.querySelectorAll(".t-nav [data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === name)); }
   const VIEWS = { page, combat, tome, moi };

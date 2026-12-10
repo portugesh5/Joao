@@ -19,5 +19,8 @@ window.ART = {
   isle: Object.fromEntries(["sql", "donnee", "lake", "ia", "agents", "claude", "outils", "js"].map(k => [k, [0, 1, 2].map(i => `isle-${k}-${i}.webp`)])
     .concat(["nl", "jp"].map(k => [k, [0, 1, 2].map(i => `isle-lang-${i}.webp`)]))),
   champ: Object.fromEntries(["py", "sql", "donnee", "ia", "agents", "claude", "outils", "lake", "js", "nl", "jp"].map(k => [k, `champ-${k}.webp`])),
-  bossFinal: "boss-final.webp"
+  bossFinal: "boss-final.webp",
+  // Vue de dos en combat (prompts dans joao-data gemini-prompts.md) : ajoute ici chaque île dont les 3 images back-*.webp sont dans img/.
+  // py = back-mosho-*, nl et jp = back-lang-*. Absente = la face retournée.
+  isleBack: Object.fromEntries([].map(k => [k, [0, 1, 2].map(i => `back-${k === "py" ? "mosho" : k === "nl" || k === "jp" ? "lang" : k}-${i}.webp`)]))
 };

@@ -1429,3 +1429,10 @@ body:not(.th-kit):not(.th-sh) .isl{color:#eef}
 .isl-champ img{object-position:top}
 .t-voies[hidden],.t-h2[hidden],[hidden]{display:none!important}
 .pk-field.champ .pk-foe{top:6px}.pk-field.champ .pk-foe img{width:96px;height:120px}
+
+/* v69 : vue de dos en combat (pas de retournement), série, chapitre du lundi */
+.pk-me img.back{transform:none}
+.t-chapter{text-align:left}.t-chapter h2{margin:.2em 0 .5em;font-size:1.5rem;line-height:1.15}
+.t-chapter .t-story{font-size:1.02rem;line-height:1.6;border-left:4px solid var(--t-or,#ff8a3d);padding-left:12px}
+.t-chq{margin:16px 0;padding:12px 14px;border:2px solid currentColor;border-radius:14px;background:rgba(80,140,255,.08)}.t-chq p{margin:.3em 0 .7em}
+.t-chapter .btn.ghost{margin-top:8px;width:100%}

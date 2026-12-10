@@ -71,7 +71,7 @@
   const close = () => { sheet.hidden = true; };
   let current = "home";
   const refresh = () => { if (sheet.hidden) { if (document.body.classList.contains("t-kiosk") && window.TOME) window.TOME.kiosque(); else if (document.body.classList.contains("k-tableau") && window.KEIKO) window.KEIKO.tableau(); else if (tabs[current]) tabs[current](); } renderStreak(); };
-  window.APP = { store, save, saveLocal, today, markDone, open, close, track, refresh };
+  window.APP = { store, save, saveLocal, today, markDone, open, close, track, refresh, streak: streakInfo };
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 
   // ---------- Vues ----------

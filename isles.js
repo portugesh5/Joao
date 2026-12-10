@@ -45,7 +45,7 @@
     return `<div class="pk-field champ">
       <div class="pk-box foe"><b>${esc(C.n)}</b><span>${esc(gname)}</span><i class="pk-hp ${hpc(fh)}"><i style="width:${fh}%"></i></i></div>
       <div class="pk-foe">${champArt(cid, 90)}</div>
-      <div class="pk-me">${mon(s, 100)}</div>
+      <div class="pk-me">${mon(s, 100, true)}</div>
       <div class="pk-box me"><b>${esc(sp.n)}</b><span>Niv. ${s.lv}</span><i class="pk-hp ${hpc(me)}"><i style="width:${me}%"></i></i><small>${total - pass - bad + 1 > 0 ? `${total - pass - bad} erreur${total - pass - bad > 1 ? "s" : ""} permise${total - pass - bad > 1 ? "s" : ""}` : "K.O."}</small></div>
     </div>`;
   }
@@ -66,7 +66,11 @@
   const list = () => [...ORDER.filter(id => CU()[id]), ...Object.keys(CU()).filter(id => !ORDER.includes(id))].map(state);
   const short = c => c.name.replace(/^Voie (du |de l'|des |de la |de )/, "");
 
-  function mon(s, size) {
+  // back = vue de dos (combat) : ART.isleBack {cid:[3 formes]} si l'image existe, sinon la face retournée (CSS).
+  function mon(s, size, back) {
+    const B = back && ((window.ART || {}).isleBack || {})[s.cid];
+    if (B && B[s.form]) { const I0 = ((window.ART || {}).isle || {})[s.cid] || (s.sp === "mosho" ? (window.ART || {}).mosho : null), fb = I0 && I0[s.form] ? `img/${esc(I0[s.form])}` : "";
+      return `<img class="isl-img back" src="img/${esc(B[s.form])}" alt="" style="width:${size}px;height:${size}px"${fb ? ` onerror="this.onerror=null;this.classList.remove('back');this.src='${fb}'"` : ""}>`; }
     const I = ((window.ART || {}).isle || {})[s.cid] || (s.sp === "mosho" ? (window.ART || {}).mosho : null);
     if (I && I[s.form]) return `<img class="isl-img" src="img/${esc(I[s.form])}" alt="" style="width:${size}px;height:${size}px">`;
     if (!M()) return "";
@@ -146,7 +150,7 @@
         <div class="pk-field">
           <div class="pk-box foe"><b>${esc(foe.n)}</b><span>Niv. ${flv}</span><i class="pk-hp ${hpc(fh)}"><i style="width:${fh}%"></i></i></div>
           <div class="pk-foe" id="pkf">${AR() ? AR().foeSvg(foe, 96) : ""}</div>
-          <div class="pk-me" id="pkm">${mon(s, 110)}</div>
+          <div class="pk-me" id="pkm">${mon(s, 110, true)}</div>
           <div class="pk-box me"><b>${esc(sp.n)}</b><span>Niv. ${s.lv}</span><i class="pk-hp ${hpc(me)}"><i style="width:${me}%"></i></i><small>${me} / 100</small></div>
         </div>
         <div class="pk-q"><p class="stype">${i === 0 ? `Un ${esc(foe.n)} sauvage apparaît !` : `Tour ${i + 1}`} · Que fait ${esc(sp.n)} ?</p>
