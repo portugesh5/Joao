@@ -65,6 +65,7 @@
     return { t: ["Énergie basse : on fait petit. 2 minutes de cartes, et la case est encrée quand même.", "Une page de plus dans ton tome. Le combat du jour t'attend, 10 minutes.", "Tu es en feu : c'est le jour du gros morceau."][e], by: "Sensei" };
   }
   const ART = () => window.ART || {};
+  const pimg = (k, on) => { const P = (ART().page || {})[k]; return P ? `<div class="t-pimg${on ? " ink" : ""}" style="background-image:url(img/${esc(P[on ? 1 : 0])})"></div>` : ""; };
   const img = (src, alt, cls) => `<img class="${cls || "t-art"}" src="img/${esc(src)}" alt="${esc(alt)}" decoding="async">`;
   function hero(size) {
     const e = energy(), H = ART().hero || [];
@@ -117,18 +118,18 @@
       <div class="t-top"><div><small>${new Date().toLocaleDateString("fr-BE", { weekday: "short", day: "numeric", month: "short" })} · Tome 1 · Chap. ${chapNo(T)}</small><h1>Page ${pageNo()}</h1></div>
         ${a && !a.future ? `<button class="t-vol" data-tab="combat">Arc ${a.idx} · J${a.day}/21</button>` : ""}</div>
       <div class="t-page">
-        <section class="t-pn wide ${c.a ? "done" : ""}"><div class="t-speed"></div>
+        <section class="t-pn wide ${c.a ? "done" : ""}"><div class="t-speed"></div>${pimg("a", c.a)}
           <div class="t-wake"><div class="t-hero ${e === 0 ? "low" : ""}">${hero(150)}</div><div>
             <div class="t-bub"><small>${sen.by === "Claude" ? "Ton sensei · Claude" : "Ton sensei"}</small>${esc(sen.t)}</div>
             <div class="t-moods" role="radiogroup" aria-label="Ton énergie">${MOOD.map(([ic, l], i) => `<button role="radio" aria-checked="${e === i}" class="${e === i ? "on" : ""}" data-en="${i}"><span>${ic}</span>${l}</button>`).join("")}</div>
           </div></div><span class="t-ono" style="left:8px;right:auto;font-size:42px">ハッ</span></section>
-        <section class="t-pn tall ${c.b ? "done" : ""}"><div class="t-speed"></div>
+        <section class="t-pn tall ${c.b ? "done" : ""}"><div class="t-speed"></div>${pimg("b", c.b)}
           <p class="t-lab"><b>戦</b>L'entraînement</p><div class="t-foe">${foeSvg(foe, 78)}</div>
           <h3>${esc(tr.t)}</h3><p>${esc(tr.s)}</p>
           <p class="t-foen">${esc(foe.n)}${a ? ` · ${a.ok}/${a.goals.length} preuves` : ""}</p><div class="t-hp"><i style="width:${hp}%"></i></div>
           ${tr.done || !tr.go ? "" : `<button class="t-cta" id="tgo">${esc(tr.cta)} ▸</button>`}
           <span class="t-ono">ドン</span></section>
-        <section class="t-pn tall b2 ${c.c ? "done" : ""}"><div class="t-speed"></div>
+        <section class="t-pn tall b2 ${c.c ? "done" : ""}"><div class="t-speed"></div>${pimg("c", c.c)}
           <p class="t-lab"><b>任</b>La mission</p>
           ${m ? `<span class="t-chip" style="color:${cat.c}"><i>${cat.k}</i>${cat.n} · ${esc(K().dueLabel(m))}</span><h3>${m.src === "claude" ? "✦ " : ""}${esc(m.t)}</h3>
             ${c.c && sub(tm().mission)[T] === m.id ? "" : `<button class="t-cta" id="mdone">C'est fait</button>`}
@@ -136,7 +137,7 @@
           : c.c ? `<h3>Mission accomplie.</h3><p>Ta tête est vide, c'est le but.</p><button class="t-ghost" data-kiai>＋ Une autre</button>`
           : `<h3>Vide ta tête</h3><p>Dicte ce que tu as à faire : travail, privé, Kizuna. L'appli range et date.</p><button class="t-cta" data-kiai>声 Dicter</button>`}
           <span class="t-ono" style="-webkit-text-stroke-color:var(--t-bl)">ズバッ</span></section>
-        <section class="t-pn wide b3 ${c.d ? "done" : ""}"><div class="t-speed"></div>
+        <section class="t-pn wide b3 ${c.d ? "done" : ""}"><div class="t-speed"></div>${pimg("d", c.d)}
           <p class="t-lab"><b>世</b>Le monde, ce matin</p>
           ${N && N.brief ? `<div class="t-narr"><small>L'essentiel${N.updated === T ? "" : " · " + esc((N.updated || "").split("-").reverse().slice(0, 2).join("/"))}</small>${esc(N.brief)}</div>` : ""}
           ${F ? `<div class="t-narr warm" id="tfact"><small>Le savais-tu ?</small><b>${esc(F.title)}</b> ${esc(F.text)}</div>` : ""}
@@ -166,7 +167,7 @@
     if (score(T) < 4 || sub(tm().inked)[T]) return;
     tm().inked = { ...sub(tm().inked), [T]: 1 }; APP.track("tome:inked"); APP.save(); vib([20, 60, 20, 60, 40]);
     const w = document.createElement("div"); w.className = "t-inked";
-    w.innerHTML = `<div><b>完</b><p>Page ${pageNo()} encrée</p><span>Elle rejoint le chapitre ${chapNo(T)} de ton tome.</span><button class="t-cta" id="tink">Voir mon tome</button></div>`;
+    w.innerHTML = `<div>${ART().pageFull ? `<img class="t-inkimg" src="img/${esc(ART().pageFull)}" alt="Ta page encrée">` : ""}<b>完</b><p>Page ${pageNo()} encrée</p><span>Elle rejoint le chapitre ${chapNo(T)} de ton tome.</span><button class="t-cta" id="tink">Voir mon tome</button></div>`;
     document.body.appendChild(w);
     w.onclick = e => { if (e.target.id === "tink") APP.goTab("tome"); w.remove(); };
   }

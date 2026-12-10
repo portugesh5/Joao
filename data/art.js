@@ -9,6 +9,9 @@ window.ART = {
   lose: "hero-lose.webp",
   foe: { arc1: "foe-arc1.webp", arc2: "foe-arc2.webp", arc3: "foe-arc3.webp", arc4: "foe-arc4.webp" },
   cover: "cover-t1.webp",
-  covers: { arc1: "cover-t1.webp", arc2: "cover-t2.webp" },
+  covers: { arc1: "cover-t1.webp", arc2: "cover-t2.webp", arc3: "cover-t3.webp", arc4: "cover-t4.webp" },
+  // page = { case: [crayonné, encré] } : fond des 4 cases de La page ; pageFull = planche entière montrée à 4/4 (完)
+  page: { a: ["page-a-sk.webp", "page-a-ink.webp"], b: ["page-b-sk.webp", "page-b-ink.webp"], c: ["page-c-sk.webp", "page-c-ink.webp"], d: ["page-d-sk.webp", "page-d-ink.webp"] },
+  pageFull: "page-full.webp",
   mosho: ["mosho-0.webp", "mosho-1.webp", "mosho-2.webp"]
 };
