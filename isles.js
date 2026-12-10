@@ -1,0 +1,145 @@
+// v6.5 « L'Archipel » (demandé par João le 2026-12-10) : les îles = ton parcours (une île par voie, dans l'ordre),
+// le compagnon de chaque île = ton évolution dans ce thème. Sa forme suit tes PREUVES : bébé, puis 2e forme au 1er grade,
+// forme finale au 2e grade (3e grade pour les langues), légendaire quand la voie est maîtrisée.
+// Combat sauvage façon jeu de monstres : chaque attaque est une question de la voie (leçons déjà réussies = révision active).
+// Images : data/art.js → isle {cid: [bébé, forme 2, forme finale]} et isleMap (fond). Vide = dessins SVG de mosho.js.
+(() => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  const APP = () => window.APP, AR = () => window.ARENA, M = () => window.MOSHO;
+  const A = () => AR() ? AR()._A() : {};
+  const CU = () => window.CURSUS || {};
+  const today = () => APP().today;
+  const shuffle = arr => arr.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+  const vib = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
+
+  // Un compagnon par thème (validé avec João).
+  const PAIR = { py: "mosho", sql: "iwamo", donnee: "mizuko", lake: "morimo", ia: "hikari", agents: "kazemo", claude: "hoshimo", outils: "raiko", js: "kagemo", nl: "yukimo", jp: "yukimo" };
+  const ORDER = ["py", "sql", "donnee", "ia", "agents", "claude", "outils", "lake", "js", "nl", "jp"];
+  const FORMS = ["Bébé", "Évolution", "Forme finale"];
+
+  function state(cid) {
+    const c = CU()[cid], a = A(), ex = a.exams || {}, done = a.done || {};
+    const passed = c.grades.filter(g => ex[g.key]).length, g = c.grades.find(x => !ex[x.key]);
+    const d = g ? g.lessons.filter(l => done[l.id]).length : 0, tot = g ? g.lessons.length : 1;
+    const all = c.grades.reduce((n, x) => n + x.lessons.filter(l => done[l.id]).length, 0);
+    const lang = !!c.lang, need2 = lang ? 3 : 2;
+    const form = passed >= need2 ? 2 : passed >= 1 ? 1 : 0, master = !g;
+    // stade 0-6 pour le dessin SVG : bébé 0-1, évolution 2-4, finale 5-6 (formOf de mosho.js)
+    const stage = master ? 6 : form === 2 ? 5 : form === 1 ? 2 + Math.min(2, Math.floor(d / tot * 3)) : (d / tot >= .5 ? 1 : 0);
+    const isle = (a.isle || {})[cid] || {}, wins = isle.w || 0;
+    return { cid, c, sp: PAIR[cid] || "mosho", passed, g, d, tot, pct: g ? Math.round(d / tot * 100) : 100, all, form, stage, master, wins,
+      lv: 1 + Math.floor((all + wins * 2) / 3), ready: !!g && d >= tot && g.exam && g.exam.kind === "quiz", fog: !all && !passed };
+  }
+  const list = () => [...ORDER.filter(id => CU()[id]), ...Object.keys(CU()).filter(id => !ORDER.includes(id))].map(state);
+  const short = c => c.name.replace(/^Voie (du |de l'|des |de la |de )/, "");
+
+  function mon(s, size) {
+    const I = ((window.ART || {}).isle || {})[s.cid] || (s.sp === "mosho" ? (window.ART || {}).mosho : null);
+    if (I && I[s.form]) return `<img class="isl-img" src="img/${esc(I[s.form])}" alt="" style="width:${size}px;height:${size}px">`;
+    if (!M()) return "";
+    return M().draw({ species: s.sp, stage: s.stage, eq: {} }, s.lv, size, s.stage);
+  }
+  // Où tu en es : l'île de l'arc en cours, sinon un examen prêt, sinon la première île entamée non finie.
+  function here(L) {
+    const arc = window.DAILY && window.DAILY.arcNow ? window.DAILY.arcNow().arc : null;
+    return (arc && L.find(s => s.cid === arc.voie && !s.master)) || L.find(s => s.ready) || L.find(s => s.all && !s.master) || L[0];
+  }
+
+  function map() {
+    const L = list(), H = here(L), heroImg = ((window.ART || {}).hero || [])[1], bg = (window.ART || {}).isleMap;
+    return `<div class="isl-map" ${bg ? `style="--isl-bg:url(img/${esc(bg)})"` : ""}>
+      ${L.map((s, i) => `<button class="isl ${i % 2 ? "r" : "l"} ${s.fog ? "fog" : ""} ${s.ready ? "ready" : ""} ${s.master ? "master" : ""} ${s === H ? "here" : ""}" data-isle="${s.cid}" style="--vc:${s.c.color || "#ffb066"}">
+        <span class="isl-land"><span class="isl-mon">${mon(s, 74)}</span></span>
+        <span class="isl-tag"><b>${esc(s.c.kanji || "")}</b>${esc(short(s.c))}<em>${s.master ? "免許皆伝" : esc(s.g ? s.g.name : "")} · Niv. ${s.lv}</em>
+          <i class="t-vbar"><i style="width:${s.pct}%"></i></i><small>${s.ready ? "🥋 Examen prêt" : s.master ? "Île conquise" : s.fog ? "Île inexplorée" : `${s.d}/${s.tot}`}${s.passed ? ` · ${"★".repeat(s.passed)}` : ""}</small></span>
+        ${s === H && heroImg ? `<span class="isl-me"><img src="img/${esc(heroImg)}" alt="Toi"><small>Tu es ici</small></span>` : ""}
+      </button>`).join("")}
+    </div>`;
+  }
+  function wire(root) {
+    (root || document).querySelectorAll("[data-isle]").forEach(b => b.onclick = () => { APP().track("isle:" + b.dataset.isle); open(b.dataset.isle); });
+  }
+
+  function open(cid) {
+    const s = state(cid), sp = (M() && M().SPECIES[s.sp]) || { n: "?", type: "", k: "" };
+    const nextForm = s.master ? "Légendaire : rien au-dessus." : s.form === 2 ? "Dernière étape : maîtriser la voie pour la forme légendaire." : s.form === 1 ? `Forme finale au grade suivant (${esc(s.g ? s.g.name : "")}).` : `2e forme dès ton grade ${esc(s.g ? s.g.name : "Débutant")}.`;
+    APP().open(`<div class="isl-sheet" style="--vc:${s.c.color || "#ffb066"}">
+      <p class="stype">${esc(s.c.kanji || "")} Île ${esc(short(s.c))}</p>
+      <div class="isl-big">${mon(s, 170)}</div>
+      <h3>${esc(sp.n)} <small>${esc(sp.k)} ${esc(sp.type)} · Niv. ${s.lv}</small></h3>
+      <p class="fsub">${FORMS[s.form]}${s.master ? " · légendaire" : ""}. ${nextForm}</p>
+      <div class="isl-forms">${[0, 1, 2].map(f => `<span class="${f <= s.form ? "on" : ""}">${f <= s.form ? mon({ ...s, form: f, stage: [0, 2, 5][f] }, 54) : "?"}<small>${FORMS[f]}</small></span>`).join("")}</div>
+      <p class="fsub">${s.all} leçon${s.all > 1 ? "s" : ""} réussie${s.all > 1 ? "s" : ""} · ${s.wins} combat${s.wins > 1 ? "s" : ""} gagné${s.wins > 1 ? "s" : ""}</p>
+      <button class="btn big" id="iwild">⚔ Combat sauvage</button>
+      <button class="btn ghost" id="ivoie">${s.ready ? "🥋 Passer l'examen" : "Continuer la voie"}</button></div>`, "--accent");
+    document.querySelector("#sheet-body #iwild").onclick = () => battle(cid);
+    document.querySelector("#sheet-body #ivoie").onclick = () => AR().openVoie(cid);
+  }
+
+  // ---------- Combat sauvage ----------
+  function pool(s) {
+    const a = A(), done = a.done || {}, ok = l => l.quiz && !l.speak && l.options && l.options.length > 1;
+    const learned = s.c.grades.flatMap(g => g.lessons.filter(l => done[l.id] && ok(l)).concat((a.exams || {})[g.key] ? (g.drill || []).filter(ok) : []));
+    if (learned.length >= 4) return shuffle(learned);
+    const g = s.g || s.c.grades[0];
+    return shuffle(learned.concat(g.lessons.filter(l => ok(l) && l.lv <= 2)));
+  }
+  function battle(cid) {
+    const s = state(cid), P = pool(s), a = A(), B = AR() && AR().beasts ? AR().beasts() : [];
+    if (!P.length) return;
+    const foe = B.length ? B[Math.floor(Math.random() * Math.min(B.length, 12))] : { n: "Monstre sauvage", s: "?", c: "#888", k: "ghost" };
+    const sp = (M() && M().SPECIES[s.sp]) || { n: "Compagnon" };
+    const flv = Math.max(1, s.lv + Math.floor(Math.random() * 3) - 1);
+    let me = 100, fh = 100, i = 0; const log = [];
+    APP().track("isle:fight:" + cid);
+    const hpc = h => h > 50 ? "" : h > 20 ? "mid" : "low";
+    const show = () => {
+      if (fh <= 0 || me <= 0 || i >= P.length) return end();
+      const l = P[i], order = shuffle(l.options.map((_, j) => j));
+      APP().open(`<div class="pk">
+        <div class="pk-field">
+          <div class="pk-box foe"><b>${esc(foe.n)}</b><span>Niv. ${flv}</span><i class="pk-hp ${hpc(fh)}"><i style="width:${fh}%"></i></i></div>
+          <div class="pk-foe" id="pkf">${AR() ? AR().foeSvg(foe, 96) : ""}</div>
+          <div class="pk-me" id="pkm">${mon(s, 110)}</div>
+          <div class="pk-box me"><b>${esc(sp.n)}</b><span>Niv. ${s.lv}</span><i class="pk-hp ${hpc(me)}"><i style="width:${me}%"></i></i><small>${me} / 100</small></div>
+        </div>
+        <div class="pk-q"><p class="stype">${i === 0 ? `Un ${esc(foe.n)} sauvage apparaît !` : `Tour ${i + 1}`} · Que fait ${esc(sp.n)} ?</p>
+          ${l.title ? `<h4>${esc(l.title)}</h4>` : ""}${window.QCODE ? window.QCODE(l) : ""}
+          ${l.want ? `<p class="fsub">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
+          <p class="task">${esc(l.q)}</p></div>
+        <div class="pk-moves ${l.want || order.some(j => String(l.options[j]).length > 26) ? "long" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div>
+        <div id="pkfb"></div></div>`, "--accent");
+      document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => {
+        const good = +b.dataset.o === l.answer; log.push({ l, ok: good }); i++;
+        document.querySelectorAll("#sheet-body [data-o]").forEach(x => { x.disabled = true; if (+x.dataset.o === l.answer) x.classList.add("ok"); else if (x === b) x.classList.add("ko"); });
+        if (good) fh = Math.max(0, fh - 25); else me = Math.max(0, me - 34);
+        if (!good) { a.rev = a.rev || {}; if (a.done && a.done[l.id]) a.rev[l.id] = { due: today(), step: 0 }; }
+        const t = document.querySelector(good ? "#sheet-body #pkf" : "#sheet-body #pkm");
+        if (t) { t.classList.add("hit"); t.insertAdjacentHTML("beforeend", `<span class="hitfx">${good ? "バキッ！" : "ドカッ！"}</span>`); }
+        document.querySelector(`#sheet-body .pk-box.${good ? "foe" : "me"} .pk-hp`).className = `pk-hp ${hpc(good ? fh : me)}`;
+        document.querySelector(`#sheet-body .pk-box.${good ? "foe" : "me"} .pk-hp i`).style.width = (good ? fh : me) + "%";
+        vib(good ? [15, 30, 15] : 40);
+        document.querySelector("#sheet-body #pkfb").innerHTML = `<p class="note">${good ? `✓ ${esc(sp.n)} attaque ! C'est super efficace.` : `✗ ${esc(foe.n)} riposte. Cette notion revient dans tes révisions.`} ${esc(l.explain || "")}</p><button class="btn" id="pknext">${fh <= 0 || me <= 0 ? "Fin du combat" : "Continuer"}</button>`;
+        document.querySelector("#sheet-body #pknext").onclick = show;
+      });
+    };
+    const end = () => {
+      const win = fh <= 0 || (me > 0 && fh < me);
+      a.isle = a.isle || {}; const I = a.isle[cid] = a.isle[cid] || { w: 0 };
+      const paid = I.pd === today() ? I.pn || 0 : 0;
+      if (win) { I.w = (I.w || 0) + 1; if (paid < 3) { a.ryo = (a.ryo || 0) + 15; I.pd = today(); I.pn = paid + 1; } }
+      APP().track("isle:" + (win ? "win" : "lose") + ":" + cid); APP().save();
+      const s2 = state(cid), lvUp = s2.lv > s.lv;
+      if (win && M()) M().fx(lvUp ? "levelup" : "win", lvUp ? `${sp.n} passe niveau ${s2.lv} !` : "Victoire !", foe.n);
+      APP().open(`<div class="result ${win ? "win" : ""}"><div class="isl-big">${mon(s2, 130)}</div>
+        <h3>${win ? `${esc(foe.n)} est K.O. !` : `${esc(sp.n)} est K.O.…`}</h3>
+        <p>${log.filter(x => x.ok).length}/${log.length} bonnes réponses. ${win ? (paid < 3 ? "+15 ryō. " : "") + (lvUp ? `${esc(sp.n)} passe niveau ${s2.lv} !` : "") : "Les notions ratées reviennent dans tes révisions du jour."}</p>
+        <p class="fsub">Pour faire évoluer ${esc(sp.n)} : ${s2.master ? "il est déjà légendaire." : `décroche le grade ${esc(s2.g ? s2.g.name : "")} de cette voie.`}</p></div>
+        <button class="btn" id="pkagain">⚔ Encore un combat</button><button class="btn ghost" data-close>Retour à l'archipel</button>`, "--accent");
+      document.querySelector("#sheet-body #pkagain").onclick = () => battle(cid);
+    };
+    show();
+  }
+
+  window.ISLES = { map, wire, open, battle, state, PAIR };
+})();

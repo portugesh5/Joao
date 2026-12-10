@@ -969,5 +969,5 @@
     return window._py;
   }
 
-  window.ARENA = { foeSvg, dueList, level, findLesson, openLesson, openVoie: cid => openVoie(cid, null), voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
+  window.ARENA = { foeSvg, dueList, level, findLesson, openLesson, openVoie: cid => openVoie(cid, null), voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, beasts: () => BEASTS.slice(), bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
 })();

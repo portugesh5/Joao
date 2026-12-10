@@ -1341,3 +1341,58 @@ body.th-sh .t-pimg{opacity:.22;mix-blend-mode:multiply}body.th-sh .t-pimg.ink{op
 .t-pn.tall.b2 > h3{font-size:1.05rem!important;line-height:1.2;word-break:normal;hyphens:auto}
 .t-pn.tall .t-lab{letter-spacing:.02em;white-space:nowrap}
 .t-pn.tall.b2 > h3{hyphens:manual}
+
+/* v6.5 « L'Archipel » : îles = parcours, compagnon = évolution, combat sauvage */
+.isl-map{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 6px 18px;border-radius:22px;border:2.5px solid #1f2b4a;
+  background:var(--isl-bg,none) center/cover,radial-gradient(circle at 20% 10%,#bfe3ff 0,transparent 40%),linear-gradient(180deg,#8fd0f5,#4f9ad6 60%,#3a78b8);overflow:hidden}
+.isl-map::before{content:"";position:absolute;left:50%;top:40px;bottom:40px;width:0;border-left:4px dashed rgba(255,255,255,.7)}
+.isl{position:relative;display:flex;align-items:center;gap:8px;width:86%;background:none;border:0;padding:4px;cursor:pointer;color:#1f2b4a;font:inherit;text-align:left}
+.isl.l{align-self:flex-start}.isl.r{align-self:flex-end;flex-direction:row-reverse;text-align:right}
+.isl-land{position:relative;flex:0 0 96px;height:84px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;
+  background:radial-gradient(ellipse at 50% 38%,#8ed36a 0 46%,#e9d39a 47% 62%,#d8bd7d 63%);border:2.5px solid #1f2b4a;box-shadow:0 6px 0 rgba(15,40,80,.35),0 0 0 6px rgba(255,255,255,.25)}
+.isl-mon{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:74px;height:74px;display:flex;align-items:flex-end;justify-content:center}
+.isl-mon svg,.isl-mon img{width:74px;height:74px;object-fit:contain}
+.isl-tag{flex:1;min-width:0;background:#fff;border:2.5px solid #1f2b4a;border-radius:14px;padding:6px 10px;box-shadow:3px 3px 0 #1f2b4a;display:flex;flex-direction:column;gap:2px}
+.isl-tag b{font-size:1.05rem;margin-right:4px;color:var(--vc)}
+.isl-tag em{font-style:normal;font-size:.78rem;opacity:.75}
+.isl-tag small{font-size:.75rem;font-weight:700}
+.isl-tag .t-vbar{display:block;height:7px;border-radius:9px;background:#e8edf6;border:1.5px solid #1f2b4a;overflow:hidden}
+.isl-tag .t-vbar i{display:block;height:100%;background:var(--vc)}
+.isl.fog .isl-land{filter:grayscale(.8) brightness(.9)}.isl.fog .isl-mon{filter:brightness(0) opacity(.45)}
+.isl.ready .isl-tag{background:#fff3df;box-shadow:3px 3px 0 #ff7a1a}
+.isl.master .isl-land{background:radial-gradient(ellipse at 50% 38%,#ffd970 0 46%,#e9d39a 47% 62%,#d8bd7d 63%)}
+.isl.here .isl-land{box-shadow:0 6px 0 rgba(15,40,80,.35),0 0 0 6px #ff7a1a;animation:islp 2s ease-in-out infinite}
+@keyframes islp{50%{transform:translateY(-3px)}}
+.isl-me{position:absolute;top:-6px;display:flex;flex-direction:column;align-items:center;z-index:2}
+.isl.l .isl-me{left:74px}.isl.r .isl-me{right:74px}
+.isl-me img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #ff7a1a;background:#fff}
+.isl-me small{font-size:.62rem;font-weight:800;background:#ff7a1a;color:#fff;border-radius:8px;padding:0 5px}
+.isl-sheet{text-align:center}.isl-big{display:flex;justify-content:center}.isl-big svg,.isl-big img{max-width:100%}
+.isl-sheet h3 small{display:block;font-size:.8rem;opacity:.7;font-weight:600}
+.isl-forms{display:flex;justify-content:center;gap:10px;margin:8px 0}
+.isl-forms span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;min-height:78px;border:2px dashed #9aa6c0;border-radius:12px;font-weight:800;opacity:.6}
+.isl-forms span.on{border-style:solid;border-color:var(--vc);opacity:1}
+.isl-forms small{font-size:.62rem}
+.pk-field{position:relative;height:250px;border-radius:16px;border:2.5px solid #1f2b4a;overflow:hidden;
+  background:radial-gradient(ellipse 34% 9% at 72% 46%,#6fbf5a 0 98%,transparent 100%),radial-gradient(ellipse 40% 10% at 28% 90%,#6fbf5a 0 98%,transparent 100%),linear-gradient(180deg,#ffb877,#9fd3f5 55%,#cfe9b0 56%,#a8d88a)}
+.pk-foe{position:absolute;right:10%;top:22px;width:110px;display:flex;justify-content:center}.pk-foe svg{width:100px;height:auto}
+.pk-me{position:absolute;left:6%;bottom:4px;width:120px;display:flex;justify-content:center}.pk-me svg,.pk-me img{width:116px;height:116px;object-fit:contain}
+.pk-foe.hit,.pk-me.hit{animation:pkhit .35s}
+@keyframes pkhit{25%{transform:translateX(-8px)}50%{transform:translateX(8px);opacity:.5}75%{transform:translateX(-4px)}}
+.pk-box{position:absolute;background:#fff;border:2.5px solid #1f2b4a;border-radius:10px;padding:4px 8px;min-width:140px;box-shadow:3px 3px 0 #1f2b4a;font-size:.8rem}
+.pk-box.foe{left:8px;top:10px}.pk-box.me{right:8px;bottom:12px}
+.pk-box b{margin-right:6px}.pk-box small{display:block;text-align:right;font-weight:700}
+.pk-hp{display:block;height:8px;margin-top:3px;border-radius:9px;background:#e3e6ee;border:1.5px solid #1f2b4a;overflow:hidden}
+.pk-hp i{display:block;height:100%;background:#3fbf5f;transition:width .5s}
+.pk-hp.mid i{background:#f2b632}.pk-hp.low i{background:#e5484d}
+.pk-q{margin-top:10px;border:2.5px solid #1f2b4a;border-radius:12px;padding:8px 10px;background:#fff}
+.pk-moves{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pk-moves.long{grid-template-columns:1fr}
+.pk-moves .opt{margin:0}
+body:not(.th-kit):not(.th-sh) .isl-tag,body:not(.th-kit):not(.th-sh) .pk-q,body:not(.th-kit):not(.th-sh) .pk-box{background:#1b1e29;color:#eef;border-color:#6b7aa8}
+body:not(.th-kit):not(.th-sh) .isl{color:#eef}
+@media (prefers-reduced-motion:reduce){.isl.here .isl-land,.pk-foe.hit,.pk-me.hit{animation:none}}
+.pk-field{position:sticky;top:-2px;z-index:3;height:178px;box-shadow:0 6px 12px rgba(0,0,0,.18)}
+.pk-foe{top:14px;width:86px}.pk-foe svg,.pk-foe img{width:80px;height:80px;object-fit:contain}
+.pk-me svg,.pk-me img{width:92px;height:92px}
+.pk-box{min-width:128px;font-size:.74rem;padding:3px 7px}
+.isl-mon img,.isl-big img,.pk-me img{border-radius:50%}

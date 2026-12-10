@@ -253,8 +253,9 @@
       </section>` : ""}
       ${D ? `<section class="t-slot">${D.card()}</section>` : ""}
       ${(() => { const n = window.ARENA ? window.ARENA.dueList(A()).length : 0; return n ? `<button class="t-card t-rowb" id="trev"><b>復</b><span><strong>Révisions du jour · ${n}</strong><small>Ce que tu as appris revient au bon moment : 1, 3 puis 7 jours</small></span>›</button>` : ""; })()}
-      <p class="t-h2">Tes techniques · ${voies().length} voies</p>
-      <div class="t-voies">${voies().map(x => `<button class="t-voie ${x.ready ? "ready" : ""} ${x.master ? "master" : ""}" data-voie="${x.cid}" style="--vc:${x.color}">
+      ${window.ISLES ? `<p class="t-h2">Ton archipel · ${voies().length} îles, un compagnon par thème</p>${window.ISLES.map()}` : ""}
+      <p class="t-h2" ${window.ISLES ? "hidden" : ""}>Tes techniques · ${voies().length} voies</p>
+      <div class="t-voies" ${window.ISLES ? "hidden" : ""}>${voies().map(x => `<button class="t-voie ${x.ready ? "ready" : ""} ${x.master ? "master" : ""}" data-voie="${x.cid}" style="--vc:${x.color}">
         <b>${esc(x.k)}</b><span>${esc(x.n)}</span><em>${x.master ? "免許皆伝" : esc(x.g)}</em>
         <i class="t-vbar"><i style="width:${x.pct}%"></i></i><small>${x.ready ? "🥋 Examen prêt" : x.master ? "Maîtrisée" : `${x.done}/${x.total}`}${x.passed ? ` · ${"★".repeat(x.passed)}` : ""}</small></button>`).join("")}</div>
       <!-- v6.4 (demandé par João le 2026-12-10 : « n'ont plus lieu d'être ») : masqués, pas supprimés. #tdojo sert encore au bouton Révisions. -->
@@ -262,6 +263,7 @@
       <details class="t-more" id="tfight" hidden><summary>Arène libre et ton compagnon</summary><div id="tfighter"></div></details>`;
     if (D) D.wireCard(v, () => combat());
     if (window.DAILY && window.DAILY.wireGoals) window.DAILY.wireGoals(v);
+    if (window.ISLES) window.ISLES.wire(v);
     setTimeout(arcVictory, 900);
     v.querySelectorAll("[data-voie]").forEach(b => b.onclick = () => { APP.track("tome:voie:" + b.dataset.voie); window.ARENA.openVoie(b.dataset.voie); });
     // v5.9 : rendu robuste (on refait le rendu si la boîte est vide, et une erreur s'affiche au lieu d'une case vide)
