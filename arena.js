@@ -598,7 +598,7 @@
     const examBtn = s.passed ? `<div class="result win"><h3>Grade obtenu ✓</h3><p>${esc(g.name)} · ${esc(g.verb)}, réussi le ${esc(a.exams[g.key].d.split("-").reverse().join("/"))}${a.exams[g.key].s != null ? ` avec ${a.exams[g.key].s}/${g.exam.items.length}` : ""}.</p></div>`
       : s.done < s.total ? `<p class="note">📜 Examen de passage : se débloque quand les ${s.total} leçons sont réussies (${s.done}/${s.total}).</p>`
       : tried && g.exam.kind === "quiz" ? `<p class="note">📜 Examen tenté aujourd'hui${(a.examFail || {})[g.key] && a.examFail[g.key].d === window.APP.today ? ` (${a.examFail[g.key].s}/${g.exam.items.length})` : ""}. Comme un vrai passage de grade, tu peux le retenter demain. En attendant, entraîne-toi ci-dessous.</p>${trapsHtml(g)}${drillBtn}${(a.retryDay || {})[g.key] !== window.APP.today ? `<button class="btn ghost" id="retry" ${a.ryo >= RETRY_PRICE ? "" : "disabled"}>🎟 Seconde chance aujourd'hui · ${RETRY_PRICE} ryō</button>` : ""}`
-      : `${trapsHtml(g)}${g.exam.kind === "quiz" && !drillOk(a, g) ? `<p class="note">🧭 Conseil du sensei : passe d'abord un entraînement à ${g.exam.pass}/${g.exam.items.length} ou plus${(a.drillLog || {})[g.key] ? ` (meilleur : ${a.drillLog[g.key].best})` : ""}. Le vrai examen ensuite, à froid : c'est la preuve que tu sais, pas un coup de chance.</p>` : ""}${drillBtn}<button class="btn big" id="exam">📜 Passer l'examen · ${g.exam.kind === "quiz" ? `${g.exam.pass}/${g.exam.items.length} pour réussir` : `${g.exam.items.length} scripts à réussir`}</button>`;
+      : `${trapsHtml(g)}${g.exam.kind === "quiz" && !drillOk(a, g) ? `<p class="note">🧭 Conseil du sensei : passe d'abord un entraînement à ${g.exam.pass}/${g.exam.items.length} ou plus${(a.drillLog || {})[g.key] ? ` (meilleur : ${a.drillLog[g.key].best})` : ""}. Le vrai examen ensuite, à froid : c'est la preuve que tu sais, pas un coup de chance.</p>` : ""}${drillBtn}<button class="btn big" id="exam">🏆 ${g.exam.kind === "quiz" && window.ISLES ? `Défier ${esc(window.ISLES.champ(cid).n)}` : "Passer l'examen"} · ${g.exam.kind === "quiz" ? `${g.exam.pass}/${g.exam.items.length} pour réussir` : `${g.exam.items.length} scripts à réussir`}</button>`;
     let idx = 0;
     window.APP.open(`<div class="tagline"><span class="kanji">${c.kanji}</span>${esc(c.name)}</div>
       <div class="gtabs">${c.grades.map((x, n) => `<button data-g="${n}" class="${n === gi ? "on" : ""}" style="--c:var(${x.color})">${st[n].passed ? "✓" : st[n].open ? x.kanji : "🔒"} ${esc(x.name)}</button>`).join("")}</div>
@@ -649,7 +649,8 @@
     let n = 0, score = 0; const log = [];
     window.APP.track("drill:" + g.key);
     const show = () => {
-      if (n >= items.length) {
+      const IS = window.ISLES, CH = IS ? IS.champ(cid) : null, lost = n - score > items.length - g.exam.pass;
+      if (n >= items.length || lost) {
         const ok = score >= g.exam.pass;
         { const a = A(); a.drillLog = a.drillLog || {}; const p = a.drillLog[g.key] || { n: 0, okN: 0, best: 0 };
           a.drillLog[g.key] = { d: window.APP.today, s: score, n: p.n + 1, okN: p.okN + (ok ? 1 : 0), best: Math.max(p.best, score) }; save(); }
@@ -697,23 +698,24 @@
     let n = 0, score = 0; const log = [];
     const a0 = A(); a0.examTry = a0.examTry || {}; a0.examTry[g.key] = window.APP.today; save();
     const show = () => {
-      if (n >= items.length) {
+      const IS = window.ISLES, CH = IS ? IS.champ(cid) : null, lost = n - score > items.length - g.exam.pass;
+      if (n >= items.length || lost) {
         const ok = score >= g.exam.pass;
         if (!ok) { const af = A(); af.examFail = af.examFail || {}; af.examFail[g.key] = { d: window.APP.today, s: score }; save(); }
         const res = ok ? gradeWon(cid, gi, root, score) : `<div class="result"><h3>Pas encore</h3><p>${score}/${items.length}. Il en faut ${g.exam.pass}. Retente demain. D'ici là, l'entraînement d'examen (questions inédites, avec correction) est ouvert dans la voie.</p></div>`;
-        window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>📜 Examen · ${esc(g.name)}</div><h3>Résultat : ${score}/${items.length}</h3>${res}${recapHtml(log)}<button class="btn ghost" id="back">Retour à la voie</button>`, g.color);
+        window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>🏆 ${CH ? esc(CH.n) : "Examen"} · ${esc(g.name)}</div>${IS ? IS.champHead(cid, g.name, score, n - score, g.exam.pass, items.length).replace("pk-field champ", "pk-field champ end") : ""}<h3>${ok ? `${CH ? esc(CH.n) + " est battu" : "Réussi"} ! ${score}/${items.length}` : `${lost && n < items.length ? "K.O. au tour " + n + " · " : ""}${score}/${n}`}</h3>${res}${recapHtml(log)}<button class="btn ghost" id="back">Retour à la voie</button>`, g.color);
         document.querySelector("#sheet-body #back").onclick = () => openVoie(cid, root, ok && gi + 1 < c.grades.length ? gi + 1 : gi);
         return;
       }
       const l = items[n], order = l.options.map((_, j) => j).sort(() => Math.random() - .5);
-      window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>📜 Examen · ${esc(g.name)} · ${n + 1}/${items.length}</div>
-        <div class="mini"><i style="width:${n / items.length * 100}%"></i></div>
+      window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>🏆 ${CH ? `${esc(CH.n)} · ${esc(CH.t)}` : "Examen"} · ${esc(g.name)} · ${n + 1}/${items.length}</div>
+        ${IS ? IS.champHead(cid, g.name, score, n - score, g.exam.pass, items.length) : `<div class="mini"><i style="width:${n / items.length * 100}%"></i></div>`}
         ${window.QCODE ? window.QCODE(l) : ""}
         ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${LG ? `<button class="say big" data-sayx="${esc(l.ex)}">🔊 Écouter</button>` : ""}` : ""}
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>
         <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div>
-        <p class="note">Une seule réponse par question. La correction complète arrive à la fin.</p>`, g.color);
+        <p class="note">Une seule réponse par question. Chaque bonne réponse frappe le champion, chaque erreur te coûte des PV. La correction complète arrive à la fin.</p>`, g.color);
       document.querySelectorAll("#sheet-body [data-sayx]").forEach(b => b.onclick = () => window.LANG && window.LANG.say(LG, b.dataset.sayx));
       document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => { const ok = +b.dataset.o === l.answer; if (ok) score++; log.push({ l, pick: +b.dataset.o, ok }); n++; show(); });
     };
@@ -969,5 +971,5 @@
     return window._py;
   }
 
-  window.ARENA = { foeSvg, dueList, level, findLesson, openLesson, openVoie: cid => openVoie(cid, null), voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, beasts: () => BEASTS.slice(), bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
+  window.ARENA = { foeSvg, dueList, level, findLesson, openLesson, openVoie: cid => openVoie(cid, null), voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, beasts: () => BEASTS.slice(), bosses: () => BOSSES.slice(), bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
 })();

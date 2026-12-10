@@ -1396,3 +1396,10 @@ body:not(.th-kit):not(.th-sh) .isl{color:#eef}
 .pk-me svg,.pk-me img{width:92px;height:92px}
 .pk-box{min-width:128px;font-size:.74rem;padding:3px 7px}
 .isl-mon img,.isl-big img,.pk-me img{border-radius:50%}
+/* v6.6 : examen = champion de l'île */
+.isl-champ{display:flex;align-items:center;gap:10px;justify-content:center;margin:10px 0;text-align:left}
+.isl-champ svg,.isl-champ img{width:46px;height:46px;border-radius:50%;border:2px solid #1f2b4a;background:#fff;object-fit:cover}
+.isl-champ small{display:block;font-size:.72rem;opacity:.75}
+.pk-field.champ{background:radial-gradient(ellipse 34% 9% at 72% 46%,#c9a25a 0 98%,transparent 100%),radial-gradient(ellipse 40% 10% at 28% 90%,#c9a25a 0 98%,transparent 100%),linear-gradient(180deg,#3a2a6b,#7a4fb5 55%,#e8d7a8 56%,#cdb77f)}
+.pk-foe img.champ{border-radius:12px;object-fit:contain}
+.pk-field.end{position:relative;top:0;margin-bottom:10px}

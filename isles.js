@@ -16,6 +16,39 @@
   const PAIR = { py: "mosho", sql: "iwamo", donnee: "mizuko", lake: "morimo", ia: "hikari", agents: "kazemo", claude: "hoshimo", outils: "raiko", js: "kagemo", nl: "yukimo", jp: "yukimo" };
   const ORDER = ["py", "sql", "donnee", "ia", "agents", "claude", "outils", "lake", "js", "nl", "jp"];
   const FORMS = ["Bébé", "Évolution", "Forme finale"];
+  // v6.6 (demandé par João le 2026-12-10) : l'examen de chaque grade = battre le champion de l'île. Personnages ORIGINAUX.
+  const CHAMPS = {
+    py: { n: "Maître Indenta", t: "Championne de l'île Python", k: "蛇" },
+    sql: { n: "Capitaine Jointure", t: "Champion de l'île SQL", k: "表" },
+    donnee: { n: "Dame Mapping", t: "Championne de l'île Donnée", k: "質" },
+    ia: { n: "Sage Prompt", t: "Champion de l'île IA", k: "知" },
+    agents: { n: "Kunoichi Orchestra", t: "Championne de l'île Agents", k: "使" },
+    claude: { n: "Ermite Contexte", t: "Champion de l'île Claude", k: "匠" },
+    outils: { n: "Forgeron Terminal", t: "Champion de l'île Outils", k: "具" },
+    lake: { n: "Gardienne Delta", t: "Championne de l'île Lakehouse", k: "湖" },
+    js: { n: "Ninja Callback", t: "Champion de l'île JavaScript", k: "築" },
+    nl: { n: "Burgemeester Taal", t: "Champion de l'île Néerlandais", k: "蘭" },
+    jp: { n: "Sensei Kotoba", t: "Championne de l'île Japonais", k: "日" }
+  };
+  const champ = cid => CHAMPS[cid] || { n: "Champion", t: "Champion de l'île", k: "王" };
+  function champArt(cid, size) {
+    const C = ((window.ART || {}).champ || {})[cid];
+    if (C) return `<img class="isl-img champ" src="img/${esc(C)}" alt="${esc(champ(cid).n)}" style="width:${size}px;height:${size}px">`;
+    const B = AR() && AR().bosses ? AR().bosses() : [], i = Math.max(0, ORDER.indexOf(cid)) % Math.max(1, B.length);
+    return B.length ? AR().foeSvg(B[i], size) : "";
+  }
+  // En-tête de combat pour l'examen (arena.js examQuiz) : PV du champion = bonnes réponses, tes PV = erreurs permises.
+  function champHead(cid, gname, good, bad, pass, total) {
+    const s = state(cid), sp = (M() && M().SPECIES[s.sp]) || { n: "Compagnon" }, C = champ(cid);
+    const fh = Math.max(0, Math.round(100 - good / pass * 100)), allow = total - pass + 1, me = Math.max(0, Math.round(100 - bad / allow * 100));
+    const hpc = h => h > 50 ? "" : h > 20 ? "mid" : "low";
+    return `<div class="pk-field champ">
+      <div class="pk-box foe"><b>${esc(C.n)}</b><span>${esc(gname)}</span><i class="pk-hp ${hpc(fh)}"><i style="width:${fh}%"></i></i></div>
+      <div class="pk-foe">${champArt(cid, 90)}</div>
+      <div class="pk-me">${mon(s, 100)}</div>
+      <div class="pk-box me"><b>${esc(sp.n)}</b><span>Niv. ${s.lv}</span><i class="pk-hp ${hpc(me)}"><i style="width:${me}%"></i></i><small>${total - pass - bad + 1 > 0 ? `${total - pass - bad} erreur${total - pass - bad > 1 ? "s" : ""} permise${total - pass - bad > 1 ? "s" : ""}` : "K.O."}</small></div>
+    </div>`;
+  }
 
   function state(cid) {
     const c = CU()[cid], a = A(), ex = a.exams || {}, done = a.done || {};
@@ -51,7 +84,7 @@
       ${L.map((s, i) => `<button class="isl ${i % 2 ? "r" : "l"} ${s.fog ? "fog" : ""} ${s.ready ? "ready" : ""} ${s.master ? "master" : ""} ${s === H ? "here" : ""}" data-isle="${s.cid}" style="--vc:${s.c.color || "#ffb066"}">
         <span class="isl-land"><span class="isl-mon">${mon(s, 74)}</span></span>
         <span class="isl-tag"><b>${esc(s.c.kanji || "")}</b>${esc(short(s.c))}<em>${s.master ? "免許皆伝" : esc(s.g ? s.g.name : "")} · Niv. ${s.lv}</em>
-          <i class="t-vbar"><i style="width:${s.pct}%"></i></i><small>${s.ready ? "🥋 Examen prêt" : s.master ? "Île conquise" : s.fog ? "Île inexplorée" : `${s.d}/${s.tot}`}${s.passed ? ` · ${"★".repeat(s.passed)}` : ""}</small></span>
+          <i class="t-vbar"><i style="width:${s.pct}%"></i></i><small>${s.ready ? "🏆 Champion prêt" : s.master ? "Île conquise" : s.fog ? "Île inexplorée" : `${s.d}/${s.tot}`}${s.passed ? ` · ${"★".repeat(s.passed)}` : ""}</small></span>
         ${s === H && heroImg ? `<span class="isl-me"><img src="img/${esc(heroImg)}" alt="Toi"><small>Tu es ici</small></span>` : ""}
       </button>`).join("")}
     </div>`;
@@ -70,8 +103,9 @@
       <p class="fsub">${FORMS[s.form]}${s.master ? " · légendaire" : ""}. ${nextForm}</p>
       <div class="isl-forms">${[0, 1, 2].map(f => `<span class="${f <= s.form ? "on" : ""}">${f <= s.form ? mon({ ...s, form: f, stage: [0, 2, 5][f] }, 54) : "?"}<small>${FORMS[f]}</small></span>`).join("")}</div>
       <p class="fsub">${s.all} leçon${s.all > 1 ? "s" : ""} réussie${s.all > 1 ? "s" : ""} · ${s.wins} combat${s.wins > 1 ? "s" : ""} gagné${s.wins > 1 ? "s" : ""}</p>
+      <p class="isl-champ">${champArt(cid, 46)}<span><b>${esc(champ(cid).n)}</b><small>${esc(champ(cid).t)} · ${s.master ? "battu à chaque grade" : `t'attend au grade ${esc(s.g ? s.g.name : "")}`}</small></span></p>
       <button class="btn big" id="iwild">⚔ Combat sauvage</button>
-      <button class="btn ghost" id="ivoie">${s.ready ? "🥋 Passer l'examen" : "Continuer la voie"}</button></div>`, "--accent");
+      <button class="btn ghost" id="ivoie">${s.ready ? `🏆 Défier ${esc(champ(cid).n)}` : "Continuer la voie"}</button></div>`, "--accent");
     document.querySelector("#sheet-body #iwild").onclick = () => battle(cid);
     document.querySelector("#sheet-body #ivoie").onclick = () => AR().openVoie(cid);
   }
@@ -141,5 +175,5 @@
     show();
   }
 
-  window.ISLES = { map, wire, open, battle, state, PAIR };
+  window.ISLES = { map, wire, open, battle, state, PAIR, CHAMPS, champ, champArt, champHead };
 })();
