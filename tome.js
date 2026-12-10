@@ -58,11 +58,33 @@
   const MOOD = [["😮‍💨", "À plat"], ["🙂", "Ça va"], ["🔥", "En feu"]];
   function sensei() {
     const s = (S.status || {}).sensei;
+    // v6.3 : le message du matin peut être dépassé par ta journée (ex. « retente l'examen » alors que tu l'as eu). Un grade du jour passe devant.
+    const won = Object.entries(A().exams || {}).filter(([, x]) => x && x.d === T).map(([k]) => gradeName(k)).filter(Boolean);
+    if (won.length) return { t: `${won.join(" et ")} : obtenu${won.length > 1 ? "s" : ""} aujourd'hui. Ça, c'est une preuve, pas une leçon de plus. Savoure, puis une seule petite chose ce soir, ou rien.`, by: "Sensei" };
     if (s && s.t && s.d && s.d >= addD(T, -1)) return { t: s.t, by: "Claude" };
     const e = energy(), h = new Date().getHours(), late = openTasks().filter(x => x.due && x.due < T).length;
     if (e == null) return { t: h < 12 ? "Bonjour João. Dis-moi comment tu te sens, je cale ta page du jour dessus." : "Une case à la fois. Commence par me dire ton énergie.", by: "Sensei" };
     if (late) return { t: `${late} mission${late > 1 ? "s" : ""} en retard. Pas grave : donne-leur un nouveau « quand », ou fais-en une seule.`, by: "Sensei" };
     return { t: ["Énergie basse : on fait petit. 2 minutes de cartes, et la case est encrée quand même.", "Une page de plus dans ton tome. Le combat du jour t'attend, 10 minutes.", "Tu es en feu : c'est le jour du gros morceau."][e], by: "Sensei" };
+  }
+  function gradeName(key) { for (const c of Object.values(window.CURSUS || {})) { const g = (c.grades || []).find(x => x.key === key); if (g) return `${c.name.replace(/^Voie (du |de l'|des |de la |de )/, "")} ${g.name}`; } return ""; }
+  // v6.3 : boss d'arc vaincu = une vraie scène de victoire, une seule fois (S.arcWon), +150 ryō.
+  function arcVictory() {
+    const D = window.DAILY; if (!D || document.querySelector("#sheet:not([hidden])")) return;
+    S.arcWon = S.arcWon || {};
+    const arcz = (window.ARCS || []).filter(x => x.start <= T && !S.arcWon[x.id] && x.goals.every(g => D.goalDone(g, x)));
+    const w = arcz[0]; if (!w) return;
+    S.arcWon[w.id] = T; const a = A(); if (a && a.ryo != null) a.ryo += 150;
+    APP.track("arc:won:" + w.id); APP.save(); vib([30, 60, 30, 60, 80]);
+    const all = window.ARCS || [], nx = all[all.indexOf(w) + 1], F = (ART().foe || {})[w.id];
+    APP.open(`<div class="t-victory"><p class="stype">${esc(w.k)} Arc ${all.indexOf(w) + 1} · ${esc(w.n)}</p>
+      <div class="t-vic-art">${ART().win ? img(ART().win, "Victoire", "art-pose") : ""}${F ? `<img class="t-vic-foe" src="img/${esc(F)}" alt="">` : ""}<span class="t-vic-ono">撃破</span></div>
+      <h2>${esc(w.foe.n)} est vaincu !</h2>
+      <ul class="goals">${w.goals.map(g => `<li class="ok">✓ ${esc(g.t)}</li>`).join("")}</ul>
+      <p class="note">+150 ryō. Trois preuves réelles, pas trois heures d'écran. C'est ça qui fait monter ta valeur.</p>
+      ${nx ? `<p class="fsub">Prochain arc : <b>${esc(nx.n)}</b> · ${esc(nx.foe.n)}. ${esc(nx.foe.t)}</p>` : ""}
+      <button class="btn big" data-close>Tourner la page ▸</button></div>`, "--accent");
+    try { window.MOSHO && window.MOSHO.fx("boss", "Boss d'arc vaincu", w.foe.n); } catch {}
   }
   const ART = () => window.ART || {};
   const pimg = (k, on) => { const P = (ART().page || {})[k]; return P ? `<div class="t-pimg${on ? " ink" : ""}" style="background-image:url(img/${esc(P[on ? 1 : 0])})"></div>` : ""; };
@@ -156,6 +178,7 @@
     q("#tfact") && (q("#tfact").onclick = () => { world(); openFact(F); });
     v.querySelectorAll("[data-kiai]").forEach(b => b.onclick = kiai);
     v.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => APP.goTab(b.dataset.tab));
+    setTimeout(arcVictory, 900);
   }
   function world() { tm().world = { ...sub(tm().world), [T]: 1 }; APP.track("news:tome"); APP.save(); setTimeout(checkInk, 300); }
   function openFact(F) {
@@ -238,6 +261,7 @@
       <details class="t-more" id="tfight"><summary>Arène libre et ton compagnon</summary><div id="tfighter"></div></details>`;
     if (D) D.wireCard(v, () => combat());
     if (window.DAILY && window.DAILY.wireGoals) window.DAILY.wireGoals(v);
+    setTimeout(arcVictory, 900);
     v.querySelectorAll("[data-voie]").forEach(b => b.onclick = () => { APP.track("tome:voie:" + b.dataset.voie); window.ARENA.openVoie(b.dataset.voie); });
     // v5.9 : rendu robuste (on refait le rendu si la boîte est vide, et une erreur s'affiche au lieu d'une case vide)
     const fill = (el, part) => { if (!el || el.children.length || !window.ARENA) return; try { window.ARENA.view(el, part); if (!el.children.length) throw new Error("rendu vide"); } catch (e) { el.innerHTML = `<p class="note">Oups, cette partie n'a pas pu s'afficher (${esc(e.message)}). Ferme et rouvre, ou envoie une capture à Claude.</p>`; } };
@@ -362,6 +386,7 @@
   }
   function mark(name) { cur = name; document.querySelectorAll(".t-nav [data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === name)); }
   const VIEWS = { page, combat, tome, moi };
+  window.TOME_ARCWIN = arcVictory;
   function show(name) { if (document.body.classList.contains("t-kiosk")) document.body.classList.remove("t-kiosk"); mark(name); VIEWS[name](); }
   function rerender() { if (document.body.classList.contains("t-kiosk")) return kiosque(); (VIEWS[cur] || page)(); }
   function toast(t) {

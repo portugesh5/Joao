@@ -429,7 +429,7 @@
     root.innerHTML = `<h2 class="section">${isBoss ? "Boss" : "Combat"} <span>勝負</span></h2>
       <div class="foecard"><div>${foeSvg(f0, 70)}</div><div style="flex:1"><p class="fsub">${esc(f0.n)} te pose un cas · ${esc((window.CASE_CATS || {})[cz.cat] || "")}</p><h4>${esc(cz.title)}</h4></div></div>
       <div class="base">${esc(cz.sit)}</div>
-      ${window.QTABLES ? window.QTABLES(cz) : ""}${cz.code ? `<pre class="codeblk">${esc(cz.code)}</pre>` : ""}
+      ${window.QCODE ? window.QCODE(cz) : ""}
       <p class="task">${esc(cz.q)}</p>
       <div class="opts">${order.map(j => `<button class="opt" data-co="${j}">${esc(cz.options[j])}</button>`).join("")}</div><div id="cfb"></div>`;
     try { root.scrollIntoView({ block: "start", behavior: "smooth" }); } catch {}
@@ -631,7 +631,7 @@
   function recapHtml(log) {
     const L = log.slice().sort((x, y) => x.ok - y.ok), bad = L.filter(r => !r.ok).length;
     return `<h2 class="section">Correction · ${bad ? `${bad} erreur${bad > 1 ? "s" : ""} à revoir` : "sans faute"} <span>正</span></h2>` + L.map(r => `<div class="crow ${r.ok ? "ok" : "ko"}">
-      <p class="cq"><b>${r.ok ? "✓" : "✗"}</b> ${esc(r.l.q)}</p>${window.QTABLES ? window.QTABLES(r.l) : ""}${r.l.code ? `<pre class="codeblk">${esc(r.l.code)}</pre>` : ""}${r.l.ex ? `<p class="fsub">${esc(r.l.ex)}</p>` : ""}
+      <p class="cq"><b>${r.ok ? "✓" : "✗"}</b> ${esc(r.l.q)}</p>${window.QCODE ? window.QCODE(r.l) : ""}${r.l.ex ? `<p class="fsub">${esc(r.l.ex)}</p>` : ""}
       ${r.ok ? `<p class="fsub">Ta réponse : <b>${esc(r.l.options[r.pick])}</b></p>` : `<p class="fsub">Ta réponse : <s>${esc(r.l.options[r.pick])}</s></p><p class="fsub">Bonne réponse : <b>${esc(r.l.options[r.l.answer])}</b></p>`}
       ${r.l.explain ? `<p class="note">${esc(r.l.explain)}</p>` : ""}</div>`).join("");
   }
@@ -664,7 +664,7 @@
       const l = items[n], order = l.options.map((_, j) => j).sort(() => Math.random() - .5);
       window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>🥋 Entraînement · ${esc(g.name)} · ${n + 1}/${items.length}</div>
         <div class="mini"><i style="width:${n / items.length * 100}%"></i></div>
-        ${window.QTABLES ? window.QTABLES(l) : ""}${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${window.QCODE ? window.QCODE(l) : ""}
         ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${LG ? `<button class="say big" data-sayx="${esc(l.ex)}">🔊 Écouter</button>` : ""}` : ""}
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>
@@ -708,7 +708,7 @@
       const l = items[n], order = l.options.map((_, j) => j).sort(() => Math.random() - .5);
       window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>📜 Examen · ${esc(g.name)} · ${n + 1}/${items.length}</div>
         <div class="mini"><i style="width:${n / items.length * 100}%"></i></div>
-        ${window.QTABLES ? window.QTABLES(l) : ""}${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${window.QCODE ? window.QCODE(l) : ""}
         ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${LG ? `<button class="say big" data-sayx="${esc(l.ex)}">🔊 Écouter</button>` : ""}` : ""}
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>
@@ -860,7 +860,7 @@
       window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${review ? "🔁 Révision · " + esc(t.name) : custom ? "Défi aléatoire" : `${t.name} · ${i + 1}/${t.lessons.length}`}</div>
         <h3>${esc(l.title)}</h3>
         ${l.base ? `<div class="base">${esc(l.base)}</div>` : ""}
-        ${window.QTABLES ? window.QTABLES(l) : ""}${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${window.QCODE ? window.QCODE(l) : ""}
         ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${LG ? `<button class="say big" data-sayx="${esc(l.ex)}">🔊 Écouter</button>` : ""}` : ""}
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>

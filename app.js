@@ -470,6 +470,29 @@
   const TM = () => window.TOME, tomeOn = () => !!(window.TOME && window.TOME.on());
   const TOME_MAP = { home: "page", dojos: "combat", voyage: "combat", play: "combat", arena: "combat", me: "moi", radar: "moi" };
   // v6 (demandé par João) : les tables lues par une question sont affichées avant la requête, pour ne jamais répondre à l'aveugle.
+  // v6.3 (2026-12-10, João : « je n'ai même pas de vision sur les champs ») : quand le code commence par CREATE TABLE / INSERT,
+  // on montre les données en VRAIS tableaux et on ne garde en code que la requête. Contrôlé contre sqlite par tools/check_qcode.py.
+  const sqlStmts = code => { const out = []; let cur = "", q = false; for (const ch of code) { if (ch === "'") q = !q; if (ch === ";" && !q) { out.push(cur.trim()); cur = ""; } else cur += ch; } if (cur.trim()) out.push(cur.trim()); return out.filter(Boolean); };
+  const sqlVals = s => { const rows = []; let i = 0; while ((i = s.indexOf("(", i)) >= 0) { const row = []; let v = "", q = false, j = i + 1, str = false; for (; j < s.length; j++) { const ch = s[j]; if (q) { if (ch === "'" && s[j + 1] === "'") { v += "'"; j++; } else if (ch === "'") q = false; else v += ch; continue; } if (ch === "'") { q = true; str = true; continue; } if (ch === "," || ch === ")") { const t = str ? v : v.trim(); row.push(!str && /^null$/i.test(t) ? "NULL" : t); v = ""; str = false; if (ch === ")") break; continue; } v += ch; } rows.push(row); i = j + 1; } return rows; };
+  window.QSPLIT = code => {
+    if (!code || !/^\s*CREATE TABLE/i.test(code)) return null;
+    const st = sqlStmts(code), T = {}, order = []; let k = 0;
+    for (; k < st.length; k++) {
+      let m = st[k].match(/^CREATE TABLE\s+(\w+)\s*\(([\s\S]*)\)$/i);
+      if (m) { T[m[1]] = { n: m[1], cols: m[2].split(",").map(c => c.trim().split(/\s+/)[0]), rows: [] }; order.push(m[1]); continue; }
+      m = st[k].match(/^INSERT INTO\s+(\w+)\s*(?:\(([^)]*)\))?\s*VALUES\s*([\s\S]*)$/i);
+      if (m && T[m[1]]) { const t = T[m[1]], cols = m[2] ? m[2].split(",").map(c => c.trim()) : t.cols; sqlVals(m[3]).forEach(r => t.rows.push(t.cols.map(c => { const i = cols.indexOf(c); return i < 0 ? "NULL" : r[i]; }))); continue; }
+      break;
+    }
+    if (!order.length || k >= st.length) return null;
+    return { tables: order.map(n => T[n]), code: st.slice(k).join(";\n") + ";" };
+  };
+  window.QCODE = l => {
+    if (!l) return "";
+    const sp = !l.tables && window.QSPLIT(l.code);
+    if (sp) return window.QTABLES({ tables: sp.tables }) + `<p class="fsub">La requête :</p><pre class="codeblk">${esc(sp.code)}</pre>`;
+    return window.QTABLES(l) + (l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : "");
+  };
   window.QTABLES = l => !l || !l.tables || !l.tables.length ? "" : `<div class="qtabs"><p class="fsub">Les données${l.tables.length > 1 ? " (" + l.tables.length + " tables)" : ""} :</p>${l.tables.map(t => `<div class="qtab"><b>${esc(t.n)}</b><div class="qscroll"><table><tr>${t.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${t.rows.map(r => `<tr>${r.map(v => `<td class="${v === "NULL" ? "nul" : ""}">${esc(String(v))}</td>`).join("")}</tr>`).join("")}</table></div></div>`).join("")}</div>`;
   window.APP.ui = { radar, nextCard, newsLite, openNews, boostOfDay, boostCard, openBoost, offerQuick, openCvWeek, openWorkReview, surprise, row, openHabit, tileHtml, wireTiles, weekId, habits, doneToday, C };
   // Anciens noms d'onglets (avant la refonte) : ils mènent au bon endroit.

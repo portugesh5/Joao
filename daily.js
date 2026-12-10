@@ -83,7 +83,7 @@
       const c = pool[n], order = shuffle(c.options.map((_, j) => j));
       APP().open(`<p class="stype">任務 ${esc(arc.mission ? arc.mission.client : "Mission")} · cas ${n + 1}/${pool.length}</p>
         <h3>${esc(c.title)}</h3><p class="fsub">${esc((window.CASE_CATS || {})[c.cat] || "Cas")}</p><div class="base">${esc(c.sit)}</div>
-        ${window.QTABLES ? window.QTABLES(c) : ""}${c.code ? `<pre class="codeblk">${esc(c.code)}</pre>` : ""}
+        ${window.QCODE ? window.QCODE(c) : ""}
         <p class="task">${esc(c.q)}</p>
         <div class="opts">${order.map(j => `<button class="opt" data-o="${j}">${esc(c.options[j])}</button>`).join("")}</div><div id="mfb"></div>`, "--accent");
       document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => {
@@ -203,7 +203,7 @@
         ${R.kind === "c" ? `<p class="fsub">${esc((window.CASE_CATS || {})[l.cat] || "Cas")}</p><div class="base">${esc(l.sit)}</div>` : ""}
         ${l.base && R.kind === "l" && (it.r === 2 || it.r === 5) && !a.done[l.id] ? `<div class="base">${esc(l.base)}</div>` : ""}
         ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${R.cid === "nl" || R.cid === "jp" ? `<button class="say big" id="dsay">🔊 Écouter</button>` : ""}` : ""}
-        ${window.QTABLES ? window.QTABLES(l) : ""}${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${window.QCODE ? window.QCODE(l) : ""}
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>
         <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div>

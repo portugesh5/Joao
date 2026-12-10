@@ -1322,3 +1322,22 @@ textarea.nameinput{resize:vertical;min-height:72px}
 body.th-sh .t-pimg{opacity:.22;mix-blend-mode:multiply}body.th-sh .t-pimg.ink{opacity:.5}
 .t-inkimg{display:block;width:min(260px,70vw);margin:0 auto 10px;border:3px solid currentColor;border-radius:4px;box-shadow:6px 6px 0 rgba(0,0,0,.35);animation:tinkin .7s cubic-bezier(.2,1.4,.4,1)}
 @keyframes tinkin{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+
+/* v6.3 : médaillon du boss qui ne mord plus sur le titre, scène de victoire d'arc */
+.t-pn.tall .t-lab{padding-right:62px}
+.t-pn.tall:has(.t-foe) > h3{padding-right:46px}
+.t-victory{text-align:center}
+.t-victory h2{margin:10px 0 6px;font-size:1.6rem}
+.t-victory .goals{text-align:left;margin:10px auto;max-width:330px}
+.t-vic-art{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:200px}
+.t-vic-art .art-pose{max-height:230px;width:auto}
+.t-vic-foe{position:absolute;right:6%;bottom:6px;width:96px;height:96px;object-fit:cover;border-radius:50%;filter:grayscale(1) brightness(.75);transform:rotate(-14deg);border:3px solid #0a0a12}
+.t-vic-ono{position:absolute;left:4%;top:4px;font:900 2.6rem/1 "M PLUS Rounded 1c",sans-serif;color:#ff7a1a;-webkit-text-stroke:2px #0a0a12;transform:rotate(-10deg);animation:tvic .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes tvic{from{transform:scale(2.2) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(-10deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.t-vic-ono{animation:none}}
+.t-pn.tall .t-foe:has(.t-art){width:56px!important;height:56px!important;right:-6px!important;top:-8px!important}
+.t-pn.tall .t-lab{padding-right:40px}
+.t-pn.tall:has(.t-foe) > h3{padding-right:20px}
+.t-pn.tall.b2 > h3{font-size:1.05rem!important;line-height:1.2;word-break:normal;hyphens:auto}
+.t-pn.tall .t-lab{letter-spacing:.02em;white-space:nowrap}
+.t-pn.tall.b2 > h3{hyphens:manual}
