@@ -75,14 +75,14 @@
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 
   // ---------- Vues ----------
-  // Bulle actu : 4 volets (local, ia, 3d, jp), « l'essentiel » en tête, pastilles non lues.
-  const NEWS_C = { local: "--work", ia: "--ai", "3d": "--kiz", jp: "--jp" };
-  const NEWS_K = { local: "地", ia: "知", "3d": "造", jp: "日" };
+  // Bulle actu : 5 volets (local, ia, 3d, jp, manga), « l'essentiel » en tête, pastilles non lues.
+  const NEWS_C = { local: "--work", ia: "--ai", "3d": "--kiz", jp: "--jp", manga: "--fun" };
+  const NEWS_K = { local: "地", ia: "知", "3d": "造", jp: "日", manga: "漫" };
   function newsBox() {
     const N = store.status && store.status.news;
     const head = `<h2 class="section">L'actu du jour <span>報</span></h2>`;
-    if (!N || !N.sections || !N.sections.length) return head + `<div class="news empty"><p class="fsub">Chaque matin, 4 volets choisis pour toi :</p>
-      <div class="nvolets">${[["local", "Autour de toi"], ["ia", "IA & marché"], ["3d", "Impression 3D"], ["jp", "Japon"]].map(([id, l]) => `<span style="--c:var(${NEWS_C[id]})"><b>${NEWS_K[id]}</b>${l}</span>`).join("")}</div>
+    if (!N || !N.sections || !N.sections.length) return head + `<div class="news empty"><p class="fsub">Chaque matin, 5 volets choisis pour toi :</p>
+      <div class="nvolets">${[["local", "Autour de toi"], ["ia", "IA & marché"], ["3d", "Impression 3D"], ["jp", "Japon"], ["manga", "Manga & anime"]].map(([id, l]) => `<span style="--c:var(${NEWS_C[id]})"><b>${NEWS_K[id]}</b>${l}</span>`).join("")}</div>
       <p class="fsub">Connecte la synchro dans le Radar pour les recevoir.</p></div>`;
     const rd = store.newsRead && store.newsRead.u === N.updated ? store.newsRead : (store.newsRead = { u: N.updated, ids: [] });
     const unread = sec => (sec.items || []).filter((_, i) => !rd.ids.includes(sec.id + i)).length;
@@ -438,6 +438,8 @@
     page: () => TM().show("page"), combat: () => TM().show("combat"), tome: () => TM().show("tome"), moi: () => TM().show("moi") };
   const TM = () => window.TOME, tomeOn = () => !!(window.TOME && window.TOME.on());
   const TOME_MAP = { home: "page", dojos: "combat", voyage: "combat", play: "combat", arena: "combat", me: "moi", radar: "moi" };
+  // v6 (demandé par João) : les tables lues par une question sont affichées avant la requête, pour ne jamais répondre à l'aveugle.
+  window.QTABLES = l => !l || !l.tables || !l.tables.length ? "" : `<div class="qtabs"><p class="fsub">Les données${l.tables.length > 1 ? " (" + l.tables.length + " tables)" : ""} :</p>${l.tables.map(t => `<div class="qtab"><b>${esc(t.n)}</b><div class="qscroll"><table><tr>${t.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${t.rows.map(r => `<tr>${r.map(v => `<td class="${v === "NULL" ? "nul" : ""}">${esc(String(v))}</td>`).join("")}</tr>`).join("")}</table></div></div>`).join("")}</div>`;
   window.APP.ui = { radar, nextCard, newsLite, openNews, boostOfDay, boostCard, openBoost, offerQuick, openCvWeek, surprise, row, openHabit, tileHtml, wireTiles, weekId, habits, doneToday, C };
   // Anciens noms d'onglets (avant la refonte) : ils mènent au bon endroit.
   const ALIAS = { play: ["dojos"], voyage: ["dojos"], arena: ["me", "hero"], radar: ["me", "career"] };

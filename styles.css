@@ -1290,3 +1290,22 @@ body.th-kit .k-link{color:var(--k-blue)}
 body.th-kit .k-card p,body.th-kit .k-capture p{color:#3b4766!important;opacity:1!important}
 body.th-kit .k-check{border:2px solid var(--k-navy)!important;background:#fff!important;border-radius:6px!important}
 body.th-kit .k-task.done .k-check{background:var(--k-green)!important}
+/* Tables de données affichées avec une question (cas de mission) */
+.qtabs{margin:10px 0}
+.qtab{margin:6px 0 10px}.qtab>b{display:inline-block;font:800 12px ui-monospace,Menlo,monospace;background:var(--card2);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:4px 10px}
+.qscroll{overflow-x:auto;border:1px solid var(--line);border-radius:0 8px 8px 8px}
+.qtab table{border-collapse:collapse;width:100%;font:600 12.5px ui-monospace,Menlo,monospace}
+.qtab th{background:var(--card2);text-align:left;padding:6px 9px;white-space:nowrap}
+.qtab td{padding:5px 9px;border-top:1px solid var(--line);white-space:nowrap}
+.qtab td.nul{color:#e85454;font-style:italic}
+body.th-kit .qtab>b,body.th-kit .qscroll{border:2px solid var(--k-navy)}body.th-kit .qtab>b{border-bottom:0;background:var(--k-blue);color:#fff}
+body.th-kit .qscroll{background:#fff}body.th-kit .qtab th{background:#eef3fb;color:var(--k-navy)}body.th-kit .qtab td{border-top:1px solid #dfe5ef}
+
+/* v6.1 : fiche « Les pièges de l'examen » (data/traps.js) */
+.traps{margin:10px 0}
+.traps .trap{border-top:1px dashed rgba(127,127,127,.35);padding:8px 0}
+.traps .trap h4{margin:0 0 4px;font-size:.95rem}
+.traps .tout{margin:4px 0;font-weight:700}
+.traps .tout code{white-space:pre-wrap}
+body.tome.th-kit .traps .trap{border-top-color:#d9dfec}
+body.tome.th-kit .traps .tout{color:#1f2b4a}

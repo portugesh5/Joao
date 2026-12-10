@@ -34,6 +34,17 @@ C, errors = [], []
 def case(cat, title, sit, q, options, answer, explain, code=None, run=None):
     c = dict(id=f"cas{len(C) + 1}", cat=cat, title=title, sit=sit, q=q, options=options, answer=answer, explain=explain)
     if code: c["code"] = D(code)
+    if run == "sql":
+        # v6 (demandé par João, 2026-12-10) : on joint les tables lues par la requête, pour qu'il voie les données
+        # avant de répondre. Avant, il devait deviner le contenu de clients_src ou impressions.
+        con = sqlite3.connect(":memory:"); con.executescript(seed)
+        names = []
+        for t in re.findall(r"\b(?:FROM|JOIN)\s+([a-z_][a-z0-9_]*)", c["code"], re.I):
+            if t not in names and con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (t,)).fetchone(): names.append(t)
+        c["tables"] = []
+        for t in names:
+            cur = con.execute(f"SELECT * FROM {t}")
+            c["tables"].append({"n": t, "cols": [d[0] for d in cur.description], "rows": [["NULL" if v is None else v for v in r] for r in cur.fetchall()]})
     if run:
         out = sql_out(c["code"]) if run == "sql" else py_out(c["code"])
         hits = [i for i, o in enumerate(options) if o == out]

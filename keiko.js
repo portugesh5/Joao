@@ -110,7 +110,7 @@
     for (const cid of ["py", "sql", "donnee", "lake", "ia", "js", "outils", "claude", "agents"]) {
       const c = CU[cid]; if (!c) continue;
       const g = c.grades.find(x => !ex[x.key]); if (!g || g.exam.kind !== "quiz") continue;
-      if (g.lessons.every(l => done[l.id])) return { cid, c, g, tried: (a.examTry || {})[g.key] === T, fail: (a.examFail || {})[g.key] };
+      if (g.lessons.every(l => done[l.id])) return { cid, c, g, tried: (a.examTry || {})[g.key] === T, fail: (a.examFail || {})[g.key], drill: (a.drillLog || {})[g.key], drillOk: !!((a.drillLog || {})[g.key] && a.drillLog[g.key].okN >= 1 && a.drillLog[g.key].s >= g.exam.pass) };
     }
     return null;
   }
@@ -118,13 +118,13 @@
     const e = energy() ?? 1, K = (S.keiko || {})[T] || {}, ex = examReady(), D = S.daily, dailyDone = !!(D && D.d === T && D.done);
     const tk = sortT(open_()).find(x => x.due && x.due <= T);
     const C = {
-      exam: ex && !ex.tried && { id: "exam", t: `Passer l'examen ${ex.c.name.replace(/^Voie (du |de l'|des |de la |de )/, "")} ${ex.g.name}`, why: `${ex.fail ? `Dernier essai : ${ex.fail.s}/${ex.g.exam.items.length}. ` : ""}Il en faut ${ex.g.exam.pass}. Énergie haute = le moment du vrai passage de grade.`, min: 20, act: () => window.ARENA.openVoie(ex.cid) },
-      drill: ex && { id: "drill", t: `Entraînement d'examen · ${ex.c.name.replace(/^Voie (du |de l'|des |de la |de )/, "")} ${ex.g.name}`, why: "Questions inédites avec correction, sans limite. Le vrai examen quand tu es à fond.", min: 15, act: () => window.ARENA.openVoie(ex.cid) },
+      exam: ex && !ex.tried && ex.drillOk && { id: "exam", t: `Passer l'examen ${ex.c.name.replace(/^Voie (du |de l'|des |de la |de )/, "")} ${ex.g.name}`, why: `${ex.fail ? `Dernier essai : ${ex.fail.s}/${ex.g.exam.items.length}. ` : ""}Il en faut ${ex.g.exam.pass}. Énergie haute = le moment du vrai passage de grade.`, min: 20, act: () => window.ARENA.openVoie(ex.cid) },
+      drill: ex && { id: "drill", t: `Entraînement d'examen · ${ex.c.name.replace(/^Voie (du |de l'|des |de la |de )/, "")} ${ex.g.name}`, why: ex && ex.drillOk ? "Tu as déjà le niveau à l'entraînement : un dernier pour confirmer, ou le vrai examen." : `D'abord ${ex ? ex.g.exam.pass : 10}/12 à l'entraînement${ex && ex.drill ? ` (meilleur : ${ex.drill.best})` : ""}, puis le vrai examen. Questions inédites, correction complète à la fin.`, min: 15, act: () => window.ARENA.openVoie(ex.cid) },
       daily: !dailyDone && { id: "daily", t: "Le Combat du jour", why: "7 questions : révisions, ta voie, un cas de mission, une langue. Le cœur de ta progression.", min: 10, act: () => window.DAILY.run(() => KEIKO.home()) },
       task: tk && { id: "task", t: tk.t, why: `${CAT[tk.cat].k} ${CAT[tk.cat].n} · prévu ${dueLabel(tk).toLowerCase()}. Une tâche réelle bat dix leçons.`, min: 15, act: () => goCarnet(), taskId: tk.id },
       lang: { id: "lang", t: "5 cartes de néerlandais", why: "Énergie basse : 5 minutes, zéro effort de décision.", min: 5, act: () => window.LANG && window.LANG.session("nl") }
     };
-    const order = [["task", "lang", "daily"], ["daily", "task", "drill", "lang"], ["exam", "daily", "task", "drill"]][e];
+    const order = [["task", "lang", "daily"], ["daily", "task", "drill", "lang"], ["exam", "drill", "daily", "task"]][e];
     const f = order.map(k => C[k]).find(Boolean) || C.lang;
     f.done = !!K.focus || (f.id === "daily" && dailyDone) || (f.id === "exam" && ex && ex.tried);
     return f;

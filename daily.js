@@ -158,7 +158,7 @@
         ${R.kind === "c" ? `<p class="fsub">${esc((window.CASE_CATS || {})[l.cat] || "Cas")}</p><div class="base">${esc(l.sit)}</div>` : ""}
         ${l.base && R.kind === "l" && (it.r === 2 || it.r === 5) && !a.done[l.id] ? `<div class="base">${esc(l.base)}</div>` : ""}
         ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${R.cid === "nl" || R.cid === "jp" ? `<button class="say big" id="dsay">🔊 Écouter</button>` : ""}` : ""}
-        ${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${window.QTABLES ? window.QTABLES(l) : ""}${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>
         <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div>

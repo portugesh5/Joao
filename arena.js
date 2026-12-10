@@ -34,7 +34,9 @@
   function addDays(day, n) { const [y, m, d] = day.split("-").map(Number); const x = new Date(y, m - 1, d + n); return `${x.getFullYear()}-${pad2(x.getMonth() + 1)}-${pad2(x.getDate())}`; }
   const REV_STEPS = [1, 3, 7];
   function findLesson(id) { for (const [k, t] of Object.entries(L)) { const i = t.lessons.findIndex(l => l.id === id); if (i >= 0) return { k, i }; } return null; }
-  function dueList(a) { const today = window.APP.today; return Object.entries(a.rev || {}).filter(([id, r]) => { const f = r.due <= today && findLesson(id); return f && L[f.k].cursus && !L[f.k].lang; }).map(([id]) => id).slice(0, 10); }
+  function dueList(a) { const today = window.APP.today; return Object.entries(a.rev || {}).filter(([id, r]) => { const f = r.due <= today && findLesson(id); return f && L[f.k].cursus && !L[f.k].lang; }).map(([id]) => id).sort((x, y) => examFirst(y) - examFirst(x)).slice(0, 10); }
+  // v6.1 : les révisions de la voie dont l'examen approche passent en premier (consolider avant l'examen).
+  function examFirst(id) { const k = (findLesson(id) || {}).k, ex = window.KEIKO && window.KEIKO.examReady && window.KEIKO.examReady(); return ex && ex.g && k === ex.g.key ? 1 : 0; }
 
   // ---------- Progression ----------
   const total = a => a.xp.data + a.xp.build + a.xp.ia;
@@ -427,7 +429,7 @@
     root.innerHTML = `<h2 class="section">${isBoss ? "Boss" : "Combat"} <span>勝負</span></h2>
       <div class="foecard"><div>${foeSvg(f0, 70)}</div><div style="flex:1"><p class="fsub">${esc(f0.n)} te pose un cas · ${esc((window.CASE_CATS || {})[cz.cat] || "")}</p><h4>${esc(cz.title)}</h4></div></div>
       <div class="base">${esc(cz.sit)}</div>
-      ${cz.code ? `<pre class="codeblk">${esc(cz.code)}</pre>` : ""}
+      ${window.QTABLES ? window.QTABLES(cz) : ""}${cz.code ? `<pre class="codeblk">${esc(cz.code)}</pre>` : ""}
       <p class="task">${esc(cz.q)}</p>
       <div class="opts">${order.map(j => `<button class="opt" data-co="${j}">${esc(cz.options[j])}</button>`).join("")}</div><div id="cfb"></div>`;
     try { root.scrollIntoView({ block: "start", behavior: "smooth" }); } catch {}
@@ -595,8 +597,8 @@
     const drillBtn = !s.passed && s.done >= s.total && g.exam.kind === "quiz" ? `<button class="btn ghost" id="drill">🥋 Entraînement d'examen · questions inédites, avec correction${(a.examFail || {})[g.key] ? ` · dernier essai ${a.examFail[g.key].s}/${g.exam.items.length}` : ""}</button>` : "";
     const examBtn = s.passed ? `<div class="result win"><h3>Grade obtenu ✓</h3><p>${esc(g.name)} · ${esc(g.verb)}, réussi le ${esc(a.exams[g.key].d.split("-").reverse().join("/"))}${a.exams[g.key].s != null ? ` avec ${a.exams[g.key].s}/${g.exam.items.length}` : ""}.</p></div>`
       : s.done < s.total ? `<p class="note">📜 Examen de passage : se débloque quand les ${s.total} leçons sont réussies (${s.done}/${s.total}).</p>`
-      : tried && g.exam.kind === "quiz" ? `<p class="note">📜 Examen tenté aujourd'hui${(a.examFail || {})[g.key] && a.examFail[g.key].d === window.APP.today ? ` (${a.examFail[g.key].s}/${g.exam.items.length})` : ""}. Comme un vrai passage de grade, tu peux le retenter demain. En attendant, entraîne-toi ci-dessous.</p>${drillBtn}${(a.retryDay || {})[g.key] !== window.APP.today ? `<button class="btn ghost" id="retry" ${a.ryo >= RETRY_PRICE ? "" : "disabled"}>🎟 Seconde chance aujourd'hui · ${RETRY_PRICE} ryō</button>` : ""}`
-      : `${drillBtn}<button class="btn big" id="exam">📜 Passer l'examen · ${g.exam.kind === "quiz" ? `${g.exam.pass}/${g.exam.items.length} pour réussir` : `${g.exam.items.length} scripts à réussir`}</button>`;
+      : tried && g.exam.kind === "quiz" ? `<p class="note">📜 Examen tenté aujourd'hui${(a.examFail || {})[g.key] && a.examFail[g.key].d === window.APP.today ? ` (${a.examFail[g.key].s}/${g.exam.items.length})` : ""}. Comme un vrai passage de grade, tu peux le retenter demain. En attendant, entraîne-toi ci-dessous.</p>${trapsHtml(g)}${drillBtn}${(a.retryDay || {})[g.key] !== window.APP.today ? `<button class="btn ghost" id="retry" ${a.ryo >= RETRY_PRICE ? "" : "disabled"}>🎟 Seconde chance aujourd'hui · ${RETRY_PRICE} ryō</button>` : ""}`
+      : `${trapsHtml(g)}${g.exam.kind === "quiz" && !drillOk(a, g) ? `<p class="note">🧭 Conseil du sensei : passe d'abord un entraînement à ${g.exam.pass}/${g.exam.items.length} ou plus${(a.drillLog || {})[g.key] ? ` (meilleur : ${a.drillLog[g.key].best})` : ""}. Le vrai examen ensuite, à froid : c'est la preuve que tu sais, pas un coup de chance.</p>` : ""}${drillBtn}<button class="btn big" id="exam">📜 Passer l'examen · ${g.exam.kind === "quiz" ? `${g.exam.pass}/${g.exam.items.length} pour réussir` : `${g.exam.items.length} scripts à réussir`}</button>`;
     let idx = 0;
     window.APP.open(`<div class="tagline"><span class="kanji">${c.kanji}</span>${esc(c.name)}</div>
       <div class="gtabs">${c.grades.map((x, n) => `<button data-g="${n}" class="${n === gi ? "on" : ""}" style="--c:var(${x.color})">${st[n].passed ? "✓" : st[n].open ? x.kanji : "🔒"} ${esc(x.name)}</button>`).join("")}</div>
@@ -629,9 +631,15 @@
   function recapHtml(log) {
     const L = log.slice().sort((x, y) => x.ok - y.ok), bad = L.filter(r => !r.ok).length;
     return `<h2 class="section">Correction · ${bad ? `${bad} erreur${bad > 1 ? "s" : ""} à revoir` : "sans faute"} <span>正</span></h2>` + L.map(r => `<div class="crow ${r.ok ? "ok" : "ko"}">
-      <p class="cq"><b>${r.ok ? "✓" : "✗"}</b> ${esc(r.l.q)}</p>${r.l.code ? `<pre class="codeblk">${esc(r.l.code)}</pre>` : ""}${r.l.ex ? `<p class="fsub">${esc(r.l.ex)}</p>` : ""}
+      <p class="cq"><b>${r.ok ? "✓" : "✗"}</b> ${esc(r.l.q)}</p>${window.QTABLES ? window.QTABLES(r.l) : ""}${r.l.code ? `<pre class="codeblk">${esc(r.l.code)}</pre>` : ""}${r.l.ex ? `<p class="fsub">${esc(r.l.ex)}</p>` : ""}
       ${r.ok ? `<p class="fsub">Ta réponse : <b>${esc(r.l.options[r.pick])}</b></p>` : `<p class="fsub">Ta réponse : <s>${esc(r.l.options[r.pick])}</s></p><p class="fsub">Bonne réponse : <b>${esc(r.l.options[r.l.answer])}</b></p>`}
       ${r.l.explain ? `<p class="note">${esc(r.l.explain)}</p>` : ""}</div>`).join("");
+  }
+  function drillOk(a, g) { const d = (a.drillLog || {})[g.key]; return !!(d && d.okN >= 1 && d.s >= g.exam.pass); }
+  // Fiche « Les pièges de l'examen » (data/traps.js, généré et exécuté par tools/traps.py).
+  function trapsHtml(g) {
+    const T = (window.TRAPS || {})[g.key]; if (!T || !T.length) return "";
+    return `<details class="extra traps"><summary>⚠️ Les ${T.length} pièges de cet examen · 2 min de lecture</summary>${T.map(t => `<div class="trap"><h4>${esc(t.t)}</h4><pre class="code">${esc(t.code)}</pre><p class="tout">→ <code>${esc(t.out)}</code></p><p class="fsub">${esc(t.r)}</p></div>`).join("")}</details>`;
   }
   function examDrill(cid, gi, root) {
     const c = CU[cid], g = c.grades[gi], LG = c.lang, mix = a => a.map(x => x).sort(() => Math.random() - .5);
@@ -643,6 +651,8 @@
     const show = () => {
       if (n >= items.length) {
         const ok = score >= g.exam.pass;
+        { const a = A(); a.drillLog = a.drillLog || {}; const p = a.drillLog[g.key] || { n: 0, okN: 0, best: 0 };
+          a.drillLog[g.key] = { d: window.APP.today, s: score, n: p.n + 1, okN: p.okN + (ok ? 1 : 0), best: Math.max(p.best, score) }; save(); }
         window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>🥋 Entraînement · ${esc(g.name)}</div><h3>${score}/${items.length}</h3>
           <div class="result ${ok ? "win" : ""}"><p>${ok ? `Niveau examen atteint (il faut ${g.exam.pass}). ${(A().examTry || {})[g.key] === window.APP.today ? "Passe le vrai demain, à froid." : "Tu peux tenter le vrai maintenant."}` : `Il en faut ${g.exam.pass} au vrai examen. Relis les corrections et relance un entraînement : les questions changent.`}</p></div>
           ${recapHtml(log)}
@@ -654,7 +664,7 @@
       const l = items[n], order = l.options.map((_, j) => j).sort(() => Math.random() - .5);
       window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>🥋 Entraînement · ${esc(g.name)} · ${n + 1}/${items.length}</div>
         <div class="mini"><i style="width:${n / items.length * 100}%"></i></div>
-        ${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${window.QTABLES ? window.QTABLES(l) : ""}${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
         ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${LG ? `<button class="say big" data-sayx="${esc(l.ex)}">🔊 Écouter</button>` : ""}` : ""}
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>
@@ -698,7 +708,7 @@
       const l = items[n], order = l.options.map((_, j) => j).sort(() => Math.random() - .5);
       window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>📜 Examen · ${esc(g.name)} · ${n + 1}/${items.length}</div>
         <div class="mini"><i style="width:${n / items.length * 100}%"></i></div>
-        ${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${window.QTABLES ? window.QTABLES(l) : ""}${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
         ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${LG ? `<button class="say big" data-sayx="${esc(l.ex)}">🔊 Écouter</button>` : ""}` : ""}
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>
@@ -850,7 +860,7 @@
       window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${review ? "🔁 Révision · " + esc(t.name) : custom ? "Défi aléatoire" : `${t.name} · ${i + 1}/${t.lessons.length}`}</div>
         <h3>${esc(l.title)}</h3>
         ${l.base ? `<div class="base">${esc(l.base)}</div>` : ""}
-        ${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
+        ${window.QTABLES ? window.QTABLES(l) : ""}${l.code ? `<pre class="codeblk">${esc(l.code)}</pre>` : ""}
         ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${LG ? `<button class="say big" data-sayx="${esc(l.ex)}">🔊 Écouter</button>` : ""}` : ""}
         ${l.want ? `<p class="fsub" style="margin-top:10px">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
         <p class="task">${esc(l.q)}</p>

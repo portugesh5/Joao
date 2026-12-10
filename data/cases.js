@@ -15,7 +15,84 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "La source a 7 lignes et la cible 4 : 3 clients ne sont pas arrivés (ids 4, 6, 7). Le comptage source/cible est le premier contrôle de toute migration.",
-"code": "SELECT COUNT(*) FROM clients_src s LEFT JOIN clients_cible c ON s.id = c.id WHERE c.id IS NULL;"
+"code": "SELECT COUNT(*) FROM clients_src s LEFT JOIN clients_cible c ON s.id = c.id WHERE c.id IS NULL;",
+"tables": [
+{
+"n": "clients_src",
+"cols": [
+"id",
+"nom",
+"email"
+],
+"rows": [
+[
+1,
+"Dupont",
+"dupont@mail.be"
+],
+[
+2,
+"Peeters",
+"peeters@mail.be"
+],
+[
+3,
+"Janssens",
+"j@mail.be"
+],
+[
+4,
+"Dupont",
+"dupont@mail.be"
+],
+[
+5,
+"Maes",
+"maes@mail.be"
+],
+[
+6,
+"Willems",
+"NULL"
+],
+[
+7,
+"Claes",
+"j@mail.be"
+]
+]
+},
+{
+"n": "clients_cible",
+"cols": [
+"id",
+"nom",
+"email"
+],
+"rows": [
+[
+1,
+"Dupont",
+"dupont@mail.be"
+],
+[
+2,
+"Peeters",
+"peeters@mail.be"
+],
+[
+3,
+"Janssens",
+"j@mail.be"
+],
+[
+5,
+"Maes",
+"maes@mail.be"
+]
+]
+}
+]
 },
 {
 "id": "cas2",
@@ -30,7 +107,84 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "LEFT JOIN + IS NULL = les lignes de la source sans correspondance dans la cible. Ici les ids 4, 6 et 7 : un doublon, un email vide, un email partagé. Chacun a une raison de rejet à documenter.",
-"code": "SELECT s.id FROM clients_src s LEFT JOIN clients_cible c ON s.id = c.id WHERE c.id IS NULL ORDER BY s.id;"
+"code": "SELECT s.id FROM clients_src s LEFT JOIN clients_cible c ON s.id = c.id WHERE c.id IS NULL ORDER BY s.id;",
+"tables": [
+{
+"n": "clients_src",
+"cols": [
+"id",
+"nom",
+"email"
+],
+"rows": [
+[
+1,
+"Dupont",
+"dupont@mail.be"
+],
+[
+2,
+"Peeters",
+"peeters@mail.be"
+],
+[
+3,
+"Janssens",
+"j@mail.be"
+],
+[
+4,
+"Dupont",
+"dupont@mail.be"
+],
+[
+5,
+"Maes",
+"maes@mail.be"
+],
+[
+6,
+"Willems",
+"NULL"
+],
+[
+7,
+"Claes",
+"j@mail.be"
+]
+]
+},
+{
+"n": "clients_cible",
+"cols": [
+"id",
+"nom",
+"email"
+],
+"rows": [
+[
+1,
+"Dupont",
+"dupont@mail.be"
+],
+[
+2,
+"Peeters",
+"peeters@mail.be"
+],
+[
+3,
+"Janssens",
+"j@mail.be"
+],
+[
+5,
+"Maes",
+"maes@mail.be"
+]
+]
+}
+]
 },
 {
 "id": "cas3",
@@ -45,7 +199,54 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "GROUP BY sur les colonnes qui définissent un doublon, HAVING COUNT(*) > 1. Dupont existe deux fois avec le même email : un seul doit migrer.",
-"code": "SELECT nom, email, COUNT(*) FROM clients_src GROUP BY nom, email HAVING COUNT(*) > 1;"
+"code": "SELECT nom, email, COUNT(*) FROM clients_src GROUP BY nom, email HAVING COUNT(*) > 1;",
+"tables": [
+{
+"n": "clients_src",
+"cols": [
+"id",
+"nom",
+"email"
+],
+"rows": [
+[
+1,
+"Dupont",
+"dupont@mail.be"
+],
+[
+2,
+"Peeters",
+"peeters@mail.be"
+],
+[
+3,
+"Janssens",
+"j@mail.be"
+],
+[
+4,
+"Dupont",
+"dupont@mail.be"
+],
+[
+5,
+"Maes",
+"maes@mail.be"
+],
+[
+6,
+"Willems",
+"NULL"
+],
+[
+7,
+"Claes",
+"j@mail.be"
+]
+]
+}
+]
 },
 {
 "id": "cas4",
@@ -60,7 +261,54 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "COUNT(*) compte les lignes, WHERE email IS NULL garde les vides : 1 client (Willems). Attention : email = NULL ne marche jamais en SQL, il faut IS NULL.",
-"code": "SELECT COUNT(*) FROM clients_src WHERE email IS NULL;"
+"code": "SELECT COUNT(*) FROM clients_src WHERE email IS NULL;",
+"tables": [
+{
+"n": "clients_src",
+"cols": [
+"id",
+"nom",
+"email"
+],
+"rows": [
+[
+1,
+"Dupont",
+"dupont@mail.be"
+],
+[
+2,
+"Peeters",
+"peeters@mail.be"
+],
+[
+3,
+"Janssens",
+"j@mail.be"
+],
+[
+4,
+"Dupont",
+"dupont@mail.be"
+],
+[
+5,
+"Maes",
+"maes@mail.be"
+],
+[
+6,
+"Willems",
+"NULL"
+],
+[
+7,
+"Claes",
+"j@mail.be"
+]
+]
+}
+]
 },
 {
 "id": "cas5",
@@ -75,7 +323,54 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "En SQL, NULL = NULL n'est pas vrai, c'est inconnu : la requête renvoie 0 alors qu'il y a 1 email vide. Contrôle faux = migration fausse. Toujours IS NULL.",
-"code": "SELECT COUNT(*) FROM clients_src WHERE email = NULL;"
+"code": "SELECT COUNT(*) FROM clients_src WHERE email = NULL;",
+"tables": [
+{
+"n": "clients_src",
+"cols": [
+"id",
+"nom",
+"email"
+],
+"rows": [
+[
+1,
+"Dupont",
+"dupont@mail.be"
+],
+[
+2,
+"Peeters",
+"peeters@mail.be"
+],
+[
+3,
+"Janssens",
+"j@mail.be"
+],
+[
+4,
+"Dupont",
+"dupont@mail.be"
+],
+[
+5,
+"Maes",
+"maes@mail.be"
+],
+[
+6,
+"Willems",
+"NULL"
+],
+[
+7,
+"Claes",
+"j@mail.be"
+]
+]
+}
+]
 },
 {
 "id": "cas6",
@@ -90,7 +385,54 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "COUNT(email) ignore les NULL : 6 sur 7, soit 85 % en division entière. C'est un indicateur de complétude, une des dimensions classiques de la qualité.",
-"code": "SELECT COUNT(email) * 100 / COUNT(*) FROM clients_src;"
+"code": "SELECT COUNT(email) * 100 / COUNT(*) FROM clients_src;",
+"tables": [
+{
+"n": "clients_src",
+"cols": [
+"id",
+"nom",
+"email"
+],
+"rows": [
+[
+1,
+"Dupont",
+"dupont@mail.be"
+],
+[
+2,
+"Peeters",
+"peeters@mail.be"
+],
+[
+3,
+"Janssens",
+"j@mail.be"
+],
+[
+4,
+"Dupont",
+"dupont@mail.be"
+],
+[
+5,
+"Maes",
+"maes@mail.be"
+],
+[
+6,
+"Willems",
+"NULL"
+],
+[
+7,
+"Claes",
+"j@mail.be"
+]
+]
+}
+]
 },
 {
 "id": "cas7",
@@ -105,7 +447,54 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "On compte les NOMS DIFFÉRENTS par email : j@mail.be appartient à Janssens et Claes. Dupont, lui, a deux lignes mais un seul nom (c'est un doublon, pas un partage).",
-"code": "SELECT email, COUNT(DISTINCT nom) FROM clients_src WHERE email IS NOT NULL GROUP BY email HAVING COUNT(DISTINCT nom) > 1;"
+"code": "SELECT email, COUNT(DISTINCT nom) FROM clients_src WHERE email IS NOT NULL GROUP BY email HAVING COUNT(DISTINCT nom) > 1;",
+"tables": [
+{
+"n": "clients_src",
+"cols": [
+"id",
+"nom",
+"email"
+],
+"rows": [
+[
+1,
+"Dupont",
+"dupont@mail.be"
+],
+[
+2,
+"Peeters",
+"peeters@mail.be"
+],
+[
+3,
+"Janssens",
+"j@mail.be"
+],
+[
+4,
+"Dupont",
+"dupont@mail.be"
+],
+[
+5,
+"Maes",
+"maes@mail.be"
+],
+[
+6,
+"Willems",
+"NULL"
+],
+[
+7,
+"Claes",
+"j@mail.be"
+]
+]
+}
+]
 },
 {
 "id": "cas8",
@@ -120,7 +509,77 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "SUM ignore les NULL : 4 + 15 + 12 + 8 = 39.0. Comparer un total source et cible détecte une ligne perdue OU un montant altéré, ce que le comptage seul ne voit pas.",
-"code": "SELECT SUM(prix) FROM impressions;"
+"code": "SELECT SUM(prix) FROM impressions;",
+"tables": [
+{
+"n": "impressions",
+"cols": [
+"id",
+"objet",
+"filament",
+"grammes",
+"minutes",
+"vendu",
+"prix"
+],
+"rows": [
+[
+1,
+"Porte-clés kanji",
+"PLA",
+8,
+25,
+1,
+4.0
+],
+[
+2,
+"Support manette",
+"PETG",
+62,
+190,
+1,
+15.0
+],
+[
+3,
+"Boîte à cartes",
+"PLA",
+45,
+140,
+0,
+"NULL"
+],
+[
+4,
+"Figurine mochi",
+"PLA",
+30,
+160,
+1,
+12.0
+],
+[
+5,
+"Crochet mural",
+"PETG",
+18,
+55,
+0,
+"NULL"
+],
+[
+6,
+"Grip téléphone",
+"TPU",
+12,
+70,
+1,
+8.0
+]
+]
+}
+]
 },
 {
 "id": "cas9",
@@ -135,7 +594,77 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "NOT IN liste les valeurs hors domaine : une ligne en TPU. Soit on ajoute TPU à la table de référence cible, soit on rejette : c'est une décision métier à faire valider, pas à coder en douce.",
-"code": "SELECT COUNT(*) FROM impressions WHERE filament NOT IN ('PLA', 'PETG');"
+"code": "SELECT COUNT(*) FROM impressions WHERE filament NOT IN ('PLA', 'PETG');",
+"tables": [
+{
+"n": "impressions",
+"cols": [
+"id",
+"objet",
+"filament",
+"grammes",
+"minutes",
+"vendu",
+"prix"
+],
+"rows": [
+[
+1,
+"Porte-clés kanji",
+"PLA",
+8,
+25,
+1,
+4.0
+],
+[
+2,
+"Support manette",
+"PETG",
+62,
+190,
+1,
+15.0
+],
+[
+3,
+"Boîte à cartes",
+"PLA",
+45,
+140,
+0,
+"NULL"
+],
+[
+4,
+"Figurine mochi",
+"PLA",
+30,
+160,
+1,
+12.0
+],
+[
+5,
+"Crochet mural",
+"PETG",
+18,
+55,
+0,
+"NULL"
+],
+[
+6,
+"Grip téléphone",
+"TPU",
+12,
+70,
+1,
+8.0
+]
+]
+}
+]
 },
 {
 "id": "cas10",
@@ -150,7 +679,77 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "Les 4 impressions vendues ont toutes un prix : 0 anomalie. Les 2 prix vides concernent des objets non vendus, ce qui respecte la règle. Un contrôle qui renvoie 0 est aussi une preuve à garder.",
-"code": "SELECT COUNT(*) FROM impressions WHERE vendu = 1 AND prix IS NULL;"
+"code": "SELECT COUNT(*) FROM impressions WHERE vendu = 1 AND prix IS NULL;",
+"tables": [
+{
+"n": "impressions",
+"cols": [
+"id",
+"objet",
+"filament",
+"grammes",
+"minutes",
+"vendu",
+"prix"
+],
+"rows": [
+[
+1,
+"Porte-clés kanji",
+"PLA",
+8,
+25,
+1,
+4.0
+],
+[
+2,
+"Support manette",
+"PETG",
+62,
+190,
+1,
+15.0
+],
+[
+3,
+"Boîte à cartes",
+"PLA",
+45,
+140,
+0,
+"NULL"
+],
+[
+4,
+"Figurine mochi",
+"PLA",
+30,
+160,
+1,
+12.0
+],
+[
+5,
+"Crochet mural",
+"PETG",
+18,
+55,
+0,
+"NULL"
+],
+[
+6,
+"Grip téléphone",
+"TPU",
+12,
+70,
+1,
+8.0
+]
+]
+}
+]
 },
 {
 "id": "cas11",
@@ -165,7 +764,54 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "MIN(id) par couple nom + email : Dupont n'apparaît qu'une fois (id 1). 7 lignes moins 1 doublon = 6. La ligne écartée (id 4) part dans une table de rejets avec sa raison.",
-"code": "SELECT COUNT(*) FROM (SELECT MIN(id), nom, email FROM clients_src GROUP BY nom, email);"
+"code": "SELECT COUNT(*) FROM (SELECT MIN(id), nom, email FROM clients_src GROUP BY nom, email);",
+"tables": [
+{
+"n": "clients_src",
+"cols": [
+"id",
+"nom",
+"email"
+],
+"rows": [
+[
+1,
+"Dupont",
+"dupont@mail.be"
+],
+[
+2,
+"Peeters",
+"peeters@mail.be"
+],
+[
+3,
+"Janssens",
+"j@mail.be"
+],
+[
+4,
+"Dupont",
+"dupont@mail.be"
+],
+[
+5,
+"Maes",
+"maes@mail.be"
+],
+[
+6,
+"Willems",
+"NULL"
+],
+[
+7,
+"Claes",
+"j@mail.be"
+]
+]
+}
+]
 },
 {
 "id": "cas12",
@@ -180,7 +826,84 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "INNER JOIN sur l'id puis comparaison des colonnes : aucune différence pour les 4 clients migrés. Comparer le contenu, pas seulement la présence, c'est la réconciliation complète.",
-"code": "SELECT s.id FROM clients_src s JOIN clients_cible c ON s.id = c.id WHERE s.nom <> c.nom OR s.email <> c.email;"
+"code": "SELECT s.id FROM clients_src s JOIN clients_cible c ON s.id = c.id WHERE s.nom <> c.nom OR s.email <> c.email;",
+"tables": [
+{
+"n": "clients_src",
+"cols": [
+"id",
+"nom",
+"email"
+],
+"rows": [
+[
+1,
+"Dupont",
+"dupont@mail.be"
+],
+[
+2,
+"Peeters",
+"peeters@mail.be"
+],
+[
+3,
+"Janssens",
+"j@mail.be"
+],
+[
+4,
+"Dupont",
+"dupont@mail.be"
+],
+[
+5,
+"Maes",
+"maes@mail.be"
+],
+[
+6,
+"Willems",
+"NULL"
+],
+[
+7,
+"Claes",
+"j@mail.be"
+]
+]
+},
+{
+"n": "clients_cible",
+"cols": [
+"id",
+"nom",
+"email"
+],
+"rows": [
+[
+1,
+"Dupont",
+"dupont@mail.be"
+],
+[
+2,
+"Peeters",
+"peeters@mail.be"
+],
+[
+3,
+"Janssens",
+"j@mail.be"
+],
+[
+5,
+"Maes",
+"maes@mail.be"
+]
+]
+}
+]
 },
 {
 "id": "cas13",
