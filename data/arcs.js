@@ -2,7 +2,9 @@
 // La voie de l'arc alimente le Combat du jour (round 2 et 3). Rien de personnel ici : dépôt public.
 // v3 (2026-12-09, validée par João) : chaque arc est une MISSION de migration fictive (mission.brief), et son boss final
 // est un livrable publié sur la vitrine (goal proof, tag "mission-arcN"), que Claude ajoute dans status.json → proofs une fois publié.
-// goals : exam = grade réussi (clé du grade), cv = bilan CV fait pendant l'arc, proof = preuve ajoutée par Claude (status.json → proofs, tag).
+// goals : exam = grade réussi (clé du grade), cv = bilan du taf ou bilan CV fait pendant l'arc, proof = preuve ajoutée par Claude (status.json → proofs, tag).
+// v6.2 (demandé par João le 2026-12-10, « je ne pourrai pas la faire ») : le livrable vitrine n'est plus obligatoire. mission = 5 cas de mission
+// tirés des catégories cats (data/cases.js), 4 justes, jouable dans l'appli (DAILY.mission). La vitrine reste un BONUS : une preuve avec le tag compte aussi.
 window.ARCS = [
   { id: "arc1", n: "Le mur du Python", k: "蛇", start: "2026-12-08", end: "2026-12-28", voie: "py",
     foe: { n: "Serpent d'Indentation", s: "py", c: "#4cd48a", k: "serpent", t: "Un espace de travers et il mord." },
@@ -10,8 +12,8 @@ window.ARCS = [
     mission: { client: "Courtier en assurance (fictif)", brief: "Le fichier clients exporté de l'ancien outil est sale : espaces, majuscules, emails en double, dates illisibles. Ta mission : le nettoyer avec un petit script Python écrit avec l'IA, et produire le rapport des rejets.", livrable: "Un script de nettoyage + rapport de rejets, publié sur ta vitrine" },
     goals: [
       { t: "Décrocher le grade Python Débutant", kind: "exam", key: "vpy1" },
-      { t: "Faire un bilan CV daté (Moi › Carrière, le vendredi)", kind: "cv" },
-      { t: "Livrable : script de nettoyage publié sur la vitrine", kind: "proof", tag: "mission-arc1" }
+      { t: "Raconter ta semaine au taf (3 questions, j'en fais une ligne de CV)", kind: "cv" },
+      { t: "Mission : nettoyer le fichier clients (5 cas, 4 justes)", kind: "mission", cats: ["py", "qualite"], tag: "mission-arc1" }
     ] },
   { id: "arc2", n: "La forteresse SQL", k: "城", start: "2026-12-29", end: "2027-01-18", voie: "sql",
     foe: { n: "Tour des Jointures", s: "JOIN", c: "#6b9bff", k: "tower", t: "Chaque étage est une table. Oublie une clé et tout s'écroule." },
@@ -20,7 +22,7 @@ window.ARCS = [
     goals: [
       { t: "Grade SQL Débutant", kind: "exam", key: "vsql1" },
       { t: "Grade SQL Intermédiaire", kind: "exam", key: "vsql2" },
-      { t: "Livrable : kit de réconciliation SQL publié sur la vitrine", kind: "proof", tag: "vitrine" }
+      { t: "Mission : réconcilier les adhérents (5 cas, 4 justes)", kind: "mission", cats: ["sql", "migration"], tag: "vitrine" }
     ] },
   { id: "arc3", n: "Le lac des données", k: "湖", start: "2027-01-19", end: "2027-02-08", voie: "lake",
     foe: { n: "Kappa du Lakehouse", s: "Δ", c: "#4fd1d9", k: "kappa", t: "Il garde le lac : une table Delta sans contrôle et il la fait déborder." },
@@ -29,7 +31,7 @@ window.ARCS = [
     goals: [
       { t: "Grade Lakehouse Débutant", kind: "exam", key: "vlk1" },
       { t: "Grade Python Intermédiaire", kind: "exam", key: "vpy2" },
-      { t: "Livrable : fiche qualité lakehouse publiée sur la vitrine", kind: "proof", tag: "mission-arc3" }
+      { t: "Mission : fiabiliser le lac (5 cas, 4 justes)", kind: "mission", cats: ["qualite", "ia"], tag: "mission-arc3" }
     ] },
   { id: "arc4", n: "La grande migration", k: "移", start: "2027-02-09", end: "2027-03-01", voie: "donnee",
     foe: { n: "Chimère du Mapping", s: "A→B", c: "#ff7aa8", k: "chimera", t: "Deux têtes, deux systèmes : elle mélange les champs dès qu'on ne documente pas." },
@@ -38,7 +40,7 @@ window.ARCS = [
     goals: [
       { t: "Grade Donnée Débutant", kind: "exam", key: "vdo1" },
       { t: "Grade SQL Intermédiaire", kind: "exam", key: "vsql2" },
-      { t: "Livrable : plan de migration publié sur la vitrine", kind: "proof", tag: "mission-arc4" }
+      { t: "Mission : préparer la bascule (5 cas, 4 justes)", kind: "mission", cats: ["migration", "rgpd"], tag: "mission-arc4" }
     ] }
 ];
 window.ARC_FINAL = { n: "Le grand entretien", k: "鬼", t: "Le boss final : l'entretien pour le poste que tu vises. Chaque arc t'en rapproche, chaque preuve compte." };

@@ -224,7 +224,7 @@
         <span class="t-chip" style="color:var(--t-pk)">Boss d'arc${a.future ? " · bientôt" : ` · J${a.day}/21`}</span>
         <h2>${esc(f.n)}</h2><p>${esc(f.t)}</p>
         <div class="t-hp" style="width:58%"><i style="width:${Math.round(100 - a.ok / a.goals.length * 100)}%"></i></div>
-        <ul class="t-goals">${a.goals.map(g => `<li class="${g.ok ? "ok" : ""}"><span>${g.ok ? "✓" : ""}</span>${esc(g.t)}</li>`).join("")}</ul>
+        <ul class="t-goals">${a.goals.map((g, i) => `<li class="${g.ok ? "ok" : "act"}" ${g.ok ? "" : `data-goal="${a.arc.id}:${i}"`}><span>${g.ok ? "✓" : ""}</span>${esc(g.t)}${g.ok ? "" : "<b>›</b>"}</li>`).join("")}</ul>
         ${a.arc.mission ? `<details class="t-mission"><summary>La mission · ${esc(a.arc.mission.client)}</summary><p>${esc(a.arc.mission.brief)}</p></details>` : ""}
       </section>` : ""}
       ${D ? `<section class="t-slot">${D.card()}</section>` : ""}
@@ -236,6 +236,7 @@
       <details class="t-more" id="tdojod"><summary>Dojo complet : quête, défis SQL et Python, anciens parcours</summary><div id="tdojo"></div></details>
       <details class="t-more" id="tfight"><summary>Arène libre et ton compagnon</summary><div id="tfighter"></div></details>`;
     if (D) D.wireCard(v, () => combat());
+    if (window.DAILY && window.DAILY.wireGoals) window.DAILY.wireGoals(v);
     v.querySelectorAll("[data-voie]").forEach(b => b.onclick = () => { APP.track("tome:voie:" + b.dataset.voie); window.ARENA.openVoie(b.dataset.voie); });
     // v5.9 : rendu robuste (on refait le rendu si la boîte est vide, et une erreur s'affiche au lieu d'une case vide)
     const fill = (el, part) => { if (!el || el.children.length || !window.ARENA) return; try { window.ARENA.view(el, part); if (!el.children.length) throw new Error("rendu vide"); } catch (e) { el.innerHTML = `<p class="note">Oups, cette partie n'a pas pu s'afficher (${esc(e.message)}). Ferme et rouvre, ou envoie une capture à Claude.</p>`; } };

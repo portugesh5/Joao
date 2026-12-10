@@ -1309,3 +1309,9 @@ body.th-kit .qscroll{background:#fff}body.th-kit .qtab th{background:#eef3fb;col
 .traps .tout code{white-space:pre-wrap}
 body.tome.th-kit .traps .trap{border-top-color:#d9dfec}
 body.tome.th-kit .traps .tout{color:#1f2b4a}
+
+/* v6.2 : objectifs du boss cliquables */
+.goals li.act,.t-goals li.act{cursor:pointer}
+.goals li.act b,.t-goals li.act b{margin-left:auto;padding-left:8px;color:var(--accent,#ff7a1a)}
+.t-goals li.act{display:flex;align-items:center}
+textarea.nameinput{resize:vertical;min-height:72px}

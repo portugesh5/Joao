@@ -16,6 +16,7 @@
     if (g.kind === "exam") return !!(a.exams || {})[g.key];
     if (g.kind === "cv") return !!(st.cvweek && st.cvweek >= addDays(arc.start, -6)) || (st.notes || []).some(n => n.d >= arc.start);
     if (g.kind === "proof") return ((st.status || {}).proofs || []).some(p => p.tag === g.tag);
+    if (g.kind === "mission") return !!((a.missions || {})[arc.id]) || ((st.status || {}).proofs || []).some(p => p.tag === g.tag);
     return false;
   }
   function arcNow() {
@@ -43,12 +44,56 @@
         <div style="flex:1"><p class="fsub">${esc(arc.start.split("-").reverse().slice(0, 2).join("/"))} → ${esc(arc.end.split("-").reverse().slice(0, 2).join("/"))}${on ? (n.left >= 0 ? ` · ${n.left} j restants` : ` · prolongé de ${-n.left} j`) : ""}</p>
           <h4>${esc(arc.n)}</h4>
           ${on || done ? `<div class="arcfoe">${AR() ? AR().foeSvg(arc.foe, 54) : ""}<div><b>${esc(arc.foe.n)}</b><p class="fsub">${esc(arc.foe.t)}</p></div></div>
-          <ul class="goals">${arc.goals.map(g => `<li class="${goalDone(g, arc) ? "ok" : ""}">${goalDone(g, arc) ? "✓" : "○"} ${esc(g.t)}</li>`).join("")}</ul>
+          <ul class="goals">${arc.goals.map((g, i) => `<li class="${goalDone(g, arc) ? "ok" : "act"}" ${goalDone(g, arc) ? "" : `data-goal="${arc.id}:${i}"`}>${goalDone(g, arc) ? "✓" : "○"} ${esc(g.t)}${goalDone(g, arc) ? "" : " <b>›</b>"}</li>`).join("")}</ul>
           ${arc.mission ? `<div class="mission"><p class="stype">任務 Mission · ${esc(arc.mission.client)}</p><p>${esc(arc.mission.brief)}</p><p class="fsub">🎯 ${esc(arc.mission.livrable)}</p></div>` : ""}
           ${on ? `<p class="note">${esc(arc.rule)} Le Combat du jour puise dans cette voie.</p>` : ""}` : `<p class="fsub">${arc.goals.map(g => esc(g.t)).join(" · ")}</p>`}
         </div></div>`;
     };
     return `<div class="arcmap">${A.map(node).join("")}<div class="arcnode final"><div class="arcdot">${esc(window.ARC_FINAL.k)}</div><div><p class="fsub">Boss final</p><h4>${esc(window.ARC_FINAL.n)}</h4><p class="fsub">${esc(window.ARC_FINAL.t)}</p></div></div></div>`;
+  }
+
+  // ---------- Objectifs du boss : chacun s'ouvre en un geste (v6.2) ----------
+  function goalAct(id) {
+    const [aid, i] = String(id).split(":"), arc = (window.ARCS || []).find(x => x.id === aid), g = arc && arc.goals[+i];
+    if (!g) return;
+    if (g.kind === "exam") { const cid = Object.keys(CU()).find(c => CU()[c].grades.some(x => x.key === g.key)); if (cid) { APP().close && APP().close(); return AR().openVoie(cid); } }
+    if (g.kind === "cv") return APP().ui.openWorkReview();
+    if (g.kind === "mission") return mission(arc, g);
+    APP().open(`<h3>${esc(g.t)}</h3><p>${esc(arc.mission ? arc.mission.livrable : "")}</p><p class="note">Quand c'est publié, dis-le à Claude : il l'ajoute à tes preuves.</p><button class="btn ghost" data-close>OK</button>`, "--accent");
+  }
+  function wireGoals(root) { (root || document).querySelectorAll("[data-goal]").forEach(el => el.onclick = e => { e.stopPropagation(); goalAct(el.dataset.goal); }); }
+  // Mission d'arc jouable : 5 cas de mission (data/cases.js) des catégories de l'arc, 4 justes pour réussir.
+  function mission(arc, g, after) {
+    const a = AR()._A(), pool = shuffle((window.CASES || []).filter(c => (g.cats || []).includes(c.cat))).slice(0, 5), need = Math.min(4, pool.length);
+    if (!pool.length) return;
+    let n = 0, ok = 0; const log = [];
+    const show = () => {
+      if (n >= pool.length) {
+        const win = ok >= need;
+        if (win) { a.missions = a.missions || {}; a.missions[arc.id] = { d: today(), s: ok }; a.ryo += 40; }
+        APP().track("mission:" + arc.id + (win ? ":win" : "")); APP().save();
+        if (win && window.MOSHO) window.MOSHO.fx("boss", "Mission accomplie", `${ok}/${pool.length} · ${arc.foe.n} vacille`);
+        APP().open(`<div class="result ${win ? "win" : ""}"><h3>${win ? "Mission accomplie ✓" : "Mission pas encore bouclée"}</h3>
+          <p>${ok}/${pool.length} (il en faut ${need}). ${win ? "+40 ryō, et une preuve de plus contre le boss." : "Relis les explications et relance : les cas changent à chaque fois."}</p></div>
+          ${log.filter(x => !x.ok).map(x => `<div class="crow"><b>${esc(x.c.title)}</b><p class="fsub">Bonne réponse : ${esc(x.c.options[x.c.answer])}</p><p class="fsub">${esc(x.c.explain || "")}</p></div>`).join("")}
+          ${win ? "" : `<button class="btn" id="mre">Relancer la mission</button>`}<button class="btn ghost" data-close>Fermer</button>`, "--accent");
+        const re = document.querySelector("#sheet-body #mre"); if (re) re.onclick = () => mission(arc, g, after);
+        if (after) after(); return;
+      }
+      const c = pool[n], order = shuffle(c.options.map((_, j) => j));
+      APP().open(`<p class="stype">任務 ${esc(arc.mission ? arc.mission.client : "Mission")} · cas ${n + 1}/${pool.length}</p>
+        <h3>${esc(c.title)}</h3><p class="fsub">${esc((window.CASE_CATS || {})[c.cat] || "Cas")}</p><div class="base">${esc(c.sit)}</div>
+        ${window.QTABLES ? window.QTABLES(c) : ""}${c.code ? `<pre class="codeblk">${esc(c.code)}</pre>` : ""}
+        <p class="task">${esc(c.q)}</p>
+        <div class="opts">${order.map(j => `<button class="opt" data-o="${j}">${esc(c.options[j])}</button>`).join("")}</div><div id="mfb"></div>`, "--accent");
+      document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => {
+        const good = +b.dataset.o === c.answer; if (good) ok++; log.push({ c, ok: good }); n++;
+        document.querySelectorAll("#sheet-body [data-o]").forEach(x => { x.disabled = true; if (+x.dataset.o === c.answer) x.classList.add("ok"); else if (x === b) x.classList.add("ko"); });
+        document.querySelector("#sheet-body #mfb").innerHTML = `<p class="note">${good ? "✓ Juste." : "✗ Pas cette fois."} ${esc(c.explain || "")}</p><button class="btn" id="mnext">${n >= pool.length ? "Voir le résultat" : "Cas suivant"}</button>`;
+        document.querySelector("#sheet-body #mnext").onclick = show;
+      });
+    };
+    show();
   }
 
   // ---------- Niveau de puissance : ne monte que sur preuve ----------
@@ -315,5 +360,5 @@
     });
   }
 
-  window.DAILY = { aikiNudge, wireAiki, card, wireCard, run, arcNow, arcBoost, arcBanner, arcMap, power, powerCard, bonusHtml, wireBonus, interview, rival, dex, goalDone };
+  window.DAILY = { goalAct, wireGoals, mission, aikiNudge, wireAiki, card, wireCard, run, arcNow, arcBoost, arcBanner, arcMap, power, powerCard, bonusHtml, wireBonus, interview, rival, dex, goalDone };
 })();

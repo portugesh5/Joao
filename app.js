@@ -220,6 +220,7 @@
       </details>
       <details class="extra"><summary>Training IA du jour (Claude Academy)</summary>${row("ai", "知", "--ai", "Training IA du jour", tr ? tr.t : "Repos le week-end")}</details>`;
     if (window.ARENA) window.ARENA.view(view.querySelector("#dojo"), "dojo");
+    if (window.DAILY && window.DAILY.wireGoals) window.DAILY.wireGoals(view);
     wireTiles(view);
     view.querySelectorAll("[data-h]").forEach(el => el.onclick = () => openHabit(el.dataset.h));
     view.querySelectorAll("[data-row]").forEach(el => el.onclick = () => openHabit(el.dataset.row));
@@ -329,7 +330,8 @@
       <p class="lutitle">${fri ? "C'est vendredi : ton CV en 3 questions" : "Ton CV en 3 questions (30 s)"}</p>
       <p class="fsub">Touche ce qui est vrai. Je transforme tes réponses en lignes de CV, en anglais.</p>
       ${CVQ.map(x => `<p class="cvq">${esc(x.q)}</p><div class="chips" data-cvq="${x.id}" data-multi="${x.multi ? 1 : ""}">${x.o.map(o => `<button class="chip" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>${x.free ? `<input class="nameinput" id="cvf-${x.id}" placeholder="${esc(x.free)}">` : ""}`).join("")}
-      <button class="btn" id="cvwsave" style="background:var(--fin)">Enregistrer le bilan</button></div>`;
+      <button class="btn" id="cvwsave" style="background:var(--fin)">Enregistrer le bilan</button>
+      <button class="btn ghost" id="cvwork" onclick="APP.ui.openWorkReview()">✍️ Plutôt raconter ta semaine en 3 phrases</button></div>`;
   }
   function wireCv(root, after) {
     root.querySelectorAll("[data-cvq] .chip").forEach(c => c.onclick = () => {
@@ -349,6 +351,35 @@
       store.cvweek = weekId(new Date()); save(); track("cvweek");
       try { window.MOSHO && window.MOSHO.fx("equip", "Bilan CV enregistré", `+${n * 60} de puissance`); } catch {}
       if (after) after();
+    };
+  }
+  // v6.2 (demandé par João le 2026-12-10) : « demande-moi ce que j'ai fait cette semaine au taf ». 3 questions ouvertes,
+  // réponses dans notes (Claude les reformule en lignes de CV en anglais dans cv.md). Compte comme bilan CV de la semaine.
+  const WORKQ = [
+    { id: "w", lab: "Bilan taf", q: "Qu'est-ce que tu as fait cette semaine au taf ?", ph: "Ex. : j'ai cadré le mapping des contrats avec le métier, corrigé 3 règles de rejet…", req: 1 },
+    { id: "r", lab: "Résultat", q: "Un résultat, un chiffre, un problème réglé ?", ph: "Ex. : 2 000 lignes rejetées en moins, une réunion débloquée, un délai tenu… (facultatif)" },
+    { id: "o", lab: "Outils", q: "Avec quoi ?", chips: ["SQL", "Qlik", "Python", "Excel", "IA / Claude", "Mapping", "Qualité des données", "Réunions métier", "Pilotage / planning", "Tests / recette"] }
+  ];
+  function openWorkReview() {
+    store.notes = store.notes || [];
+    const done = store.cvweek === weekId(now);
+    open(`<p class="stype">履 Bilan de ta semaine au taf</p><h3>Raconte, je m'occupe du CV</h3>
+      <p class="fsub">Écris comme tu parles (ou dicte avec le micro du clavier). Je reformule en lignes de CV en anglais, chiffrées.${done ? " Ton bilan de la semaine est déjà fait : tu peux en ajouter." : ""}</p>
+      ${WORKQ.map(x => `<p class="cvq">${esc(x.q)}</p>${x.chips ? `<div class="chips" data-wq="${x.id}">${x.chips.map(c => `<button class="chip" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div><input class="nameinput" id="wq-${x.id}-f" placeholder="Autre…">` : `<textarea class="nameinput" id="wq-${x.id}" rows="3" placeholder="${esc(x.ph)}"></textarea>`}`).join("")}
+      <button class="btn" id="wqsave" style="background:var(--fin)">Enregistrer</button><div id="wqmsg"></div>`, "--fin");
+    body.querySelectorAll("[data-wq] .chip").forEach(c => c.onclick = () => c.classList.toggle("on"));
+    body.querySelector("#wqsave").onclick = () => {
+      const w = body.querySelector("#wq-w").value.trim();
+      if (w.length < 8) { body.querySelector("#wqmsg").innerHTML = `<p class="note">Une phrase suffit, mais il me faut au moins ce que tu as fait.</p>`; return; }
+      const r = body.querySelector("#wq-r").value.trim();
+      const o = [...body.querySelectorAll("[data-wq] .chip.on")].map(c => c.dataset.v).concat(body.querySelector("#wq-o-f").value.trim() || []).filter(Boolean).join(", ");
+      store.notes.push({ d: today, t: `Bilan taf : ${w}` });
+      if (r) store.notes.push({ d: today, t: `Résultat : ${r}` });
+      if (o) store.notes.push({ d: today, t: `Outils : ${o}` });
+      store.cvweek = weekId(new Date()); save(); track("cvweek"); track("workreview");
+      try { window.MOSHO && window.MOSHO.fx("equip", "Bilan enregistré", "Une preuve de plus contre le boss"); } catch {}
+      open(`<div class="result win"><h3>Bilan enregistré ✓</h3><p>Je le transforme en ligne de CV en anglais au prochain passage. Tu le retrouves dans Moi › Carrière.</p></div><button class="btn ghost" data-close>Fermer</button>`, "--fin");
+      refresh();
     };
   }
   function openCvWeek() {
@@ -440,7 +471,7 @@
   const TOME_MAP = { home: "page", dojos: "combat", voyage: "combat", play: "combat", arena: "combat", me: "moi", radar: "moi" };
   // v6 (demandé par João) : les tables lues par une question sont affichées avant la requête, pour ne jamais répondre à l'aveugle.
   window.QTABLES = l => !l || !l.tables || !l.tables.length ? "" : `<div class="qtabs"><p class="fsub">Les données${l.tables.length > 1 ? " (" + l.tables.length + " tables)" : ""} :</p>${l.tables.map(t => `<div class="qtab"><b>${esc(t.n)}</b><div class="qscroll"><table><tr>${t.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${t.rows.map(r => `<tr>${r.map(v => `<td class="${v === "NULL" ? "nul" : ""}">${esc(String(v))}</td>`).join("")}</tr>`).join("")}</table></div></div>`).join("")}</div>`;
-  window.APP.ui = { radar, nextCard, newsLite, openNews, boostOfDay, boostCard, openBoost, offerQuick, openCvWeek, surprise, row, openHabit, tileHtml, wireTiles, weekId, habits, doneToday, C };
+  window.APP.ui = { radar, nextCard, newsLite, openNews, boostOfDay, boostCard, openBoost, offerQuick, openCvWeek, openWorkReview, surprise, row, openHabit, tileHtml, wireTiles, weekId, habits, doneToday, C };
   // Anciens noms d'onglets (avant la refonte) : ils mènent au bon endroit.
   const ALIAS = { play: ["dojos"], voyage: ["dojos"], arena: ["me", "hero"], radar: ["me", "career"] };
   function goTab(name) {

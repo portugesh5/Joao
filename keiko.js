@@ -322,6 +322,7 @@
         <h2 class="section">Pokédex de compétences <span>図鑑</span></h2>${D ? D.dex() : ""}
         <details class="extra"><summary>Training IA du jour (Claude Academy)</summary>${ui.row("ai", "知", "--ai", "Training IA du jour", (ui.C.training[new Date().getDay()] || {}).t || "Repos le week-end")}</details>`;
       if (window.ARENA) window.ARENA.view(box.querySelector("#dojo"), "dojo");
+      if (D && D.wireGoals) D.wireGoals(box);
     } else if (d === "perso") {
       const [first, ...rest] = ui.C.home;
       box.innerHTML = `<h2 class="section">Langues <span>言葉</span></h2>
