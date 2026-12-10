@@ -761,7 +761,7 @@
       ${l.base ? `<div class="base">${esc(l.base)}</div>` : ""}
       <p class="fsub" style="margin-top:12px">Dis à voix haute :</p><p class="word" style="font-size:22px">${esc(l.fr)}</p>
       <button class="btn big" id="mic" ${SR ? "" : "disabled"}>🎤 ${SR ? "Parler" : "Micro non disponible ici"}</button>
-      <button class="btn ghost" id="reveal">Voir et écouter la réponse</button>
+      <button class="btn ghost" id="reveal">${t.lang ? "Je ne sais pas encore : montre-moi et fais-moi écouter" : "Voir et écouter la réponse"}</button>${t.lang ? `<p class="note">Normal au début : écoute, répète deux fois, puis parle.</p>` : ""}
       <div id="out"></div>`, t.color);
     const out = document.querySelector("#sheet-body #out");
     const show = () => {
@@ -860,7 +860,7 @@
       const LG = t.lang;
       const order = l.options.map((_, j) => j).sort(() => Math.random() - .5);
       window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${review ? "🔁 Révision · " + esc(t.name) : custom ? "Défi aléatoire" : `${t.name} · ${i + 1}/${t.lessons.length}`}</div>
-        <h3>${esc(l.title)}</h3>
+        <h3>${LG ? `Leçon ${i + 1}` : esc(l.title)}</h3>
         ${l.base ? `<div class="base">${esc(l.base)}</div>` : ""}
         ${window.QCODE ? window.QCODE(l) : ""}
         ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${LG ? `<button class="say big" data-sayx="${esc(l.ex)}">🔊 Écouter</button>` : ""}` : ""}
@@ -874,7 +874,7 @@
         const ok = +b.dataset.o === l.answer;
         b.classList.add(ok ? "ok" : "ko");
         if (ok) b.parentElement.dataset.done = 1;
-        if (ok) { success(); out.insertAdjacentHTML("afterbegin", `<p style="margin-top:12px">${esc(l.explain)}</p>`); }
+        if (ok) { success(); out.insertAdjacentHTML("afterbegin", `<p style="margin-top:12px">${LG ? `<b>${esc(l.title)}</b> · ` : ""}${esc(l.explain)}</p>`); }
         else fail("Relis bien les options.");
       });
       return;

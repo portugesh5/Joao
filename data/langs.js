@@ -56,7 +56,7 @@ window.LANGS = {
     { w: "寒稽古", r: "kangeiko", f: "l'entraînement d'hiver (au plus froid)", t: "Aïkido" },
     { w: "手ぬぐい", r: "tenugui", f: "la serviette de coton imprimée (offerte au kangeiko)", t: "Aïkido" },
     { w: "大掃除", r: "ōsōji", f: "le grand ménage de fin d'année", t: "Culture" },
-    { w: "漢字", r: "kanji", f: "le kanji, caractère chinois (今年の漢字 : le kanji de l'année)", t: "Culture" },
+    { w: "今年の漢字", r: "kotoshi no kanji", f: "le kanji de l'année (choisi chaque décembre au Japon)", t: "Culture" },
     { w: "予算", r: "yosan", f: "le budget", t: "Actu" },
     { w: "花札", r: "hanafuda", f: "les cartes à fleurs (le premier produit de Nintendo)", t: "Culture" },
     { w: "照合", r: "shōgō", f: "le rapprochement, la réconciliation (de données)", t: "Travail" },

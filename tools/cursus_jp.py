@@ -1189,16 +1189,165 @@ if errors:
     print("\n".join(errors)); sys.exit(1)
 
 # =====================================================================================
+# Lecture pour un Européen (demandé par João le 2026-12-10 : « je ne sais pas lire le japonais »)
+# Chaque morceau de japonais dans un titre, un texte, une question, un choix ou une explication reçoit
+# sa lecture en lettres latines entre parenthèses : « は (wa) », « おやすみなさい (oyasuminasai) ».
+# Source des lectures : d'abord les mots et phrases du cursus (romaji écrit à la main et vérifié plus haut),
+# puis un convertisseur Hepburn des kana (particules は/を/へ = wa/o/e), et pykakasi pour un kanji isolé.
+# =====================================================================================
+_K = {}
+for _row in ("あいうえお a i u e o|かきくけこ ka ki ku ke ko|さしすせそ sa shi su se so|たちつてと ta chi tsu te to|なにぬねの na ni nu ne no|"
+             "はひふへほ ha hi fu he ho|まみむめも ma mi mu me mo|やゆよ ya yu yo|らりるれろ ra ri ru re ro|わを wa o|ん n|"
+             "がぎぐげご ga gi gu ge go|ざじずぜぞ za ji zu ze zo|だぢづでど da ji zu de do|ばびぶべぼ ba bi bu be bo|ぱぴぷぺぽ pa pi pu pe po|"
+             "ぁぃぅぇぉ a i u e o|ゔ vu").split("|"):
+    _ks, *_rs = _row.split(" ")
+    for _c, _r in zip(_ks, _rs): _K[_c] = _r
+_Y = {"ゃ": "a", "ゅ": "u", "ょ": "o"}
+_MAC = {"a": "ā", "i": "ī", "u": "ū", "e": "ē", "o": "ō"}
+def _hira(s): return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s)
+def kana_romaji(s):
+    s = _hira(s); out = ""; i = 0; dbl = False
+    while i < len(s):
+        c = s[i]; nx = s[i + 1] if i + 1 < len(s) else ""
+        if c == "っ": dbl = True; i += 1; continue
+        if c == "ー":
+            if out and out[-1] in _MAC: out = out[:-1] + _MAC[out[-1]]
+            i += 1; continue
+        if c not in _K: out += c; i += 1; continue
+        r = _K[c]
+        if nx in _Y and r.endswith("i") and c not in "いぃ":
+            base = r[:-1]; r = (base if base in ("sh", "ch", "j") else base + "y") + _Y[nx]; i += 1
+        if dbl and r: r = ("t" + r) if r.startswith("ch") else r[0] + r; dbl = False
+        if c == "う" and out.endswith(("o", "u")) and not out.endswith(("ō", "ū")): out = out[:-1] + ("ō" if out.endswith("o") else "ū"); i += 1; continue
+        if c == "お" and out.endswith("o") and not dbl: out = out[:-1] + "ō"; i += 1; continue
+        out += r; i += 1
+    return out
+
+RE_JPRUN = re.compile(r"[぀-ヿ一-鿿々〜～]+(?:[ 　]?[぀-ヿ一-鿿々〜～]+)*")
+_DICT = {}
+def _norm(w): return re.sub(r"[\s。、！？!?.,・「」〜～]", "", w)
+def _rnorm(r): return re.sub(r"[。、！？!?.,]", "", r).strip().lower().replace("  ", " ")
+for _g in GRADES:
+    for _x in _g["lessons"]:
+        for _w in _x["words"]: _DICT.setdefault(_norm(_w["w"]), _rnorm(_w["r"]))
+        if _x["kind"] in "ab" and "___" not in _x["ex"]: _DICT.setdefault(_norm(_x["ex"]), _rnorm(_x["exr"]))
+        if _x["kind"] == "c": _DICT.setdefault(_norm(_x["target"]), _rnorm(_x["r"]))
+    for _x in _g["exam"]:
+        if _x["ex"] and "___" not in _x["ex"]: _DICT.setdefault(_norm(_x["ex"]), _rnorm(_x["exr"]))
+for _w, _r in {"です": "desu", "ます": "masu", "ません": "masen", "ですか": "desu ka", "ください": "kudasai", "か": "ka", "ね": "ne", "よ": "yo",
+               "も": "mo", "の": "no", "に": "ni", "で": "de", "と": "to", "が": "ga", "から": "kara", "まで": "made", "じん": "jin", "ご": "go", "ございます": "gozaimasu", "おはよう": "ohayō",
+               "います": "imasu", "ました": "mashita", "でした": "deshita", "ましょう": "mashō", "ない": "nai", "て": "te", "た": "ta"}.items():
+    _DICT.setdefault(_w, _r)
+_DICT.pop("", None)
+_MAXW = max(len(k) for k in _DICT)
+try:
+    import pykakasi as _pk; _KK = _pk.kakasi()
+except Exception:
+    _KK = None
+def _kanji_reading(s):
+    if not _KK: return s
+    return "".join(kana_romaji(t["hira"]) for t in _KK.convert(s))
+PARTICLE = {"は": "wa", "を": "o", "へ": "e"}
+KANJI_GUESS = []
+# Lectures que pykakasi se trompe (contexte du cursus), en kana ou déjà en romaji.
+FIX = {"ご飯": "ごはん", "日本": "にほん", "人": "じん", "来週": "らいしゅう", "週末": "しゅうまつ", "大阪": "おおさか", "止まりて": "とまりて", "後ほどお電話します": "nochihodo odenwa shimasu"}
+def jp_romaji(run):
+    s = _norm(run)
+    if s in _DICT: return _DICT[s]
+    if s in PARTICLE: return PARTICLE[s]
+    if s in FIX: return FIX[s]
+    if RE_KANJI.search(s) and _KK:
+        KANJI_GUESS.append(s)
+        # Découpage en mots : un kanji ou un katakana ouvre un mot, une particule est un mot à part, les terminaisons en kana restent collées.
+        P1 = set("がをはもとのにでへか")
+        words = []; prevk = False; glue = False
+        for t in _KK.convert(s):
+            o, h = t["orig"], FIX.get(t["orig"], t["hira"])
+            kan = bool(RE_KANJI.search(o)); kata = bool(re.search("[ァ-ヶ]", o))
+            if words and words[-1] in ("お", "ご"):
+                words[-1] += h; glue = True
+            elif not kan and not kata and o in P1 and (words or len(s) > 1):
+                words.append("#" + o); glue = False
+            elif not kan and not kata and prevk and len(h) > 1 and h[0] in P1 and not h.startswith(("です", "でし", "では", "でき", "にく", "とき", "のど", "もら", "のに", "かっ", "から", "かも", "がっ")):
+                words += ["#" + h[0], h[1:]]; glue = True
+            elif kan or kata or not words or o in ("お", "ご") or not glue:
+                words.append(h); glue = o not in ("お", "ご") or True
+            else:
+                words[-1] += h
+            prevk = kan
+            if o in ("お", "ご"): glue = True
+        # っ en fin de mot : il double la consonne du mot suivant collé
+        out = []
+        for w in words:
+            if w.startswith("#"): out.append(PARTICLE.get(w[1:], kana_romaji(w[1:])))
+            elif re.match("[a-zāīūēō' ]+$", w): out.append(w)
+            else: out.append(kana_romaji(w))
+        res = " ".join(x for x in out if x)
+        res = re.sub(r"(?<=[a-zāīūēō])(desu|deshita|kudasai|koto ?ga ?arimasu|koto ?ga ?arimasen)\b", r" \1", res)
+        return res.replace("kotogaarimas", "koto ga arimas")
+    toks = []; i = 0; raw = ""
+    def flush():
+        nonlocal raw
+        if raw:
+            toks.append(kana_romaji(raw) if not RE_KANJI.search(raw) else _kanji_reading(raw)); raw = ""
+    while i < len(s):
+        hit = None
+        for L in range(min(_MAXW, len(s) - i), 1, -1):
+            if s[i:i + L] in _DICT: hit = s[i:i + L]; break
+        if hit: flush(); toks.append(_DICT[hit]); i += len(hit); continue
+        c = s[i]
+        if c in PARTICLE and ((toks and not raw) or (i + 1 == len(s) and len(raw) >= 2)):
+            flush(); toks.append(PARTICLE[c]); i += 1; continue
+        raw += c; i += 1
+    flush()
+    return _join(toks)
+def _join(toks):
+    # les morceaux d'un même mot sont collés (kaite imasu → kaiteimasu serait illisible, on garde l'espace avant les particules et です/ます seuls)
+    out = ""
+    for t in [t for t in toks if t]:
+        sep = " " if out and (t in ("wa", "o", "e", "ni", "de", "ga", "mo", "no", "to", "ka", "desu", "kudasai") or " " in t or " " in out[-12:] and False) else ""
+        out += sep + t
+    return out.strip()
+RE_RUN2 = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff々〜～・]+(?:[ 　][\u3040-\u30ff\u4e00-\u9fff々〜～・]+)*")
+def _lat(x): return re.sub(r"[^a-zāīūēō]", "", x.lower())
+def readable(text):
+    """Ajoute la lecture après chaque morceau de japonais d'un texte en français."""
+    if not text or not RE_RUN2.search(text): return text
+    out, pos = [], 0
+    for m in RE_RUN2.finditer(text):
+        if m.start() < pos: continue
+        run = m.group(0).strip("・ ")
+        if not run or not re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", run): continue
+        rest = text[m.end():]
+        rom = jp_romaji(run.replace("・", ""))
+        eq = re.match(r"\s?=\s?([A-Za-zāīūēō・ ]+)", rest)
+        if eq and _lat(eq.group(1)).startswith(_lat(rom)[:4]): continue          # « お・や・す・み = o・ya・su・mi » : déjà lu
+        pr = re.match(r"\s?[（(]\s?(lu |se lit )?([A-Za-zāīūēō][^)）]*)", rest)
+        if pr and (pr.group(1) or _lat(pr.group(2)).startswith(_lat(rom)[:3])): continue  # « へ (lu e) » : déjà lu
+        par = re.match(r"\s?[（(](" + RE_RUN2.pattern + r")[)）]", rest)
+        out.append(text[pos:m.end()])
+        if par:
+            out.append(f" ({par.group(1)}, {jp_romaji(par.group(1))})"); pos = m.end() + par.end()
+        else:
+            out.append(f" ({rom})"); pos = m.end()
+    out.append(text[pos:])
+    return "".join(out)
+def readable_ex(text):
+    # Les mots en romaji déjà présents (« お・や・す・み = o・ya・su・mi ») ne sont pas touchés : le motif ci-dessus évite ce qui est suivi de = ou (.
+    return readable(text)
+
+# =====================================================================================
 # Export JS
 # =====================================================================================
 def lesson_out(x, n):
-    d = dict(id=x["id"], lv=x["lv"], title=x["title"])
+    R = readable
+    d = dict(id=x["id"], lv=x["lv"], title=R(x["title"]))
     if x["kind"] in "ab":
-        d.update(quiz=True, base=x["base"], ex=x["ex"], exr=x["exr"], q=x["q"], options=x["options"], answer=x["answer"], explain=x["explain"])
+        d.update(quiz=True, base=R(x["base"]), ex=x["ex"], exr=x["exr"], q=R(x["q"]), options=[R(o) for o in x["options"]], answer=x["answer"], explain=R(x["explain"]))
     else:
-        d.update(speak=True, base=x["base"], fr=x["fr"], target=x["target"])
+        d.update(speak=True, base=R(x["base"]), fr=x["fr"], target=x["target"])
         if x["alts"]: d["alts"] = x["alts"]
-        d.update(r=x["r"], explain=x["explain"])
+        d.update(r=x["r"], explain=R(x["explain"]))
     d["words"] = x["words"]
     return d
 
@@ -1206,10 +1355,9 @@ def exam_out(x, n):
     d = {}
     if x["ex"]:
         d["ex"] = x["ex"]
-        # à partir du niveau 2, l'examen cache le romaji des phrases sans kanji : il lit les kana.
-        if n == 1 or RE_KANJI.search(x["ex"]):
-            d["exr"] = x["exr"]
-    d.update(q=x["q"], options=x["options"], answer=x["answer"])
+        # 2026-12-10 (João ne lit pas les kana) : la lecture en lettres latines est toujours affichée, examen compris.
+        d["exr"] = x["exr"]
+    d.update(q=readable(x["q"]), options=[readable(o) for o in x["options"]], answer=x["answer"])
     return d
 
 out_grades = [dict(n=g["n"], key=g["key"], name=g["name"], verb=g["verb"], kanji=g["kanji"], color=g["color"], levels=g["levels"],

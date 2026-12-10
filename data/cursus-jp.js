@@ -39,14 +39,14 @@ window.CURSUS.jp = {
      "base": "Le japonais a trois écritures. Tu commences par les hiragana : un signe = une syllabe. お・や・す・み = o・ya・su・mi.",
      "ex": "おやすみなさい",
      "exr": "oyasuminasai",
-     "q": "Quand dis-tu おやすみなさい ?",
+     "q": "Quand dis-tu おやすみなさい (oyasuminasai) ?",
      "options": [
       "Le soir, avant d'aller dormir",
       "Le matin, en arrivant",
       "En entrant dans un magasin"
      ],
      "answer": 0,
-     "explain": "おやすみなさい = bonne nuit (poli). Entre proches, おやすみ suffit.",
+     "explain": "おやすみなさい (oyasuminasai) = bonne nuit (poli). Entre proches, おやすみ (oyasumi) suffit.",
      "words": [
       {
        "w": "おやすみなさい",
@@ -79,17 +79,17 @@ window.CURSUS.jp = {
      "lv": 1,
      "title": "Poli ou familier",
      "quiz": true,
-     "base": "Ajouter ございます rend une formule plus polie. Au travail, au dojo ou avec un inconnu, prends la version longue.",
+     "base": "Ajouter ございます (gozaimasu) rend une formule plus polie. Au travail, au dojo ou avec un inconnu, prends la version longue.",
      "ex": "___ ございます。",
      "exr": "___ gozaimasu.",
      "q": "Le matin, au dojo, tu salues le sensei poliment. Que mets-tu dans le trou ?",
      "options": [
-      "おはよう",
-      "こんにちは",
-      "こんばんは"
+      "おはよう (ohayō)",
+      "こんにちは (konnichi wa)",
+      "こんばんは (konban wa)"
      ],
      "answer": 0,
-     "explain": "おはようございます = bonjour du matin, version polie. こんにちは et こんばんは n'ont pas de version en ございます.",
+     "explain": "おはようございます (ohayō gozaimasu) = bonjour du matin, version polie. こんにちは (konnichi wa) et こんばんは (konban wa) n'ont pas de version en ございます (gozaimasu).",
      "words": [
       {
        "w": "いってきます",
@@ -130,7 +130,7 @@ window.CURSUS.jp = {
       "久しぶりです"
      ],
      "r": "ohisashiburi desu",
-     "explain": "お久しぶりです (おひさしぶりです) = ça fait longtemps, version polie. Entre amis : ひさしぶり !",
+     "explain": "お久しぶりです (おひさしぶりです, ohisashiburi desu) = ça fait longtemps, version polie. Entre amis : ひさしぶり (hisashiburi) !",
      "words": [
       {
        "w": "おひさしぶりです",
@@ -169,7 +169,7 @@ window.CURSUS.jp = {
      "lv": 2,
      "title": "Enchanté",
      "quiz": true,
-     "base": "Première rencontre : はじめまして, puis ton nom + です, et tu finis par よろしくおねがいします.",
+     "base": "Première rencontre : はじめまして (hajimemashite), puis ton nom + です (desu), et tu finis par よろしくおねがいします (yoroshiku onegaishimasu).",
      "ex": "はじめまして。ジョアンです。",
      "exr": "Hajimemashite. Joan desu.",
      "q": "Que dit cette personne ?",
@@ -179,7 +179,7 @@ window.CURSUS.jp = {
       "João, tu vas bien ?"
      ],
      "answer": 0,
-     "explain": "はじめまして = enchanté (litt. « c'est la première fois »). です = c'est, je suis. Ton prénom s'écrit en katakana, l'écriture des noms étrangers : tu la verras au niveau 2.",
+     "explain": "はじめまして (hajimemashite) = enchanté (litt. « c'est la première fois »). です (desu) = c'est, je suis. Ton prénom s'écrit en katakana, l'écriture des noms étrangers : tu la verras au niveau 2.",
      "words": [
       {
        "w": "はじめまして",
@@ -216,19 +216,19 @@ window.CURSUS.jp = {
     {
      "id": "jp102b",
      "lv": 2,
-     "title": "A は B です",
+     "title": "A は (wa) B です (desu)",
      "quiz": true,
-     "base": "は marque le thème, « quant à moi ». Quand c'est une particule, は se lit wa. A は B です = A, c'est B.",
+     "base": "は (wa) marque le thème, « quant à moi ». Quand c'est une particule, は (wa) se lit wa. A は (wa) B です (desu) = A, c'est B.",
      "ex": "わたし ___ ジョアンです。",
      "exr": "Watashi ___ Joan desu.",
      "q": "« Je suis João. » Quelle particule va dans le trou ?",
      "options": [
-      "は",
-      "を",
-      "に"
+      "は (wa)",
+      "を (o)",
+      "に (ni)"
      ],
      "answer": 0,
-     "explain": "わたしはジョアンです. Le は particule se lit wa, pas ha. Souvent on omet même わたしは : ジョアンです suffit.",
+     "explain": "わたしはジョアンです (watashi wajoan desu). Le は (wa) particule se lit wa, pas ha. Souvent on omet même わたしは (watashi wa) : ジョアンです (joan desu) suffit.",
      "words": [
       {
        "w": "あなた",
@@ -267,11 +267,11 @@ window.CURSUS.jp = {
      "lv": 2,
      "title": "Te présenter",
      "speak": true,
-     "base": "On ne met jamais さん après son propre nom. Juste le nom, puis です.",
+     "base": "On ne met jamais さん (san) après son propre nom. Juste le nom, puis です (desu).",
      "fr": "Enchanté, je suis João.",
      "target": "はじめましてジョアンです",
      "r": "hajimemashite Joan desu",
-     "explain": "はじめまして、ジョアンです。Puis une petite inclinaison de la tête.",
+     "explain": "はじめまして (hajimemashite)、ジョアンです (joan desu)。Puis une petite inclinaison de la tête.",
      "words": [
       {
        "w": "どうぞよろしく",
@@ -310,17 +310,17 @@ window.CURSUS.jp = {
      "lv": 3,
      "title": "Ça va, pas de souci",
      "quiz": true,
-     "base": "Certaines formules servent partout. だいじょうぶです en est la reine.",
+     "base": "Certaines formules servent partout. だいじょうぶです (daijōbu desu) en est la reine.",
      "ex": "だいじょうぶです。",
      "exr": "Daijōbu desu.",
-     "q": "Que veut dire だいじょうぶです ?",
+     "q": "Que veut dire だいじょうぶです (daijōbu desu) ?",
      "options": [
       "Ça va, pas de problème.",
       "C'est délicieux.",
       "Je ne sais pas."
      ],
      "answer": 0,
-     "explain": "だいじょうぶです : « ça va », « non merci, pas besoin », « je n'ai rien ». Le contexte décide.",
+     "explain": "だいじょうぶです (daijōbu desu) : « ça va », « non merci, pas besoin », « je n'ai rien ». Le contexte décide.",
      "words": [
       {
        "w": "だいじょうぶです",
@@ -357,19 +357,19 @@ window.CURSUS.jp = {
     {
      "id": "jp103b",
      "lv": 3,
-     "title": "Poser une question avec か",
+     "title": "Poser une question avec か (ka)",
      "quiz": true,
-     "base": "Ajoute か à la fin d'une phrase en です : elle devient une question. L'ordre des mots ne change pas.",
+     "base": "Ajoute か (ka) à la fin d'une phrase en です (desu) : elle devient une question. L'ordre des mots ne change pas.",
      "ex": "かいしゃいんです ___。",
      "exr": "Kaishain desu ___.",
      "q": "Comment demander « Tu es employé de bureau ? » ?",
      "options": [
-      "か",
-      "ね",
-      "よ"
+      "か (ka)",
+      "ね (ne)",
+      "よ (yo)"
      ],
      "answer": 0,
-     "explain": "です + か = question, comme une intonation montante. ね cherche l'accord (« hein ? ») et よ affirme (« je te le dis »).",
+     "explain": "です (desu) + か (ka) = question, comme une intonation montante. ね (ne) cherche l'accord (« hein ? ») et よ (yo) affirme (« je te le dis »).",
      "words": [
       {
        "w": "か",
@@ -416,7 +416,7 @@ window.CURSUS.jp = {
       "すみませんもう一度おねがいします"
      ],
      "r": "sumimasen mō ichido onegaishimasu",
-     "explain": "もういちど = encore une fois. おねがいします = s'il vous plaît (pour demander un service).",
+     "explain": "もういちど (mō ichido) = encore une fois. おねがいします (onegaishimasu) = s'il vous plaît (pour demander un service).",
      "words": [
       {
        "w": "もういちど",
@@ -449,7 +449,7 @@ window.CURSUS.jp = {
      "lv": 4,
      "title": "De six à neuf",
      "quiz": true,
-     "base": "Tu connais déjà いち, に, さん, よん, ご et じゅう. Il manque ろく, なな, はち, きゅう.",
+     "base": "Tu connais déjà いち (ichi), に (ni), さん (san), よん (yon), ご (go) et じゅう (jū). Il manque ろく (roku), なな (nana), はち (hachi), きゅう (kyū).",
      "ex": "ろく、なな、はち",
      "exr": "roku, nana, hachi",
      "q": "Quels nombres entends-tu ?",
@@ -459,7 +459,7 @@ window.CURSUS.jp = {
       "7, 8, 9"
      ],
      "answer": 0,
-     "explain": "ろく 6, なな 7 (aussi しち), はち 8. Le 9 se dit きゅう (ou く).",
+     "explain": "ろく (roku) 6, なな (nana) 7 (aussi しち (shichi)), はち (hachi) 8. Le 9 se dit きゅう (kyū) (ou く (ku)).",
      "words": [
       {
        "w": "ろく",
@@ -498,7 +498,7 @@ window.CURSUS.jp = {
      "lv": 4,
      "title": "Construire les grands nombres",
      "quiz": true,
-     "base": "Les nombres s'empilent comme des blocs : にじゅう = 2 × 10 = 20, にじゅうご = 25. ひゃく = 100, せん = 1000.",
+     "base": "Les nombres s'empilent comme des blocs : にじゅう (nijū) = 2 × 10 = 20, にじゅうご (nijūgo) = 25. ひゃく (hyaku) = 100, せん (sen) = 1000.",
      "ex": "さんじゅうよん",
      "exr": "sanjūyon",
      "q": "Quel nombre est-ce ?",
@@ -508,7 +508,7 @@ window.CURSUS.jp = {
       "304"
      ],
      "answer": 0,
-     "explain": "さん (3) じゅう (10) よん (4) = 3 × 10 + 4 = 34. Logique, comme un calcul.",
+     "explain": "さん (san) (3) じゅう (jū) (10) よん (yon) (4) = 3 × 10 + 4 = 34. Logique, comme un calcul.",
      "words": [
       {
        "w": "ひゃく",
@@ -547,7 +547,7 @@ window.CURSUS.jp = {
      "lv": 4,
      "title": "Commander deux choses",
      "speak": true,
-     "base": "Pour compter des objets, on utilise une autre série : ひとつ, ふたつ, みっつ, よっつ, いつつ.",
+     "base": "Pour compter des objets, on utilise une autre série : ひとつ (hitotsu), ふたつ (futatsu), みっつ (mittsu), よっつ (yottsu), いつつ (itsutsu).",
      "fr": "Deux, s'il vous plaît.",
      "target": "二つお願いします",
      "alts": [
@@ -556,7 +556,7 @@ window.CURSUS.jp = {
       "ふたつお願いします"
      ],
      "r": "futatsu onegaishimasu",
-     "explain": "ふたつ = deux (objets). Pratique au comptoir : tu montres du doigt et tu dis le nombre.",
+     "explain": "ふたつ (futatsu) = deux (objets). Pratique au comptoir : tu montres du doigt et tu dis le nombre.",
      "words": [
       {
        "w": "ひとつ",
@@ -595,7 +595,7 @@ window.CURSUS.jp = {
      "lv": 5,
      "title": "C'est délicieux",
      "quiz": true,
-     "base": "これ = ceci (près de moi), それ = cela (près de toi), あれ = ça, là-bas (loin des deux).",
+     "base": "これ (kore) = ceci (près de moi), それ (sore) = cela (près de toi), あれ (are) = ça, là-bas (loin des deux).",
      "ex": "これ、おいしいです！",
      "exr": "Kore, oishii desu!",
      "q": "Que dit João ?",
@@ -605,7 +605,7 @@ window.CURSUS.jp = {
       "C'est chaud !"
      ],
      "answer": 0,
-     "explain": "おいしい = bon, délicieux. Le compliment le plus utile du voyage.",
+     "explain": "おいしい (oishii) = bon, délicieux. Le compliment le plus utile du voyage.",
      "words": [
       {
        "w": "おいしい",
@@ -642,19 +642,19 @@ window.CURSUS.jp = {
     {
      "id": "jp105b",
      "lv": 5,
-     "title": "を ください",
+     "title": "を ください (o kudasai)",
      "quiz": true,
-     "base": "Pour commander : la chose + を + ください. を se lit o et marque l'objet.",
+     "base": "Pour commander : la chose + を (o) + ください (kudasai). を (o) se lit o et marque l'objet.",
      "ex": "これ ___ ください。",
      "exr": "Kore ___ kudasai.",
      "q": "« Je prends ceci, s'il vous plaît. » Quelle particule ?",
      "options": [
-      "を",
-      "は",
-      "の"
+      "を (o)",
+      "は (wa)",
+      "の (no)"
      ],
      "answer": 0,
-     "explain": "これをください. を (lu o) désigne ce que tu veux. Au resto, tu peux aussi dire これをおねがいします.",
+     "explain": "これをください (kore o kudasai). を (lu o) désigne ce que tu veux. Au resto, tu peux aussi dire これをおねがいします (kore oonegaishimasu).",
      "words": [
       {
        "w": "ください",
@@ -701,7 +701,7 @@ window.CURSUS.jp = {
       "お会計おねがいします"
      ],
      "r": "okaikei onegaishimasu",
-     "explain": "おかいけい = l'addition. Tu peux aussi croiser les index en X : tout le monde comprend.",
+     "explain": "おかいけい (okaikei) = l'addition. Tu peux aussi croiser les index en X : tout le monde comprend.",
      "words": [
       {
        "w": "すし",
@@ -740,7 +740,7 @@ window.CURSUS.jp = {
      "lv": 6,
      "title": "Les consignes du sensei",
      "quiz": true,
-     "base": "Au dojo, les consignes finissent souvent par ください : « fais ceci, s'il te plaît ».",
+     "base": "Au dojo, les consignes finissent souvent par ください (kudasai) : « fais ceci, s'il te plaît ».",
      "ex": "みてください。",
      "exr": "Mite kudasai.",
      "q": "Que te demande le sensei ?",
@@ -750,7 +750,7 @@ window.CURSUS.jp = {
       "Attends, s'il te plaît."
      ],
      "answer": 0,
-     "explain": "みて vient de みます (voir). La forme en て + ください = demande polie. La règle arrive au niveau 3.",
+     "explain": "みて (mite) vient de みます (mimasu) (voir). La forme en て (te) + ください (kudasai) = demande polie. La règle arrive au niveau 3.",
      "words": [
       {
        "w": "みてください",
@@ -787,19 +787,19 @@ window.CURSUS.jp = {
     {
      "id": "jp106b",
      "lv": 6,
-     "title": "Le の de possession",
+     "title": "Le の (no) de possession",
      "quiz": true,
-     "base": "の relie deux noms : A の B = le B de A. L'ordre est l'inverse du français : le possesseur d'abord.",
+     "base": "の (no) relie deux noms : A の (no) B = le B de A. L'ordre est l'inverse du français : le possesseur d'abord.",
      "ex": "せんせい ___ わざです。",
      "exr": "Sensei ___ waza desu.",
      "q": "« C'est la technique du sensei. » Quelle particule ?",
      "options": [
-      "の",
-      "は",
-      "を"
+      "の (no)",
+      "は (wa)",
+      "を (o)"
      ],
      "answer": 0,
-     "explain": "せんせいのわざ = la technique du sensei. わたしの = mon, à moi.",
+     "explain": "せんせいのわざ (senseinowaza) = la technique du sensei. わたしの (watashi no) = mon, à moi.",
      "words": [
       {
        "w": "わざ",
@@ -845,7 +845,7 @@ window.CURSUS.jp = {
       "おくれてすみません"
      ],
      "r": "okurete sumimasen",
-     "explain": "おくれて = en étant en retard, すみません = pardon. Puis tu t'inclines et tu attends le signe du sensei.",
+     "explain": "おくれて (okurete) = en étant en retard, すみません (sumimasen) = pardon. Puis tu t'inclines et tu attends le signe du sensei.",
      "words": [
       {
        "w": "おくれてすみません",
@@ -884,7 +884,7 @@ window.CURSUS.jp = {
      "lv": 7,
      "title": "Ici, là, là-bas",
      "quiz": true,
-     "base": "ここ = ici (près de moi), そこ = là (près de toi), あそこ = là-bas (loin des deux). Même logique que これ, それ, あれ.",
+     "base": "ここ (koko) = ici (près de moi), そこ (soko) = là (près de toi), あそこ (asoko) = là-bas (loin des deux). Même logique que これ (kore), それ (sore), あれ (are).",
      "ex": "トイレは あそこです。",
      "exr": "Toire wa asoko desu.",
      "q": "Où sont les toilettes ?",
@@ -894,7 +894,7 @@ window.CURSUS.jp = {
       "Là, près de toi"
      ],
      "answer": 0,
-     "explain": "あそこ = là-bas. Et どこ = où ? : トイレはどこですか.",
+     "explain": "あそこ (asoko) = là-bas. Et どこ (doko) = où ? : トイレはどこですか (toirehadoko desu ka).",
      "words": [
       {
        "w": "ここ",
@@ -933,17 +933,17 @@ window.CURSUS.jp = {
      "lv": 7,
      "title": "Les mots questions",
      "quiz": true,
-     "base": "どこ = où, なに = quoi, だれ = qui. La phrase garde son ordre : sujet は + mot question + ですか.",
+     "base": "どこ (doko) = où, なに (nani) = quoi, だれ (dare) = qui. La phrase garde son ordre : sujet は (wa) + mot question + ですか (desu ka).",
      "ex": "えきは ___ ですか。",
      "exr": "Eki wa ___ desu ka.",
      "q": "« Où est la gare ? » Que mets-tu ?",
      "options": [
-      "どこ",
-      "なに",
-      "だれ"
+      "どこ (doko)",
+      "なに (nani)",
+      "だれ (dare)"
      ],
      "answer": 0,
-     "explain": "えきはどこですか = où est la gare ? Pas d'inversion comme en français.",
+     "explain": "えきはどこですか (ekihadoko desu ka) = où est la gare ? Pas d'inversion comme en français.",
      "words": [
       {
        "w": "だれ",
@@ -976,7 +976,7 @@ window.CURSUS.jp = {
      "lv": 7,
      "title": "Demander la gare",
      "speak": true,
-     "base": "すみません sert à attirer l'attention avant de poser ta question.",
+     "base": "すみません (sumimasen) sert à attirer l'attention avant de poser ta question.",
      "fr": "Excusez-moi, où est la gare ?",
      "target": "すみません駅はどこですか",
      "alts": [
@@ -984,7 +984,7 @@ window.CURSUS.jp = {
       "すみません駅はどこ"
      ],
      "r": "sumimasen eki wa doko desu ka",
-     "explain": "えき = gare. Si tu ne comprends pas la réponse, montre ton plan : ちず.",
+     "explain": "えき (eki) = gare. Si tu ne comprends pas la réponse, montre ton plan : ちず (chizu).",
      "words": [
       {
        "w": "ちかい",
@@ -1029,7 +1029,7 @@ window.CURSUS.jp = {
      "lv": 8,
      "title": "Quelle heure est-il ?",
      "quiz": true,
-     "base": "なん = quoi (devant certains mots), じ = heure. なんじ = quelle heure.",
+     "base": "なん (nan) = quoi (devant certains mots), じ (ji) = heure. なんじ (nanji) = quelle heure.",
      "ex": "いま、なんじですか。",
      "exr": "Ima, nanji desu ka.",
      "q": "Que demande-t-on ?",
@@ -1039,7 +1039,7 @@ window.CURSUS.jp = {
       "Où est-ce ?"
      ],
      "answer": 0,
-     "explain": "いま = maintenant. いまなんじですか = quelle heure est-il maintenant ?",
+     "explain": "いま (ima) = maintenant. いまなんじですか (ima nanji desu ka) = quelle heure est-il maintenant ?",
      "words": [
       {
        "w": "いま",
@@ -1078,17 +1078,17 @@ window.CURSUS.jp = {
      "lv": 8,
      "title": "Les heures pièges",
      "quiz": true,
-     "base": "Trois heures ne suivent pas les nombres : 4 h = よじ, 7 h = しちじ, 9 h = くじ.",
+     "base": "Trois heures ne suivent pas les nombres : 4 h = よじ (yoji), 7 h = しちじ (shichiji), 9 h = くじ (kuji).",
      "ex": "いま、___ です。",
      "exr": "Ima, ___ desu.",
      "q": "Il est 9 h. Que mets-tu ?",
      "options": [
-      "くじ",
-      "きゅうじ",
-      "よじ"
+      "くじ (kuji)",
+      "きゅうじ (kyūji)",
+      "よじ (yoji)"
      ],
      "answer": 0,
-     "explain": "9 h se dit くじ, jamais きゅうじ. よじ = 4 h, しちじ = 7 h.",
+     "explain": "9 h se dit くじ (kuji), jamais きゅうじ (kyūji). よじ (yoji) = 4 h, しちじ (shichiji) = 7 h.",
      "words": [
       {
        "w": "くじ",
@@ -1127,7 +1127,7 @@ window.CURSUS.jp = {
      "lv": 8,
      "title": "Dire l'heure",
      "speak": true,
-     "base": "はん après l'heure = et demie.",
+     "base": "はん (han) après l'heure = et demie.",
      "fr": "Il est trois heures et demie.",
      "target": "三時半です",
      "alts": [
@@ -1136,7 +1136,7 @@ window.CURSUS.jp = {
       "3時30分です"
      ],
      "r": "sanji han desu",
-     "explain": "さんじはんです. Pour « vers 15 h 30 » : さんじはんごろ.",
+     "explain": "さんじはんです (sanjihan desu). Pour « vers 15 h 30 » : さんじはんごろ (sanjihangoro).",
      "words": [
       {
        "w": "ちょうど",
@@ -1185,7 +1185,7 @@ window.CURSUS.jp = {
       "L'entraînement est demain."
      ],
      "answer": 0,
-     "explain": "まいにち = tous les jours. けいこ = l'entraînement (稽古).",
+     "explain": "まいにち (mainichi) = tous les jours. けいこ (keiko) = l'entraînement (稽古 (keiko)).",
      "words": [
       {
        "w": "まいにち",
@@ -1222,19 +1222,19 @@ window.CURSUS.jp = {
     {
      "id": "jp109b",
      "lv": 9,
-     "title": "も = aussi",
+     "title": "も (mo) = aussi",
      "quiz": true,
-     "base": "も remplace は pour dire « aussi ». On ne dit jamais はも.",
+     "base": "も (mo) remplace は (wa) pour dire « aussi ». On ne dit jamais はも (hamo).",
      "ex": "あした ___ けいこです。",
      "exr": "Ashita ___ keiko desu.",
      "q": "« Demain aussi, il y a entraînement. » Quelle particule ?",
      "options": [
-      "も",
-      "は",
-      "の"
+      "も (mo)",
+      "は (wa)",
+      "の (no)"
      ],
      "answer": 0,
-     "explain": "あしたもけいこです. わたしも = moi aussi.",
+     "explain": "あしたもけいこです (ashitamokeiko desu). わたしも (watashi mo) = moi aussi.",
      "words": [
       {
        "w": "も",
@@ -1273,7 +1273,7 @@ window.CURSUS.jp = {
      "lv": 9,
      "title": "Jour de congé",
      "speak": true,
-     "base": "Phrase en は : le thème (demain), puis ce qu'on en dit.",
+     "base": "Phrase en は (wa) : le thème (demain), puis ce qu'on en dit.",
      "fr": "Demain, c'est un jour de congé.",
      "target": "明日は休みです",
      "alts": [
@@ -1281,7 +1281,7 @@ window.CURSUS.jp = {
       "明日はやすみです"
      ],
      "r": "ashita wa yasumi desu",
-     "explain": "あしたはやすみです. Pratique pour refuser une réunion ou annoncer un week-end au dojo.",
+     "explain": "あしたはやすみです (ashitahayasumi desu). Pratique pour refuser une réunion ou annoncer un week-end au dojo.",
      "words": [
       {
        "w": "ひま",
@@ -1324,7 +1324,7 @@ window.CURSUS.jp = {
       "Arrête !"
      ],
      "answer": 0,
-     "explain": "たすけて = aide-moi. あぶない = attention, danger. いたい = j'ai mal.",
+     "explain": "たすけて (tasukete) = aide-moi. あぶない (abunai) = attention, danger. いたい (itai) = j'ai mal.",
      "words": [
       {
        "w": "たすけて",
@@ -1363,17 +1363,17 @@ window.CURSUS.jp = {
      "lv": 10,
      "title": "Dire « ce n'est pas »",
      "quiz": true,
-     "base": "La négation de です : じゃありません (oral) ou ではありません (plus soigné).",
+     "base": "La négation de です (desu) : じゃありません (ja arimasen) (oral) ou ではありません (dewa arimasen) (plus soigné).",
      "ex": "わたしは がくせい ___。",
      "exr": "Watashi wa gakusei ___.",
      "q": "« Je ne suis pas étudiant. » Que mets-tu ?",
      "options": [
-      "じゃありません",
-      "です",
-      "ですか"
+      "じゃありません (ja arimasen)",
+      "です (desu)",
+      "ですか (desu ka)"
      ],
      "answer": 0,
-     "explain": "がくせいじゃありません = je ne suis pas étudiant. Tu entendras aussi じゃないです, plus relâché.",
+     "explain": "がくせいじゃありません (gakusei ja arimasen) = je ne suis pas étudiant. Tu entendras aussi じゃないです (janai desu), plus relâché.",
      "words": [
       {
        "w": "じゃありません",
@@ -1418,7 +1418,7 @@ window.CURSUS.jp = {
      "lv": 10,
      "title": "Parlez-vous anglais ?",
      "speak": true,
-     "base": "Phrase toute faite : はなせます = pouvoir parler. Tu la comprendras en détail plus tard.",
+     "base": "Phrase toute faite : はなせます (hanasemasu) = pouvoir parler. Tu la comprendras en détail plus tard.",
      "fr": "Vous parlez anglais ?",
      "target": "英語を話せますか",
      "alts": [
@@ -1427,7 +1427,7 @@ window.CURSUS.jp = {
       "英語をはなせますか"
      ],
      "r": "eigo o hanasemasu ka",
-     "explain": "えいごをはなせますか. Réponse fréquente : すこし (un peu) avec un sourire gêné.",
+     "explain": "えいごをはなせますか (eigo o hanasemasu ka). Réponse fréquente : すこし (sukoshi) (un peu) avec un sourire gêné.",
      "words": [
       {
        "w": "はなせますか",
@@ -1480,7 +1480,7 @@ window.CURSUS.jp = {
      {
       "ex": "ただいま！",
       "exr": "Tadaima!",
-      "q": "Qui dit ただいま ?",
+      "q": "Qui dit ただいま (tadaima) ?",
       "options": [
        "Celui qui rentre à la maison",
        "Celui qui part au travail",
@@ -1537,9 +1537,9 @@ window.CURSUS.jp = {
       "exr": "Sore ___ kudasai.",
       "q": "« Je prends ça (près de toi). » Quelle particule ?",
       "options": [
-       "を",
-       "も",
-       "の"
+       "を (o)",
+       "も (mo)",
+       "の (no)"
       ],
       "answer": 0
      },
@@ -1559,9 +1559,9 @@ window.CURSUS.jp = {
       "exr": "Toire wa ___ desu ka.",
       "q": "« Où sont les toilettes ? » Que mets-tu ?",
       "options": [
-       "どこ",
-       "だれ",
-       "いつ"
+       "どこ (doko)",
+       "だれ (dare)",
+       "いつ (itsu)"
       ],
       "answer": 0
      },
@@ -1660,7 +1660,7 @@ window.CURSUS.jp = {
      "lv": 1,
      "title": "Les katakana",
      "quiz": true,
-     "base": "Les katakana écrivent les mots étrangers et les noms. Mêmes sons que les hiragana, traits plus anguleux. ー allonge la voyelle.",
+     "base": "Les katakana écrivent les mots étrangers et les noms. Mêmes sons que les hiragana, traits plus anguleux. ー () allonge la voyelle.",
      "ex": "ベルギー",
      "exr": "Berugī",
      "q": "Quel pays est-ce ?",
@@ -1709,17 +1709,17 @@ window.CURSUS.jp = {
      "lv": 1,
      "title": "Nationalité et langue",
      "quiz": true,
-     "base": "Pays + じん = la personne (nationalité). Pays + ご = la langue.",
+     "base": "Pays + じん (jin) = la personne (nationalité). Pays + ご (go) = la langue.",
      "ex": "わたしは ベルギー ___ です。",
      "exr": "Watashi wa Berugī ___ desu.",
      "q": "« Je suis belge. » Que mets-tu ?",
      "options": [
-      "じん",
-      "ご",
-      "の"
+      "じん (jin)",
+      "ご (go)",
+      "の (no)"
      ],
      "answer": 0,
-     "explain": "ベルギーじん = un ou une Belge. フランスご = le français (langue). En kanji : 人 et 語, au niveau 3.",
+     "explain": "ベルギーじん (berugījin) = un ou une Belge. フランスご (furansugo) = le français (langue). En kanji : 人 (じん) et 語 (go), au niveau 3.",
      "words": [
       {
        "w": "〜じん",
@@ -1752,14 +1752,14 @@ window.CURSUS.jp = {
      "lv": 1,
      "title": "Dire d'où tu viens",
      "speak": true,
-     "base": "Au Japon, on te demandera souvent d'où tu viens : おくには どちらですか.",
+     "base": "Au Japon, on te demandera souvent d'où tu viens : おくには どちらですか (okuni wadochira desu ka).",
      "fr": "Je suis belge.",
      "target": "ベルギー人です",
      "alts": [
       "ベルギーじんです"
      ],
      "r": "Berugījin desu",
-     "explain": "ベルギーじんです. Si on te parle en anglais, tu peux répondre en japonais : effet garanti.",
+     "explain": "ベルギーじんです (berugījin desu). Si on te parle en anglais, tu peux répondre en japonais : effet garanti.",
      "words": [
       {
        "w": "ドイツ",
@@ -1798,7 +1798,7 @@ window.CURSUS.jp = {
      "lv": 2,
      "title": "Chaud ou glacé",
      "quiz": true,
-     "base": "Beaucoup de mots de café viennent de l'anglais : ホット (hot), アイス (ice).",
+     "base": "Beaucoup de mots de café viennent de l'anglais : ホット (hot), アイス (aisu) (ice).",
      "ex": "ホットコーヒーと アイスティー",
      "exr": "Hotto kōhī to aisu tī",
      "q": "Qu'est-ce qui est commandé ?",
@@ -1808,7 +1808,7 @@ window.CURSUS.jp = {
       "Deux cafés chauds"
      ],
      "answer": 0,
-     "explain": "と relie deux noms : « et ». ホットコーヒーとアイスティー = un café chaud et un thé glacé.",
+     "explain": "と (to) relie deux noms : « et ». ホットコーヒーとアイスティー (hotto kōhī to aisu tī) = un café chaud et un thé glacé.",
      "words": [
       {
        "w": "コーヒー",
@@ -1851,19 +1851,19 @@ window.CURSUS.jp = {
     {
      "id": "jp202b",
      "lv": 2,
-     "title": "Choisir : に します",
+     "title": "Choisir : に します (ni shimasu)",
      "quiz": true,
-     "base": "Pour annoncer ton choix : X に します = je prends X (je me décide pour X).",
+     "base": "Pour annoncer ton choix : X に します (ni shimasu) = je prends X (je me décide pour X).",
      "ex": "わたしは ビール ___ します。",
      "exr": "Watashi wa bīru ___ shimasu.",
      "q": "« Moi, je prends une bière. » Quelle particule ?",
      "options": [
-      "に",
-      "を",
-      "と"
+      "に (ni)",
+      "を (o)",
+      "と (to)"
      ],
      "answer": 0,
-     "explain": "ビールにします = je prends une bière. Au resto, chacun annonce son choix comme ça.",
+     "explain": "ビールにします (bīru ni shimasu) = je prends une bière. Au resto, chacun annonce son choix comme ça.",
      "words": [
       {
        "w": "ビール",
@@ -1902,7 +1902,7 @@ window.CURSUS.jp = {
      "lv": 2,
      "title": "Commander un café glacé",
      "speak": true,
-     "base": "Commande = la chose + を + おねがいします.",
+     "base": "Commande = la chose + を (o) + おねがいします (onegaishimasu).",
      "fr": "Un café glacé, s'il vous plaît.",
      "target": "アイスコーヒーをお願いします",
      "alts": [
@@ -1910,7 +1910,7 @@ window.CURSUS.jp = {
       "アイスコーヒーお願いします"
      ],
      "r": "aisu kōhī o onegaishimasu",
-     "explain": "アイスコーヒーをおねがいします. On te demandera peut-être : サイズは ? (quelle taille ?)",
+     "explain": "アイスコーヒーをおねがいします (aisukōhī oonegaishimasu). On te demandera peut-être : サイズは (saizu wa) ? (quelle taille ?)",
      "words": [
       {
        "w": "カフェ",
@@ -1949,7 +1949,7 @@ window.CURSUS.jp = {
      "lv": 3,
      "title": "À côté de l'hôtel",
      "quiz": true,
-     "base": "A の となり = à côté de A. A の まえ = devant A.",
+     "base": "A の となり (notonari) = à côté de A. A の まえ (nomae) = devant A.",
      "ex": "コンビニは ホテルの となりです。",
      "exr": "Konbini wa hoteru no tonari desu.",
      "q": "Où est la supérette ?",
@@ -1959,7 +1959,7 @@ window.CURSUS.jp = {
       "Loin de l'hôtel"
      ],
      "answer": 0,
-     "explain": "となり = à côté. La コンビニ, ouverte 24 h sur 24, sera ta meilleure amie au Japon.",
+     "explain": "となり (tonari) = à côté. La コンビニ (konbini), ouverte 24 h sur 24, sera ta meilleure amie au Japon.",
      "words": [
       {
        "w": "コンビニ",
@@ -1996,19 +1996,19 @@ window.CURSUS.jp = {
     {
      "id": "jp203b",
      "lv": 3,
-     "title": "Il y a : あります",
+     "title": "Il y a : あります (arimasu)",
      "quiz": true,
-     "base": "Pour dire qu'une chose se trouve quelque part : lieu に + chose が + あります.",
+     "base": "Pour dire qu'une chose se trouve quelque part : lieu に (ni) + chose が (ga) + あります (arimasu).",
      "ex": "えきの まえに コンビニ ___ あります。",
      "exr": "Eki no mae ni konbini ___ arimasu.",
      "q": "« Il y a une supérette devant la gare. » Quelle particule ?",
      "options": [
-      "が",
-      "を",
-      "の"
+      "が (ga)",
+      "を (o)",
+      "の (no)"
      ],
      "answer": 0,
-     "explain": "が marque ce qui existe, に marque le lieu. あります = pour les choses ; pour les êtres vivants, on dit います.",
+     "explain": "が (ga) marque ce qui existe, に (ni) marque le lieu. あります (arimasu) = pour les choses ; pour les êtres vivants, on dit います (imasu).",
      "words": [
       {
        "w": "あります",
@@ -2053,7 +2053,7 @@ window.CURSUS.jp = {
      "lv": 3,
      "title": "Chercher une supérette",
      "speak": true,
-     "base": "この + nom = ce ... -ci. このちかく = les environs d'ici.",
+     "base": "この (kono) + nom = ce ... -ci. このちかく (konochikaku) = les environs d'ici.",
      "fr": "Il y a une supérette près d'ici ?",
      "target": "この近くにコンビニはありますか",
      "alts": [
@@ -2061,7 +2061,7 @@ window.CURSUS.jp = {
       "この近くにコンビニありますか"
      ],
      "r": "kono chikaku ni konbini wa arimasu ka",
-     "explain": "このちかくに = près d'ici. Dans une question « est-ce qu'il y a ... ? », は remplace souvent が.",
+     "explain": "このちかくに (konochikaku ni) = près d'ici. Dans une question « est-ce qu'il y a ... ? », は (wa) remplace souvent が (ga).",
      "words": [
       {
        "w": "この",
@@ -2100,7 +2100,7 @@ window.CURSUS.jp = {
      "lv": 4,
      "title": "Prochain arrêt",
      "quiz": true,
-     "base": "Dans le train, l'annonce つぎは〜 donne le prochain arrêt. Souvent aussi en anglais, mais pas toujours.",
+     "base": "Dans le train, l'annonce つぎは〜 (tsugi wa) donne le prochain arrêt. Souvent aussi en anglais, mais pas toujours.",
      "ex": "つぎは しぶやです。",
      "exr": "Tsugi wa Shibuya desu.",
      "q": "Qu'annonce le train ?",
@@ -2110,7 +2110,7 @@ window.CURSUS.jp = {
       "Shibuya est le terminus."
      ],
      "answer": 0,
-     "explain": "つぎ = le suivant. つぎは しぶや = prochain arrêt : Shibuya.",
+     "explain": "つぎ (tsugi) = le suivant. つぎは しぶや (tsugi washibuya) = prochain arrêt : Shibuya.",
      "words": [
       {
        "w": "つぎ",
@@ -2149,17 +2149,17 @@ window.CURSUS.jp = {
      "lv": 4,
      "title": "Aller quelque part en train",
      "quiz": true,
-     "base": "Destination + へ (lu e) ou に, puis いきます. Moyen de transport + で.",
+     "base": "Destination + へ (lu e) ou に (ni), puis いきます (ikimasu). Moyen de transport + で (de).",
      "ex": "でんしゃ ___ きょうとへ いきます。",
      "exr": "Densha ___ Kyōto e ikimasu.",
      "q": "« Je vais à Kyoto en train. » Quelle particule ?",
      "options": [
-      "で",
-      "に",
-      "を"
+      "で (de)",
+      "に (ni)",
+      "を (o)"
      ],
      "answer": 0,
-     "explain": "で = au moyen de : でんしゃで = en train, バスで = en bus. へ (lu e) marque la direction.",
+     "explain": "で (de) = au moyen de : でんしゃで (denshade) = en train, バスで (basu de) = en bus. へ (lu e) marque la direction.",
      "words": [
       {
        "w": "いきます",
@@ -2198,7 +2198,7 @@ window.CURSUS.jp = {
      "lv": 4,
      "title": "Vérifier la destination",
      "speak": true,
-     "base": "Avant de monter, une question sûre : この でんしゃは 〜に いきますか.",
+     "base": "Avant de monter, une question sûre : この でんしゃは 〜に いきますか (konodenshahaniikimasu ka).",
      "fr": "Ce train va à Kyoto ?",
      "target": "この電車は京都に行きますか",
      "alts": [
@@ -2206,7 +2206,7 @@ window.CURSUS.jp = {
       "この電車は京都へ行きますか"
      ],
      "r": "kono densha wa Kyōto ni ikimasu ka",
-     "explain": "このでんしゃはきょうとにいきますか. Si on te répond いいえ, demande : なんばんせんですか (quel quai ?).",
+     "explain": "このでんしゃはきょうとにいきますか (konodenshahakyōto niikimasu ka). Si on te répond いいえ (ii e), demande : なんばんせんですか (nanbansen desu ka) (quel quai ?).",
      "words": [
       {
        "w": "きょうと",
@@ -2239,7 +2239,7 @@ window.CURSUS.jp = {
      "lv": 5,
      "title": "Boire et manger",
      "quiz": true,
-     "base": "Le verbe se met toujours à la FIN de la phrase. -ます = forme polie, présent ou futur.",
+     "base": "Le verbe se met toujours à la FIN de la phrase. -ます (masu) = forme polie, présent ou futur.",
      "ex": "まいあさ コーヒーを のみます。",
      "exr": "Maiasa kōhī o nomimasu.",
      "q": "Que fait cette personne chaque matin ?",
@@ -2249,7 +2249,7 @@ window.CURSUS.jp = {
       "Elle ne boit pas de café."
      ],
      "answer": 0,
-     "explain": "のみます = boire. まいあさ = chaque matin. Ordre : quand, quoi を, verbe.",
+     "explain": "のみます (nomimasu) = boire. まいあさ (maiasa) = chaque matin. Ordre : quand, quoi を (o), verbe.",
      "words": [
       {
        "w": "のみます",
@@ -2288,17 +2288,17 @@ window.CURSUS.jp = {
      "lv": 5,
      "title": "Le négatif : -masen",
      "quiz": true,
-     "base": "Pour nier un verbe : -ます devient -ません. のみます → のみません.",
+     "base": "Pour nier un verbe : -ます (masu) devient -ません (masen). のみます (nomimasu) → のみません (nomimasen).",
      "ex": "わたしは おさけを ___。",
      "exr": "Watashi wa osake o ___.",
      "q": "« Je ne bois pas d'alcool. » Que mets-tu ?",
      "options": [
-      "のみません",
-      "のみます",
-      "のみませんか"
+      "のみません (nomimasen)",
+      "のみます (nomimasu)",
+      "のみませんか (nomi masen ka)"
      ],
      "answer": 0,
-     "explain": "-ません = négation polie. -ませんか serait une invitation (« tu ne boirais pas ? ») : on la voit en unité 10.",
+     "explain": "-ません (masen) = négation polie. -ませんか (masen ka) serait une invitation (« tu ne boirais pas ? ») : on la voit en unité 10.",
      "words": [
       {
        "w": "おさけ",
@@ -2337,7 +2337,7 @@ window.CURSUS.jp = {
      "lv": 5,
      "title": "Dire à quelle heure tu rentres",
      "speak": true,
-     "base": "Heure précise + に : ろくじに = à 6 h. Pas de に avec まいにち ou あした.",
+     "base": "Heure précise + に (ni) : ろくじに (rokujini) = à 6 h. Pas de に (ni) avec まいにち (mainichi) ou あした (ashita).",
      "fr": "Je rentre à la maison à six heures.",
      "target": "六時に家に帰ります",
      "alts": [
@@ -2347,7 +2347,7 @@ window.CURSUS.jp = {
       "ろくじにうちにかえります"
      ],
      "r": "rokuji ni ie ni kaerimasu",
-     "explain": "ろくじに いえに かえります. Deux に : l'heure, puis la destination.",
+     "explain": "ろくじに いえに かえります (rokujiniie nikaerimasu). Deux に (ni) : l'heure, puis la destination.",
      "words": [
       {
        "w": "いえ",
@@ -2380,7 +2380,7 @@ window.CURSUS.jp = {
      "lv": 6,
      "title": "Mes passe-temps",
      "quiz": true,
-     "base": "しゅみ = passe-temps. Question classique pour lancer la conversation : しゅみは なんですか.",
+     "base": "しゅみ (shumi) = passe-temps. Question classique pour lancer la conversation : しゅみは なんですか (shumi wanan desu ka).",
      "ex": "しゅみは まんがと アニメです。",
      "exr": "Shumi wa manga to anime desu.",
      "q": "De quoi parle-t-on ?",
@@ -2390,7 +2390,7 @@ window.CURSUS.jp = {
       "D'un magasin de manga"
      ],
      "answer": 0,
-     "explain": "しゅみは〜です = mes passe-temps, c'est ... Le mot まんが s'écrit aussi マンガ ou 漫画.",
+     "explain": "しゅみは〜です (shumi wa desu) = mes passe-temps, c'est ... Le mot まんが (manga) s'écrit aussi マンガ (manga) ou 漫画 (manga).",
      "words": [
       {
        "w": "しゅみ",
@@ -2427,19 +2427,19 @@ window.CURSUS.jp = {
     {
      "id": "jp206b",
      "lv": 6,
-     "title": "Fabriquer avec : で et を",
+     "title": "Fabriquer avec : で (de) et を (o)",
      "quiz": true,
-     "base": "で = avec (l'outil), を = ce que tu fabriques. Ordre : outil で + objet を + verbe.",
+     "base": "で (de) = avec (l'outil), を (o) = ce que tu fabriques. Ordre : outil で (de) + objet を (o) + verbe.",
      "ex": "スリーディープリンターで フィギュア ___ つくります。",
      "exr": "Surīdī purintā de figyua ___ tsukurimasu.",
      "q": "« Je fabrique des figurines avec l'imprimante 3D. » Quelle particule ?",
      "options": [
-      "を",
-      "で",
-      "が"
+      "を (o)",
+      "で (de)",
+      "が (ga)"
      ],
      "answer": 0,
-     "explain": "フィギュアを つくります. Tu entendras aussi スリーディー écrit 3D : on le lit pareil.",
+     "explain": "フィギュアを つくります (figyua otsukurimasu). Tu entendras aussi スリーディー (surīdeī) écrit 3D : on le lit pareil.",
      "words": [
       {
        "w": "つくります",
@@ -2478,7 +2478,7 @@ window.CURSUS.jp = {
      "lv": 6,
      "title": "Je lis des mangas",
      "speak": true,
-     "base": "Rappel : を marque l'objet, le verbe est à la fin.",
+     "base": "Rappel : を (o) marque l'objet, le verbe est à la fin.",
      "fr": "Je lis des mangas.",
      "target": "漫画を読みます",
      "alts": [
@@ -2487,7 +2487,7 @@ window.CURSUS.jp = {
       "まんがを読みます"
      ],
      "r": "manga o yomimasu",
-     "explain": "まんがを よみます. Au Japon, beaucoup lisent dans le train, sur téléphone.",
+     "explain": "まんがを よみます (manga oyomimasu). Au Japon, beaucoup lisent dans le train, sur téléphone.",
      "words": [
       {
        "w": "よみます",
@@ -2520,7 +2520,7 @@ window.CURSUS.jp = {
      "lv": 7,
      "title": "L'heure de la réunion",
      "quiz": true,
-     "base": "から = à partir de, まで = jusqu'à. Ils suivent l'heure ou le lieu.",
+     "base": "から (kara) = à partir de, まで (made) = jusqu'à. Ils suivent l'heure ou le lieu.",
      "ex": "あしたの ミーティングは ごぜん くじからです。",
      "exr": "Ashita no mītingu wa gozen kuji kara desu.",
      "q": "Quand commence la réunion ?",
@@ -2530,7 +2530,7 @@ window.CURSUS.jp = {
       "Demain à 21 h"
      ],
      "answer": 0,
-     "explain": "ごぜんくじから = à partir de 9 h du matin. ミーティング est plus moderne que かいぎ (会議).",
+     "explain": "ごぜんくじから (gozenkujikara) = à partir de 9 h du matin. ミーティング (mītingu) est plus moderne que かいぎ (会議, kaigi).",
      "words": [
       {
        "w": "ミーティング",
@@ -2569,17 +2569,17 @@ window.CURSUS.jp = {
      "lv": 7,
      "title": "Le passé : -mashita",
      "quiz": true,
-     "base": "Passé poli : -ます devient -ました. Passé négatif : -ませんでした.",
+     "base": "Passé poli : -ます (masu) devient -ました (mashita). Passé négatif : -ませんでした (masendeshita).",
      "ex": "きのう メールを ___。",
      "exr": "Kinō mēru o ___.",
      "q": "« Hier, j'ai envoyé un mail. » Que mets-tu ?",
      "options": [
-      "おくりました",
-      "おくります",
-      "おくりません"
+      "おくりました (okurimashita)",
+      "おくります (okurimasu)",
+      "おくりません (okurimasen)"
      ],
      "answer": 0,
-     "explain": "おくります (envoyer) → おくりました. Avec きのう, le verbe doit être au passé.",
+     "explain": "おくります (okurimasu) (envoyer) → おくりました (okurimashita). Avec きのう (kinō), le verbe doit être au passé.",
      "words": [
       {
        "w": "おくります",
@@ -2625,7 +2625,7 @@ window.CURSUS.jp = {
       "ファイルをおくりました"
      ],
      "r": "fairu o okurimashita",
-     "explain": "ファイルをおくりました. Pour vérifier : ファイルを みましたか (tu as vu le fichier ?).",
+     "explain": "ファイルをおくりました (fairu ookurimashita). Pour vérifier : ファイルを みましたか (fairu omimashita ka) (tu as vu le fichier ?).",
      "words": [
       {
        "w": "ファイル",
@@ -2664,7 +2664,7 @@ window.CURSUS.jp = {
      "lv": 8,
      "title": "C'est cher",
      "quiz": true,
-     "base": "Les adjectifs en い se placent devant です ou devant un nom : たかい プリンター.",
+     "base": "Les adjectifs en い (i) se placent devant です (desu) ou devant un nom : たかい プリンター (takaipurintā).",
      "ex": "この プリンターは たかいです。",
      "exr": "Kono purintā wa takai desu.",
      "q": "Que dit-on de l'imprimante ?",
@@ -2674,7 +2674,7 @@ window.CURSUS.jp = {
       "Elle est grande."
      ],
      "answer": 0,
-     "explain": "たかい = cher (et aussi haut). やすい = bon marché.",
+     "explain": "たかい (takai) = cher (et aussi haut). やすい (yasui) = bon marché.",
      "words": [
       {
        "w": "たかい",
@@ -2717,19 +2717,19 @@ window.CURSUS.jp = {
     {
      "id": "jp208b",
      "lv": 8,
-     "title": "Adjectifs en い au négatif",
+     "title": "Adjectifs en い (i) au négatif",
      "quiz": true,
-     "base": "い → くないです : たかい → たかくないです. Exception : いい → よくないです.",
+     "base": "い (i) → くないです (kunai desu) : たかい (takai) → たかくないです (takakunai desu). Exception : いい (ii) → よくないです (yoku nai desu).",
      "ex": "この へやは ___。",
      "exr": "Kono heya wa ___.",
      "q": "« Cette chambre n'est pas grande. » Que mets-tu ?",
      "options": [
-      "おおきくないです",
-      "おおきいじゃありません",
-      "おおきいないです"
+      "おおきくないです (ōkikunai desu)",
+      "おおきいじゃありません (ōkii ja arimasen)",
+      "おおきいないです (ōkiinai desu)"
      ],
      "answer": 0,
-     "explain": "おおきい → おおきくないです. じゃありません va avec les noms et les adjectifs en な, pas avec ceux en い.",
+     "explain": "おおきい (ōkii) → おおきくないです (ōkikunai desu). じゃありません (ja arimasen) va avec les noms et les adjectifs en な (na), pas avec ceux en い (i).",
      "words": [
       {
        "w": "へや",
@@ -2766,16 +2766,16 @@ window.CURSUS.jp = {
     {
      "id": "jp208c",
      "lv": 8,
-     "title": "Adjectifs en な",
+     "title": "Adjectifs en な (na)",
      "speak": true,
-     "base": "Certains adjectifs prennent な devant un nom : きれいな くに. Devant です, pas de な.",
+     "base": "Certains adjectifs prennent な (na) devant un nom : きれいな くに (kireinakuni). Devant です (desu), pas de な (na).",
      "fr": "Le Japon est un beau pays.",
      "target": "日本はきれいな国です",
      "alts": [
       "にほんはきれいなくにです"
      ],
      "r": "Nihon wa kirei na kuni desu",
-     "explain": "にほんは きれいな くにです. きれい finit par い mais c'est un adjectif en な : piège classique.",
+     "explain": "にほんは きれいな くにです (nihon wakireinakuni desu). きれい (kirei) finit par い (i) mais c'est un adjectif en な (na) : piège classique.",
      "words": [
       {
        "w": "きれい",
@@ -2814,7 +2814,7 @@ window.CURSUS.jp = {
      "lv": 9,
      "title": "En tout",
      "quiz": true,
-     "base": "ぜんぶで = en tout. Les prix se disent avec えん (yen).",
+     "base": "ぜんぶで (zenbu de) = en tout. Les prix se disent avec えん (en) (yen).",
      "ex": "ぜんぶで ごせんえんです。",
      "exr": "Zenbu de gosen en desu.",
      "q": "Combien faut-il payer ?",
@@ -2824,7 +2824,7 @@ window.CURSUS.jp = {
       "5000 yens chacun"
      ],
      "answer": 0,
-     "explain": "ごせん = 5 × 1000. Attention : 3000 = さんぜん et 8000 = はっせん, le son change.",
+     "explain": "ごせん (gosen) = 5 × 1000. Attention : 3000 = さんぜん (sanzen) et 8000 = はっせん (hasen), le son change.",
      "words": [
       {
        "w": "えん",
@@ -2861,19 +2861,19 @@ window.CURSUS.jp = {
     {
      "id": "jp209b",
      "lv": 9,
-     "title": "この, その, あの + nom",
+     "title": "この (kono), その (sono), あの (ano) + nom",
      "quiz": true,
-     "base": "これ, それ, あれ s'utilisent seuls. Devant un nom : この, その, あの.",
+     "base": "これ (kore), それ (sore), あれ (are) s'utilisent seuls. Devant un nom : この (kono), その (sono), あの (ano).",
      "ex": "___ かばんは いくらですか。",
      "exr": "___ kaban wa ikura desu ka.",
      "q": "« Combien coûte ce sac (près de toi) ? » Que mets-tu ?",
      "options": [
-      "その",
-      "それ",
-      "そこ"
+      "その (sono)",
+      "それ (sore)",
+      "そこ (soko)"
      ],
      "answer": 0,
-     "explain": "その + nom = ce ... près de toi. それ ne prend pas de nom après. そこ = là (un lieu).",
+     "explain": "その (sono) + nom = ce ... près de toi. それ (sore) ne prend pas de nom après. そこ (soko) = là (un lieu).",
      "words": [
       {
        "w": "その",
@@ -2912,7 +2912,7 @@ window.CURSUS.jp = {
      "lv": 9,
      "title": "Payer par carte",
      "speak": true,
-     "base": "で = au moyen de, encore lui : カードで = par carte.",
+     "base": "で (de) = au moyen de, encore lui : カードで (kādo de) = par carte.",
      "fr": "Je peux payer par carte ?",
      "target": "カードで払えますか",
      "alts": [
@@ -2921,7 +2921,7 @@ window.CURSUS.jp = {
       "カードはつかえますか"
      ],
      "r": "kādo de haraemasu ka",
-     "explain": "カードで はらえますか. はらえます = pouvoir payer (de はらいます, payer).",
+     "explain": "カードで はらえますか (kādodeharaemasu ka). はらえます (haraemasu) = pouvoir payer (de はらいます (haraimasu), payer).",
      "words": [
       {
        "w": "はらいます",
@@ -2954,7 +2954,7 @@ window.CURSUS.jp = {
      "lv": 10,
      "title": "Tu ne voudrais pas ... ?",
      "quiz": true,
-     "base": "-ませんか transforme un verbe en invitation polie : « tu ne voudrais pas ... ? ».",
+     "base": "-ませんか (masen ka) transforme un verbe en invitation polie : « tu ne voudrais pas ... ? ».",
      "ex": "いっしょに えいがを みませんか。",
      "exr": "Issho ni eiga o mimasen ka.",
      "q": "Que propose-t-on ?",
@@ -2964,7 +2964,7 @@ window.CURSUS.jp = {
       "D'aller seul au cinéma"
      ],
      "answer": 0,
-     "explain": "みませんか = tu ne voudrais pas voir ? いっしょに = ensemble.",
+     "explain": "みませんか (mi masen ka) = tu ne voudrais pas voir ? いっしょに (issho ni) = ensemble.",
      "words": [
       {
        "w": "いっしょに",
@@ -3003,17 +3003,17 @@ window.CURSUS.jp = {
      "lv": 10,
      "title": "Allons-y : -mashō",
      "quiz": true,
-     "base": "-ましょう = faisons ... ! Pour accepter une invitation ou proposer avec entrain.",
+     "base": "-ましょう (mashō) = faisons ... ! Pour accepter une invitation ou proposer avec entrain.",
      "ex": "いいですね。いき ___！",
      "exr": "Ii desu ne. Iki ___!",
      "q": "« Bonne idée, allons-y ! » Que mets-tu ?",
      "options": [
-      "ましょう",
-      "ません",
-      "ました"
+      "ましょう (mashō)",
+      "ません (masen)",
+      "ました (mashita)"
      ],
      "answer": 0,
-     "explain": "いきましょう = allons-y. Réponse naturelle à une invitation en -ませんか.",
+     "explain": "いきましょう (ikimashō) = allons-y. Réponse naturelle à une invitation en -ませんか (masen ka).",
      "words": [
       {
        "w": "〜ましょう",
@@ -3052,7 +3052,7 @@ window.CURSUS.jp = {
      "lv": 10,
      "title": "Proposer un verre",
      "speak": true,
-     "base": "Le but + に + いきます : のみに いきます = aller boire.",
+     "base": "Le but + に (ni) + いきます (ikimasu) : のみに いきます (nominiikimasu) = aller boire.",
      "fr": "Si on allait boire un verre ensemble ?",
      "target": "一緒に飲みに行きませんか",
      "alts": [
@@ -3060,7 +3060,7 @@ window.CURSUS.jp = {
       "一緒にのみにいきませんか"
      ],
      "r": "issho ni nomi ni ikimasen ka",
-     "explain": "いっしょに のみに いきませんか. L'invitation classique entre collègues après le travail.",
+     "explain": "いっしょに のみに いきませんか (issho ninominiiki masen ka). L'invitation classique entre collègues après le travail.",
      "words": [
       {
        "w": "やくそく",
@@ -3095,6 +3095,7 @@ window.CURSUS.jp = {
     "items": [
      {
       "ex": "ポルトガルじんです。",
+      "exr": "Porutogarujin desu.",
       "q": "Que dit cette personne ?",
       "options": [
        "Je suis portugais.",
@@ -3105,6 +3106,7 @@ window.CURSUS.jp = {
      },
      {
       "ex": "ホットミルクを ふたつ おねがいします。",
+      "exr": "Hotto miruku o futatsu onegaishimasu.",
       "q": "Que commande-t-on ?",
       "options": [
        "Deux laits chauds",
@@ -3115,16 +3117,18 @@ window.CURSUS.jp = {
      },
      {
       "ex": "わたしは ワイン ___ します。",
+      "exr": "Watashi wa wain ___ shimasu.",
       "q": "« Je prends du vin. » Quelle particule ?",
       "options": [
-       "に",
-       "で",
-       "へ"
+       "に (ni)",
+       "で (de)",
+       "へ (e)"
       ],
       "answer": 0
      },
      {
       "ex": "ぎんこうは ゆうびんきょくの となりです。",
+      "exr": "Ginkō wa yūbinkyoku no tonari desu.",
       "q": "Où est la banque ?",
       "options": [
        "À côté de la poste",
@@ -3135,6 +3139,7 @@ window.CURSUS.jp = {
      },
      {
       "ex": "バスで くうこうへ いきます。",
+      "exr": "Basu de kūkō e ikimasu.",
       "q": "Comment va-t-on à l'aéroport ?",
       "options": [
        "En bus",
@@ -3145,6 +3150,7 @@ window.CURSUS.jp = {
      },
      {
       "ex": "きのう えいがを みませんでした。",
+      "exr": "Kinō eiga o mimasen deshita.",
       "q": "Qu'a fait la personne hier ?",
       "options": [
        "Elle n'a pas vu de film.",
@@ -3155,16 +3161,18 @@ window.CURSUS.jp = {
      },
      {
       "ex": "あさごはんを ___。",
+      "exr": "Asagohan o ___.",
       "q": "« Je ne mange pas de petit-déjeuner. » Que mets-tu ?",
       "options": [
-       "たべません",
-       "たべました",
-       "たべましょう"
+       "たべません (tabemasen)",
+       "たべました (tabemashita)",
+       "たべましょう (tabemashō)"
       ],
       "answer": 0
      },
      {
       "ex": "スリーディープリンターで ほんだなを つくりました。",
+      "exr": "Surīdī purintā de hondana o tsukurimashita.",
       "q": "Qu'a fait João ?",
       "options": [
        "Il a fabriqué une étagère avec son imprimante 3D.",
@@ -3175,6 +3183,7 @@ window.CURSUS.jp = {
      },
      {
       "ex": "この まんがは おもしろくないです。",
+      "exr": "Kono manga wa omoshirokunai desu.",
       "q": "Que pense la personne de ce manga ?",
       "options": [
        "Il n'est pas intéressant.",
@@ -3185,16 +3194,18 @@ window.CURSUS.jp = {
      },
      {
       "ex": "この まちは ___ です。",
+      "exr": "Kono machi wa ___ desu.",
       "q": "« Cette ville est calme. » Que mets-tu ?",
       "options": [
-       "しずか",
-       "しずかな",
-       "しずかだ"
+       "しずか (shizuka)",
+       "しずかな (shizukana)",
+       "しずかだ (shizukada)"
       ],
       "answer": 0
      },
      {
       "ex": "A：カードで いいですか。B：すみません、げんきんだけです。",
+      "exr": "A: Kādo de ii desu ka. B: Sumimasen, genkin dake desu.",
       "q": "Comment peut-on payer ?",
       "options": [
        "Seulement en espèces",
@@ -3205,16 +3216,18 @@ window.CURSUS.jp = {
      },
      {
       "ex": "___ くつは いくらですか。",
+      "exr": "___ kutsu wa ikura desu ka.",
       "q": "« Combien coûtent ces chaussures là-bas ? » Que mets-tu ?",
       "options": [
-       "あの",
-       "あれ",
-       "あそこ"
+       "あの (ano)",
+       "あれ (are)",
+       "あそこ (asoko)"
       ],
       "answer": 0
      },
      {
       "ex": "A：どようび、いっしょに のみかいに いきませんか。B：いいですね。いきましょう。",
+      "exr": "A: Doyōbi, issho ni nomikai ni ikimasen ka. B: Ii desu ne. Ikimashō.",
       "q": "Que répond B ?",
       "options": [
        "Il accepte avec plaisir.",
@@ -3225,6 +3238,7 @@ window.CURSUS.jp = {
      },
      {
       "ex": "A：こんばん、えいがは どうですか。B：こんばんは ちょっと…",
+      "exr": "A: Konban, eiga wa dō desu ka. B: Konban wa chotto...",
       "q": "Que répond B ?",
       "options": [
        "Il refuse poliment.",
@@ -3235,6 +3249,7 @@ window.CURSUS.jp = {
      },
      {
       "ex": "メールを おくりましたか。",
+      "exr": "Mēru o okurimashita ka.",
       "q": "Que demande-t-on ?",
       "options": [
        "Tu as envoyé le mail ?",
@@ -3272,7 +3287,7 @@ window.CURSUS.jp = {
      "lv": 1,
      "title": "Les jours et les éléments",
      "quiz": true,
-     "base": "Les jours suivent les éléments : 月 lune, 火 feu, 水 eau, 木 bois, 金 or, 土 terre, 日 soleil. On ajoute 曜日 (ようび).",
+     "base": "Les jours suivent les éléments : 月 (gatsu) lune, 火 (hi) feu, 水 (mizu) eau, 木 (ki) bois, 金 (kin) or, 土 (tsuchi) terre, 日 (nichi) soleil. On ajoute 曜日 (ようび, yōbi).",
      "ex": "月曜日に会議があります。",
      "exr": "Getsuyōbi ni kaigi ga arimasu.",
      "q": "Quand est la réunion ?",
@@ -3282,7 +3297,7 @@ window.CURSUS.jp = {
       "Mercredi"
      ],
      "answer": 0,
-     "explain": "月曜日 (げつようび) = lundi. 日曜日 (にちようび) = dimanche, 水曜日 (すいようび) = mercredi.",
+     "explain": "月曜日 (げつようび, getsuyōbi) = lundi. 日曜日 (にちようび, nichiyōbi) = dimanche, 水曜日 (すいようび, suiyōbi) = mercredi.",
      "words": [
       {
        "w": "月曜日",
@@ -3319,19 +3334,19 @@ window.CURSUS.jp = {
     {
      "id": "jp301b",
      "lv": 1,
-     "title": "に avec un jour précis",
+     "title": "に (ni) avec un jour précis",
      "quiz": true,
-     "base": "Un jour ou une heure précise + に : 土曜日に = samedi. Pas de に avec 今日, 明日, 毎日.",
+     "base": "Un jour ou une heure précise + に (ni) : 土曜日に (doyōbi ni) = samedi. Pas de に (ni) avec 今日 (kyō), 明日 (ashita), 毎日 (mainichi).",
      "ex": "土曜日 ___ 道場へ行きます。",
      "exr": "Doyōbi ___ dōjō e ikimasu.",
      "q": "« Samedi, je vais au dojo. » Que mets-tu ?",
      "options": [
-      "に",
-      "を",
-      "で"
+      "に (ni)",
+      "を (o)",
+      "で (de)"
      ],
      "answer": 0,
-     "explain": "土曜日に (どようびに). Les mots relatifs (明日, 来週, 毎週) se passent de に.",
+     "explain": "土曜日に (どようびに, doyōbini). Les mots relatifs (明日 (ashita), 来週 (らいしゅう), 毎週 (maishū)) se passent de に (ni).",
      "words": [
       {
        "w": "土曜日",
@@ -3370,7 +3385,7 @@ window.CURSUS.jp = {
      "lv": 1,
      "title": "Les jours d'aïkido",
      "speak": true,
-     "base": "と relie les deux jours : 火曜日と木曜日 = mardi et jeudi.",
+     "base": "と (to) relie les deux jours : 火曜日と木曜日 (kayōbi to mokuyōbi) = mardi et jeudi.",
      "fr": "L'entraînement d'aïkido, c'est le mardi et le jeudi.",
      "target": "合気道の稽古は火曜日と木曜日です",
      "alts": [
@@ -3378,7 +3393,7 @@ window.CURSUS.jp = {
       "合気道の稽古は火曜日と木曜日"
      ],
      "r": "aikidō no keiko wa kayōbi to mokuyōbi desu",
-     "explain": "合気道 (あいきどう) の 稽古 (けいこ). Tu peux dire aussi : 火曜日と木曜日に稽古があります.",
+     "explain": "合気道 (あいきどう, aikidō) の 稽古 (けいこ, keiko). Tu peux dire aussi : 火曜日と木曜日に稽古があります (kayōbi to mokuyōbi ni keiko ga arimasu).",
      "words": [
       {
        "w": "合気道",
@@ -3411,7 +3426,7 @@ window.CURSUS.jp = {
      "lv": 2,
      "title": "Mon père, ta mère",
      "quiz": true,
-     "base": "Pour TA famille, mots simples : 父 (ちち), 母 (はは). Pour la famille des autres, version polie : お父さん, お母さん.",
+     "base": "Pour TA famille, mots simples : 父 (ちち, chichi), 母 (はは, haha). Pour la famille des autres, version polie : お父さん (otōsan), お母さん (okāsan).",
      "ex": "これは父と母です。",
      "exr": "Kore wa chichi to haha desu.",
      "q": "Qui présente-t-on ?",
@@ -3421,7 +3436,7 @@ window.CURSUS.jp = {
       "Le père et la mère de mon ami"
      ],
      "answer": 0,
-     "explain": "父 et 母 = mes parents à moi. お父さん, お母さん pour ceux des autres, ou pour appeler les siens.",
+     "explain": "父 (chichi) et 母 (haha) = mes parents à moi. お父さん (otōsan), お母さん (okāsan) pour ceux des autres, ou pour appeler les siens.",
      "words": [
       {
        "w": "父",
@@ -3460,17 +3475,17 @@ window.CURSUS.jp = {
      "lv": 2,
      "title": "Compter les personnes",
      "quiz": true,
-     "base": "Personnes : 一人 (ひとり), 二人 (ふたり), puis 三人 (さんにん), 四人 (よにん), 五人 (ごにん).",
+     "base": "Personnes : 一人 (ひとり, hitori), 二人 (ふたり, futari), puis 三人 (さんにん, sannin), 四人 (よにん, yonin), 五人 (ごにん, gonin).",
      "ex": "家族は ___ です。",
      "exr": "Kazoku wa ___ desu.",
      "q": "« Nous sommes quatre dans ma famille. » Que mets-tu ?",
      "options": [
-      "四人 (よにん)",
-      "四つ (よっつ)",
-      "四人 (よんにん)"
+      "四人 (よにん, yonin)",
+      "四つ (よっつ, yottsu)",
+      "四人 (よんにん, yonnin)"
      ],
      "answer": 0,
-     "explain": "四人 se lit よにん. よっつ compte des objets, pas des gens. 何人 (なんにん) = combien de personnes ?",
+     "explain": "四人 (yonin) se lit よにん (yonin). よっつ (yottsu) compte des objets, pas des gens. 何人 (なんにん, nannin) = combien de personnes ?",
      "words": [
       {
        "w": "一人",
@@ -3509,14 +3524,14 @@ window.CURSUS.jp = {
      "lv": 2,
      "title": "Frères et sœurs",
      "speak": true,
-     "base": "Pour les personnes, « il y a » = います. 兄 = grand frère, 妹 = petite sœur (les tiens).",
+     "base": "Pour les personnes, « il y a » = います (imasu). 兄 (ani) = grand frère, 妹 (imōto) = petite sœur (les tiens).",
      "fr": "J'ai un grand frère et une petite sœur.",
      "target": "兄と妹がいます",
      "alts": [
       "あにといもうとがいます"
      ],
      "r": "ani to imōto ga imasu",
-     "explain": "兄 (あに) と 妹 (いもうと) が います. Pour ceux d'un autre : お兄さん, 妹さん.",
+     "explain": "兄 (あに, ani) と 妹 (いもうと, imō to) が います (gaimasu). Pour ceux d'un autre : お兄さん (oniisan), 妹さん (imōtosan).",
      "words": [
       {
        "w": "兄",
@@ -3561,7 +3576,7 @@ window.CURSUS.jp = {
      "lv": 3,
      "title": "Les repas",
      "quiz": true,
-     "base": "朝 (あさ) matin, 昼 (ひる) midi, 晩 (ばん) soir + ご飯 (repas).",
+     "base": "朝 (あさ, asa) matin, 昼 (ひる, hiru) midi, 晩 (ばん, ban) soir + ご飯 (repas).",
      "ex": "七時に朝ご飯を食べます。",
      "exr": "Shichiji ni asagohan o tabemasu.",
      "q": "Que fait-on à 7 h ?",
@@ -3571,7 +3586,7 @@ window.CURSUS.jp = {
       "On se lève."
      ],
      "answer": 0,
-     "explain": "朝ご飯 (あさごはん) = petit-déjeuner. 食べます s'écrit avec 食, le kanji de « manger ».",
+     "explain": "朝ご飯 (あさごはん, asagohan) = petit-déjeuner. 食べます (tabemasu) s'écrit avec 食 (shoku), le kanji de « manger ».",
      "words": [
       {
        "w": "朝ご飯",
@@ -3608,19 +3623,19 @@ window.CURSUS.jp = {
     {
      "id": "jp303b",
      "lv": 3,
-     "title": "Enchaîner avec て",
+     "title": "Enchaîner avec て (te)",
      "quiz": true,
-     "base": "Pour enchaîner des actions : verbe en て, puis la suite. Verbes en -e/-i (groupe 2) : ます → て. 浴びます → 浴びて.",
+     "base": "Pour enchaîner des actions : verbe en て (te), puis la suite. Verbes en -e/-i (groupe 2) : ます (masu) → て (te). 浴びます (abimasu) → 浴びて (abite).",
      "ex": "シャワーを ___、会社へ行きます。",
      "exr": "Shawā o ___, kaisha e ikimasu.",
      "q": "« Je prends une douche, puis je vais au bureau. » Que mets-tu ?",
      "options": [
-      "浴びて",
-      "浴びます",
-      "浴びるて"
+      "浴びて (abite)",
+      "浴びます (abimasu)",
+      "浴びるて (abirute)"
      ],
      "answer": 0,
-     "explain": "浴びます → 浴びて. Le dernier verbe porte le temps (présent, passé) pour toute la phrase.",
+     "explain": "浴びます (abimasu) → 浴びて (abite). Le dernier verbe porte le temps (présent, passé) pour toute la phrase.",
      "words": [
       {
        "w": "出かけます",
@@ -3659,7 +3674,7 @@ window.CURSUS.jp = {
      "lv": 3,
      "title": "Après le travail",
      "speak": true,
-     "base": "Nom + の後で = après ... ; nom + の前に = avant ...",
+     "base": "Nom + の後で (no ato de) = après ... ; nom + の前に (no mae ni) = avant ...",
      "fr": "Après le travail, je vais au dojo.",
      "target": "仕事の後で道場に行きます",
      "alts": [
@@ -3668,7 +3683,7 @@ window.CURSUS.jp = {
       "仕事の後道場に行きます"
      ],
      "r": "shigoto no ato de dōjō ni ikimasu",
-     "explain": "仕事の後で (しごとのあとで). Pour « avant le travail » : 仕事の前に.",
+     "explain": "仕事の後で (しごとのあとで, shigotono ato de). Pour « avant le travail » : 仕事の前に (shigoto no mae ni).",
      "words": [
       {
        "w": "〜の後で",
@@ -3707,7 +3722,7 @@ window.CURSUS.jp = {
      "lv": 4,
      "title": "Où tu travailles",
      "quiz": true,
-     "base": "で marque le lieu d'une action : 会社で働きます = je travaille dans une entreprise.",
+     "base": "で (de) marque le lieu d'une action : 会社で働きます (kaisha de hatarakimasu) = je travaille dans une entreprise.",
      "ex": "私はデータの会社で働いています。",
      "exr": "Watashi wa dēta no kaisha de hataraite imasu.",
      "q": "Que dit João ?",
@@ -3717,7 +3732,7 @@ window.CURSUS.jp = {
       "J'ai quitté une entreprise de données."
      ],
      "answer": 0,
-     "explain": "働いています (はたらいています) = je travaille (c'est ma situation). 私 (わたし) = je, en kanji.",
+     "explain": "働いています (はたらいています, hataraiteimasu) = je travaille (c'est ma situation). 私 (わたし, watashi) = je, en kanji.",
      "words": [
       {
        "w": "働きます",
@@ -3754,19 +3769,19 @@ window.CURSUS.jp = {
     {
      "id": "jp304b",
      "lv": 4,
-     "title": "En train de : ています",
+     "title": "En train de : ています (teimasu)",
      "quiz": true,
-     "base": "Verbe en て + います = action en cours ou situation durable. 書きます → 書いて → 書いています.",
+     "base": "Verbe en て (te) + います (imasu) = action en cours ou situation durable. 書きます (kakimasu) → 書いて (kaite) → 書いています (kaiteimasu).",
      "ex": "今、メールを ___。",
      "exr": "Ima, mēru o ___.",
      "q": "« Là, je suis en train d'écrire un mail. » Que mets-tu ?",
      "options": [
-      "書いています",
-      "書きます",
-      "書いてください"
+      "書いています (kaiteimasu)",
+      "書きます (kakimasu)",
+      "書いてください (kaite kudasai)"
      ],
      "answer": 0,
-     "explain": "書いています = je suis en train d'écrire. 書きます seul = j'écris (en général, ou tout à l'heure).",
+     "explain": "書いています (kaiteimasu) = je suis en train d'écrire. 書きます (kakimasu) seul = j'écris (en général, ou tout à l'heure).",
      "words": [
       {
        "w": "電話します",
@@ -3799,14 +3814,14 @@ window.CURSUS.jp = {
      "lv": 4,
      "title": "Ton métier",
      "speak": true,
-     "base": "〜の仕事をしています = je travaille dans ... La phrase pour te présenter au travail.",
+     "base": "〜の仕事をしています (no shigoto o shiteimasu) = je travaille dans ... La phrase pour te présenter au travail.",
      "fr": "Je travaille dans la migration de données.",
      "target": "データ移行の仕事をしています",
      "alts": [
       "データいこうのしごとをしています"
      ],
      "r": "dēta ikō no shigoto o shite imasu",
-     "explain": "データ移行 (データいこう) = migration de données. 品質 (ひんしつ) = qualité : データ品質 = data quality.",
+     "explain": "データ移行 (データいこう, dētaikō) = migration de données. 品質 (ひんしつ, hinshitsu) = qualité : データ品質 (dēta hinshitsu) = data quality.",
      "words": [
       {
        "w": "移行",
@@ -3845,7 +3860,7 @@ window.CURSUS.jp = {
      "lv": 5,
      "title": "Il pleut",
      "quiz": true,
-     "base": "雨 (あめ) pluie, 雪 (ゆき) neige, 晴れ (はれ) beau temps. Les Japonais parlent météo autant que les Belges.",
+     "base": "雨 (あめ, ame) pluie, 雪 (ゆき, yuki) neige, 晴れ (はれ, hare) beau temps. Les Japonais parlent météo autant que les Belges.",
      "ex": "今日は雨ですね。",
      "exr": "Kyō wa ame desu ne.",
      "q": "Quel temps fait-il ?",
@@ -3855,7 +3870,7 @@ window.CURSUS.jp = {
       "Il fait beau."
      ],
      "answer": 0,
-     "explain": "雨ですね = il pleut, hein. Le ね cherche l'accord : la phrase parfaite pour briser la glace.",
+     "explain": "雨ですね (amedesune) = il pleut, hein. Le ね (ne) cherche l'accord : la phrase parfaite pour briser la glace.",
      "words": [
       {
        "w": "天気",
@@ -3898,19 +3913,19 @@ window.CURSUS.jp = {
     {
      "id": "jp305b",
      "lv": 5,
-     "title": "Le passé des adjectifs en い",
+     "title": "Le passé des adjectifs en い (i)",
      "quiz": true,
-     "base": "い → かったです : 寒い → 寒かったです. いい → よかったです.",
+     "base": "い (i) → かったです (katta desu) : 寒い (samui) → 寒かったです (samukatta desu). いい (ii) → よかったです (yokatta desu).",
      "ex": "昨日はとても ___。",
      "exr": "Kinō wa totemo ___.",
      "q": "« Hier, il faisait très froid. » Que mets-tu ?",
      "options": [
-      "寒かったです",
-      "寒いでした",
-      "寒くないです"
+      "寒かったです (samukatta desu)",
+      "寒いでした (samui deshita)",
+      "寒くないです (samukunai desu)"
      ],
      "answer": 0,
-     "explain": "寒い (さむい) → 寒かったです. 寒いでした n'existe pas : でした va avec les noms et les adjectifs en な.",
+     "explain": "寒い (さむい, samui) → 寒かったです (samukatta desu). 寒いでした (samui deshita) n'existe pas : でした (deshita) va avec les noms et les adjectifs en な (na).",
      "words": [
       {
        "w": "暑い",
@@ -3949,14 +3964,14 @@ window.CURSUS.jp = {
      "lv": 5,
      "title": "L'été japonais",
      "speak": true,
-     "base": "A の B : 日本の夏 = l'été du Japon.",
+     "base": "A の (no) B : 日本の夏 (nihon no natsu) = l'été du Japon.",
      "fr": "Au Japon, l'été est très chaud.",
      "target": "日本の夏はとても暑いです",
      "alts": [
       "にほんのなつはとてもあついです"
      ],
      "r": "Nihon no natsu wa totemo atsui desu",
-     "explain": "夏 (なつ) = été. En juillet-août, c'est humide et souvent au-dessus de 35 °C.",
+     "explain": "夏 (なつ, natsu) = été. En juillet-août, c'est humide et souvent au-dessus de 35 °C.",
      "words": [
       {
        "w": "春",
@@ -3995,7 +4010,7 @@ window.CURSUS.jp = {
      "lv": 6,
      "title": "Sur, sous, dans",
      "quiz": true,
-     "base": "A の 上 (うえ) = sur A. 下 (した) = sous, 中 (なか) = dans.",
+     "base": "A の 上 (うえ, ue) = sur A. 下 (した, shita) = sous, 中 (なか, naka) = dans.",
      "ex": "鍵は机の上にあります。",
      "exr": "Kagi wa tsukue no ue ni arimasu.",
      "q": "Où sont les clés ?",
@@ -4005,7 +4020,7 @@ window.CURSUS.jp = {
       "Dans le bureau"
      ],
      "answer": 0,
-     "explain": "机の上に = sur le bureau. Ordre japonais : l'objet de référence, の, la position, に.",
+     "explain": "机の上に (tsukue no ueni) = sur le bureau. Ordre japonais : l'objet de référence, の (no), la position, に (ni).",
      "words": [
       {
        "w": "上",
@@ -4042,19 +4057,19 @@ window.CURSUS.jp = {
     {
      "id": "jp306b",
      "lv": 6,
-     "title": "います ou あります",
+     "title": "います (imasu) ou あります (arimasu)",
      "quiz": true,
-     "base": "あります pour les choses et les plantes, います pour les personnes et les animaux.",
+     "base": "あります (arimasu) pour les choses et les plantes, います (imasu) pour les personnes et les animaux.",
      "ex": "道場に先生が ___。",
      "exr": "Dōjō ni sensei ga ___.",
      "q": "« Le sensei est au dojo. » Que mets-tu ?",
      "options": [
-      "います",
-      "あります",
-      "です"
+      "います (imasu)",
+      "あります (arimasu)",
+      "です (desu)"
      ],
      "answer": 0,
-     "explain": "Le sensei est vivant : います. Un bokken posé au dojo : あります.",
+     "explain": "Le sensei est vivant : います (imasu). Un bokken posé au dojo : あります (arimasu).",
      "words": [
       {
        "w": "後ろ",
@@ -4093,14 +4108,14 @@ window.CURSUS.jp = {
      "lv": 6,
      "title": "Où est le chat ?",
      "speak": true,
-     "base": "Un animal, donc います.",
+     "base": "Un animal, donc います (imasu).",
      "fr": "Le chat est sous la table.",
      "target": "猫はテーブルの下にいます",
      "alts": [
       "ねこはテーブルのしたにいます"
      ],
      "r": "neko wa tēburu no shita ni imasu",
-     "explain": "猫 (ねこ) は テーブルの 下 (した) に います.",
+     "explain": "猫 (ねこ, neko) は テーブルの 下 (した, shita) に います (niimasu).",
      "words": [
       {
        "w": "テーブル",
@@ -4139,7 +4154,7 @@ window.CURSUS.jp = {
      "lv": 7,
      "title": "Au deuxième feu",
      "quiz": true,
-     "base": "二つ目 (ふたつめ) = le deuxième. 信号 (しんごう) = feu de circulation.",
+     "base": "二つ目 (ふたつめ, futatsume) = le deuxième. 信号 (しんごう, shingō) = feu de circulation.",
      "ex": "二つ目の信号を右に曲がってください。",
      "exr": "Futatsume no shingō o migi ni magatte kudasai.",
      "q": "Que faut-il faire ?",
@@ -4149,7 +4164,7 @@ window.CURSUS.jp = {
       "Tourner à droite au premier feu"
      ],
      "answer": 0,
-     "explain": "右 (みぎ) = droite, 左 (ひだり) = gauche. 曲がってください = tourne, s'il te plaît.",
+     "explain": "右 (みぎ, migi) = droite, 左 (ひだり, hidari) = gauche. 曲がってください (magatte kudasai) = tourne, s'il te plaît.",
      "words": [
       {
        "w": "信号",
@@ -4186,19 +4201,19 @@ window.CURSUS.jp = {
     {
      "id": "jp307b",
      "lv": 7,
-     "title": "Demander : て + ください",
+     "title": "Demander : て (te) + ください (kudasai)",
      "quiz": true,
-     "base": "Verbe en て + ください = demande polie. Groupe 1 : 待ちます → 待って, 曲がります → 曲がって, 書きます → 書いて.",
+     "base": "Verbe en て (te) + ください (kudasai) = demande polie. Groupe 1 : 待ちます (machimasu) → 待って (matte), 曲がります (magarimasu) → 曲がって (magatte), 書きます (kakimasu) → 書いて (kaite).",
      "ex": "ここで少し ___ ください。",
      "exr": "Koko de sukoshi ___ kudasai.",
      "q": "« Attends un peu ici, s'il te plaît. » Que mets-tu ?",
      "options": [
-      "待って",
-      "待ち",
-      "待ちて"
+      "待って (matte)",
+      "待ち (machi)",
+      "待ちて (machite)"
      ],
      "answer": 0,
-     "explain": "待ちます → 待って. Les verbes en -ち, -り, -い (groupe 1) font -って.",
+     "explain": "待ちます (machimasu) → 待って (matte). Les verbes en -ち (chi), -り (ri), -い (i) (groupe 1) font -って (tte).",
      "words": [
       {
        "w": "待ちます",
@@ -4237,7 +4252,7 @@ window.CURSUS.jp = {
      "lv": 7,
      "title": "En taxi",
      "speak": true,
-     "base": "行きます fait 行って : la seule exception de son groupe.",
+     "base": "行きます (ikimasu) fait 行って (itte) : la seule exception de son groupe.",
      "fr": "Allez tout droit, s'il vous plaît.",
      "target": "まっすぐ行ってください",
      "alts": [
@@ -4245,7 +4260,7 @@ window.CURSUS.jp = {
       "真っ直ぐ行ってください"
      ],
      "r": "massugu itte kudasai",
-     "explain": "まっすぐ いって ください. Pour descendre : ここで止めてください.",
+     "explain": "まっすぐ いって ください (massuguitte kudasai). Pour descendre : ここで止めてください (kokode tomete kudasai).",
      "words": [
       {
        "w": "運転手",
@@ -4278,7 +4293,7 @@ window.CURSUS.jp = {
      "lv": 8,
      "title": "Où tu habites",
      "quiz": true,
-     "base": "Verbes en -み, -び, -に : て devient んで. 住みます → 住んで → 住んでいます.",
+     "base": "Verbes en -み (mi), -び (bi), -に (ni) : て (te) devient んで (nde). 住みます (sumimasu) → 住んで (sun de) → 住んでいます (sun de imasu).",
      "ex": "ベルギーに住んでいます。",
      "exr": "Berugī ni sunde imasu.",
      "q": "Que dit cette personne ?",
@@ -4288,7 +4303,7 @@ window.CURSUS.jp = {
       "J'ai habité en Belgique."
      ],
      "answer": 0,
-     "explain": "住んでいます = j'habite (situation qui dure). Le lieu prend に.",
+     "explain": "住んでいます (sun de imasu) = j'habite (situation qui dure). Le lieu prend に (ni).",
      "words": [
       {
        "w": "住みます",
@@ -4327,17 +4342,17 @@ window.CURSUS.jp = {
      "lv": 8,
      "title": "Je connais, je ne connais pas",
      "quiz": true,
-     "base": "Connaître = 知っています. Au négatif, piège : on dit 知りません.",
+     "base": "Connaître = 知っています (shitte imasu). Au négatif, piège : on dit 知りません (shirimasen).",
      "ex": "その先生を ___。",
      "exr": "Sono sensei o ___.",
      "q": "« Je connais ce sensei. » Que mets-tu ?",
      "options": [
-      "知っています",
-      "知ります",
-      "知っていません"
+      "知っています (shitte imasu)",
+      "知ります (shirimasu)",
+      "知っていません (shitteimasen)"
      ],
      "answer": 0,
-     "explain": "知っています (しっています) = je connais. Le négatif est 知りません, jamais 知っていません.",
+     "explain": "知っています (しっています, shitteimasu) = je connais. Le négatif est 知りません (shirimasen), jamais 知っていません (shitteimasen).",
      "words": [
       {
        "w": "覚えます",
@@ -4376,7 +4391,7 @@ window.CURSUS.jp = {
      "lv": 8,
      "title": "Depuis combien de temps",
      "speak": true,
-     "base": "前から = depuis (litt. depuis ... avant). 三年前から = depuis trois ans.",
+     "base": "前から (mae kara) = depuis (litt. depuis ... avant). 三年前から (sannenmaekara) = depuis trois ans.",
      "fr": "Je pratique l'aïkido depuis trois ans.",
      "target": "三年前から合気道をしています",
      "alts": [
@@ -4384,7 +4399,7 @@ window.CURSUS.jp = {
       "さんねんまえからあいきどうをしています"
      ],
      "r": "sannen mae kara aikidō o shite imasu",
-     "explain": "Une action commencée et qui continue : ています. 合気道をしています = je pratique l'aïkido.",
+     "explain": "Une action commencée et qui continue : ています (teimasu). 合気道をしています (aikidō o shiteimasu) = je pratique l'aïkido.",
      "words": [
       {
        "w": "〜年",
@@ -4417,7 +4432,7 @@ window.CURSUS.jp = {
      "lv": 9,
      "title": "Ce que j'ai fait",
      "quiz": true,
-     "base": "と après une personne = avec. 友達と = avec un ami.",
+     "base": "と (to) après une personne = avec. 友達と (tomodachi to) = avec un ami.",
      "ex": "週末は友達と映画を見ました。",
      "exr": "Shūmatsu wa tomodachi to eiga o mimashita.",
      "q": "Qu'a fait la personne ?",
@@ -4427,7 +4442,7 @@ window.CURSUS.jp = {
       "Elle verra un film avec un ami."
      ],
      "answer": 0,
-     "explain": "週末 (しゅうまつ) = week-end. 見ました = a vu. 映画 (えいが) = film.",
+     "explain": "週末 (しゅうまつ, shūmatsu) = week-end. 見ました (mimashita) = a vu. 映画 (えいが, eiga) = film.",
      "words": [
       {
        "w": "映画館",
@@ -4466,17 +4481,17 @@ window.CURSUS.jp = {
      "lv": 9,
      "title": "Comment c'était ?",
      "quiz": true,
-     "base": "Passé : nom ou adjectif en な + でした ; adjectif en い : 〜かったです.",
+     "base": "Passé : nom ou adjectif en な (na) + でした (deshita) ; adjectif en い (i) : 〜かったです (katta desu).",
      "ex": "旅行はどうでしたか。…とても ___。",
      "exr": "Ryokō wa dō deshita ka. ... Totemo ___.",
      "q": "« Comment était le voyage ? Très sympa. » Que mets-tu ?",
      "options": [
-      "楽しかったです",
-      "楽しいでした",
-      "楽しかったでした"
+      "楽しかったです (tanoshikatta desu)",
+      "楽しいでした (tanoshii deshita)",
+      "楽しかったでした (tanoshikatta deshita)"
      ],
      "answer": 0,
-     "explain": "楽しい (たのしい) → 楽しかったです. Un seul marqueur de passé suffit.",
+     "explain": "楽しい (たのしい, tanoshii) → 楽しかったです (tanoshikatta desu). Un seul marqueur de passé suffit.",
      "words": [
       {
        "w": "旅行",
@@ -4515,7 +4530,7 @@ window.CURSUS.jp = {
      "lv": 9,
      "title": "Raconter une sortie",
      "speak": true,
-     "base": "Lieu + に + 行きました = je suis allé à ...",
+     "base": "Lieu + に (ni) + 行きました (ikimashita) = je suis allé à ...",
      "fr": "Le week-end dernier, je suis allé à Bruges.",
      "target": "先週末はブルージュに行きました",
      "alts": [
@@ -4523,7 +4538,7 @@ window.CURSUS.jp = {
       "せんしゅうまつはブルージュにいきました"
      ],
      "r": "senshūmatsu wa Burūju ni ikimashita",
-     "explain": "先週末 (せんしゅうまつ) = le week-end dernier. Les villes étrangères s'écrivent en katakana.",
+     "explain": "先週末 (せんしゅうまつ, senshūmatsu) = le week-end dernier. Les villes étrangères s'écrivent en katakana.",
      "words": [
       {
        "w": "先週末",
@@ -4556,7 +4571,7 @@ window.CURSUS.jp = {
      "lv": 10,
      "title": "J'adore",
      "quiz": true,
-     "base": "Aimer = が好きです. On dit 料理が好き, avec が, pas を.",
+     "base": "Aimer = が好きです (ga suki desu). On dit 料理が好き (ryōri ga suki), avec が (ga), pas を (o).",
      "ex": "私は日本料理が大好きです。",
      "exr": "Watashi wa Nihon ryōri ga daisuki desu.",
      "q": "Que dit cette personne ?",
@@ -4566,7 +4581,7 @@ window.CURSUS.jp = {
       "Je sais cuisiner japonais."
      ],
      "answer": 0,
-     "explain": "大好き (だいすき) = adorer. 嫌い (きらい) = ne pas aimer, à dire avec douceur.",
+     "explain": "大好き (だいすき, daisuki) = adorer. 嫌い (きらい, kirai) = ne pas aimer, à dire avec douceur.",
      "words": [
       {
        "w": "好き",
@@ -4609,19 +4624,19 @@ window.CURSUS.jp = {
     {
      "id": "jp310b",
      "lv": 10,
-     "title": "Vouloir faire : たい",
+     "title": "Vouloir faire : たい (tai)",
      "quiz": true,
-     "base": "Envie : verbe sans ます + たいです. 行きます → 行きたいです.",
+     "base": "Envie : verbe sans ます (masu) + たいです (tai desu). 行きます (ikimasu) → 行きたいです (ikitai desu).",
      "ex": "いつか京都に ___。",
      "exr": "Itsuka Kyōto ni ___.",
      "q": "« Un jour, je veux aller à Kyoto. » Que mets-tu ?",
      "options": [
-      "行きたいです",
-      "行きますたい",
-      "行くたいです"
+      "行きたいです (ikitai desu)",
+      "行きますたい (ikimasutai)",
+      "行くたいです (ikutai desu)"
      ],
      "answer": 0,
-     "explain": "行き + たい + です. Ça se conjugue comme un adjectif en い : 行きたくないです = je ne veux pas y aller.",
+     "explain": "行き (iki) + たい (tai) + です (desu). Ça se conjugue comme un adjectif en い (i) : 行きたくないです (ikitakunai desu) = je ne veux pas y aller.",
      "words": [
       {
        "w": "いつか",
@@ -4660,7 +4675,7 @@ window.CURSUS.jp = {
      "lv": 10,
      "title": "Vouloir un objet",
      "speak": true,
-     "base": "Pour un objet : が欲しいです. Pour une action : 〜たいです.",
+     "base": "Pour un objet : が欲しいです (ga hoshii desu). Pour une action : 〜たいです (tai desu).",
      "fr": "Je veux une nouvelle imprimante.",
      "target": "新しいプリンターが欲しいです",
      "alts": [
@@ -4668,7 +4683,7 @@ window.CURSUS.jp = {
       "新しいプリンターがほしいです"
      ],
      "r": "atarashii purintā ga hoshii desu",
-     "explain": "欲しい (ほしい) = vouloir (une chose). Avec が, comme 好き.",
+     "explain": "欲しい (ほしい, hoshii) = vouloir (une chose). Avec が (ga), comme 好き (suki).",
      "words": [
       {
        "w": "欲しい",
@@ -4778,9 +4793,9 @@ window.CURSUS.jp = {
       "exr": "Kinō wa ___.",
       "q": "« Hier, il faisait beau. » Que mets-tu ?",
       "options": [
-       "晴れでした",
-       "晴れかったです",
-       "晴れいでした"
+       "晴れでした (hare deshita)",
+       "晴れかったです (harekatta desu)",
+       "晴れいでした (harei deshita)"
       ],
       "answer": 0
      },
@@ -4800,9 +4815,9 @@ window.CURSUS.jp = {
       "exr": "Kōen ni kodomo ga ___.",
       "q": "« Il y a des enfants au parc. » Que mets-tu ?",
       "options": [
-       "います",
-       "あります",
-       "でした"
+       "います (imasu)",
+       "あります (arimasu)",
+       "でした (deshita)"
       ],
       "answer": 0
      },
@@ -4819,11 +4834,12 @@ window.CURSUS.jp = {
      },
      {
       "ex": "ここで ___ ください。",
+      "exr": "Koko de ___ kudasai.",
       "q": "« Arrête-toi ici, s'il te plaît. » Que mets-tu ?",
       "options": [
-       "止まって",
-       "止まりて",
-       "止まて"
+       "止まって (tomatte)",
+       "止まりて (とまりて)",
+       "止まて (tomate)"
       ],
       "answer": 0
      },
@@ -4854,9 +4870,9 @@ window.CURSUS.jp = {
       "exr": "Watashi wa ryōri ga ___ desu.",
       "q": "« Je suis nul en cuisine. » Que mets-tu ?",
       "options": [
-       "下手",
-       "上手",
-       "好き"
+       "下手 (heta)",
+       "上手 (jōzu)",
+       "好き (suki)"
       ],
       "answer": 0
      },
@@ -4900,7 +4916,7 @@ window.CURSUS.jp = {
      "lv": 1,
      "title": "La correspondance",
      "quiz": true,
-     "base": "乗り換えます (のりかえます) = changer de train. 乗り換え = la correspondance.",
+     "base": "乗り換えます (のりかえます, norikaemasu) = changer de train. 乗り換え (norikae) = la correspondance.",
      "ex": "東京で乗り換えてください。",
      "exr": "Tōkyō de norikaete kudasai.",
      "q": "Que faut-il faire à Tokyo ?",
@@ -4910,7 +4926,7 @@ window.CURSUS.jp = {
       "Acheter un billet"
      ],
      "answer": 0,
-     "explain": "乗り換えてください = change de train, s'il te plaît. Suis les panneaux 乗り換え (en jaune ou orange selon les gares).",
+     "explain": "乗り換えてください (norikaete kudasai) = change de train, s'il te plaît. Suis les panneaux 乗り換え (norikae) (en jaune ou orange selon les gares).",
      "words": [
       {
        "w": "乗り換え",
@@ -4949,17 +4965,17 @@ window.CURSUS.jp = {
      "lv": 1,
      "title": "Combien de temps ?",
      "quiz": true,
-     "base": "かかります = prendre (du temps, de l'argent). Pour une durée approximative : どのくらい et ぐらい.",
+     "base": "かかります (kakarimasu) = prendre (du temps, de l'argent). Pour une durée approximative : どのくらい (dono kurai) et ぐらい (gurai).",
      "ex": "京都まで新幹線で ___ かかりますか。",
      "exr": "Kyōto made shinkansen de ___ kakarimasu ka.",
      "q": "« Combien de temps faut-il jusqu'à Kyoto en shinkansen ? » Que mets-tu ?",
      "options": [
-      "どのくらい",
-      "どこ",
-      "どちら"
+      "どのくらい (dono kurai)",
+      "どこ (doko)",
+      "どちら (dochira)"
      ],
      "answer": 0,
-     "explain": "どのくらい = combien, à peu près. Réponse : 二時間ぐらいかかります (environ deux heures).",
+     "explain": "どのくらい (dono kurai) = combien, à peu près. Réponse : 二時間ぐらいかかります (nijikanguraikakarimasu) (environ deux heures).",
      "words": [
       {
        "w": "かかります",
@@ -5004,7 +5020,7 @@ window.CURSUS.jp = {
      "lv": 1,
      "title": "Acheter un billet",
      "speak": true,
-     "base": "〜枚 (まい) compte les objets plats : billets, feuilles, tickets.",
+     "base": "〜枚 (まい, mai) compte les objets plats : billets, feuilles, tickets.",
      "fr": "Un aller simple pour Osaka, s'il vous plaît.",
      "target": "大阪まで片道一枚お願いします",
      "alts": [
@@ -5012,7 +5028,7 @@ window.CURSUS.jp = {
       "おおさかまでかたみちいちまいおねがいします"
      ],
      "r": "Ōsaka made katamichi ichimai onegaishimasu",
-     "explain": "大阪まで (jusqu'à Osaka) 片道 (aller simple) 一枚 (un billet). Au guichet, ajoute 指定席で si tu veux une place réservée.",
+     "explain": "大阪まで (ōsakamade) (jusqu'à Osaka) 片道 (katamichi) (aller simple) 一枚 (ichimai) (un billet). Au guichet, ajoute 指定席で (shiteiseki de) si tu veux une place réservée.",
      "words": [
       {
        "w": "〜枚",
@@ -5051,7 +5067,7 @@ window.CURSUS.jp = {
      "lv": 2,
      "title": "L'heure d'arrivée",
      "quiz": true,
-     "base": "Beaucoup de mots d'hôtel viennent de l'anglais : チェックイン, チェックアウト.",
+     "base": "Beaucoup de mots d'hôtel viennent de l'anglais : チェックイン (chekkuin), チェックアウト (chekkuauto).",
      "ex": "チェックインは三時からです。",
      "exr": "Chekkuin wa sanji kara desu.",
      "q": "Quand peut-on s'enregistrer ?",
@@ -5061,7 +5077,7 @@ window.CURSUS.jp = {
       "À partir de 13 h"
      ],
      "answer": 0,
-     "explain": "三時から = à partir de 3 h (de l'après-midi, ici). Les hôtels japonais respectent l'heure à la minute.",
+     "explain": "三時から (sanjikara) = à partir de 3 h (de l'après-midi, ici). Les hôtels japonais respectent l'heure à la minute.",
      "words": [
       {
        "w": "チェックイン",
@@ -5104,19 +5120,19 @@ window.CURSUS.jp = {
     {
      "id": "jp402b",
      "lv": 2,
-     "title": "Je peux ... ? : てもいいですか",
+     "title": "Je peux ... ? : てもいいですか (temoii desu ka)",
      "quiz": true,
-     "base": "Demander la permission : verbe en て + もいいですか.",
+     "base": "Demander la permission : verbe en て (te) + もいいですか (moii desu ka).",
      "ex": "荷物をここに ___ もいいですか。",
      "exr": "Nimotsu o koko ni ___ mo ii desu ka.",
      "q": "« Je peux laisser mes bagages ici ? » Que mets-tu ?",
      "options": [
-      "置いて",
-      "置き",
-      "置く"
+      "置いて (oite)",
+      "置き (oki)",
+      "置く (oku)"
      ],
      "answer": 0,
-     "explain": "置きます (おきます, poser) → 置いて. Réponse positive : どうぞ. Refus poli : すみません、ちょっと…",
+     "explain": "置きます (okimasu) (おきます (okimasu), poser) → 置いて (oite). Réponse positive : どうぞ (dōzo). Refus poli : すみません (sumimasen)、ちょっと (chotto)…",
      "words": [
       {
        "w": "荷物",
@@ -5155,7 +5171,7 @@ window.CURSUS.jp = {
      "lv": 2,
      "title": "Ta réservation",
      "speak": true,
-     "base": "で marque le moyen ou la base : 名前で = au nom de.",
+     "base": "で (de) marque le moyen ou la base : 名前で (namae de) = au nom de.",
      "fr": "J'ai réservé au nom de João.",
      "target": "ジョアンの名前で予約しています",
      "alts": [
@@ -5163,7 +5179,7 @@ window.CURSUS.jp = {
       "ジョアンの名前で予約しました"
      ],
      "r": "Joan no namae de yoyaku shite imasu",
-     "explain": "予約しています = j'ai une réservation (situation en cours). On te demandera ton passeport : パスポート.",
+     "explain": "予約しています (yoyakushiteimasu) = j'ai une réservation (situation en cours). On te demandera ton passeport : パスポート (pasupōto).",
      "words": [
       {
        "w": "〜の名前で",
@@ -5202,7 +5218,7 @@ window.CURSUS.jp = {
      "lv": 3,
      "title": "Les symptômes",
      "quiz": true,
-     "base": "〜があります pour la fièvre ou la toux, 〜が痛いです pour une douleur.",
+     "base": "〜があります (gaarimasu) pour la fièvre ou la toux, 〜が痛いです (ga itai desu) pour une douleur.",
      "ex": "熱があって、喉が痛いです。",
      "exr": "Netsu ga atte, nodo ga itai desu.",
      "q": "Quels sont les symptômes ?",
@@ -5212,7 +5228,7 @@ window.CURSUS.jp = {
       "De la fièvre et mal au ventre"
      ],
      "answer": 0,
-     "explain": "熱 (ねつ) = fièvre. 喉 (のど) = gorge. あって = forme en て de あります.",
+     "explain": "熱 (ねつ, netsu) = fièvre. 喉 (のど, nodo) = gorge. あって (atte) = forme en て (te) de あります (arimasu).",
      "words": [
       {
        "w": "熱",
@@ -5255,19 +5271,19 @@ window.CURSUS.jp = {
     {
      "id": "jp403b",
      "lv": 3,
-     "title": "Expliquer : んです",
+     "title": "Expliquer : んです (n desu)",
      "quiz": true,
-     "base": "Pour expliquer ta situation, ajoute んです : 頭が痛いんです = c'est que j'ai mal à la tête. Avec un nom : なんです.",
+     "base": "Pour expliquer ta situation, ajoute んです (n desu) : 頭が痛いんです (atama ga itain desu) = c'est que j'ai mal à la tête. Avec un nom : なんです (nan desu).",
      "ex": "どうしましたか。…お腹が ___。",
      "exr": "Dō shimashita ka. ... Onaka ga ___.",
      "q": "« Qu'est-ce qui ne va pas ? C'est que j'ai mal au ventre. » Que mets-tu ?",
      "options": [
-      "痛いんです",
-      "痛いなんです",
-      "痛くないんです"
+      "痛いんです (itain desu)",
+      "痛いなんです (itainan desu)",
+      "痛くないんです (itakunain desu)"
      ],
      "answer": 0,
-     "explain": "Adjectif en い + んです directement. Nom ou adjectif en な : なんです (風邪なんです = c'est un rhume).",
+     "explain": "Adjectif en い (i) + んです (n desu) directement. Nom ou adjectif en な (na) : なんです (nan desu) (風邪なんです (kazenan desu) = c'est un rhume).",
      "words": [
       {
        "w": "どうしましたか",
@@ -5306,7 +5322,7 @@ window.CURSUS.jp = {
      "lv": 3,
      "title": "Depuis hier",
      "speak": true,
-     "base": "から après un moment = depuis.",
+     "base": "から (kara) après un moment = depuis.",
      "fr": "J'ai de la fièvre depuis hier.",
      "target": "昨日から熱があります",
      "alts": [
@@ -5314,7 +5330,7 @@ window.CURSUS.jp = {
       "昨日から熱が出ています"
      ],
      "r": "kinō kara netsu ga arimasu",
-     "explain": "昨日から (きのうから) = depuis hier. Montre aussi ta carte d'assurance si tu en as une.",
+     "explain": "昨日から (きのうから, kinōkara) = depuis hier. Montre aussi ta carte d'assurance si tu en as une.",
      "words": [
       {
        "w": "薬局",
@@ -5351,9 +5367,9 @@ window.CURSUS.jp = {
     {
      "id": "jp404a",
      "lv": 4,
-     "title": "Interdit : てはいけません",
+     "title": "Interdit : てはいけません (te wa ikemasen)",
      "quiz": true,
-     "base": "Verbe en て + はいけません = il est interdit de.",
+     "base": "Verbe en て (te) + はいけません (haikemasen) = il est interdit de.",
      "ex": "道場の中で靴を履いてはいけません。",
      "exr": "Dōjō no naka de kutsu o haite wa ikemasen.",
      "q": "Quelle est la règle ?",
@@ -5363,7 +5379,7 @@ window.CURSUS.jp = {
       "On peut garder ses chaussures"
      ],
      "answer": 0,
-     "explain": "履きます (はきます) = porter, mettre (chaussures, pantalon). 履いてはいけません = interdit de les porter.",
+     "explain": "履きます (はきます, hakimasu) = porter, mettre (chaussures, pantalon). 履いてはいけません (haitehaikemasen) = interdit de les porter.",
      "words": [
       {
        "w": "〜てはいけません",
@@ -5400,19 +5416,19 @@ window.CURSUS.jp = {
     {
      "id": "jp404b",
      "lv": 4,
-     "title": "Ne fais pas : ないでください",
+     "title": "Ne fais pas : ないでください (naide kudasai)",
      "quiz": true,
-     "base": "Forme en ない : 話します → 話さない, 見ます → 見ない, します → しない. Puis ないでください = ne ... pas, s'il te plaît.",
+     "base": "Forme en ない (nai) : 話します (hanashimasu) → 話さない (hanasanai), 見ます (mimasu) → 見ない (minai), します (shimasu) → しない (shinai). Puis ないでください (naide kudasai) = ne ... pas, s'il te plaît.",
      "ex": "稽古中は ___ でください。",
      "exr": "Keikochū wa ___ de kudasai.",
      "q": "« Pendant l'entraînement, ne parle pas, s'il te plaît. » Que mets-tu ?",
      "options": [
-      "話さない",
-      "話しない",
-      "話すない"
+      "話さない (hanasanai)",
+      "話しない (hanashinai)",
+      "話すない (hanasunai)"
      ],
      "answer": 0,
-     "explain": "話します (groupe 1) : す → さ + ない = 話さない. Groupe 2 : 見ます → 見ない.",
+     "explain": "話します (hanashimasu) (groupe 1) : す (su) → さ (sa) + ない (nai) = 話さない (hanasanai). Groupe 2 : 見ます (mimasu) → 見ない (minai).",
      "words": [
       {
        "w": "〜ないでください",
@@ -5451,7 +5467,7 @@ window.CURSUS.jp = {
      "lv": 4,
      "title": "Demander à s'entraîner",
      "speak": true,
-     "base": "て + もいいですか, avec します : して.",
+     "base": "て (te) + もいいですか (moii desu ka), avec します (shimasu) : して (shite).",
      "fr": "Je peux m'entraîner avec vous ?",
      "target": "一緒に稽古してもいいですか",
      "alts": [
@@ -5459,7 +5475,7 @@ window.CURSUS.jp = {
       "一緒に稽古してもよろしいですか"
      ],
      "r": "issho ni keiko shite mo ii desu ka",
-     "explain": "Parfait en stage ou dans un dojo à l'étranger. Réponse typique : どうぞ、どうぞ.",
+     "explain": "Parfait en stage ou dans un dojo à l'étranger. Réponse typique : どうぞ (dōzo)、どうぞ (dōzo).",
      "words": [
       {
        "w": "投げ技",
@@ -5492,7 +5508,7 @@ window.CURSUS.jp = {
      "lv": 5,
      "title": "Une question",
      "quiz": true,
-     "base": "〜について = à propos de, concernant.",
+     "base": "〜について (ni tsuite) = à propos de, concernant.",
      "ex": "この資料について質問があります。",
      "exr": "Kono shiryō ni tsuite shitsumon ga arimasu.",
      "q": "Que dit la personne ?",
@@ -5502,7 +5518,7 @@ window.CURSUS.jp = {
       "Je n'ai pas de question."
      ],
      "answer": 0,
-     "explain": "資料 (しりょう) = document de travail. 質問があります = j'ai une question.",
+     "explain": "資料 (しりょう, shiryō) = document de travail. 質問があります (shitsumon ga arimasu) = j'ai une question.",
      "words": [
       {
        "w": "資料",
@@ -5539,19 +5555,19 @@ window.CURSUS.jp = {
     {
      "id": "jp405b",
      "lv": 5,
-     "title": "Donner son avis : と思います",
+     "title": "Donner son avis : と思います (to omoimasu)",
      "quiz": true,
-     "base": "Phrase en forme neutre + と思います = je pense que ...",
+     "base": "Phrase en forme neutre + と思います (to omoimasu) = je pense que ...",
      "ex": "このデータは正しくない ___ 思います。",
      "exr": "Kono dēta wa tadashikunai ___ omoimasu.",
      "q": "« Je pense que ces données ne sont pas correctes. » Que mets-tu ?",
      "options": [
-      "と",
-      "を",
-      "が"
+      "と (to)",
+      "を (o)",
+      "が (ga)"
      ],
      "answer": 0,
-     "explain": "と cite ta pensée. 正しくない = forme neutre de 正しくないです : pas de です avant と思います.",
+     "explain": "と (to) cite ta pensée. 正しくない (tadashikunai) = forme neutre de 正しくないです (tadashikunai desu) : pas de です (desu) avant と思います (to omoimasu).",
      "words": [
       {
        "w": "思います",
@@ -5590,14 +5606,14 @@ window.CURSUS.jp = {
      "lv": 5,
      "title": "S'engager sur un délai",
      "speak": true,
-     "base": "までに = au plus tard (échéance). まで = jusqu'à (durée).",
+     "base": "までに (made ni) = au plus tard (échéance). まで (made) = jusqu'à (durée).",
      "fr": "Je vérifie les données d'ici vendredi.",
      "target": "金曜日までにデータを確認します",
      "alts": [
       "きんようびまでにデータをかくにんします"
      ],
      "r": "kin'yōbi made ni dēta o kakunin shimasu",
-     "explain": "金曜日までに = d'ici vendredi. 確認します = je vérifie, je confirme.",
+     "explain": "金曜日までに (kinyōbimadeni) = d'ici vendredi. 確認します (kakuninshimasu) = je vérifie, je confirme.",
      "words": [
       {
        "w": "〜までに",
@@ -5636,7 +5652,7 @@ window.CURSUS.jp = {
      "lv": 6,
      "title": "Un instant, s'il vous plaît",
      "quiz": true,
-     "base": "Au téléphone, on passe au langage très poli. お + verbe + ください = demande respectueuse.",
+     "base": "Au téléphone, on passe au langage très poli. お (o) + verbe + ください (kudasai) = demande respectueuse.",
      "ex": "少々お待ちください。",
      "exr": "Shōshō omachi kudasai.",
      "q": "Que te dit-on au téléphone ?",
@@ -5646,7 +5662,7 @@ window.CURSUS.jp = {
       "Parlez plus fort, s'il vous plaît."
      ],
      "answer": 0,
-     "explain": "少々 (しょうしょう) = un instant, en langage soigné. お待ちください = veuillez patienter.",
+     "explain": "少々 (しょうしょう, shōshō) = un instant, en langage soigné. お待ちください (omachi kudasai) = veuillez patienter.",
      "words": [
       {
        "w": "少々お待ちください",
@@ -5683,19 +5699,19 @@ window.CURSUS.jp = {
     {
      "id": "jp406b",
      "lv": 6,
-     "title": "Se présenter : と申します",
+     "title": "Se présenter : と申します (to mōshimasu)",
      "quiz": true,
-     "base": "Au téléphone et en réunion : nom + と申します (もうします), forme humble de « s'appeler ».",
+     "base": "Au téléphone et en réunion : nom + と申します (もうします, mōshimasu), forme humble de « s'appeler ».",
      "ex": "はじめまして。ジョアン ___ 申します。",
      "exr": "Hajimemashite. Joan ___ mōshimasu.",
      "q": "Quelle particule va dans le trou ?",
      "options": [
-      "と",
-      "は",
-      "が"
+      "と (to)",
+      "は (wa)",
+      "が (ga)"
      ],
      "answer": 0,
-     "explain": "ジョアンと申します = je m'appelle João (humble). Plus respectueux que ジョアンです.",
+     "explain": "ジョアンと申します (joan to mōshimasu) = je m'appelle João (humble). Plus respectueux que ジョアンです (joan desu).",
      "words": [
       {
        "w": "申します",
@@ -5734,7 +5750,7 @@ window.CURSUS.jp = {
      "lv": 6,
      "title": "Rappeler plus tard",
      "speak": true,
-     "base": "また = de nouveau. 後でまた = encore une fois, plus tard.",
+     "base": "また (mata) = de nouveau. 後でまた (atodemata) = encore une fois, plus tard.",
      "fr": "Je rappellerai plus tard.",
      "target": "後でまた電話します",
      "alts": [
@@ -5743,7 +5759,7 @@ window.CURSUS.jp = {
       "あとでまた電話します"
      ],
      "r": "ato de mata denwa shimasu",
-     "explain": "後でまた電話します. Version plus soignée : 後ほどお電話します.",
+     "explain": "後でまた電話します (ato de mata denwa shimasu). Version plus soignée : 後ほどお電話します (nochihodo odenwa shimasu).",
      "words": [
       {
        "w": "留守番電話",
@@ -5774,9 +5790,9 @@ window.CURSUS.jp = {
     {
      "id": "jp407a",
      "lv": 7,
-     "title": "Le fait de ... : こと",
+     "title": "Le fait de ... : こと (koto)",
      "quiz": true,
-     "base": "La forme du dictionnaire est la forme neutre du verbe : 撮ります → 撮る. + こと = le fait de ...",
+     "base": "La forme du dictionnaire est la forme neutre du verbe : 撮ります (torimasu) → 撮る (toru). + こと (koto) = le fait de ...",
      "ex": "私の趣味は写真を撮ることです。",
      "exr": "Watashi no shumi wa shashin o toru koto desu.",
      "q": "Quel est son passe-temps ?",
@@ -5786,7 +5802,7 @@ window.CURSUS.jp = {
       "Acheter des appareils photo"
      ],
      "answer": 0,
-     "explain": "撮る + こと = le fait de prendre (des photos). Groupe 1 : -ります → -る, -きます → -く, -ぎます → -ぐ.",
+     "explain": "撮る (toru) + こと (koto) = le fait de prendre (des photos). Groupe 1 : -ります (rimasu) → -る (ru), -きます (kimasu) → -く (ku), -ぎます (gimasu) → -ぐ (gu).",
      "words": [
       {
        "w": "〜こと",
@@ -5823,19 +5839,19 @@ window.CURSUS.jp = {
     {
      "id": "jp407b",
      "lv": 7,
-     "title": "Savoir faire : ことができます",
+     "title": "Savoir faire : ことができます (koto gadekimasu)",
      "quiz": true,
-     "base": "Forme du dictionnaire + ことができます = pouvoir, savoir faire.",
+     "base": "Forme du dictionnaire + ことができます (koto gadekimasu) = pouvoir, savoir faire.",
      "ex": "私は漢字を少し読む ___ できます。",
      "exr": "Watashi wa kanji o sukoshi yomu ___ dekimasu.",
      "q": "« Je sais lire un peu de kanji. » Que mets-tu ?",
      "options": [
-      "ことが",
-      "のを",
-      "ことを"
+      "ことが (koto ga)",
+      "のを (noo)",
+      "ことを (koto o)"
      ],
      "answer": 0,
-     "explain": "読む + ことができます. Version courte : 読めます (forme potentielle), que tu croiseras souvent.",
+     "explain": "読む (yomu) + ことができます (koto gadekimasu). Version courte : 読めます (yomemasu) (forme potentielle), que tu croiseras souvent.",
      "words": [
       {
        "w": "できます",
@@ -5874,14 +5890,14 @@ window.CURSUS.jp = {
      "lv": 7,
      "title": "Ton savoir-faire 3D",
      "speak": true,
-     "base": "Outil で + objet を + forme du dictionnaire + ことができます.",
+     "base": "Outil で (de) + objet を (o) + forme du dictionnaire + ことができます (koto gadekimasu).",
      "fr": "Je sais fabriquer des pièces avec mon imprimante.",
      "target": "プリンターで部品を作ることができます",
      "alts": [
       "プリンターでぶひんをつくることができます"
      ],
      "r": "purintā de buhin o tsukuru koto ga dekimasu",
-     "explain": "作る (つくる) = forme du dictionnaire de 作ります. 部品 (ぶひん) = pièce détachée.",
+     "explain": "作る (つくる, tsukuru) = forme du dictionnaire de 作ります (tsukurimasu). 部品 (ぶひん, buhin) = pièce détachée.",
      "words": [
       {
        "w": "部品",
@@ -5918,9 +5934,9 @@ window.CURSUS.jp = {
     {
      "id": "jp408a",
      "lv": 8,
-     "title": "Plus ... que : より",
+     "title": "Plus ... que : より (yori)",
      "quiz": true,
-     "base": "A は B より + adjectif = A est plus ... que B.",
+     "base": "A は (wa) B より (yori) + adjectif = A est plus ... que B.",
      "ex": "電車はバスより便利です。",
      "exr": "Densha wa basu yori benri desu.",
      "q": "Que compare-t-on ?",
@@ -5930,7 +5946,7 @@ window.CURSUS.jp = {
       "Le train est aussi pratique que le bus."
      ],
      "answer": 0,
-     "explain": "より = que (dans une comparaison). Le japonais n'a pas de mot pour « plus » ici : より suffit.",
+     "explain": "より (yori) = que (dans une comparaison). Le japonais n'a pas de mot pour « plus » ici : より (yori) suffit.",
      "words": [
       {
        "w": "〜より",
@@ -5973,19 +5989,19 @@ window.CURSUS.jp = {
     {
      "id": "jp408b",
      "lv": 8,
-     "title": "Le plus : 一番",
+     "title": "Le plus : 一番 (ichiban)",
      "quiz": true,
-     "base": "Entre deux : A と B と どちらが〜 ? → A のほうが〜. Parmi plusieurs : 〜が一番〜.",
+     "base": "Entre deux : A と (to) B と どちらが〜 (todochira ga) ? → A のほうが〜 (no hō ga). Parmi plusieurs : 〜が一番〜 (ga ichiban).",
      "ex": "この中で、どれが ___ 安いですか。",
      "exr": "Kono naka de, dore ga ___ yasui desu ka.",
      "q": "« Parmi celles-ci, laquelle est la moins chère ? » Que mets-tu ?",
      "options": [
-      "一番",
-      "より",
-      "ほうが"
+      "一番 (ichiban)",
+      "より (yori)",
+      "ほうが (hōga)"
      ],
      "answer": 0,
-     "explain": "一番 (いちばん) = le plus. 一番安い = le meilleur marché. どれ = lequel parmi plusieurs, どちら = lequel des deux.",
+     "explain": "一番 (いちばん, ichiban) = le plus. 一番安い (ichiban yasui) = le meilleur marché. どれ (dore) = lequel parmi plusieurs, どちら (dochira) = lequel des deux.",
      "words": [
       {
        "w": "一番",
@@ -6024,14 +6040,14 @@ window.CURSUS.jp = {
      "lv": 8,
      "title": "Comparer deux imprimantes",
      "speak": true,
-     "base": "前の = l'ancien (litt. celui d'avant). Adjectif en な sans な devant です.",
+     "base": "前の (mae no) = l'ancien (litt. celui d'avant). Adjectif en な (na) sans な (na) devant です (desu).",
      "fr": "Cette imprimante est plus silencieuse que l'ancienne.",
      "target": "このプリンターは前のより静かです",
      "alts": [
       "このプリンターはまえのよりしずかです"
      ],
      "r": "kono purintā wa mae no yori shizuka desu",
-     "explain": "前のより = que l'ancienne. 静か (しずか) = calme, silencieux.",
+     "explain": "前のより (mae no yori) = que l'ancienne. 静か (しずか, shizuka) = calme, silencieux.",
      "words": [
       {
        "w": "前の",
@@ -6070,7 +6086,7 @@ window.CURSUS.jp = {
      "lv": 9,
      "title": "Avoir déjà fait",
      "quiz": true,
-     "base": "Forme en た = forme en て avec a : 登って → 登った. + ことがあります = avoir déjà fait.",
+     "base": "Forme en た (ta) = forme en て (te) avec a : 登って (nobotte) → 登った (nobotta). + ことがあります (koto gaarimasu) = avoir déjà fait.",
      "ex": "富士山に登ったことがあります。",
      "exr": "Fujisan ni nobotta koto ga arimasu.",
      "q": "Que dit cette personne ?",
@@ -6080,7 +6096,7 @@ window.CURSUS.jp = {
       "Je n'ai jamais vu le mont Fuji."
      ],
      "answer": 0,
-     "explain": "登ったことがあります = j'ai déjà grimpé (une expérience de vie). La saison officielle d'ascension : juillet à début septembre.",
+     "explain": "登ったことがあります (nobotta koto ga arimasu) = j'ai déjà grimpé (une expérience de vie). La saison officielle d'ascension : juillet à début septembre.",
      "words": [
       {
        "w": "富士山",
@@ -6117,19 +6133,19 @@ window.CURSUS.jp = {
     {
      "id": "jp409b",
      "lv": 9,
-     "title": "Jamais : ことがありません",
+     "title": "Jamais : ことがありません (kotogaarimasen)",
      "quiz": true,
-     "base": "Au négatif, ことがありません = je n'ai jamais ... Le verbe reste à la forme en た.",
+     "base": "Au négatif, ことがありません (kotogaarimasen) = je n'ai jamais ... Le verbe reste à la forme en た (ta).",
      "ex": "着物を ___ ことがありません。",
      "exr": "Kimono o ___ koto ga arimasen.",
      "q": "« Je n'ai jamais porté de kimono. » Que mets-tu ?",
      "options": [
-      "着た",
-      "着て",
-      "着る"
+      "着た (kita)",
+      "着て (kite)",
+      "着る (kiru)"
      ],
      "answer": 0,
-     "explain": "着ます (きます, porter un vêtement) → 着て → 着た. 着たことがありません = je n'en ai jamais porté.",
+     "explain": "着ます (kimasu) (きます (kimasu), porter un vêtement) → 着て (kite) → 着た (kita). 着たことがありません (kita koto ga arimasen) = je n'en ai jamais porté.",
      "words": [
       {
        "w": "着物",
@@ -6174,7 +6190,7 @@ window.CURSUS.jp = {
      "lv": 9,
      "title": "Pas encore le Japon",
      "speak": true,
-     "base": "行きます → 行って → 行った (exception).",
+     "base": "行きます (ikimasu) → 行って (itte) → 行った (itta) (exception).",
      "fr": "Je ne suis jamais allé au Japon.",
      "target": "日本に行ったことがありません",
      "alts": [
@@ -6182,7 +6198,7 @@ window.CURSUS.jp = {
       "まだ日本に行ったことがありません"
      ],
      "r": "Nihon ni itta koto ga arimasen",
-     "explain": "Variante : まだ日本に行ったことがありません (je n'y suis pas encore allé).",
+     "explain": "Variante : まだ日本に行ったことがありません (mada nihon ni itta koto ga arimasen) (je n'y suis pas encore allé).",
      "words": [
       {
        "w": "まだ",
@@ -6221,7 +6237,7 @@ window.CURSUS.jp = {
      "lv": 10,
      "title": "Tu ferais mieux de",
      "quiz": true,
-     "base": "Forme en た + ほうがいいです = tu ferais mieux de. Au négatif : ないほうがいいです.",
+     "base": "Forme en た (ta) + ほうがいいです (hōgaii desu) = tu ferais mieux de. Au négatif : ないほうがいいです (naihōgaii desu).",
      "ex": "早く寝たほうがいいですよ。",
      "exr": "Hayaku neta hō ga ii desu yo.",
      "q": "Quel conseil donne-t-on ?",
@@ -6231,7 +6247,7 @@ window.CURSUS.jp = {
       "Tu t'es couché tôt."
      ],
      "answer": 0,
-     "explain": "寝た (forme en た de 寝ます) + ほうがいい. Le よ final insiste gentiment.",
+     "explain": "寝た (neta) (forme en た (ta) de 寝ます (nemasu)) + ほうがいい (hōgaii). Le よ (yo) final insiste gentiment.",
      "words": [
       {
        "w": "〜たほうがいい",
@@ -6268,19 +6284,19 @@ window.CURSUS.jp = {
     {
      "id": "jp410b",
      "lv": 10,
-     "title": "Il faut : なければなりません",
+     "title": "Il faut : なければなりません (nakereba narimasen)",
      "quiz": true,
-     "base": "Obligation : forme en ない sans い + ければなりません. 出す → 出さない → 出さなければなりません.",
+     "base": "Obligation : forme en ない (nai) sans い (i) + ければなりません (kerebanarimasen). 出す (dasu) → 出さない (dasanai) → 出さなければなりません (dasanakerebanarimasen).",
      "ex": "明日までに報告書を ___。",
      "exr": "Ashita made ni hōkokusho o ___.",
      "q": "« Je dois rendre le rapport d'ici demain. » Que mets-tu ?",
      "options": [
-      "出さなければなりません",
-      "出さないでください",
-      "出してもいいです"
+      "出さなければなりません (dasanakerebanarimasen)",
+      "出さないでください (dasanaide kudasai)",
+      "出してもいいです (dashitemoii desu)"
      ],
      "answer": 0,
-     "explain": "出さなければなりません = je dois rendre. À l'oral, tu entendras le raccourci 出さないと.",
+     "explain": "出さなければなりません (dasanakerebanarimasen) = je dois rendre. À l'oral, tu entendras le raccourci 出さないと (dasanaito).",
      "words": [
       {
        "w": "出します",
@@ -6319,7 +6335,7 @@ window.CURSUS.jp = {
      "lv": 10,
      "title": "Pas besoin de venir",
      "speak": true,
-     "base": "Forme en ない sans い + くてもいいです = pas besoin de. 来る → 来ない → 来なくてもいいです.",
+     "base": "Forme en ない (nai) sans い (i) + くてもいいです (kutemoii desu) = pas besoin de. 来る (kuru) → 来ない (konai) → 来なくてもいいです (konakutemoii desu).",
      "fr": "Tu n'as pas besoin de venir demain.",
      "target": "明日は来なくてもいいです",
      "alts": [
@@ -6327,7 +6343,7 @@ window.CURSUS.jp = {
       "明日は来なくていいです"
      ],
      "r": "ashita wa konakute mo ii desu",
-     "explain": "来る (くる) devient 来ない (こない) : verbe irrégulier, comme する → しない.",
+     "explain": "来る (くる, kuru) devient 来ない (こない, konai) : verbe irrégulier, comme する (suru) → しない (shinai).",
      "words": [
       {
        "w": "来る",
@@ -6393,9 +6409,9 @@ window.CURSUS.jp = {
       "exr": "Koko de shashin o totte mo ___.",
       "q": "« Je peux prendre une photo ici ? » Que mets-tu ?",
       "options": [
-       "いいですか",
-       "いけません",
-       "ください"
+       "いいですか (ii desu ka)",
+       "いけません (ikemasen)",
+       "ください (kudasai)"
       ],
       "answer": 0
      },
@@ -6415,9 +6431,9 @@ window.CURSUS.jp = {
       "exr": "Tatami no ue de kutsu o ___ wa ikemasen.",
       "q": "« Interdit de porter des chaussures sur le tatami. » Que mets-tu ?",
       "options": [
-       "履いて",
-       "履き",
-       "履く"
+       "履いて (haite)",
+       "履き (haki)",
+       "履く (haku)"
       ],
       "answer": 0
      },
@@ -6560,7 +6576,7 @@ window.CURSUS.jp = {
      "lv": 1,
      "title": "La forme neutre",
      "quiz": true,
-     "base": "Entre amis, on lâche -ます : 行きます → 行く, 食べます → 食べる, です → だ (ou rien).",
+     "base": "Entre amis, on lâche -ます (masu) : 行きます (ikimasu) → 行く (iku), 食べます (tabemasu) → 食べる (taberu), です (desu) → だ (da) (ou rien).",
      "ex": "明日、映画行く？",
      "exr": "Ashita, eiga iku?",
      "q": "Que demande l'ami ?",
@@ -6570,7 +6586,7 @@ window.CURSUS.jp = {
       "On va au cinéma ce soir ?"
      ],
      "answer": 0,
-     "explain": "行く + intonation montante = question familière. À l'oral, les particules (に, を) tombent souvent.",
+     "explain": "行く (iku) + intonation montante = question familière. À l'oral, les particules (に (ni), を (o)) tombent souvent.",
      "words": [
       {
        "w": "うん",
@@ -6613,19 +6629,19 @@ window.CURSUS.jp = {
     {
      "id": "jp501b",
      "lv": 1,
-     "title": "Le négatif neutre : ない",
+     "title": "Le négatif neutre : ない (nai)",
      "quiz": true,
-     "base": "Groupe 1 : 行く → 行かない, 飲む → 飲まない. Groupe 2 : 食べる → 食べない. する → しない, 来る → 来ない, ある → ない.",
+     "base": "Groupe 1 : 行く (iku) → 行かない (ikanai), 飲む (nomu) → 飲まない (nomanai). Groupe 2 : 食べる (taberu) → 食べない (tabenai). する (suru) → しない (shinai), 来る (kuru) → 来ない (konai), ある (aru) → ない (nai).",
      "ex": "今日はお酒 ___。",
      "exr": "Kyō wa osake ___.",
      "q": "« Aujourd'hui, je ne bois pas d'alcool. » (entre amis) Que mets-tu ?",
      "options": [
-      "飲まない",
-      "飲むない",
-      "飲みない"
+      "飲まない (nomanai)",
+      "飲むない (nomunai)",
+      "飲みない (nominai)"
      ],
      "answer": 0,
-     "explain": "飲む → 飲まない : on passe au son a, puis ない. Piège : ある → ない tout court.",
+     "explain": "飲む (nomu) → 飲まない (nomanai) : on passe au son a, puis ない (nai). Piège : ある (aru) → ない (nai) tout court.",
      "words": [
       {
        "w": "飲む",
@@ -6664,7 +6680,7 @@ window.CURSUS.jp = {
      "lv": 1,
      "title": "Moi aussi !",
      "speak": true,
-     "base": "僕 (ぼく) = je, à l'oral décontracté, très courant chez les hommes. Entre potes : 俺 (おれ).",
+     "base": "僕 (ぼく, boku) = je, à l'oral décontracté, très courant chez les hommes. Entre potes : 俺 (おれ, ore).",
      "fr": "Moi aussi, j'y vais !",
      "target": "僕も行く",
      "alts": [
@@ -6672,7 +6688,7 @@ window.CURSUS.jp = {
       "僕も行くよ"
      ],
      "r": "boku mo iku",
-     "explain": "僕も行く. Au bureau, reste sur 私も行きます.",
+     "explain": "僕も行く (boku mo iku). Au bureau, reste sur 私も行きます (watashi mo ikimasu).",
      "words": [
       {
        "w": "僕",
@@ -6711,7 +6727,7 @@ window.CURSUS.jp = {
      "lv": 2,
      "title": "J'ai acheté",
      "quiz": true,
-     "base": "Passé neutre = forme en た, la même que dans たことがあります. 買う → 買って → 買った.",
+     "base": "Passé neutre = forme en た (ta), la même que dans たことがあります (ta koto ga arimasu). 買う (kau) → 買って (katte) → 買った (katta).",
      "ex": "昨日、新しいフィラメントを買った。",
      "exr": "Kinō, atarashii firamento o katta.",
      "q": "Qu'a fait la personne hier ?",
@@ -6721,7 +6737,7 @@ window.CURSUS.jp = {
       "Elle n'a pas acheté de filament."
      ],
      "answer": 0,
-     "explain": "買った = j'ai acheté (familier). Poli : 買いました.",
+     "explain": "買った (katta) = j'ai acheté (familier). Poli : 買いました (kaimashita).",
      "words": [
       {
        "w": "フィラメント",
@@ -6760,17 +6776,17 @@ window.CURSUS.jp = {
      "lv": 2,
      "title": "Je n'y suis pas allé",
      "quiz": true,
-     "base": "Passé négatif neutre : ない → なかった. 行かない → 行かなかった.",
+     "base": "Passé négatif neutre : ない (nai) → なかった (nakatta). 行かない (ikanai) → 行かなかった (ikanakatta).",
      "ex": "週末は道場に ___。",
      "exr": "Shūmatsu wa dōjō ni ___.",
      "q": "« Ce week-end, je ne suis pas allé au dojo. » (entre amis) Que mets-tu ?",
      "options": [
-      "行かなかった",
-      "行かないだった",
-      "行きませんだった"
+      "行かなかった (ikanakatta)",
+      "行かないだった (ikanaidatta)",
+      "行きませんだった (ikimasendatta)"
      ],
      "answer": 0,
-     "explain": "ない se conjugue comme un adjectif en い : ない → なかった. Pour un nom : 雨だった (il a plu).",
+     "explain": "ない (nai) se conjugue comme un adjectif en い (i) : ない (nai) → なかった (nakatta). Pour un nom : 雨だった (amedatta) (il a plu).",
      "words": [
       {
        "w": "〜なかった",
@@ -6803,7 +6819,7 @@ window.CURSUS.jp = {
      "lv": 2,
      "title": "Trop",
      "speak": true,
-     "base": "Verbe sans ます + すぎる = trop faire. 食べます → 食べすぎる → 食べすぎた.",
+     "base": "Verbe sans ます (masu) + すぎる (sugiru) = trop faire. 食べます (tabemasu) → 食べすぎる (tabesugiru) → 食べすぎた (tabesugita).",
      "fr": "Hier, j'ai trop mangé.",
      "target": "昨日食べすぎた",
      "alts": [
@@ -6812,7 +6828,7 @@ window.CURSUS.jp = {
       "昨日食べすぎちゃった"
      ],
      "r": "kinō tabesugita",
-     "explain": "食べすぎた = j'ai trop mangé. Ça marche aussi avec les adjectifs : 高すぎる = trop cher.",
+     "explain": "食べすぎた (tabesugita) = j'ai trop mangé. Ça marche aussi avec les adjectifs : 高すぎる (takasugiru) = trop cher.",
      "words": [
       {
        "w": "〜すぎる",
@@ -6845,7 +6861,7 @@ window.CURSUS.jp = {
      "lv": 3,
      "title": "Peut-être",
      "quiz": true,
-     "base": "かもしれません = peut-être (une chance sur deux). でしょう = sans doute (plus sûr).",
+     "base": "かもしれません (kamo shiremasen) = peut-être (une chance sur deux). でしょう (deshō) = sans doute (plus sûr).",
      "ex": "明日は雨が降るかもしれません。",
      "exr": "Ashita wa ame ga furu kamo shiremasen.",
      "q": "Que dit-on du temps demain ?",
@@ -6855,7 +6871,7 @@ window.CURSUS.jp = {
       "Il ne pleuvra pas."
      ],
      "answer": 0,
-     "explain": "降る (forme neutre de 降ります) + かもしれません. Utile en réunion pour ne pas promettre trop vite.",
+     "explain": "降る (furu) (forme neutre de 降ります (orimasu)) + かもしれません (kamo shiremasen). Utile en réunion pour ne pas promettre trop vite.",
      "words": [
       {
        "w": "降る",
@@ -6894,17 +6910,17 @@ window.CURSUS.jp = {
      "lv": 3,
      "title": "Je pense que c'est ...",
      "quiz": true,
-     "base": "Avant と思います : forme neutre. Avec un nom ou un adjectif en な, on ajoute だ.",
+     "base": "Avant と思います (to omoimasu) : forme neutre. Avec un nom ou un adjectif en な (na), on ajoute だ (da).",
      "ex": "その方法は危険 ___ と思います。",
      "exr": "Sono hōhō wa kiken ___ to omoimasu.",
      "q": "« Je pense que cette méthode est dangereuse. » Que mets-tu ?",
      "options": [
-      "だ",
-      "です",
-      "な"
+      "だ (da)",
+      "です (desu)",
+      "な (na)"
      ],
      "answer": 0,
-     "explain": "危険だと思います. です ne se met jamais avant と思います, et な ne s'utilise que devant un nom.",
+     "explain": "危険だと思います (kikendato omoimasu). です (desu) ne se met jamais avant と思います (to omoimasu), et な (na) ne s'utilise que devant un nom.",
      "words": [
       {
        "w": "方法",
@@ -6943,7 +6959,7 @@ window.CURSUS.jp = {
      "lv": 3,
      "title": "Approuver une idée",
      "speak": true,
-     "base": "Nom + だと思います.",
+     "base": "Nom + だと思います (dato omoimasu).",
      "fr": "Je pense que c'est une bonne idée.",
      "target": "いいアイデアだと思います",
      "alts": [
@@ -6951,7 +6967,7 @@ window.CURSUS.jp = {
       "いいアイデアだとおもいます"
      ],
      "r": "ii aidea da to omoimasu",
-     "explain": "いいアイデアだと思います. Pour réfléchir à voix haute avant de répondre : そうですね…",
+     "explain": "いいアイデアだと思います (ii aidea da to omoimasu). Pour réfléchir à voix haute avant de répondre : そうですね (sō desu ne)…",
      "words": [
       {
        "w": "アイデア",
@@ -6988,9 +7004,9 @@ window.CURSUS.jp = {
     {
      "id": "jp504a",
      "lv": 4,
-     "title": "Parce que : ので",
+     "title": "Parce que : ので (node)",
      "quiz": true,
-     "base": "ので = parce que, ton neutre et poli, parfait pour s'excuser. から = parce que, plus direct.",
+     "base": "ので (node) = parce que, ton neutre et poli, parfait pour s'excuser. から (kara) = parce que, plus direct.",
      "ex": "電車が遅れたので、会議に遅刻しました。",
      "exr": "Densha ga okureta node, kaigi ni chikoku shimashita.",
      "q": "Pourquoi la personne est-elle en retard ?",
@@ -7000,7 +7016,7 @@ window.CURSUS.jp = {
       "Parce que la réunion a commencé tôt"
      ],
      "answer": 0,
-     "explain": "La raison vient d'abord, puis ので, puis la conséquence. L'inverse du français « je suis en retard parce que ».",
+     "explain": "La raison vient d'abord, puis ので (node), puis la conséquence. L'inverse du français « je suis en retard parce que ».",
      "words": [
       {
        "w": "〜ので",
@@ -7037,19 +7053,19 @@ window.CURSUS.jp = {
     {
      "id": "jp504b",
      "lv": 4,
-     "title": "Avec un nom : なので",
+     "title": "Avec un nom : なので (nanode)",
      "quiz": true,
-     "base": "Nom ou adjectif en な + なので. Avec から : だから.",
+     "base": "Nom ou adjectif en な (na) + なので (nanode). Avec から (kara) : だから (dakara).",
      "ex": "今日は休み ___、ゆっくりします。",
      "exr": "Kyō wa yasumi ___, yukkuri shimasu.",
      "q": "« Comme aujourd'hui c'est congé, je me repose. » Que mets-tu ?",
      "options": [
-      "なので",
-      "ので",
-      "だので"
+      "なので (nanode)",
+      "ので (node)",
+      "だので (danode)"
      ],
      "answer": 0,
-     "explain": "休みなので. Les verbes et adjectifs en い prennent ので directement : 痛いので.",
+     "explain": "休みなので (yasuminanode). Les verbes et adjectifs en い (i) prennent ので (node) directement : 痛いので (itai no de).",
      "words": [
       {
        "w": "ゆっくりします",
@@ -7088,7 +7104,7 @@ window.CURSUS.jp = {
      "lv": 4,
      "title": "Décliner poliment",
      "speak": true,
-     "base": "行けません = je ne peux pas y aller (forme potentielle de 行く).",
+     "base": "行けません (ikemasen) = je ne peux pas y aller (forme potentielle de 行く (iku)).",
      "fr": "J'ai un empêchement, donc je ne peux pas y aller.",
      "target": "用事があるので行けません",
      "alts": [
@@ -7096,7 +7112,7 @@ window.CURSUS.jp = {
       "用事があるから行けません"
      ],
      "r": "yōji ga aru node ikemasen",
-     "explain": "用事があるので = comme j'ai un engagement. Pas besoin de détailler : c'est l'excuse polie universelle.",
+     "explain": "用事があるので (yōji ga arunode) = comme j'ai un engagement. Pas besoin de détailler : c'est l'excuse polie universelle.",
      "words": [
       {
        "w": "行けません",
@@ -7129,7 +7145,7 @@ window.CURSUS.jp = {
      "lv": 5,
      "title": "J'ai l'intention de",
      "quiz": true,
-     "base": "Forme du dictionnaire + つもりです = avoir l'intention de. 予定です = c'est prévu (plus officiel).",
+     "base": "Forme du dictionnaire + つもりです (tsumori desu) = avoir l'intention de. 予定です (yotei desu) = c'est prévu (plus officiel).",
      "ex": "来年、日本へ行くつもりです。",
      "exr": "Rainen, Nihon e iku tsumori desu.",
      "q": "Que dit la personne ?",
@@ -7139,7 +7155,7 @@ window.CURSUS.jp = {
       "Je ne veux pas aller au Japon."
      ],
      "answer": 0,
-     "explain": "行くつもりです = j'ai l'intention d'y aller. Au négatif : 行かないつもりです.",
+     "explain": "行くつもりです (ikutsumori desu) = j'ai l'intention d'y aller. Au négatif : 行かないつもりです (ikanaitsumori desu).",
      "words": [
       {
        "w": "つもり",
@@ -7178,17 +7194,17 @@ window.CURSUS.jp = {
      "lv": 5,
      "title": "J'envisage de : la forme volitive",
      "quiz": true,
-     "base": "Forme volitive : 行く → 行こう, 食べる → 食べよう, する → しよう. + と思っています = j'envisage de.",
+     "base": "Forme volitive : 行く (iku) → 行こう (ikō), 食べる (taberu) → 食べよう (tabeyō), する (suru) → しよう (shiyō). + と思っています (to omotteimasu) = j'envisage de.",
      "ex": "来月から新しいプロジェクトを ___ と思っています。",
      "exr": "Raigetsu kara atarashii purojekuto o ___ to omotte imasu.",
      "q": "« J'envisage de lancer un nouveau projet le mois prochain. » Que mets-tu ?",
      "options": [
-      "始めよう",
-      "始めた",
-      "始めましょう"
+      "始めよう (hajimeyō)",
+      "始めた (hajimeta)",
+      "始めましょう (hajimemashō)"
      ],
      "answer": 0,
-     "explain": "始める → 始めよう (volitif) + と思っています. ましょう ne va pas avant と思います : c'est une forme polie.",
+     "explain": "始める (hajimeru) → 始めよう (hajimeyō) (volitif) + と思っています (to omotteimasu). ましょう (mashō) ne va pas avant と思います (to omoimasu) : c'est une forme polie.",
      "words": [
       {
        "w": "始めます",
@@ -7227,14 +7243,14 @@ window.CURSUS.jp = {
      "lv": 5,
      "title": "Ton objectif",
      "speak": true,
-     "base": "受けます = passer (un examen). Forme du dictionnaire : 受ける.",
+     "base": "受けます (ukemasu) = passer (un examen). Forme du dictionnaire : 受ける (ukeru).",
      "fr": "Je compte passer un examen de japonais l'an prochain.",
      "target": "来年日本語の試験を受けるつもりです",
      "alts": [
       "らいねんにほんごのしけんをうけるつもりです"
      ],
      "r": "rainen nihongo no shiken o ukeru tsumori desu",
-     "explain": "試験 (しけん) = examen. Le JLPT se dit 日本語能力試験 (にほんごのうりょくしけん).",
+     "explain": "試験 (しけん, shiken) = examen. Le JLPT se dit 日本語能力試験 (にほんごのうりょくしけん, nihongonōryokushiken).",
      "words": [
       {
        "w": "試験",
@@ -7271,9 +7287,9 @@ window.CURSUS.jp = {
     {
      "id": "jp506a",
      "lv": 6,
-     "title": "Une fois que : たら",
+     "title": "Une fois que : たら (tara)",
      "quiz": true,
-     "base": "Forme en た + ら = si, quand (une fois que). 着いた → 着いたら.",
+     "base": "Forme en た (ta) + ら (ra) = si, quand (une fois que). 着いた (tsuita) → 着いたら (tsuitara).",
      "ex": "駅に着いたら、電話してください。",
      "exr": "Eki ni tsuitara, denwa shite kudasai.",
      "q": "Quand faut-il appeler ?",
@@ -7283,7 +7299,7 @@ window.CURSUS.jp = {
       "Si tu ne trouves pas la gare"
      ],
      "answer": 0,
-     "explain": "着いたら = une fois arrivé. たら fait d'abord l'action 1, puis l'action 2.",
+     "explain": "着いたら (tsuitara) = une fois arrivé. たら (tara) fait d'abord l'action 1, puis l'action 2.",
      "words": [
       {
        "w": "〜たら",
@@ -7320,19 +7336,19 @@ window.CURSUS.jp = {
     {
      "id": "jp506b",
      "lv": 6,
-     "title": "Quand : とき",
+     "title": "Quand : とき (toki)",
      "quiz": true,
-     "base": "Nom + のとき, adjectif en な + なとき, verbe ou adjectif en い + とき = quand, au moment où.",
+     "base": "Nom + のとき (notoki), adjectif en な (na) + なとき (natoki), verbe ou adjectif en い (i) + とき (toki) = quand, au moment où.",
      "ex": "子供 ___ とき、柔道をしていました。",
      "exr": "Kodomo ___ toki, jūdō o shite imashita.",
      "q": "« Quand j'étais enfant, je faisais du judo. » Que mets-tu ?",
      "options": [
-      "の",
-      "な",
-      "が"
+      "の (no)",
+      "な (na)",
+      "が (ga)"
      ],
      "answer": 0,
-     "explain": "子供のとき = quand j'étais enfant. 暇なとき = quand j'ai du temps, 寒いとき = quand il fait froid.",
+     "explain": "子供のとき (kodomo no toki) = quand j'étais enfant. 暇なとき (hima na toki) = quand j'ai du temps, 寒いとき (samuitoki) = quand il fait froid.",
      "words": [
       {
        "w": "とき",
@@ -7371,7 +7387,7 @@ window.CURSUS.jp = {
      "lv": 6,
      "title": "S'il pleut",
      "speak": true,
-     "base": "降る → 降った → 降ったら.",
+     "base": "降る (furu) → 降った (futta) → 降ったら (futtara).",
      "fr": "S'il pleut, je reste à la maison.",
      "target": "雨が降ったら家にいます",
      "alts": [
@@ -7379,7 +7395,7 @@ window.CURSUS.jp = {
       "雨が降ったらうちにいます"
      ],
      "r": "ame ga futtara ie ni imasu",
-     "explain": "雨が降ったら = s'il pleut. Pour un événement : 雨が降ったら中止です (annulé s'il pleut).",
+     "explain": "雨が降ったら (ame ga futtara) = s'il pleut. Pour un événement : 雨が降ったら中止です (ame ga futtara chūshi desu) (annulé s'il pleut).",
      "words": [
       {
        "w": "降ったら",
@@ -7416,9 +7432,9 @@ window.CURSUS.jp = {
     {
      "id": "jp507a",
      "lv": 7,
-     "title": "Recevoir : もらいます",
+     "title": "Recevoir : もらいます (moraimasu)",
      "quiz": true,
-     "base": "もらいます = recevoir. Celui qui donne prend に ou から.",
+     "base": "もらいます (moraimasu) = recevoir. Celui qui donne prend に (ni) ou から (kara).",
      "ex": "誕生日に友達から漫画をもらいました。",
      "exr": "Tanjōbi ni tomodachi kara manga o moraimashita.",
      "q": "Que s'est-il passé ?",
@@ -7428,7 +7444,7 @@ window.CURSUS.jp = {
       "J'ai acheté un manga pour mon anniversaire."
      ],
      "answer": 0,
-     "explain": "友達から漫画をもらいました = un ami m'a donné un manga (litt. j'ai reçu de mon ami).",
+     "explain": "友達から漫画をもらいました (tomodachikara manga o moraimashita) = un ami m'a donné un manga (litt. j'ai reçu de mon ami).",
      "words": [
       {
        "w": "もらいます",
@@ -7465,19 +7481,19 @@ window.CURSUS.jp = {
     {
      "id": "jp507b",
      "lv": 7,
-     "title": "Vers moi : くれます",
+     "title": "Vers moi : くれます (kuremasu)",
      "quiz": true,
-     "base": "あげます = donner vers l'extérieur. くれます = quelqu'un me donne, à moi ou à mes proches.",
+     "base": "あげます (agemasu) = donner vers l'extérieur. くれます (kuremasu) = quelqu'un me donne, à moi ou à mes proches.",
      "ex": "先輩がお土産を ___。",
      "exr": "Senpai ga omiyage o ___.",
      "q": "« Mon senpai m'a offert un souvenir. » Que mets-tu ?",
      "options": [
-      "くれました",
-      "あげました",
-      "もらいました"
+      "くれました (kuremashita)",
+      "あげました (agemashita)",
+      "もらいました (moraimashita)"
      ],
      "answer": 0,
-     "explain": "Le cadeau vient vers moi : くれました. Avec もらいました, il faudrait dire 先輩に (de mon senpai), moi étant celui qui reçoit.",
+     "explain": "Le cadeau vient vers moi : くれました (kuremashita). Avec もらいました (moraimashita), il faudrait dire 先輩に (senpai ni) (de mon senpai), moi étant celui qui reçoit.",
      "words": [
       {
        "w": "先輩",
@@ -7516,14 +7532,14 @@ window.CURSUS.jp = {
      "lv": 7,
      "title": "Un collègue t'aide",
      "speak": true,
-     "base": "Verbe en て + くれました = quelqu'un a fait ... pour moi. Une marque de gratitude.",
+     "base": "Verbe en て (te) + くれました (kuremashita) = quelqu'un a fait ... pour moi. Une marque de gratitude.",
      "fr": "Un collègue m'a aidé.",
      "target": "同僚が手伝ってくれました",
      "alts": [
       "どうりょうがてつだってくれました"
      ],
      "r": "dōryō ga tetsudatte kuremashita",
-     "explain": "手伝って (aider, forme en て) + くれました. Sans くれました, la phrase sonne froide.",
+     "explain": "手伝って (tetsudatte) (aider, forme en て (te)) + くれました (kuremashita). Sans くれました (kuremashita), la phrase sonne froide.",
      "words": [
       {
        "w": "〜てもらいます",
@@ -7556,7 +7572,7 @@ window.CURSUS.jp = {
      "lv": 8,
      "title": "Contrôler la qualité",
      "quiz": true,
-     "base": "Le vocabulaire de ton métier : 移行 (migration), 品質 (qualité), plus quelques mots de contrôle.",
+     "base": "Le vocabulaire de ton métier : 移行 (ikō) (migration), 品質 (hinshitsu) (qualité), plus quelques mots de contrôle.",
      "ex": "移行の前に、データの品質をチェックします。",
      "exr": "Ikō no mae ni, dēta no hinshitsu o chekku shimasu.",
      "q": "Que fait-on avant la migration ?",
@@ -7566,7 +7582,7 @@ window.CURSUS.jp = {
       "On achète un nouveau système."
      ],
      "answer": 0,
-     "explain": "チェックします = vérifier. 移行の前に = avant la migration.",
+     "explain": "チェックします (chekkushimasu) = vérifier. 移行の前に (ikō no mae ni) = avant la migration.",
      "words": [
       {
        "w": "チェック",
@@ -7603,19 +7619,19 @@ window.CURSUS.jp = {
     {
      "id": "jp508b",
      "lv": 8,
-     "title": "Oups : てしまいました",
+     "title": "Oups : てしまいました (te shimaimashita)",
      "quiz": true,
-     "base": "Verbe en て + しまいました = c'est fait, et souvent on le regrette.",
+     "base": "Verbe en て (te) + しまいました (shimaimashita) = c'est fait, et souvent on le regrette.",
      "ex": "古いデータが ___。",
      "exr": "Furui dēta ga ___.",
      "q": "« Oups, les anciennes données ont disparu. » Que mets-tu ?",
      "options": [
-      "消えてしまいました",
-      "消えてしまいます",
-      "消してしまいました"
+      "消えてしまいました (kieteshimaimashita)",
+      "消えてしまいます (kieteshimaimasu)",
+      "消してしまいました (keshiteshimaimashita)"
      ],
      "answer": 0,
-     "explain": "消えます = disparaître (avec が). 消します = effacer (quelqu'un efface quelque chose を). Ici, les données sont le sujet : 消えて.",
+     "explain": "消えます (kiemasu) = disparaître (avec が (ga)). 消します (keshimasu) = effacer (quelqu'un efface quelque chose を (o)). Ici, les données sont le sujet : 消えて (kiete).",
      "words": [
       {
        "w": "消えます",
@@ -7654,14 +7670,14 @@ window.CURSUS.jp = {
      "lv": 8,
      "title": "Les chiffres ne collent pas",
      "speak": true,
-     "base": "合います = correspondre. Ta phrase de réconciliation de données.",
+     "base": "合います (aimasu) = correspondre. Ta phrase de réconciliation de données.",
      "fr": "Les chiffres ne correspondent pas.",
      "target": "数字が合いません",
      "alts": [
       "すうじがあいません"
      ],
      "r": "sūji ga aimasen",
-     "explain": "数字が合いません. Pour enchaîner : 原因を調べます (je cherche la cause).",
+     "explain": "数字が合いません (sūji ga aimasen). Pour enchaîner : 原因を調べます (genin o shirabemasu) (je cherche la cause).",
      "words": [
       {
        "w": "数字",
@@ -7698,9 +7714,9 @@ window.CURSUS.jp = {
     {
      "id": "jp509a",
      "lv": 9,
-     "title": "Tout en : ながら",
+     "title": "Tout en : ながら (nagara)",
      "quiz": true,
-     "base": "Verbe sans ます + ながら = tout en faisant. L'action principale vient à la fin.",
+     "base": "Verbe sans ます (masu) + ながら (nagara) = tout en faisant. L'action principale vient à la fin.",
      "ex": "音楽を聞きながら、模型を作ります。",
      "exr": "Ongaku o kikinagara, mokei o tsukurimasu.",
      "q": "Que fait la personne ?",
@@ -7710,7 +7726,7 @@ window.CURSUS.jp = {
       "Elle achète des maquettes et de la musique."
      ],
      "answer": 0,
-     "explain": "聞きながら = en écoutant. 模型 (もけい) = maquette, modèle réduit.",
+     "explain": "聞きながら (kikinagara) = en écoutant. 模型 (もけい, mokei) = maquette, modèle réduit.",
      "words": [
       {
        "w": "〜ながら",
@@ -7747,19 +7763,19 @@ window.CURSUS.jp = {
     {
      "id": "jp509b",
      "lv": 9,
-     "title": "Et en plus : し",
+     "title": "Et en plus : し (shi)",
      "quiz": true,
-     "base": "Pour aligner des raisons : forme neutre + し. Nom ou adjectif en な : だし.",
+     "base": "Pour aligner des raisons : forme neutre + し (shi). Nom ou adjectif en な (na) : だし (dashi).",
      "ex": "このプリンターは静かだ ___、速いし、おすすめです。",
      "exr": "Kono purintā wa shizuka da ___, hayai shi, osusume desu.",
      "q": "Que mets-tu pour aligner les qualités ?",
      "options": [
-      "し",
-      "から",
-      "ので"
+      "し (shi)",
+      "から (kara)",
+      "ので (node)"
      ],
      "answer": 0,
-     "explain": "静かだし、速いし = elle est silencieuse, et en plus rapide. Parfait pour défendre un choix.",
+     "explain": "静かだし (shizukadashi)、速いし (hayaishi) = elle est silencieuse, et en plus rapide. Parfait pour défendre un choix.",
      "words": [
       {
        "w": "〜し",
@@ -7798,14 +7814,14 @@ window.CURSUS.jp = {
      "lv": 9,
      "title": "Vendre tes créations",
      "speak": true,
-     "base": "Verbe sans ます + たいです : 売ります → 売りたいです.",
+     "base": "Verbe sans ます (masu) + たいです (tai desu) : 売ります (urimasu) → 売りたいです (uritai desu).",
      "fr": "Je voudrais vendre mes créations en ligne.",
      "target": "自分の作品をネットで売りたいです",
      "alts": [
       "じぶんのさくひんをネットでうりたいです"
      ],
      "r": "jibun no sakuhin o netto de uritai desu",
-     "explain": "自分の (じぶんの) = mes propres. ネットで = en ligne.",
+     "explain": "自分の (じぶんの, jibunno) = mes propres. ネットで (netto de) = en ligne.",
      "words": [
       {
        "w": "自分",
@@ -7854,7 +7870,7 @@ window.CURSUS.jp = {
       "En commençant une réunion"
      ],
      "answer": 0,
-     "explain": "お先に失礼します = je pars avant vous, excusez-moi. Réponse : お疲れさまでした.",
+     "explain": "お先に失礼します (osaki ni shitsurei shimasu) = je pars avant vous, excusez-moi. Réponse : お疲れさまでした (otsukaresama deshita).",
      "words": [
       {
        "w": "お疲れさまです",
@@ -7893,17 +7909,17 @@ window.CURSUS.jp = {
      "lv": 10,
      "title": "Pourriez-vous ... ?",
      "quiz": true,
-     "base": "Verbe en て + いただけますか = pourriez-vous ... ? Plus poli que てください.",
+     "base": "Verbe en て (te) + いただけますか (itadakemasu ka) = pourriez-vous ... ? Plus poli que てください (te kudasai).",
      "ex": "もう一度説明して ___。",
      "exr": "Mō ichido setsumei shite ___.",
      "q": "« Pourriez-vous réexpliquer encore une fois ? » Que mets-tu ?",
      "options": [
-      "いただけますか",
-      "いただきますか",
-      "いただきます"
+      "いただけますか (itadakemasu ka)",
+      "いただきますか (itadakimasu ka)",
+      "いただきます (itadakimasu)"
      ],
      "answer": 0,
-     "explain": "いただけますか = pourriez-vous (litt. puis-je recevoir de vous ...). Entre collègues proches : 〜てもらえますか.",
+     "explain": "いただけますか (itadakemasu ka) = pourriez-vous (litt. puis-je recevoir de vous ...). Entre collègues proches : 〜てもらえますか (te moraemasu ka).",
      "words": [
       {
        "w": "〜ていただけますか",
@@ -7942,14 +7958,14 @@ window.CURSUS.jp = {
      "lv": 10,
      "title": "Ta décision",
      "speak": true,
-     "base": "Forme du dictionnaire + ことにしました = j'ai décidé de (ma décision à moi).",
+     "base": "Forme du dictionnaire + ことにしました (koto ni shimashita) = j'ai décidé de (ma décision à moi).",
      "fr": "J'ai décidé d'étudier le japonais tous les jours.",
      "target": "毎日日本語を勉強することにしました",
      "alts": [
       "まいにちにほんごをべんきょうすることにしました"
      ],
      "r": "mainichi nihongo o benkyō suru koto ni shimashita",
-     "explain": "ことにしました = j'ai pris la décision. Ce que tu fais déjà avec cette appli.",
+     "explain": "ことにしました (koto ni shimashita) = j'ai pris la décision. Ce que tu fais déjà avec cette appli.",
      "words": [
       {
        "w": "〜ことにしました",
@@ -8023,11 +8039,12 @@ window.CURSUS.jp = {
      },
      {
       "ex": "あのみせは おいしい ___ おもいます。",
+      "exr": "Ano mise wa oishii ___ omoimasu.",
       "q": "« Je pense que ce resto est bon. » Que mets-tu ?",
       "options": [
-       "と",
-       "だと",
-       "です"
+       "と (to)",
+       "だと (dato)",
+       "です (desu)"
       ],
       "answer": 0
      },
@@ -8058,9 +8075,9 @@ window.CURSUS.jp = {
       "exr": "Shūmatsu wa heya o sōji ___ to omotte imasu.",
       "q": "« Ce week-end, j'envisage de faire le ménage. » Que mets-tu ?",
       "options": [
-       "しよう",
-       "した",
-       "しましょう"
+       "しよう (shiyō)",
+       "した (shita)",
+       "しましょう (shimashō)"
       ],
       "answer": 0
      },
@@ -8077,6 +8094,7 @@ window.CURSUS.jp = {
      },
      {
       "ex": "ひまなとき、なにを しますか。",
+      "exr": "Hima na toki, nani o shimasu ka.",
       "q": "Que demande-t-on ?",
       "options": [
        "Ce que tu fais quand tu es libre",
@@ -8098,11 +8116,12 @@ window.CURSUS.jp = {
      },
      {
       "ex": "せんせいに ほんを ___。",
+      "exr": "Sensei ni hon o ___.",
       "q": "« J'ai reçu un livre du sensei. » Que mets-tu ?",
       "options": [
-       "もらいました",
-       "くれました",
-       "あげました"
+       "もらいました (moraimashita)",
+       "くれました (kuremashita)",
+       "あげました (agemashita)"
       ],
       "answer": 0
      },
