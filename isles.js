@@ -78,9 +78,21 @@
     return (arc && L.find(s => s.cid === arc.voie && !s.master)) || L.find(s => s.ready) || L.find(s => s.all && !s.master) || L[0];
   }
 
+  // Position de chaque île sur la carte illustrée (img/isle-map.webp, 9:16) : du volcan (Python, en bas) au torii (Japonais, en haut).
+  const POS = { py: [30, 89], sql: [71, 79], donnee: [27, 71], ia: [73, 62], agents: [26, 54], claude: [71, 45], outils: [21, 38], lake: [52, 31], js: [75, 24], nl: [29, 17], jp: [66, 8] };
+  function artMap(L, H, heroImg, bg) {
+    return `<div class="isl-art" style="background-image:url(img/${esc(bg)})">
+      ${L.map(s => { const p = POS[s.cid] || [50, 50]; return `<button class="isp ${s.fog ? "fog" : ""} ${s.ready ? "ready" : ""} ${s.master ? "master" : ""} ${s === H ? "here" : ""} ${p[0] > 55 ? "rt" : ""}" data-isle="${s.cid}" style="left:${p[0]}%;top:${p[1]}%;--vc:${s.c.color || "#ffb066"}">
+        <span class="isp-mon">${mon(s, 54)}</span>
+        <span class="isp-tag"><b>${esc(s.c.kanji || "")}</b>${esc(short(s.c))}<i><i style="width:${s.pct}%"></i></i><small>${s.ready ? "🏆 Champion" : s.master ? "★ Conquise" : s.fog ? "Inexplorée" : `Niv. ${s.lv}`}</small></span>
+        ${s === H && heroImg ? `<span class="isp-me"><img src="img/${esc(heroImg)}" alt="Toi"></span>` : ""}
+      </button>`; }).join("")}
+    </div>`;
+  }
   function map() {
     const L = list(), H = here(L), heroImg = ((window.ART || {}).hero || [])[1], bg = (window.ART || {}).isleMap;
-    return `<div class="isl-map" ${bg ? `style="--isl-bg:url(img/${esc(bg)})"` : ""}>
+    if (bg) return artMap(L, H, heroImg, bg);
+    return `<div class="isl-map">
       ${L.map((s, i) => `<button class="isl ${i % 2 ? "r" : "l"} ${s.fog ? "fog" : ""} ${s.ready ? "ready" : ""} ${s.master ? "master" : ""} ${s === H ? "here" : ""}" data-isle="${s.cid}" style="--vc:${s.c.color || "#ffb066"}">
         <span class="isl-land"><span class="isl-mon">${mon(s, 74)}</span></span>
         <span class="isl-tag"><b>${esc(s.c.kanji || "")}</b>${esc(short(s.c))}<em>${s.master ? "免許皆伝" : esc(s.g ? s.g.name : "")} · Niv. ${s.lv}</em>

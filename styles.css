@@ -1403,3 +1403,29 @@ body:not(.th-kit):not(.th-sh) .isl{color:#eef}
 .pk-field.champ{background:radial-gradient(ellipse 34% 9% at 72% 46%,#c9a25a 0 98%,transparent 100%),radial-gradient(ellipse 40% 10% at 28% 90%,#c9a25a 0 98%,transparent 100%),linear-gradient(180deg,#3a2a6b,#7a4fb5 55%,#e8d7a8 56%,#cdb77f)}
 .pk-foe img.champ{border-radius:12px;object-fit:contain}
 .pk-field.end{position:relative;top:0;margin-bottom:10px}
+
+/* v6.7 : carte illustrée de l'archipel + combat de dos */
+.isl-art{position:relative;width:100%;aspect-ratio:9/16;background:#3a78b8 center/cover no-repeat;border-radius:22px;border:2.5px solid #1f2b4a;overflow:hidden;box-shadow:4px 4px 0 #1f2b4a}
+.isp{position:absolute;transform:translate(-50%,-62%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:#1f2b4a;z-index:1}
+.isp-mon{width:54px;height:54px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+.isp-mon img,.isp-mon svg{width:54px;height:54px;object-fit:contain;border-radius:0!important}
+.isp-tag{margin-top:-4px;background:#fff;border:2px solid #1f2b4a;border-radius:10px;padding:2px 7px 3px;font-size:.68rem;font-weight:800;line-height:1.15;box-shadow:2px 2px 0 #1f2b4a;white-space:nowrap;text-align:center}
+.isp-tag b{color:var(--vc);margin-right:3px}
+.isp-tag>i{display:block;height:4px;margin:2px 0 1px;border-radius:4px;background:#e3e8f2;overflow:hidden}
+.isp-tag>i>i{display:block;height:100%;background:var(--vc)}
+.isp-tag small{display:block;font-size:.6rem;font-weight:700;opacity:.8}
+.isp.fog .isp-mon{filter:brightness(0) opacity(.5)}.isp.fog .isp-tag{opacity:.75}
+.isp.ready .isp-tag{background:#fff3df;border-color:#ff7a1a}
+.isp.master .isp-tag{background:#fff7d1}
+.isp.here{z-index:2}.isp.here .isp-mon{animation:islp 2s ease-in-out infinite}
+.isp.here .isp-tag{box-shadow:0 0 0 3px #ff7a1a,2px 2px 0 #1f2b4a}
+.isp-me{position:absolute;top:-8px;right:-22px}
+.isp.rt .isp-me{right:auto;left:-22px}
+.isp-me img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #ff7a1a;background:#fff}
+/* ton compagnon de dos, tourné vers l'adversaire */
+.pk-me img{transform:scaleX(-1);border-radius:0!important}
+.pk-foe img{border-radius:0!important}
+.isl-big img{border-radius:0!important;object-fit:contain}
+.isl-champ img{object-position:top}
+.t-voies[hidden],.t-h2[hidden],[hidden]{display:none!important}
+.pk-field.champ .pk-foe{top:6px}.pk-field.champ .pk-foe img{width:96px;height:120px}

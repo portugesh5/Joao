@@ -13,5 +13,11 @@ window.ART = {
   // page = { case: [crayonné, encré] } : fond des 4 cases de La page ; pageFull = planche entière montrée à 4/4 (完)
   page: { a: ["page-a-sk.webp", "page-a-ink.webp"], b: ["page-b-sk.webp", "page-b-ink.webp"], c: ["page-c-sk.webp", "page-c-ink.webp"], d: ["page-d-sk.webp", "page-d-ink.webp"] },
   pageFull: "page-full.webp",
-  mosho: ["mosho-0.webp", "mosho-1.webp", "mosho-2.webp"]
+  mosho: ["mosho-0.webp", "mosho-1.webp", "mosho-2.webp"],
+  // v6.7 L'Archipel (isles.js) : carte, compagnon de chaque île en 3 formes (py = mosho ci-dessus), champions (examens), boss final.
+  isleMap: "isle-map.webp",
+  isle: Object.fromEntries(["sql", "donnee", "lake", "ia", "agents", "claude", "outils", "js"].map(k => [k, [0, 1, 2].map(i => `isle-${k}-${i}.webp`)])
+    .concat(["nl", "jp"].map(k => [k, [0, 1, 2].map(i => `isle-lang-${i}.webp`)]))),
+  champ: Object.fromEntries(["py", "sql", "donnee", "ia", "agents", "claude", "outils", "lake", "js", "nl", "jp"].map(k => [k, `champ-${k}.webp`])),
+  bossFinal: "boss-final.webp"
 };
