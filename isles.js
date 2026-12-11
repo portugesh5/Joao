@@ -13,7 +13,11 @@
   const vib = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
 
   // Un compagnon par thème (validé avec João).
-  const PAIR = { py: "mosho", sql: "iwamo", donnee: "mizuko", lake: "morimo", ia: "hikari", agents: "kazemo", claude: "hoshimo", outils: "raiko", js: "kagemo", nl: "yukimo", jp: "yukimo" };
+  const PAIR = { py: "mosho", sql: "iwamo", donnee: "mizuko", lake: "morimo", ia: "hikari", agents: "kazemo", claude: "hoshimo", outils: "raiko", js: "kagemo", nl: "kawamo", jp: "yukimo" };
+  // v8.1 (João : « l'animal de néerlandais et de japonais sont exactement le même ») : le néerlandais a son compagnon, Kawamo,
+  // loutre des canaux (original). En attendant ses images (Lot 4 de gemini-prompts.md), il reprend la planche des langues recolorée.
+  const EXTRA = { kawamo: { n: "Kawamo", type: "Brume", k: "霧" } };
+  const SP = id => EXTRA[id] || (M() && M().SPECIES[id]);
   const ORDER = ["py", "sql", "donnee", "ia", "agents", "claude", "outils", "lake", "js", "nl", "jp"];
   const FORMS = ["Bébé", "Évolution", "Forme finale"];
   // v6.6 (demandé par João le 2026-12-10) : l'examen de chaque grade = battre le champion de l'île. Personnages ORIGINAUX.
@@ -39,7 +43,7 @@
   }
   // En-tête de combat pour l'examen (arena.js examQuiz) : PV du champion = bonnes réponses, tes PV = erreurs permises.
   function champHead(cid, gname, good, bad, pass, total) {
-    const s = state(cid), sp = (M() && M().SPECIES[s.sp]) || { n: "Compagnon" }, C = champ(cid);
+    const s = state(cid), sp = SP(s.sp) || { n: "Compagnon" }, C = champ(cid);
     const fh = Math.max(0, Math.round(100 - good / pass * 100)), allow = total - pass + 1, me = Math.max(0, Math.round(100 - bad / allow * 100));
     const hpc = h => h > 50 ? "" : h > 20 ? "mid" : "low";
     return `<div class="pk-field champ">
@@ -78,13 +82,17 @@
 
   // back = vue de dos (combat) : ART.isleBack {cid:[3 formes]} si l'image existe, sinon la face retournée (CSS).
   function mon(s, size, back) {
+    if (s.cid === "nl" && (window.ART || {}).nlOwn) { const f = `isle-nl-${s.form}.webp`;
+      return back ? `<img class="isl-img back" src="img/back-nl-${s.form}.webp" alt="" style="width:${size}px;height:${size}px" onerror="this.onerror=null;this.classList.remove('back');this.src='img/${f}'">` : `<img class="isl-img" src="img/${f}" alt="" style="width:${size}px;height:${size}px">`; }
+    const h = mon0(s, size, back); return s.cid === "nl" ? h.replace('class="isl-img', 'class="isl-img alt-nl') : h; }
+  function mon0(s, size, back) {
     const B = back && ((window.ART || {}).isleBack || {})[s.cid];
     if (B && B[s.form]) { const I0 = ((window.ART || {}).isle || {})[s.cid] || (s.sp === "mosho" ? (window.ART || {}).mosho : null), fb = I0 && I0[s.form] ? `img/${esc(I0[s.form])}` : "";
       return `<img class="isl-img back" src="img/${esc(B[s.form])}" alt="" style="width:${size}px;height:${size}px"${fb ? ` onerror="this.onerror=null;this.classList.remove('back');this.src='${fb}'"` : ""}>`; }
     const I = ((window.ART || {}).isle || {})[s.cid] || (s.sp === "mosho" ? (window.ART || {}).mosho : null);
     if (I && I[s.form]) return `<img class="isl-img" src="img/${esc(I[s.form])}" alt="" style="width:${size}px;height:${size}px">`;
     if (!M()) return "";
-    return M().draw({ species: s.sp, stage: s.stage, eq: {} }, s.lv, size, s.stage);
+    return M().draw({ species: EXTRA[s.sp] ? "yukimo" : s.sp, stage: s.stage, eq: {} }, s.lv, size, s.stage);
   }
   // Où tu en es : l'île de l'arc en cours, sinon un examen prêt, sinon la première île entamée non finie.
   function here(L) {
@@ -120,7 +128,7 @@
   }
 
   function open(cid) {
-    const s = state(cid), sp = (M() && M().SPECIES[s.sp]) || { n: "?", type: "", k: "" };
+    const s = state(cid), sp = SP(s.sp) || { n: "?", type: "", k: "" };
     const gNeed = s.form === 0 ? 1 : s.form === 1 ? s.need2 : s.c.grades.length, gOk = s.passed >= gNeed, aOk = s.anchor.n >= s.anchor.need;
     const nextForm = s.master ? "Légendaire : rien au-dessus." : `Pour ${s.form === 2 ? "la forme légendaire" : s.form === 1 ? "la forme finale" : "la 2e forme"} : ${gOk ? "✓ grade" : `grade ${esc((s.c.grades[gNeed - 1] || {}).name || "")}`} · ${aOk ? "✓ ancrage" : `ancrage ${s.anchor.n}/${s.anchor.need} notions (révisées 2 fois : révisions du jour ou combats sauvages)`}.`;
     APP().open(`<div class="isl-sheet" style="--vc:${s.c.color || "#ffb066"}">
@@ -131,9 +139,9 @@
       <div class="isl-forms">${[0, 1, 2].map(f => `<span class="${f <= s.form ? "on" : ""}">${f <= s.form ? mon({ ...s, form: f, stage: [0, 2, 5][f] }, 54) : "?"}<small>${FORMS[f]}</small></span>`).join("")}</div>
       <p class="fsub">${s.all} leçon${s.all > 1 ? "s" : ""} réussie${s.all > 1 ? "s" : ""} · ${s.wins} combat${s.wins > 1 ? "s" : ""} gagné${s.wins > 1 ? "s" : ""}</p>
       <p class="isl-champ">${champArt(cid, 46)}<span><b>${esc(champ(cid).n)}</b><small>${esc(champ(cid).t)} · ${s.master ? "battu à chaque grade" : `t'attend au grade ${esc(s.g ? s.g.name : "")}`}</small></span></p>
-      <button class="btn big" id="iwild">⚔ Combat sauvage</button>
+      <button class="btn big" id="ivoie">${s.ready ? `🏆 Défier ${esc(champ(cid).n)}` : s.all ? "📖 Continuer la voie · leçon suivante" : "📖 Commencer la voie · 1re leçon"}</button>
       ${(window.COURS_DATA || {})[cid] ? `<button class="btn ghost" id="icours">学 Le cours de l'île (exemples en direct)</button>` : ""}
-      <button class="btn ghost" id="ivoie">${s.ready ? `🏆 Défier ${esc(champ(cid).n)}` : "Continuer la voie"}</button></div>`, "--accent");
+      <button class="btn ghost" id="iwild">⚔ Combat de révision</button></div>`, "--accent");
     document.querySelector("#sheet-body #iwild").onclick = () => battle(cid);
     const ic = document.querySelector("#sheet-body #icours"); if (ic) ic.onclick = () => { APP().store.coursVoie = cid; APP().close(); APP().goTab && APP().goTab("cours"); };
     document.querySelector("#sheet-body #ivoie").onclick = () => AR().openVoie(cid, s.ready ? { exam: true } : null);
@@ -144,9 +152,27 @@
     const a = A(), done = a.done || {}, ok = l => l.quiz && !l.speak && l.options && l.options.length > 1;
     const learned = s.c.grades.flatMap(g => g.lessons.filter(l => done[l.id] && ok(l)).concat((a.exams || {})[g.key] ? (g.drill || []).filter(ok) : []));
     const due = l => a.rev && a.rev[l.id] && a.rev[l.id].due <= today();
-    if (learned.length >= 4) { const L = shuffle(learned); return L.filter(due).concat(L.filter(l => !due(l))); }
     const g = s.g || s.c.grades[0];
-    return shuffle(learned.concat(g.lessons.filter(l => ok(l) && l.lv <= 2)));
+    const base = learned.length >= 4 ? learned : learned.concat(g.lessons.filter(l => ok(l) && l.lv <= 2 && !learned.includes(l)));
+    const W = s.c.lang ? wordQs(s, base) : [];
+    if (learned.length >= 4) { const L = shuffle(learned); return L.filter(due).concat(shuffle(L.filter(l => !due(l)).concat(W))); }
+    return shuffle(base.concat(W));
+  }
+  // v8.1 (João : « toujours les 3 ou 4 mêmes questions » en japonais) : en langue, chaque mot des leçons ouvertes
+  // donne 2 questions de plus (sens, et dans l'autre direction), avec des pièges tirés des autres mots de la voie.
+  function wordQs(s, lessons) {
+    const key = w => w.w, all = new Map(), mine = new Map();
+    const gr = s.g ? [s.g] : s.c.grades; // pièges du même grade : plus crédibles
+    gr.forEach(g => g.lessons.forEach(l => (l.words || []).forEach(w => w && w.w && w.f && all.set(key(w), w))));
+    lessons.forEach(l => (l.words || []).forEach(w => w && w.w && w.f && mine.set(key(w), w)));
+    const pool = [...all.values()], rd = w => w.r ? `${w.w} (${w.r})` : w.w, out = [];
+    const pick = (w, f) => { const seen = new Set([f(w)]), o = []; for (const x of shuffle(pool.slice())) { const v = f(x); if (!seen.has(v)) { seen.add(v); o.push(v); } if (o.length === 2) break; } return o; };
+    for (const w of mine.values()) {
+      const d1 = pick(w, x => x.f), d2 = pick(w, rd);
+      if (d1.length === 2) { const o = shuffle([w.f, ...d1]); out.push({ id: "w1:" + w.w, quiz: true, ex: w.w, exr: w.r || "", q: "Que veut dire ce mot ?", options: o, answer: o.indexOf(w.f), explain: `${rd(w)} = ${w.f}.`, word: true }); }
+      if (d2.length === 2) { const o = shuffle([rd(w), ...d2]); out.push({ id: "w2:" + w.w, quiz: true, q: `Comment dit-on « ${w.f} » ?`, options: o, answer: o.indexOf(rd(w)), explain: `${w.f} = ${rd(w)}.`, word: true }); }
+    }
+    return shuffle(out);
   }
   // v70 : bestiaire sauvage de l'Archipel (11 monstres originaux, 3 niveaux). Image : ART.wild[id], sinon dessin SVG de secours (k).
   // tier 1 commun (3 coups), 2 rare (4 coups), 3 élite (5 coups). Plus fort = plus de ryō.
@@ -175,11 +201,15 @@
     if (W) return `<img class="isl-img wild" src="img/${esc(W)}" alt="${esc(w.n)}" style="width:${size}px;height:${size}px">`;
     return AR() ? AR().foeSvg({ n: w.n, s: "", c: w.c, k: w.k }, size) : "";
   }
-  function battle(cid) {
-    const s = state(cid), P = pool(s), a = A(), B = AR() && AR().beasts ? AR().beasts() : [];
+  // opt.lessons (v8.1) = combat du bloc : les leçons du niveau qu'on vient de finir (+ leurs mots en langue), puis opt.next.
+  function battle(cid, opt) {
+    opt = opt || {};
+    const s = state(cid), a = A(), B = AR() && AR().beasts ? AR().beasts() : [];
+    const blk = opt.lessons ? opt.lessons.filter(l => l.quiz && !l.speak && l.options && l.options.length > 1) : null;
+    const P = blk ? shuffle(blk).concat(s.c.lang ? wordQs(s, opt.lessons).slice(0, 6) : []) : pool(s);
     if (!P.length) return;
-    const foe = wildFor(s, P.length), TI = TIER[foe.tier];
-    const sp = (M() && M().SPECIES[s.sp]) || { n: "Compagnon" };
+    const foe = blk ? WILD.filter(w => w.tier === 1)[Math.floor(Math.random() * 4)] : wildFor(s, P.length), TI = TIER[foe.tier];
+    const sp = SP(s.sp) || { n: "Compagnon" };
     const flv = Math.max(1, s.lv + Math.floor(Math.random() * 3) - 1);
     let me = 100, fh = 100, i = 0; const log = [];
     APP().track("isle:fight:" + cid);
@@ -195,7 +225,7 @@
           <div class="pk-me" id="pkm">${mon(s, 110, true)}</div>
           <div class="pk-box me"><b>${esc(sp.n)}</b><span>Niv. ${s.lv}</span><i class="pk-hp ${hpc(me)}"><i style="width:${me}%"></i></i><small>${me} / 100</small></div>
         </div>
-        <div class="pk-q"><p class="stype">${i === 0 ? `Un ${esc(foe.n)} sauvage apparaît ! ${foe.tier > 1 ? `(${TI.n.toLowerCase()})` : ""}` : `Tour ${i + 1}`} · Que fait ${esc(sp.n)} ?</p>
+        <div class="pk-q"><p class="stype">${i === 0 ? `${blk ? "Combat du bloc · " : ""}Un ${esc(foe.n)} sauvage apparaît ! ${foe.tier > 1 ? `(${TI.n.toLowerCase()})` : ""}` : `${blk ? "Combat du bloc · " : ""}Tour ${i + 1}`} · Que fait ${esc(sp.n)} ?</p>
           ${l.title && !LGQ ? `<h4>${esc(l.title)}</h4>` : ""}${LGQ && l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}<button class="say big" id="pksay">🔊 Écouter</button>` : ""}${window.QCODE ? window.QCODE(l) : ""}
           ${l.want ? `<p class="fsub">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
           <p class="task">${esc(l.q)}</p></div>
@@ -233,8 +263,10 @@
         <h3>${win ? `${esc(foe.n)} est K.O. !` : `${esc(sp.n)} est K.O.…`}</h3>
         <p>${log.filter(x => x.ok).length}/${log.length} bonnes réponses. ${win ? (paid < 3 ? `+${TI.ryo} ryō. ` : "") + (lvUp ? `${esc(sp.n)} passe niveau ${s2.lv} !` : "") : "Les notions ratées reviennent dans tes révisions du jour."}</p>
         <p class="fsub">Pour faire évoluer ${esc(sp.n)} : ${s2.master ? "il est déjà légendaire." : `décroche le grade ${esc(s2.g ? s2.g.name : "")} de cette voie.`}</p></div>
-        <button class="btn" id="pkagain">⚔ Encore un combat</button><button class="btn ghost" data-close>Retour à l'archipel</button>`, "--accent");
-      document.querySelector("#sheet-body #pkagain").onclick = () => battle(cid);
+        ${opt.next ? `<button class="btn big" id="pknextl">📖 ${esc(opt.nextLabel || "Leçon suivante")}</button><button class="btn ghost" id="pkagain">⚔ Refaire le combat du bloc</button>`
+          : `<button class="btn" id="pkagain">⚔ Encore un combat</button>`}<button class="btn ghost" data-close>Retour à l'archipel</button>`, "--accent");
+      document.querySelector("#sheet-body #pkagain").onclick = () => battle(cid, opt);
+      const nl = document.querySelector("#sheet-body #pknextl"); if (nl) nl.onclick = opt.next;
     };
     show();
   }

@@ -1485,3 +1485,5 @@ img.art-foe.wild{background:none!important;border-radius:0!important;filter:drop
 body.th-sh .t-qb{border-color:#111;box-shadow:3px 3px 0 #111;background:#fff8e8}
 /* v7.8 : 6 voies dans le Cours, 3 par ligne */
 .cr-tabs{flex-wrap:wrap}.cr-tabs button{flex:1 1 calc(33.3% - 6px)}
+/* v8.1 : Kawamo (néerlandais) en attendant ses images : la planche des langues recolorée */
+.isl-img.alt-nl{filter:hue-rotate(165deg) saturate(1.8) brightness(.97)}

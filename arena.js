@@ -846,10 +846,15 @@
       }
       if (isQuest && !review) { a.quest = { day: today, done: true }; msg = "Quête du jour accomplie, XP doublée ! " + msg; }
       save(); window.APP.markDone(t.lang || "code");
+      // v8.1 (demandé par João) : un niveau (bloc de 3 leçons) fini = un combat sauvage sur ce bloc pour revalider, puis la suite.
+      const lvL = !review && !custom && t.cursus && l.lv ? t.lessons.filter(x => x.lv === l.lv) : [];
+      const blockOk = lvL.length && lvL.every(x => a.done[x.id]) && lvL[lvL.length - 1].id === l.id && window.ISLES;
+      const blockBtn = blockOk ? `<button class="btn big" id="blockfight">⚔ Combat du bloc · revalide le niveau ${l.lv}</button>` : "";
       out.innerHTML = `<div class="result win"><h3>Réussi !</h3><p>${msg}</p></div>
-        ${review ? (dueList(a).length ? `<button class="btn" id="nextrev">Révision suivante · ${dueList(a).length}</button>` : `<p class="note">Révisions du jour terminées.</p>`)
+        ${blockBtn}${review ? (dueList(a).length ? `<button class="btn" id="nextrev">Révision suivante · ${dueList(a).length}</button>` : `<p class="note">Révisions du jour terminées.</p>`)
           : custom ? `<button class="btn" id="again">Nouveau défi</button>` : t.lessons[i + 1] ? `<button class="btn" id="next">Leçon suivante</button>` : ""}<button class="btn ghost" id="toArena">${root ? "Vers l'arène" : "Fermer"}</button>`;
-      const n = out.querySelector("#next"); if (n) n.onclick = () => openLesson(k, i + 1, root);
+      const n = out.querySelector("#next"); if (n) { n.onclick = () => openLesson(k, i + 1, root); if (blockOk) n.className = "btn ghost"; }
+      const bf = out.querySelector("#blockfight"); if (bf) bf.onclick = () => window.ISLES.battle(t.cursus, { lessons: lvL, next: () => t.lessons[i + 1] ? openLesson(k, i + 1, root) : openVoie(t.cursus, root), nextLabel: t.lessons[i + 1] ? "Leçon suivante · niveau " + (l.lv + 1) : "Retour à la voie" });
       const ag = out.querySelector("#again"); if (ag) ag.onclick = () => custom.gen === "py" ? openLesson("pybase", -1, root, randomPy()) : openLesson("sql", -1, root, randomSql());
       const nr = out.querySelector("#nextrev"); if (nr) nr.onclick = () => { const f = findLesson(dueList(a)[0]); openLesson(f.k, f.i, root, null, { review: true }); };
       out.querySelector("#toArena").onclick = () => { window.APP.close(); if (root) view(root); };

@@ -16,6 +16,8 @@ window.ART = {
   mosho: ["mosho-0.webp", "mosho-1.webp", "mosho-2.webp"],
   // v6.7 L'Archipel (isles.js) : carte, compagnon de chaque île en 3 formes (py = mosho ci-dessus), champions (examens), boss final.
   isleMap: "isle-map.webp",
+  // v8.1 : Kawamo (néerlandais). Passer nlOwn à true quand img/isle-nl-0..2.webp et back-nl-0..2.webp existent (Lot 4).
+  nlOwn: false,
   isle: Object.fromEntries(["sql", "donnee", "lake", "ia", "agents", "claude", "outils", "js"].map(k => [k, [0, 1, 2].map(i => `isle-${k}-${i}.webp`)])
     .concat(["nl", "jp"].map(k => [k, [0, 1, 2].map(i => `isle-lang-${i}.webp`)]))),
   champ: Object.fromEntries(["py", "sql", "donnee", "ia", "agents", "claude", "outils", "lake", "js", "nl", "jp"].map(k => [k, `champ-${k}.webp`])),
