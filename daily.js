@@ -202,7 +202,7 @@
           <div class="dside" id="dfoe">${AR().foeSvg(f, 66)}<div class="hp foe"><i style="width:${hp.foeHp}%"></i></div></div>
         </div>
         <p class="stype">${ROUNDS[it.r]} · ${D.i + 1}/${D.q.length}</p>
-        <h3>${esc(l.title || (R.kind === "d" ? "Question inédite" : ""))}</h3>
+        <h3>${esc(R.cid === "nl" || R.cid === "jp" ? "Langue · " + (R.cid === "nl" ? "néerlandais" : "japonais") : l.title || (R.kind === "d" ? "Question inédite" : ""))}</h3>
         ${R.kind === "c" ? `<p class="fsub">${esc((window.CASE_CATS || {})[l.cat] || "Cas")}</p><div class="base">${esc(l.sit)}</div>` : ""}
         ${l.base && R.kind === "l" && (it.r === 2 || it.r === 5) && !a.done[l.id] ? `<div class="base">${esc(l.base)}</div>` : ""}
         ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${R.cid === "nl" || R.cid === "jp" ? `<button class="say big" id="dsay">🔊 Écouter</button>` : ""}` : ""}
@@ -223,7 +223,7 @@
         document.querySelector("#sheet-body #dfoe .hp i").style.width = hp2.foeHp + "%";
         document.querySelector("#sheet-body #dme .hp i").style.width = hp2.meHp + "%";
         if (tgt) { tgt.classList.add("hit"); tgt.insertAdjacentHTML("beforeend", `<span class="hitfx">${good ? "バキッ！" : "ドカッ！"}</span>`); }
-        document.querySelector("#sheet-body #dfb").innerHTML = `<p class="note">${good ? "✓ Coup critique !" : "✗ Il encaisse. Cette question revient demain."} ${esc(l.explain || "")}${gain ? ` <b>${esc(gain)}</b>` : ""}</p><button class="btn" id="dnext">${D.i < D.q.length ? "Question suivante" : "Fin du combat"}</button>`;
+        document.querySelector("#sheet-body #dfb").innerHTML = `<p class="note">${good ? "✓ Coup critique !" : "✗ Il encaisse. Cette question revient demain."} ${(R.cid === "nl" || R.cid === "jp") && l.title ? `<b>${esc(l.title)}${/[.!?…]$/.test(l.title) ? "" : "."}</b> ` : ""}${esc(l.explain || "")}${gain ? ` <b>${esc(gain)}</b>` : ""}</p><button class="btn" id="dnext">${D.i < D.q.length ? "Question suivante" : "Fin du combat"}</button>`;
         document.querySelector("#sheet-body #dnext").onclick = show;
       });
     };
