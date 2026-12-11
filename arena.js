@@ -152,18 +152,18 @@
 
   // ---------- Bestiaire ----------
   const BEASTS = [
-    { n: "Fantôme NULL", s: "NULL", c: "#9a978f", k: "ghost", t: "Il hante les colonnes vides." },
-    { n: "Jumeau Doublon", s: "×2", c: "#6b9bff", k: "twins", t: "Il existe deux fois. Au moins." },
-    { n: "Prompt Flou", s: "?!", c: "#b58cff", k: "cloud", t: "Personne ne sait ce qu'il veut." },
-    { n: "Bug 404", s: "404", c: "#4fd1d9", k: "bug", t: "Introuvable, mais il frappe." },
-    { n: "Golem Cartésien", s: "⨯", c: "#ff9a52", k: "golem", t: "Une jointure oubliée, un million de lignes." },
-    { n: "Fuite Mémoire", s: "RAM", c: "#7ed957", k: "slime", t: "Il grossit tant qu'on ne le libère pas." },
-    { n: "Hallucination", s: "≈", c: "#ff7aa8", k: "jelly", t: "Sûre d'elle, et fausse." },
-    { n: "Chauve-Spam", s: "@", c: "#c0a0ff", k: "bat", t: "Il arrive par milliers dans ta boîte." },
-    { n: "Sablier Timeout", s: "30s", c: "#ffd166", k: "hourglass", t: "Il te fait attendre, puis il frappe." },
-    { n: "Kraken Regex", s: ".*", c: "#ff6b6b", k: "kraken", t: "Personne ne comprend ses tentacules." },
-    { n: "Verrou Deadlock", s: "🔒", c: "#9ad1ff", k: "lock", t: "Il attend l'autre, qui l'attend." },
-    { n: "Legacy Mainframe", s: "COBOL", c: "#ffd166", k: "mainframe", t: "Mini-boss. Il était là avant toi." }
+    { n: "Fantôme NULL", w: "nullard", s: "NULL", c: "#9a978f", k: "ghost", t: "Il hante les colonnes vides." },
+    { n: "Jumeau Doublon", w: "doublonnet", s: "×2", c: "#6b9bff", k: "twins", t: "Il existe deux fois. Au moins." },
+    { n: "Prompt Flou", w: "orphelune", s: "?!", c: "#b58cff", k: "cloud", t: "Personne ne sait ce qu'il veut." },
+    { n: "Bug 404", w: "coquillard", s: "404", c: "#4fd1d9", k: "bug", t: "Introuvable, mais il frappe." },
+    { n: "Golem Cartésien", w: "silotaure", s: "⨯", c: "#ff9a52", k: "golem", t: "Une jointure oubliée, un million de lignes." },
+    { n: "Fuite Mémoire", w: "fuitarde", s: "RAM", c: "#7ed957", k: "slime", t: "Il grossit tant qu'on ne le libère pas." },
+    { n: "Hallucination", w: "hallucinox", s: "≈", c: "#ff7aa8", k: "jelly", t: "Sûre d'elle, et fausse." },
+    { n: "Chauve-Spam", w: "orphelune", s: "@", c: "#c0a0ff", k: "bat", t: "Il arrive par milliers dans ta boîte." },
+    { n: "Sablier Timeout", w: "derivore", s: "30s", c: "#ffd166", k: "hourglass", t: "Il te fait attendre, puis il frappe." },
+    { n: "Kraken Regex", w: "encodrak", s: ".*", c: "#ff6b6b", k: "kraken", t: "Personne ne comprend ses tentacules." },
+    { n: "Verrou Deadlock", w: "formatox", s: "🔒", c: "#9ad1ff", k: "lock", t: "Il attend l'autre, qui l'attend." },
+    { n: "Legacy Mainframe", w: "mainframor", s: "COBOL", c: "#ffd166", k: "mainframe", t: "Mini-boss. Il était là avant toi." }
   ];
   const RANKS = ["10e kyu", "9e kyu", "8e kyu", "7e kyu", "6e kyu", "5e kyu", "4e kyu", "3e kyu", "2e kyu", "1er kyu", "1er dan", "2e dan", "3e dan", "4e dan", "5e dan"];
   const rankIdx = a => Math.min(RANKS.length - 1, Math.floor((a.rp || 0) / 100));
@@ -196,6 +196,9 @@
     // v5.2 : illustration dessinée du boss d'arc (data/art.js) si elle existe.
     const AF = (window.ART || {}).foe || {}, arc = (window.ARCS || []).find(x => x.foe && f && x.foe.n === f.n);
     if (arc && AF[arc.id]) return `<img class="art-foe" src="img/${esc(AF[arc.id])}" alt="${esc(f.n)}" width="${size}" height="${size}" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;display:block" decoding="async">`;
+    // v7.4 : les adversaires classiques prennent l'illustration du monstre sauvage associé (champ w, ART.wild).
+    const AW = (window.ART || {}).wild || {};
+    if (f && f.w && AW[f.w]) return `<img class="art-foe wild" src="img/${esc(AW[f.w])}" alt="${esc(f.n)}" width="${size}" height="${size}" style="width:${size}px;height:${size}px;object-fit:contain;display:block" decoding="async">`;
     // Rendu moderne : dégradé de volume, contour teinté, regard en amande lumineux
     const u = Math.random().toString(36).slice(2, 7), ink = "#14101c";
     const mix = (hex, t) => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, m = v => Math.round(t > 0 ? v + (255 - v) * t : v * (1 + t)); return `rgb(${m(r)},${m(g)},${m(b)})`; };

@@ -165,7 +165,10 @@
     if (!st.daily || st.daily.d !== today()) { st.daily = build(); APP().save(); }
     return st.daily;
   }
-  const foeOf = D => { const arc = (window.ARCS || []).find(x => x.id === D.arc); return arc ? arc.foe : { n: "Ombre de la routine", s: "zzz", c: "#b58cff", k: "cloud", t: "Elle gagne quand tu remets à demain." }; };
+  // v7.4 (demandé par João) : un monstre sauvage illustré différent chaque jour (ISLES.WILD), le boss d'arc reste dans la bannière d'arc.
+  const wildOfDay = D => { const W = (window.ISLES || {}).WILD || []; if (!W.length) return null; const n = Math.round(new Date(D.d + "T12:00:00") / 864e5), w = W[((n % W.length) + W.length) % W.length]; return { n: w.n, w: w.id, s: "", c: w.c, k: w.k, t: w.t }; };
+  const foeOf = D => wildOfDay(D) || foeArc(D);
+  const foeArc = D => { const arc = (window.ARCS || []).find(x => x.id === D.arc); return arc ? arc.foe : { n: "Ombre de la routine", s: "zzz", c: "#b58cff", k: "cloud", t: "Elle gagne quand tu remets à demain." }; };
   const need = D => Math.ceil(D.q.length * .6);
   const ROUNDS = { 1: "Round 1 · Révisions", 2: "Round 2 · La voie de l'arc", 3: "Round 3 · Question d'examen", 4: "Round 4 · Cas de mission", 5: "Round 5 · Langue" };
 

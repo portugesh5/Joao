@@ -1464,3 +1464,4 @@ body:not(.th-kit):not(.th-sh) .isl{color:#eef}
 .cr-bar{height:10px;border-radius:6px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:10px}.cr-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a1e,#5b9bff)}
 body.th-sh .cr-f,body.th-sh .cr-tabs button,body.th-sh .cr-mode button{border-color:#111}
 .t-nav button{min-width:0!important;padding-left:6px!important;padding-right:6px!important}
+img.art-foe.wild{background:none!important;border-radius:0!important;filter:drop-shadow(0 3px 0 rgba(31,43,74,.25))}
