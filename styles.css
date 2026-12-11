@@ -1465,3 +1465,15 @@ body:not(.th-kit):not(.th-sh) .isl{color:#eef}
 body.th-sh .cr-f,body.th-sh .cr-tabs button,body.th-sh .cr-mode button{border-color:#111}
 .t-nav button{min-width:0!important;padding-left:6px!important;padding-right:6px!important}
 img.art-foe.wild{background:none!important;border-radius:0!important;filter:drop-shadow(0 3px 0 rgba(31,43,74,.25))}
+/* v7.6 : boss d'arc replié (on l'ouvre pour le texte et les objectifs) */
+.t-arcd{padding:10px 12px}
+.t-arcd>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer}
+.t-arcd>summary::-webkit-details-marker{display:none}
+.t-arcd .t-foe.sm{position:static!important;width:56px;height:56px;flex:none}
+.t-arcd .t-foe.sm .t-art,.t-arcd .t-foe.sm img,.t-arcd .t-foe.sm svg{width:56px!important;height:56px!important;border-radius:50%}
+.t-arcd .t-arcs{flex:1;min-width:0}
+.t-arcd h2{width:auto!important;font-size:18px!important;margin:4px 0!important}
+.t-arcd .t-hp{width:100%!important;margin:0!important}
+.t-arcd .t-arcx{font-size:22px;transition:transform .2s}
+.t-arcd[open] .t-arcx{transform:rotate(90deg)}
+.t-arcd>p{width:auto!important;margin-top:10px!important}

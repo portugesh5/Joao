@@ -171,6 +171,8 @@
     const q = s => v.querySelector(s);
     v.querySelectorAll("[data-en]").forEach(b => b.onclick = () => { const first = energy() == null; setEnergy(+b.dataset.en); page(); if (first) toast("Case 1 encrée · ta page est calée sur ton énergie"); checkInk(); });
     q("#tgo") && (q("#tgo").onclick = () => { APP.track("tome:train"); tr.go(); });
+    // v7.6 : toute la case L'entraînement lance le combat d'un geste.
+    { const g = q("#tgo"), pn = g && g.closest(".t-pn"); if (pn) { pn.style.cursor = "pointer"; pn.addEventListener("click", e => { if (!e.target.closest("button,a,input")) g.click(); }); } }
     q("#mdone") && (q("#mdone").onclick = () => { K().setTask(m.id, { done: true, doneAt: T }); tm().mission = { ...sub(tm().mission), [T]: m.id }; APP.markDone("keiko"); APP.track("task:done"); APP.save(); vib([10, 40, 10]); page(); toast(`${cat.k} Mission accomplie`); checkInk(); });
     q("#mnext") && (q("#mnext").onclick = () => { tm().skip = { [T]: (sub(tm().skip)[T] || 0) + 1 }; APP.saveLocal(); page(); });
     q("#tnews") && (q("#tnews").onclick = () => { world(); U().openNews(); });
@@ -266,19 +268,29 @@
       return { cid, k: c.kanji, n: c.name.replace(/^Voie (du |de l'|des |de la |de )/, ""), color: c.color || "#ffb066", g: g ? g.name : "", done: d, total: tot, pct: g ? Math.round(d / tot * 100) : 100, passed, master: !g, ready: !!g && d >= tot && g.exam && g.exam.kind === "quiz" };
     });
   }
+  // v7.6 : le Combat du jour en pop-up, une fois par jour, à l'ouverture de l'onglet Combat (s'il n'est pas déjà livré).
+  function dailyPop() {
+    const D = window.DAILY; if (!D || !window.ARENA || S.dailyPop === T || !document.getElementById("sheet").hidden) return;
+    const st = S.daily; if (st && st.d === T && st.done) return;
+    const html = D.card(); if (!html || html.indexOf('id="dgo"') < 0) return;
+    S.dailyPop = T; APP.save();
+    setTimeout(() => { APP.open(`<div class="t-dpop">${html}<button class="btn ghost" id="dlater" style="width:100%;margin-top:10px">Plus tard</button><p class="fsub" style="text-align:center">Tu le retrouves sur ta page, case L'entraînement.</p></div>`);
+      const b = document.querySelector("#sheet-body"); if (!b) return; D.wireCard(b, () => rerender()); const l = b.querySelector("#dlater"); if (l) l.onclick = () => APP.close(); }, 350);
+  }
   function combat() {
     const v = $v(), a = arc(), D = window.DAILY;
     const f = a ? a.arc.foe : null;
     v.innerHTML = `
       <div class="t-top"><div><small>${a ? `Arc ${a.idx} · ${esc(a.arc.n)}` : "Entre deux arcs"}</small><h1>Combat</h1></div>${a && !a.future ? `<span class="t-vol">${a.left} j restants</span>` : ""}</div>
-      ${a ? `<section class="t-arc"><div class="t-foe big">${foeSvg(f, 140)}</div>
-        <span class="t-chip" style="color:var(--t-pk)">Boss d'arc${a.future ? " · bientôt" : ` · J${a.day}/21`}</span>
-        <h2>${esc(f.n)}</h2><p>${esc(f.t)}</p>
-        <div class="t-hp" style="width:58%"><i style="width:${Math.round(100 - a.ok / a.goals.length * 100)}%"></i></div>
+      ${a ? `<details class="t-arc t-arcd" ${S.arcOpen ? "open" : ""}><summary><div class="t-foe sm">${foeSvg(f, 56)}</div><div class="t-arcs">
+        <span class="t-chip" style="color:var(--t-pk)">Boss d'arc${a.future ? " · bientôt" : ` · J${a.day}/21`} · ${a.ok}/${a.goals.length}</span>
+        <h2>${esc(f.n)}</h2>
+        <div class="t-hp"><i style="width:${Math.round(100 - a.ok / a.goals.length * 100)}%"></i></div></div><b class="t-arcx">›</b></summary>
+        <p>${esc(f.t)}</p>
         <ul class="t-goals">${a.goals.map((g, i) => `<li class="${g.ok ? "ok" : "act"}" ${g.ok ? "" : `data-goal="${a.arc.id}:${i}"`}><span>${g.ok ? "✓" : ""}</span>${esc(g.t)}${g.ok ? "" : "<b>›</b>"}</li>`).join("")}</ul>
         ${a.arc.mission ? `<details class="t-mission"><summary>La mission · ${esc(a.arc.mission.client)}</summary><p>${esc(a.arc.mission.brief)}</p></details>` : ""}
-      </section>` : ""}
-      ${D ? `<section class="t-slot">${D.card()}</section>` : ""}
+      </details>` : ""}
+      <!-- v7.6 (demandé par João) : le Combat du jour n'est plus une carte ici, il s'ouvre en pop-up une fois par jour (dailyPop). -->
       ${(() => { const n = window.ARENA ? window.ARENA.dueList(A()).length : 0; return n ? `<button class="t-card t-rowb" id="trev"><b>復</b><span><strong>Révisions du jour · ${n}</strong><small>Ce que tu as appris revient au bon moment : 1, 3 puis 7 jours</small></span>›</button>` : ""; })()}
       ${window.ISLES ? `<p class="t-h2">Ton archipel · ${voies().length} îles, un compagnon par thème</p>${window.ISLES.map()}` : ""}
       <p class="t-h2" ${window.ISLES ? "hidden" : ""}>Tes techniques · ${voies().length} voies</p>
@@ -288,7 +300,8 @@
       <!-- v6.4 (demandé par João le 2026-12-10 : « n'ont plus lieu d'être ») : masqués, pas supprimés. #tdojo sert encore au bouton Révisions. -->
       <details class="t-more" id="tdojod" hidden><summary>Dojo complet : quête, défis SQL et Python, anciens parcours</summary><div id="tdojo"></div></details>
       <details class="t-more" id="tfight" hidden><summary>Arène libre et ton compagnon</summary><div id="tfighter"></div></details>`;
-    if (D) D.wireCard(v, () => combat());
+    const ad = v.querySelector(".t-arcd"); if (ad) ad.ontoggle = () => { S.arcOpen = ad.open; APP.save(); };
+    dailyPop();
     if (window.DAILY && window.DAILY.wireGoals) window.DAILY.wireGoals(v);
     if (window.ISLES) window.ISLES.wire(v);
     setTimeout(arcVictory, 900);
