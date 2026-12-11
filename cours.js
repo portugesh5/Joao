@@ -5,7 +5,7 @@
   const APP = () => window.APP, D = () => window.COURS_DATA || {};
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const S = () => APP().store;
-  const ORDER = ["js", "py", "sql"];
+  const ORDER = ["js", "py", "sql", "ia", "agents", "claude"]; // v7.8 : vague 3 (IA, Agents, Claude)
 
   // ---------- Affichage d'un résultat ----------
   function outHtml(o, live) {

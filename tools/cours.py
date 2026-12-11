@@ -869,6 +869,9 @@ D("sql", 9, "Les domaines", "Le domaine de chaque email non vide (ce qui suit le
 D("sql", 10, "La réconciliation finale", "Les lignes (id, nom, email) de la source qui ne sont pas identiques dans la cible.",
 "SELECT id, nom, email FROM clients_src\n___\nSELECT id, nom, email FROM clients_cible;", "SELECT id, nom, email FROM clients_src\nEXCEPT\nSELECT id, nom, email FROM clients_cible;", indice="L'opérateur d'ensemble qui garde ce qui est à gauche et pas à droite.")
 
+# Vague 3 (IA, Agents, Claude) : fichier à part, mêmes fonctions et mêmes vérifications.
+exec(open(os.path.join(ROOT, "tools", "cours_v3.py"), encoding="utf-8").read())
+
 # =====================================================================================
 # Exécution et vérifications
 # =====================================================================================

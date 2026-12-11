@@ -1483,3 +1483,5 @@ img.art-foe.wild{background:none!important;border-radius:0!important;filter:drop
 .t-qb b{font-size:20px}.t-qb span{font-weight:800}.t-qb small{opacity:.75;font-size:12px}
 .t-moiseg{margin:0 0 12px}
 body.th-sh .t-qb{border-color:#111;box-shadow:3px 3px 0 #111;background:#fff8e8}
+/* v7.8 : 6 voies dans le Cours, 3 par ligne */
+.cr-tabs{flex-wrap:wrap}.cr-tabs button{flex:1 1 calc(33.3% - 6px)}
