@@ -591,7 +591,7 @@
       </div>`;
     }).join("")}</div>`;
   }
-  function openVoie(cid, root, gsel) {
+  function openVoie(cid, root, gsel, opt) {
     const a = A(), c = CU[cid];
     const st = c.grades.map(g => gradeState(a, g));
     const gi = gsel != null ? gsel : Math.max(0, st.findIndex(s => !s.passed) < 0 ? c.grades.length - 1 : st.findIndex(s => !s.passed));
@@ -628,6 +628,9 @@
     if (rt) rt.onclick = () => { const a2 = A(); if (a2.ryo < RETRY_PRICE) return; a2.ryo -= RETRY_PRICE; a2.retryDay = a2.retryDay || {}; a2.retryDay[g.key] = window.APP.today; delete a2.examTry[g.key]; save(); window.APP.track("retry:" + g.key); openVoie(cid, root, gi); };
     const dr = document.querySelector("#sheet-body #drill");
     if (dr) dr.onclick = () => examDrill(cid, gi, root);
+    // v8.0 (João : « je dois redescendre toute la liste ») : leçons finies, examen pas encore passé = on descend tout de suite à l'examen.
+    if (!s.passed && s.open && s.done >= s.total) { const tgt = ex || dr || document.querySelector("#sheet-body #retry"); if (tgt) setTimeout(() => tgt.scrollIntoView({ block: "center", behavior: "smooth" }), 120); }
+    if (opt && opt.exam && ex) ex.click();
   }
   // Entraînement d'examen : questions inédites du grade (g.drill) + leçons du grade tirées au hasard, avec correction, sans limite.
   // v5.9 (demandé par João) : correction complète à la fin d'un examen ou d'un entraînement, erreurs d'abord.
@@ -974,5 +977,5 @@
     return window._py;
   }
 
-  window.ARENA = { engines: { sqlDb: (seed) => sqlDb(seed), pyodide: () => pyodide() }, foeSvg, dueList, level, findLesson, openLesson, openVoie: cid => openVoie(cid, null), voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, beasts: () => BEASTS.slice(), bosses: () => BOSSES.slice(), bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
+  window.ARENA = { engines: { sqlDb: (seed) => sqlDb(seed), pyodide: () => pyodide() }, foeSvg, dueList, level, findLesson, openLesson, openVoie: (cid, opt) => openVoie(cid, null, undefined, opt), voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, beasts: () => BEASTS.slice(), bosses: () => BOSSES.slice(), bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
 })();

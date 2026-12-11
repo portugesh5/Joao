@@ -136,7 +136,7 @@
       <button class="btn ghost" id="ivoie">${s.ready ? `🏆 Défier ${esc(champ(cid).n)}` : "Continuer la voie"}</button></div>`, "--accent");
     document.querySelector("#sheet-body #iwild").onclick = () => battle(cid);
     const ic = document.querySelector("#sheet-body #icours"); if (ic) ic.onclick = () => { APP().store.coursVoie = cid; APP().close(); APP().goTab && APP().goTab("cours"); };
-    document.querySelector("#sheet-body #ivoie").onclick = () => AR().openVoie(cid);
+    document.querySelector("#sheet-body #ivoie").onclick = () => AR().openVoie(cid, s.ready ? { exam: true } : null);
   }
 
   // ---------- Combat sauvage ----------
