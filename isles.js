@@ -237,5 +237,9 @@
     show();
   }
 
-  window.ISLES = { map, wire, open, battle, state, PAIR, CHAMPS, champ, champArt, champHead, WILD, TIER };
+  // v7.7 : îles prêtes pour le combat rapide (au moins une question apprise).
+  function ready() { const a = A(), done = a.done || {}, t = today(); return ORDER.filter(cid => (window.CURSUS || {})[cid]).map(cid => { const c = window.CURSUS[cid];
+    const L = c.grades.flatMap(g => g.lessons.filter(l => done[l.id] && l.quiz && !l.speak)), due = L.filter(l => a.rev && a.rev[l.id] && a.rev[l.id].due <= t).length;
+    return { cid, k: c.kanji || "", n: c.name.replace(/^Voie (du |de l'|des |de la |de )/, ""), n2: L.length, due }; }).filter(x => x.n2 > 0).sort((x, y) => y.due - x.due); }
+  window.ISLES = { ready, map, wire, open, battle, state, PAIR, CHAMPS, champ, champArt, champHead, WILD, TIER };
 })();

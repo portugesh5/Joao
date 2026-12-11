@@ -422,13 +422,30 @@
   function nav() {
     if (document.querySelector(".t-nav")) return;
     const n = document.createElement("nav"); n.className = "t-nav";
-    n.innerHTML = `<button data-t="page"><b>頁</b>La page</button><button data-t="combat"><b>戦</b>Combat</button><button data-t="cours"><b>学</b>Cours</button><button class="t-kiai" id="tkiai" aria-label="Kiai : dicter une mission"><span>声</span></button><button data-t="tome"><b>巻</b>Le tome</button><button data-t="moi"><b>己</b>Moi</button>`;
+    n.innerHTML = `<button data-t="page"><b>頁</b>La page</button><button data-t="combat"><b>戦</b>Combat</button><button class="t-kiai" id="tkiai" aria-label="Combat rapide"><span>⚡</span></button><button data-t="cours"><b>学</b>Cours</button><button data-t="moi"><b>己</b>Moi</button>`;
     document.body.appendChild(n);
     n.querySelectorAll("[data-t]").forEach(b => b.onclick = () => APP.goTab(b.dataset.t));
-    n.querySelector("#tkiai").onclick = () => kiai(true);
+    // v7.7 (demandé par João) : le bouton du milieu lance un combat rapide ; la dictée Kiai reste dans la case « Vide ta tête ».
+    n.querySelector("#tkiai").onclick = () => quick();
+  }
+  // ⚡ Combat rapide : un domaine (ou au hasard), un monstre sauvage, des questions déjà apprises (révision comptée).
+  function quick() {
+    const I = window.ISLES; if (!I || !I.ready) return;
+    const R = I.ready(); APP.track("tome:quick");
+    if (!R.length) { APP.open(`<div class="t-qk"><p class="stype">⚡ Combat rapide</p><h3>Pas encore de questions</h3><p class="fsub">Le combat rapide reprend ce que tu as déjà appris. Fais une première leçon dans une île de l'onglet Combat.</p></div>`); return; }
+    const go = cid => { APP.close(); setTimeout(() => I.battle(cid), 120); };
+    APP.open(`<div class="t-qk"><p class="stype">⚡ Combat rapide</p><h3>Quel domaine ?</h3><p class="fsub">Un monstre sauvage, tes questions déjà apprises : ryō, niveau du compagnon, et ça compte comme révision.</p>
+      <button class="btn big" data-q="*" style="width:100%;margin:10px 0">🎲 Au hasard</button>
+      <div class="t-qgrid">${R.map(x => `<button class="t-qb" data-q="${x.cid}"><b>${esc(x.k)}</b><span>${esc(x.n)}</span><small>${x.n2} question${x.n2 > 1 ? "s" : ""}${x.due ? ` · ${x.due} à revoir` : ""}</small></button>`).join("")}</div></div>`);
+    document.querySelectorAll("#sheet-body [data-q]").forEach(b => b.onclick = () => { const q = b.dataset.q; go(q === "*" ? R[Math.floor(Math.random() * R.length)].cid : q); });
   }
   function mark(name) { cur = name; document.querySelectorAll(".t-nav [data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === name)); }
-  const VIEWS = { page, combat, tome, moi, cours: () => { const v = $v(); if (window.COURS) window.COURS.view(v); window.scrollTo(0, 0); } };
+  // v7.7 (demandé par João) : Le tome et Moi fusionnés dans 己 Moi, bascule « Ma fiche » / « Mon tome » (S.moiMode).
+  const moiSeg = () => { const v = $v(), t = S.moiMode === "tome", d = document.createElement("div"); d.className = "cr-mode t-moiseg";
+    d.innerHTML = `<button class="${t ? "" : "on"}" data-mm="fiche">己 Ma fiche</button><button class="${t ? "on" : ""}" data-mm="tome">巻 Mon tome</button>`;
+    v.prepend(d); d.querySelectorAll("[data-mm]").forEach(b => b.onclick = () => { S.moiMode = b.dataset.mm; APP.save(); VIEWS.moi(); window.scrollTo(0, 0); }); };
+  const moiAll = () => { (S.moiMode === "tome" ? tome : moi)(); moiSeg(); };
+  const VIEWS = { page, combat, tome: () => { S.moiMode = "tome"; mark("moi"); moiAll(); }, moi: moiAll, cours: () => { const v = $v(); if (window.COURS) window.COURS.view(v); window.scrollTo(0, 0); } };
   window.TOME_ARCWIN = arcVictory;
   function show(name) { if (document.body.classList.contains("t-kiosk")) document.body.classList.remove("t-kiosk"); mark(name); VIEWS[name](); }
   function rerender() { if (document.body.classList.contains("t-kiosk")) return kiosque(); (VIEWS[cur] || page)(); }
@@ -458,5 +475,5 @@
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "kit" ? "#2f5fa7" : t === "shonen" ? "#ff8a1e" : "#0a0a0e";
   }
 
-  window.TOME = { on, init, show, rerender, page, combat, tome, moi, kiai, kiosque, exitKiosque, cases, score, toast, get cur() { return cur; } };
+  window.TOME = { on, init, show, quick, rerender, page, combat, tome, moi, kiai, kiosque, exitKiosque, cases, score, toast, get cur() { return cur; } };
 })();
