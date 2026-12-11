@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-10",
+  updated: "2026-12-11",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -14,15 +14,15 @@ window.CONTENT = {
         { h: "Pour toi", p: "Un agent qui traite un sinistre lit des données migrées : si la police, le client ou la garantie sont mal mappés, il se trompe en série. Ta phrase d'entretien : « I make insurance data reliable enough for AI agents to act on it »." }
       ]},
     { id: "psy", label: "Psycho", sfx: "ピカッ", icon: "心", color: "--psy",
-      title: "Rater un examen, c'est de l'entraînement",
-      teaser: "Ce que la science de l'apprentissage dit d'un échec.",
+      title: "Mélanger les exercices : plus dur, mais ça reste",
+      teaser: "Pourquoi 30 leçons d'affilée sur un seul thème trompent ton cerveau.",
       items: [
-        { h: "Se tester fait retenir", p: "Étude de Roediger et Karpicke (Psychological Science, 2006) : des étudiants qui se testaient sur un texte en retenaient nettement plus une semaine après que ceux qui le relisaient. Chercher la réponse grave la notion, relire donne seulement l'impression de savoir." },
-        { h: "Le piège de la vitesse", p: "Enchaîner 30 leçons d'affilée donne une sensation de maîtrise, mais la mémoire consolide entre les séances. Mieux vaut 2 ou 3 niveaux par jour, puis y revenir le lendemain : c'est l'effet d'espacement, le principe de tes révisions." },
-        { h: "Lire l'erreur, pas le score", p: "Après un examen raté, note les 2 ou 3 questions qui t'ont surpris et la notion derrière chacune. Un échec qui pointe une notion précise vaut plus qu'une réussite au hasard." },
-        { h: "Comme un passage de grade", p: "En aïkido, on ne repasse pas un grade le jour même : on retourne au tatami. Ton examen de Python se retente demain, et les leçons ont été enrichies des notions qui manquaient." }
+        { h: "L'expérience", p: "Rohrer et Taylor (Instructional Science, 2007) : des étudiants s'entraînent à calculer le volume de plusieurs sortes de solides, soit par blocs (une sorte à la fois), soit mélangés. Pendant l'entraînement, les « blocs » réussissent 89 %, les « mélangés » 60 %." },
+        { h: "Le renversement", p: "Une semaine plus tard, au test : 63 % pour les mélangés, 20 % pour les blocs. Les blocs se sentaient forts parce qu'ils savaient déjà quelle méthode employer. Le mélange oblige à reconnaître le type de problème, et c'est ça qu'un examen demande." },
+        { h: "Ce que ça veut dire pour toi", p: "Quand tu enchaînes 30 leçons SQL d'un coup, tu réussis parce que la notion est dans ta tête depuis 2 minutes. L'examen, lui, mélange NULL, jointures, fenêtres et dates sans prévenir. L'entraînement d'examen SQL (🥋 dans l'île) mélange justement 12 pièges inédits." },
+        { h: "Le geste simple", p: "Le combat sauvage de l'Archipel et le Combat du jour mélangent déjà les voies. Avant de retenter un examen, fais un entraînement mélangé à 10/12 : si ça passe à froid, c'est acquis." }
       ],
-      note: "Infos générales, pas un avis médical." },
+      note: "Infos générales sur l'apprentissage, pas un avis médical." },
     { id: "kiz", label: "Kizuna", sfx: "ガチャ", icon: "絆", color: "--kiz",
       title: "Trois semaines avant Noël : la checklist Kizuna",
       teaser: "Ce qui fait vendre une pièce imprimée en décembre.",

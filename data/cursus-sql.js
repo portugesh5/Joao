@@ -635,7 +635,141 @@ window.CURSUS.sql = {
      }
     ],
     "pass": 10
-   }
+   },
+   "drill": [
+    {
+     "code": "CREATE TABLE polices(id INT, agent TEXT);\nINSERT INTO polices VALUES (1,'Lea'),(2,NULL),(3,'Lea'),(4,'Max');\n\nSELECT COUNT(*), COUNT(agent), COUNT(DISTINCT agent) FROM polices;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "4 | 3 | 2",
+      "4 | 4 | 3",
+      "3 | 3 | 2"
+     ],
+     "answer": 0,
+     "explain": "COUNT(*) compte les 4 lignes, COUNT(agent) saute le NULL (3), COUNT(DISTINCT agent) garde Lea et Max (2). Trois chiffres différents pour la même table : précise toujours lequel tu annonces au métier."
+    },
+    {
+     "code": "SELECT 9 / 4, 9 % 4, 9 / 4.0;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "2 | 1 | 2.25",
+      "2.25 | 1 | 2.25",
+      "2 | 2 | 2.25"
+     ],
+     "answer": 0,
+     "explain": "Entre deux entiers, / coupe la virgule (2) et % donne le reste (1). Un seul décimal (4.0) et tu obtiens 2.25. Piège classique dans un taux de réussite : écris 100.0 * ok / total."
+    },
+    {
+     "code": "SELECT COALESCE(NULL, 0) + 5, NULL = NULL, NULL IS NULL;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "5 | NULL | 1",
+      "NULL | 1 | 1",
+      "5 | 1 | 1"
+     ],
+     "answer": 0,
+     "explain": "COALESCE remplace le NULL par 0, donc 5. NULL = NULL ne vaut pas vrai mais NULL (inconnu) : pour tester un vide, c'est IS NULL, qui renvoie 1 (vrai)."
+    },
+    {
+     "code": "CREATE TABLE clients(id INT, nom TEXT);\nCREATE TABLE contrats(id INT, client_id INT);\nINSERT INTO clients VALUES (1,'Ana'),(2,'Bob');\nINSERT INTO contrats VALUES (10,1),(11,1),(12,3);\n\nSELECT c.nom, COUNT(k.id)\nFROM clients c LEFT JOIN contrats k ON k.client_id = c.id\nGROUP BY c.nom ORDER BY c.nom;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "Ana | 2\nBob | 0",
+      "Ana | 2\nBob | 1",
+      "Ana | 2"
+     ],
+     "answer": 0,
+     "explain": "LEFT JOIN garde Bob même sans contrat, et COUNT(k.id) compte 0 pour lui car k.id est NULL. Le contrat 12 (client 3 inconnu) disparaît : c'est un orphelin, à chercher avec une autre requête."
+    },
+    {
+     "code": "CREATE TABLE ventes(region TEXT, montant INT);\nINSERT INTO ventes VALUES ('BW',100),('BW',300),('NA',50),('NA',20),('LG',500);\n\nSELECT region, SUM(montant) FROM ventes\nWHERE montant > 30\nGROUP BY region HAVING SUM(montant) > 60\nORDER BY region;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "BW | 400\nLG | 500",
+      "BW | 400\nLG | 500\nNA | 70",
+      "BW | 400\nLG | 500\nNA | 50"
+     ],
+     "answer": 0,
+     "explain": "WHERE filtre les lignes AVANT le regroupement (le 20 de NA disparaît), HAVING filtre les groupes APRÈS : NA ne fait plus que 50, sous la barre de 60."
+    },
+    {
+     "code": "CREATE TABLE src(id INT);\nCREATE TABLE cible(id INT);\nINSERT INTO src VALUES (1),(2),(3);\nINSERT INTO cible VALUES (2),(NULL);\n\nSELECT COUNT(*) FROM src WHERE id NOT IN (SELECT id FROM cible);",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "0",
+      "2",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Le piège le plus sournois du SQL : un seul NULL dans la sous-requête et NOT IN ne renvoie plus rien, car « 1 <> NULL » est inconnu. Pour chercher les manquants, préfère NOT EXISTS ou un LEFT JOIN ... IS NULL."
+    },
+    {
+     "code": "CREATE TABLE t(prime INT);\nINSERT INTO t VALUES (NULL),(0),(250);\n\nSELECT prime, CASE WHEN prime IS NULL THEN 'vide'\n                   WHEN prime = 0 THEN 'zéro'\n                   ELSE 'ok' END\nFROM t ORDER BY prime;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "NULL | vide\n0 | zéro\n250 | ok",
+      "NULL | ok\n0 | zéro\n250 | ok",
+      "0 | zéro\n250 | ok\nNULL | vide"
+     ],
+     "answer": 0,
+     "explain": "Le CASE teste dans l'ordre et s'arrête au premier vrai. Le NULL est rattrapé par IS NULL ; sans cette ligne, il tomberait dans ELSE. Et en SQLite, ORDER BY place les NULL en premier."
+    },
+    {
+     "code": "CREATE TABLE sinistres(id INT, montant INT);\nINSERT INTO sinistres VALUES (1,100),(2,900),(3,400);\n\nWITH gros AS (SELECT * FROM sinistres WHERE montant >= 400)\nSELECT COUNT(*), SUM(montant) FROM gros;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "2 | 1300",
+      "3 | 1400",
+      "1 | 900"
+     ],
+     "answer": 0,
+     "explain": "Le WITH nomme une table temporaire (gros) qui ne garde que 900 et 400. La requête finale lit cette table : 2 lignes, 1300 au total. C'est une sous-requête, en plus lisible."
+    },
+    {
+     "code": "CREATE TABLE t(agence TEXT, prime INT);\nINSERT INTO t VALUES ('A',300),('A',100),('B',200),('B',500);\n\nSELECT agence, prime, ROW_NUMBER() OVER (PARTITION BY agence ORDER BY prime DESC)\nFROM t ORDER BY agence, prime DESC;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "A | 300 | 1\nA | 100 | 2\nB | 500 | 1\nB | 200 | 2",
+      "A | 300 | 1\nA | 100 | 2\nB | 500 | 3\nB | 200 | 4",
+      "A | 300 | 2\nA | 100 | 1\nB | 500 | 2\nB | 200 | 1"
+     ],
+     "answer": 0,
+     "explain": "PARTITION BY remet le compteur à 1 pour chaque agence. Garder « rn = 1 » donne la plus grosse prime par agence : c'est aussi la technique de dédoublonnage la plus utilisée en migration."
+    },
+    {
+     "code": "CREATE TABLE m(mois INT, total INT);\nINSERT INTO m VALUES (1,100),(2,150),(3,120);\n\nSELECT mois, total - LAG(total) OVER (ORDER BY mois) FROM m ORDER BY mois;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "1 | NULL\n2 | 50\n3 | -30",
+      "1 | 0\n2 | 50\n3 | -30",
+      "1 | 100\n2 | 50\n3 | -30"
+     ],
+     "answer": 0,
+     "explain": "LAG lit la ligne d'avant. Le mois 1 n'a pas de « mois d'avant » : LAG vaut NULL et 100 - NULL donne NULL. Si tu veux 0, entoure avec COALESCE."
+    },
+    {
+     "code": "SELECT UPPER(TRIM('  be ')) || '-' || LENGTH('Wavre');",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "BE-5",
+      " BE -5",
+      "be-5"
+     ],
+     "answer": 0,
+     "explain": "TRIM retire les espaces autour, UPPER met en majuscules, || colle les textes et LENGTH compte 5 lettres. Nettoyer un code pays avant de comparer, c'est la base d'un contrôle de qualité."
+    },
+    {
+     "code": "CREATE TABLE src(id INT);\nCREATE TABLE cible(id INT);\nINSERT INTO src VALUES (1),(2),(2),(5);\nINSERT INTO cible VALUES (2),(3);\n\nSELECT id FROM src EXCEPT SELECT id FROM cible ORDER BY id;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "1\n5",
+      "1\n2\n5",
+      "3"
+     ],
+     "answer": 0,
+     "explain": "EXCEPT garde ce qui est dans src mais pas dans cible, et retire les doublons au passage : 1 et 5 n'ont pas été migrés. Dans l'autre sens (cible EXCEPT src), tu trouverais les lignes en trop, ici 3."
+    }
+   ]
   },
   {
    "n": 2,

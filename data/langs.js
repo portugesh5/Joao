@@ -60,6 +60,8 @@ window.LANGS = {
     { w: "予算", r: "yosan", f: "le budget", t: "Actu" },
     { w: "花札", r: "hanafuda", f: "les cartes à fleurs (le premier produit de Nintendo)", t: "Culture" },
     { w: "照合", r: "shōgō", f: "le rapprochement, la réconciliation (de données)", t: "Travail" },
+    { w: "熊", r: "kuma", f: "l'ours (kanji de l'année 2025 au Japon)", t: "Culture" },
+    { w: "投票", r: "tōhyō", f: "le vote, le scrutin", t: "Actu" },
     { w: "数独", r: "sūdoku", f: "le sudoku (« chiffre seul »)", t: "Culture" }
   ],
   nl: [
@@ -140,6 +142,8 @@ window.LANGS = {
     { w: "de regeringscrisis", f: "la crise gouvernementale", t: "Actu" },
     { w: "het rekenblad", f: "la feuille de calcul, le tableur (mot flamand pour Excel)", t: "Réunion data" },
     { w: "de betoging", f: "la manifestation (dans la rue)", t: "Actu" },
-    { w: "de schadeclaim", f: "la déclaration de sinistre (assurance)", t: "Travail" }
+    { w: "de schadeclaim", f: "la déclaration de sinistre (assurance)", t: "Travail" },
+    { w: "de onderhandelingen", f: "les négociations (ex. sur le budget fédéral)", t: "Actu" },
+    { w: "de uitzondering", f: "l'exception, le cas particulier (une ligne qui sort des règles)", t: "Réunion data" }
   ]
 };

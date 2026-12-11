@@ -377,6 +377,91 @@ INSERT INTO s VALUES ('2023-05-01'),('2024-01-02'),('2024-12-31');
 """, "SELECT strftime('%Y', d), COUNT(*) FROM s GROUP BY 1 ORDER BY 1;",
    ["2023 | 1\n2024 | 2", "2024 | 3", "05 | 1\n01 | 1\n12 | 1"], 0)
 
+# Entraînement d'examen du grade Débutant (ajouté le 2026-12-11 : examen vsql1 perdu le 2026-12-10).
+# 12 QCM inédits, un par piège de l'examen, avec explication ; vérifiés comme le reste.
+XD = []
+def xd(setup, query, options, answer, explain, q="Que renvoie cette requête ?"):
+    XD.append(dict(setup=D(setup), query=D(query), options=options, answer=answer, explain=explain, q=q))
+xd("""
+CREATE TABLE polices(id INT, agent TEXT);
+INSERT INTO polices VALUES (1,'Lea'),(2,NULL),(3,'Lea'),(4,'Max');
+""", "SELECT COUNT(*), COUNT(agent), COUNT(DISTINCT agent) FROM polices;",
+   ["4 | 3 | 2", "4 | 4 | 3", "3 | 3 | 2"], 0,
+   "COUNT(*) compte les 4 lignes, COUNT(agent) saute le NULL (3), COUNT(DISTINCT agent) garde Lea et Max (2). Trois chiffres différents pour la même table : précise toujours lequel tu annonces au métier.")
+xd("", "SELECT 9 / 4, 9 % 4, 9 / 4.0;", ["2 | 1 | 2.25", "2.25 | 1 | 2.25", "2 | 2 | 2.25"], 0,
+   "Entre deux entiers, / coupe la virgule (2) et % donne le reste (1). Un seul décimal (4.0) et tu obtiens 2.25. Piège classique dans un taux de réussite : écris 100.0 * ok / total.")
+xd("", "SELECT COALESCE(NULL, 0) + 5, NULL = NULL, NULL IS NULL;", ["5 | NULL | 1", "NULL | 1 | 1", "5 | 1 | 1"], 0,
+   "COALESCE remplace le NULL par 0, donc 5. NULL = NULL ne vaut pas vrai mais NULL (inconnu) : pour tester un vide, c'est IS NULL, qui renvoie 1 (vrai).")
+xd("""
+CREATE TABLE clients(id INT, nom TEXT);
+CREATE TABLE contrats(id INT, client_id INT);
+INSERT INTO clients VALUES (1,'Ana'),(2,'Bob');
+INSERT INTO contrats VALUES (10,1),(11,1),(12,3);
+""", """
+SELECT c.nom, COUNT(k.id)
+FROM clients c LEFT JOIN contrats k ON k.client_id = c.id
+GROUP BY c.nom ORDER BY c.nom;
+""", ["Ana | 2\nBob | 0", "Ana | 2\nBob | 1", "Ana | 2"], 0,
+   "LEFT JOIN garde Bob même sans contrat, et COUNT(k.id) compte 0 pour lui car k.id est NULL. Le contrat 12 (client 3 inconnu) disparaît : c'est un orphelin, à chercher avec une autre requête.")
+xd("""
+CREATE TABLE ventes(region TEXT, montant INT);
+INSERT INTO ventes VALUES ('BW',100),('BW',300),('NA',50),('NA',20),('LG',500);
+""", """
+SELECT region, SUM(montant) FROM ventes
+WHERE montant > 30
+GROUP BY region HAVING SUM(montant) > 60
+ORDER BY region;
+""", ["BW | 400\nLG | 500", "BW | 400\nLG | 500\nNA | 70", "BW | 400\nLG | 500\nNA | 50"], 0,
+   "WHERE filtre les lignes AVANT le regroupement (le 20 de NA disparaît), HAVING filtre les groupes APRÈS : NA ne fait plus que 50, sous la barre de 60.")
+xd("""
+CREATE TABLE src(id INT);
+CREATE TABLE cible(id INT);
+INSERT INTO src VALUES (1),(2),(3);
+INSERT INTO cible VALUES (2),(NULL);
+""", "SELECT COUNT(*) FROM src WHERE id NOT IN (SELECT id FROM cible);", ["0", "2", "1"], 0,
+   "Le piège le plus sournois du SQL : un seul NULL dans la sous-requête et NOT IN ne renvoie plus rien, car « 1 <> NULL » est inconnu. Pour chercher les manquants, préfère NOT EXISTS ou un LEFT JOIN ... IS NULL.")
+xd("""
+CREATE TABLE t(prime INT);
+INSERT INTO t VALUES (NULL),(0),(250);
+""", """
+SELECT prime, CASE WHEN prime IS NULL THEN 'vide'
+                   WHEN prime = 0 THEN 'zéro'
+                   ELSE 'ok' END
+FROM t ORDER BY prime;
+""", ["NULL | vide\n0 | zéro\n250 | ok", "NULL | ok\n0 | zéro\n250 | ok", "0 | zéro\n250 | ok\nNULL | vide"], 0,
+   "Le CASE teste dans l'ordre et s'arrête au premier vrai. Le NULL est rattrapé par IS NULL ; sans cette ligne, il tomberait dans ELSE. Et en SQLite, ORDER BY place les NULL en premier.")
+xd("""
+CREATE TABLE sinistres(id INT, montant INT);
+INSERT INTO sinistres VALUES (1,100),(2,900),(3,400);
+""", """
+WITH gros AS (SELECT * FROM sinistres WHERE montant >= 400)
+SELECT COUNT(*), SUM(montant) FROM gros;
+""", ["2 | 1300", "3 | 1400", "1 | 900"], 0,
+   "Le WITH nomme une table temporaire (gros) qui ne garde que 900 et 400. La requête finale lit cette table : 2 lignes, 1300 au total. C'est une sous-requête, en plus lisible.")
+xd("""
+CREATE TABLE t(agence TEXT, prime INT);
+INSERT INTO t VALUES ('A',300),('A',100),('B',200),('B',500);
+""", """
+SELECT agence, prime, ROW_NUMBER() OVER (PARTITION BY agence ORDER BY prime DESC)
+FROM t ORDER BY agence, prime DESC;
+""", ["A | 300 | 1\nA | 100 | 2\nB | 500 | 1\nB | 200 | 2", "A | 300 | 1\nA | 100 | 2\nB | 500 | 3\nB | 200 | 4", "A | 300 | 2\nA | 100 | 1\nB | 500 | 2\nB | 200 | 1"], 0,
+   "PARTITION BY remet le compteur à 1 pour chaque agence. Garder « rn = 1 » donne la plus grosse prime par agence : c'est aussi la technique de dédoublonnage la plus utilisée en migration.")
+xd("""
+CREATE TABLE m(mois INT, total INT);
+INSERT INTO m VALUES (1,100),(2,150),(3,120);
+""", "SELECT mois, total - LAG(total) OVER (ORDER BY mois) FROM m ORDER BY mois;",
+   ["1 | NULL\n2 | 50\n3 | -30", "1 | 0\n2 | 50\n3 | -30", "1 | 100\n2 | 50\n3 | -30"], 0,
+   "LAG lit la ligne d'avant. Le mois 1 n'a pas de « mois d'avant » : LAG vaut NULL et 100 - NULL donne NULL. Si tu veux 0, entoure avec COALESCE.")
+xd("", "SELECT UPPER(TRIM('  be ')) || '-' || LENGTH('Wavre');", ["BE-5", " BE -5", "be-5"], 0,
+   "TRIM retire les espaces autour, UPPER met en majuscules, || colle les textes et LENGTH compte 5 lettres. Nettoyer un code pays avant de comparer, c'est la base d'un contrôle de qualité.")
+xd("""
+CREATE TABLE src(id INT);
+CREATE TABLE cible(id INT);
+INSERT INTO src VALUES (1),(2),(2),(5);
+INSERT INTO cible VALUES (2),(3);
+""", "SELECT id FROM src EXCEPT SELECT id FROM cible ORDER BY id;", ["1\n5", "1\n2\n5", "3"], 0,
+   "EXCEPT garde ce qui est dans src mais pas dans cible, et retire les doublons au passage : 1 et 5 n'ont pas été migrés. Dans l'autre sens (cible EXCEPT src), tu trouverais les lignes en trop, ici 3.")
+
 # ---------------- Grade 2 : compléter ----------------
 LV2 = ["Dompter les NULL", "Jointures fines", "Agrégats conditionnels", "Sous-requêtes corrélées", "CTE au travail",
        "Fenêtres : partitionner", "Fenêtres : LAG, LEAD et cadres", "Textes et dates", "Opérations d'ensemble", "Contrôles de migration"]
@@ -1118,7 +1203,11 @@ def walk(o):
         for v in o.values(): yield from walk(v)
     elif isinstance(o, list):
         for v in o: yield from walk(v)
-for s in walk([R, XR, C, XC, W, XW, LV1, LV2, LV3]):
+for i, x in enumerate(XD): check_read(x, f"entraînement {i + 1}")
+assert len(XD) >= 12, len(XD)
+for x in XD:
+    if any(x["query"] == y["query"] and x["setup"] == y["setup"] for y in XR + R): errors.append("entraînement non inédit")
+for s in walk([R, XR, XD, C, XC, W, XW, LV1, LV2, LV3]):
     if "—" in s or "–" in s:
         errors.append(f"tiret long dans : {s[:60]!r}")
 if errors:
@@ -1136,7 +1225,8 @@ ids("vsr", R); ids("vsc", C); ids("vsw", W)
 grade1 = dict(n=1, key="vsql1", name="Débutant", verb="Lire la requête", kanji="初", color="--work", levels=LV1,
               intro="Tu lis une requête sur un petit jeu de données et tu prédis ce qu'elle renvoie : une ligne de résultat par ligne, colonnes séparées par |, NULL écrit NULL. Les pièges qui faussent les contrôles de migration, une notion par leçon. À la fin : l'examen de passage, 12 questions jamais vues, 10 bonnes réponses pour obtenir le grade.",
               lessons=[dict(id=x["id"], lv=x["lv"], title=x["title"], quiz=True, base=x["base"], code=code_of(x), q=x["q"], options=x["options"], answer=x["answer"], explain=x["explain"]) for x in R],
-              exam=dict(kind="quiz", pass_=10, items=[dict(code=code_of(x), q=x["q"], options=x["options"], answer=x["answer"]) for x in XR]))
+              exam=dict(kind="quiz", pass_=10, items=[dict(code=code_of(x), q=x["q"], options=x["options"], answer=x["answer"]) for x in XR]),
+              drill=[dict(code=code_of(x), q=x["q"], options=x["options"], answer=x["answer"], explain=x["explain"]) for x in XD])
 grade2 = dict(n=2, key="vsql2", name="Intermédiaire", verb="Compléter la requête", kanji="中", color="--ai", levels=LV2,
               intro="La requête a un trou ___ : tu choisis le morceau qui donne le résultat attendu. Chaque option a été exécutée : les mauvaises donnent un autre résultat ou une erreur. Examen final : 12 trous inédits, 10 bonnes réponses pour passer.",
               lessons=[dict(id=x["id"], lv=x["lv"], title=x["title"], quiz=True, base=x["base"], code=code_of(x), want=x["want"], q="Que mets-tu à la place de ___ ?", options=x["options"], answer=x["answer"], explain=x["explain"]) for x in C],
