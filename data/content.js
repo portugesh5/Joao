@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-11",
+  updated: "2026-12-12",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -24,14 +24,15 @@ window.CONTENT = {
       ],
       note: "Infos générales sur l'apprentissage, pas un avis médical." },
     { id: "kiz", label: "Kizuna", sfx: "ガチャ", icon: "絆", color: "--kiz",
-      title: "Trois semaines avant Noël : la checklist Kizuna",
-      teaser: "Ce qui fait vendre une pièce imprimée en décembre.",
+      title: "AMS 2 Pro : tes 4 moteurs d'alimentation sont-ils du lot ?",
+      teaser: "Bambu remplace gratuitement des pièces mal graissées. Vérifie avant le rush de Noël.",
       items: [
-        { h: "La licence d'abord", p: "Sur MakerWorld, chaque modèle a sa licence : certains interdisent l'usage commercial. Avant de vendre l'impression d'un modèle qui n'est pas le tien, vérifie la licence, ou vends uniquement tes propres designs." },
-        { h: "Le lot de trois", p: "En décembre, on achète pour offrir. Trois petites pièces assorties (porte-clés, marque-places, décorations) dans un même sachet se vendent plus facilement qu'une pièce seule, et tu imprimes les trois sur le même plateau." },
-        { h: "Annonce le délai", p: "Écris noir sur blanc ton délai d'impression et la dernière date de commande pour Noël. Un acheteur rassuré achète plus vite, et toi tu planifies les plateaux de la P2S." },
-        { h: "Idée de la semaine", p: "Une boule de sapin plate avec un kanji en relief (絆, 夢 ou 和) en deux couleurs, et une petite carte qui explique le sens du kanji. C'est l'histoire qui fait le cadeau." }
-      ]},
+        { h: "Le problème", p: "Bambu Lab a publié le 27 octobre 2026 un avis de service : des unités d'alimentation (feeder units) de l'AMS 2 Pro fabriquées de mai à juillet 2026 ont reçu trop peu de graisse, et leurs engrenages s'usent vite (source : BambuHub, article mis à jour le 19 novembre 2026)." },
+        { h: "Comment vérifier", p: "Le numéro de série est sur le cadre de l'AMS et sur l'écran de l'imprimante. Tu le saisis dans le formulaire d'enregistrement lié depuis la FAQ du wiki Bambu : le résultat est définitif, et un numéro ne s'enregistre qu'une fois. La date d'achat ne compte pas." },
+        { h: "Ce que Bambu envoie", p: "Si ton AMS est concerné : les 4 unités remplacées, pièces et port payés, plus un code de réduction de 20 $ et 3 mois de garantie sur les nouvelles pièces. Envoi par lots en 3 à 5 semaines, sans date limite, et tu gardes les anciennes (source : Makers101, mis à jour le 2 décembre 2026)." },
+        { h: "Pour Kizuna", p: "Bambu n'a pas confirmé si les AMS livrés avec un P2S Combo sont dans le lot : ça prend 2 minutes de vérifier. Si c'est le cas, demande le remplacement maintenant : livré en janvier, tu changes les pièces après tes commandes de Noël, pas au milieu." }
+      ],
+      note: "Sources : bambuhub.net/articles/ams-2-pro-feeder-replacement et makers101.com." },
     { id: "aiki", label: "Aïkido", sfx: "シュッ", icon: "合", color: "--aiki",
       title: "Kangeiko : s'entraîner au plus froid de l'hiver",
       teaser: "寒稽古, dix jours de tatami quand il gèle.",

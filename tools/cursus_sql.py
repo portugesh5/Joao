@@ -462,6 +462,66 @@ INSERT INTO cible VALUES (2),(3);
 """, "SELECT id FROM src EXCEPT SELECT id FROM cible ORDER BY id;", ["1\n5", "1\n2\n5", "3"], 0,
    "EXCEPT garde ce qui est dans src mais pas dans cible, et retire les doublons au passage : 1 et 5 n'ont pas été migrés. Dans l'autre sens (cible EXCEPT src), tu trouverais les lignes en trop, ici 3.")
 
+# Renfort du 2026-12-12 (examen vsql1 perdu à 5/12 le 2026-12-11) : 7 QCM de plus sur les pièges
+# de l'examen que l'entraînement ne couvrait pas encore (égalités dans un classement, LEAD, filtre
+# dans ON ou dans WHERE, ordre des WHEN, NULL dans un texte, découpe de texte, EXISTS).
+xd("""
+CREATE TABLE t(agent TEXT, ventes INT);
+INSERT INTO t VALUES ('Ana',9),('Bob',9),('Cleo',7);
+""", """
+SELECT agent, RANK() OVER (ORDER BY ventes DESC),
+       DENSE_RANK() OVER (ORDER BY ventes DESC)
+FROM t ORDER BY agent;
+""", ["Ana | 1 | 1\nBob | 1 | 1\nCleo | 3 | 2", "Ana | 1 | 1\nBob | 1 | 1\nCleo | 2 | 2", "Ana | 1 | 1\nBob | 2 | 2\nCleo | 3 | 3"], 0,
+   "Ana et Bob sont à égalité : tous les deux 1er. RANK saute ensuite une place (Cleo 3e, comme aux JO), DENSE_RANK ne saute rien (Cleo 2e). ROW_NUMBER, lui, aurait départagé au hasard.")
+xd("""
+CREATE TABLE m(mois INT, total INT);
+INSERT INTO m VALUES (1,100),(2,150),(3,120);
+""", "SELECT mois, LEAD(total) OVER (ORDER BY mois) FROM m ORDER BY mois;",
+   ["1 | 150\n2 | 120\n3 | NULL", "1 | NULL\n2 | 100\n3 | 150", "1 | 150\n2 | 120\n3 | 120"], 0,
+   "LEAD regarde la ligne SUIVANTE (LAG, la précédente). Le dernier mois n'a pas de suivant : NULL, pas une copie de sa propre valeur.")
+xd("""
+CREATE TABLE clients(id INT, nom TEXT);
+CREATE TABLE polices(client_id INT, type TEXT);
+INSERT INTO clients VALUES (1,'Ana'),(2,'Bob');
+INSERT INTO polices VALUES (1,'auto'),(2,'vie');
+""", """
+SELECT c.nom, p.type
+FROM clients c LEFT JOIN polices p ON p.client_id = c.id
+WHERE p.type = 'auto'
+ORDER BY c.nom;
+""", ["Ana | auto", "Ana | auto\nBob | NULL", "Ana | auto\nBob | vie"], 0,
+   "Le filtre est dans WHERE, donc appliqué APRÈS la jointure : la ligne de Bob (type vie) ne passe pas et disparaît. Mis dans le ON, le même filtre aurait gardé Bob avec NULL. ON = comment joindre, WHERE = quelles lignes garder.")
+xd("""
+CREATE TABLE t(m INT);
+INSERT INTO t VALUES (300),(50);
+""", """
+SELECT m, CASE WHEN m > 100 THEN 'moyen'
+               WHEN m > 200 THEN 'gros'
+               ELSE 'petit' END
+FROM t ORDER BY m;
+""", ["50 | petit\n300 | moyen", "50 | petit\n300 | gros", "50 | moyen\n300 | gros"], 0,
+   "300 est bien > 200, mais il est d'abord > 100 : le CASE s'arrête au PREMIER WHEN vrai. Avec des seuils, écris toujours le plus grand en premier.")
+xd("", "SELECT 'BE' || NULL, COALESCE('BE' || NULL, 'inconnu'), LENGTH('');",
+   ["NULL | inconnu | 0", "BE | BE | 0", "BE | inconnu | NULL"], 0,
+   "Coller un NULL à un texte donne NULL (en SQLite et en standard SQL), comme NULL + 5. COALESCE rattrape le trou. Un texte vide '', lui, existe : longueur 0, pas NULL.")
+xd("""
+CREATE TABLE t(email TEXT);
+INSERT INTO t VALUES ('lea.dupont@assur.be');
+""", "SELECT SUBSTR(email, 1, INSTR(email, '@') - 1) FROM t;", ["lea.dupont", "lea.dupont@", "assur.be"], 0,
+   "INSTR donne la position du @ (11). SUBSTR(email, 1, 10) prend les 10 premiers caractères : tout ce qui est avant le @. Sans le - 1, tu garderais le @ lui-même.")
+xd("""
+CREATE TABLE clients(id INT, nom TEXT);
+CREATE TABLE sinistres(client_id INT);
+INSERT INTO clients VALUES (1,'Ana'),(2,'Bob'),(3,'Cleo');
+INSERT INTO sinistres VALUES (2),(2),(3);
+""", """
+SELECT nom FROM clients c
+WHERE EXISTS (SELECT 1 FROM sinistres s WHERE s.client_id = c.id)
+ORDER BY nom;
+""", ["Bob\nCleo", "Bob\nBob\nCleo", "Ana"], 0,
+   "EXISTS répond juste oui ou non pour chaque client : Bob a 2 sinistres mais n'apparaît qu'une fois. Une jointure, elle, aurait doublé Bob. C'est pour ça qu'on préfère EXISTS pour filtrer sans dupliquer.")
+
 # ---------------- Grade 2 : compléter ----------------
 LV2 = ["Dompter les NULL", "Jointures fines", "Agrégats conditionnels", "Sous-requêtes corrélées", "CTE au travail",
        "Fenêtres : partitionner", "Fenêtres : LAG, LEAD et cadres", "Textes et dates", "Opérations d'ensemble", "Contrôles de migration"]

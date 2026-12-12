@@ -768,6 +768,83 @@ window.CURSUS.sql = {
      ],
      "answer": 0,
      "explain": "EXCEPT garde ce qui est dans src mais pas dans cible, et retire les doublons au passage : 1 et 5 n'ont pas été migrés. Dans l'autre sens (cible EXCEPT src), tu trouverais les lignes en trop, ici 3."
+    },
+    {
+     "code": "CREATE TABLE t(agent TEXT, ventes INT);\nINSERT INTO t VALUES ('Ana',9),('Bob',9),('Cleo',7);\n\nSELECT agent, RANK() OVER (ORDER BY ventes DESC),\n       DENSE_RANK() OVER (ORDER BY ventes DESC)\nFROM t ORDER BY agent;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "Ana | 1 | 1\nBob | 1 | 1\nCleo | 3 | 2",
+      "Ana | 1 | 1\nBob | 1 | 1\nCleo | 2 | 2",
+      "Ana | 1 | 1\nBob | 2 | 2\nCleo | 3 | 3"
+     ],
+     "answer": 0,
+     "explain": "Ana et Bob sont à égalité : tous les deux 1er. RANK saute ensuite une place (Cleo 3e, comme aux JO), DENSE_RANK ne saute rien (Cleo 2e). ROW_NUMBER, lui, aurait départagé au hasard."
+    },
+    {
+     "code": "CREATE TABLE m(mois INT, total INT);\nINSERT INTO m VALUES (1,100),(2,150),(3,120);\n\nSELECT mois, LEAD(total) OVER (ORDER BY mois) FROM m ORDER BY mois;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "1 | 150\n2 | 120\n3 | NULL",
+      "1 | NULL\n2 | 100\n3 | 150",
+      "1 | 150\n2 | 120\n3 | 120"
+     ],
+     "answer": 0,
+     "explain": "LEAD regarde la ligne SUIVANTE (LAG, la précédente). Le dernier mois n'a pas de suivant : NULL, pas une copie de sa propre valeur."
+    },
+    {
+     "code": "CREATE TABLE clients(id INT, nom TEXT);\nCREATE TABLE polices(client_id INT, type TEXT);\nINSERT INTO clients VALUES (1,'Ana'),(2,'Bob');\nINSERT INTO polices VALUES (1,'auto'),(2,'vie');\n\nSELECT c.nom, p.type\nFROM clients c LEFT JOIN polices p ON p.client_id = c.id\nWHERE p.type = 'auto'\nORDER BY c.nom;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "Ana | auto",
+      "Ana | auto\nBob | NULL",
+      "Ana | auto\nBob | vie"
+     ],
+     "answer": 0,
+     "explain": "Le filtre est dans WHERE, donc appliqué APRÈS la jointure : la ligne de Bob (type vie) ne passe pas et disparaît. Mis dans le ON, le même filtre aurait gardé Bob avec NULL. ON = comment joindre, WHERE = quelles lignes garder."
+    },
+    {
+     "code": "CREATE TABLE t(m INT);\nINSERT INTO t VALUES (300),(50);\n\nSELECT m, CASE WHEN m > 100 THEN 'moyen'\n               WHEN m > 200 THEN 'gros'\n               ELSE 'petit' END\nFROM t ORDER BY m;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "50 | petit\n300 | moyen",
+      "50 | petit\n300 | gros",
+      "50 | moyen\n300 | gros"
+     ],
+     "answer": 0,
+     "explain": "300 est bien > 200, mais il est d'abord > 100 : le CASE s'arrête au PREMIER WHEN vrai. Avec des seuils, écris toujours le plus grand en premier."
+    },
+    {
+     "code": "SELECT 'BE' || NULL, COALESCE('BE' || NULL, 'inconnu'), LENGTH('');",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "NULL | inconnu | 0",
+      "BE | BE | 0",
+      "BE | inconnu | NULL"
+     ],
+     "answer": 0,
+     "explain": "Coller un NULL à un texte donne NULL (en SQLite et en standard SQL), comme NULL + 5. COALESCE rattrape le trou. Un texte vide '', lui, existe : longueur 0, pas NULL."
+    },
+    {
+     "code": "CREATE TABLE t(email TEXT);\nINSERT INTO t VALUES ('lea.dupont@assur.be');\n\nSELECT SUBSTR(email, 1, INSTR(email, '@') - 1) FROM t;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "lea.dupont",
+      "lea.dupont@",
+      "assur.be"
+     ],
+     "answer": 0,
+     "explain": "INSTR donne la position du @ (11). SUBSTR(email, 1, 10) prend les 10 premiers caractères : tout ce qui est avant le @. Sans le - 1, tu garderais le @ lui-même."
+    },
+    {
+     "code": "CREATE TABLE clients(id INT, nom TEXT);\nCREATE TABLE sinistres(client_id INT);\nINSERT INTO clients VALUES (1,'Ana'),(2,'Bob'),(3,'Cleo');\nINSERT INTO sinistres VALUES (2),(2),(3);\n\nSELECT nom FROM clients c\nWHERE EXISTS (SELECT 1 FROM sinistres s WHERE s.client_id = c.id)\nORDER BY nom;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "Bob\nCleo",
+      "Bob\nBob\nCleo",
+      "Ana"
+     ],
+     "answer": 0,
+     "explain": "EXISTS répond juste oui ou non pour chaque client : Bob a 2 sinistres mais n'apparaît qu'une fois. Une jointure, elle, aurait doublé Bob. C'est pour ça qu'on préfère EXISTS pour filtrer sans dupliquer."
     }
    ]
   },

@@ -62,7 +62,9 @@ window.LANGS = {
     { w: "照合", r: "shōgō", f: "le rapprochement, la réconciliation (de données)", t: "Travail" },
     { w: "熊", r: "kuma", f: "l'ours (kanji de l'année 2025 au Japon)", t: "Culture" },
     { w: "投票", r: "tōhyō", f: "le vote, le scrutin", t: "Actu" },
-    { w: "数独", r: "sūdoku", f: "le sudoku (« chiffre seul »)", t: "Culture" }
+    { w: "数独", r: "sūdoku", f: "le sudoku (« chiffre seul »)", t: "Culture" },
+    { w: "筆", r: "fude", f: "le pinceau (celui du kanji de l'année, tracé à Kiyomizu-dera)", t: "Culture" },
+    { w: "炬燵", r: "kotatsu", f: "la table basse chauffante couverte d'une couette, star de l'hiver japonais", t: "Hiver" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -144,6 +146,8 @@ window.LANGS = {
     { w: "de betoging", f: "la manifestation (dans la rue)", t: "Actu" },
     { w: "de schadeclaim", f: "la déclaration de sinistre (assurance)", t: "Travail" },
     { w: "de onderhandelingen", f: "les négociations (ex. sur le budget fédéral)", t: "Actu" },
-    { w: "de uitzondering", f: "l'exception, le cas particulier (une ligne qui sort des règles)", t: "Réunion data" }
+    { w: "de uitzondering", f: "l'exception, le cas particulier (une ligne qui sort des règles)", t: "Réunion data" },
+    { w: "het perron", f: "le quai de gare (« Op welk perron vertrekt de trein? »)", t: "Mobilité" },
+    { w: "de rangschikking", f: "le classement (ex. le rang d'une ligne dans un top)", t: "Réunion data" }
   ]
 };
