@@ -34,7 +34,17 @@
   function addDays(day, n) { const [y, m, d] = day.split("-").map(Number); const x = new Date(y, m - 1, d + n); return `${x.getFullYear()}-${pad2(x.getMonth() + 1)}-${pad2(x.getDate())}`; }
   const REV_STEPS = [1, 3, 7];
   function findLesson(id) { for (const [k, t] of Object.entries(L)) { const i = t.lessons.findIndex(l => l.id === id); if (i >= 0) return { k, i }; } return null; }
-  function dueList(a) { const today = window.APP.today; return Object.entries(a.rev || {}).filter(([id, r]) => { const f = r.due <= today && findLesson(id); return f && L[f.k].cursus && !L[f.k].lang; }).map(([id]) => id).sort((x, y) => examFirst(y) - examFirst(x)).slice(0, 10); }
+  // v8.2 (revue du 2026-12-13 : 145 révisions de voie en retard, jamais ouvertes) : lissage. Une fois par jour, le retard est étalé
+  // à 10 par jour, la voie dont l'examen a été raté en premier, puis les plus anciennes. Rien n'est perdu, tout revient.
+  function spread(a) {
+    const today = window.APP.today; if (a.revSpread === today) return; a.revSpread = today;
+    const fail = Object.keys(a.examFail || {}).filter(k => !(a.exams || {})[k]);
+    const late = Object.entries(a.rev || {}).filter(([id, r]) => { const f = r.due <= today && findLesson(id); return f && L[f.k].cursus && !L[f.k].lang; })
+      .map(([id, r]) => ({ id, r, p: fail.includes(findLesson(id).k) ? 0 : 1 })).sort((x, y) => x.p - y.p || (x.r.due < y.r.due ? -1 : 1));
+    late.forEach((x, i) => { if (i >= 10) x.r.due = addDays(today, Math.floor(i / 10)); });
+    if (late.length > 10) save();
+  }
+  function dueList(a) { spread(a); const today = window.APP.today; return Object.entries(a.rev || {}).filter(([id, r]) => { const f = r.due <= today && findLesson(id); return f && L[f.k].cursus && !L[f.k].lang; }).map(([id]) => id).sort((x, y) => examFirst(y) - examFirst(x)).slice(0, 10); }
   // v6.1 : les révisions de la voie dont l'examen approche passent en premier (consolider avant l'examen).
   function examFirst(id) { const k = (findLesson(id) || {}).k, ex = window.KEIKO && window.KEIKO.examReady && window.KEIKO.examReady(); return ex && ex.g && k === ex.g.key ? 1 : 0; }
 

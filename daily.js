@@ -149,7 +149,11 @@
       const drills = shuffle((cg.g.drill || []).map((_, i) => `d:${cg.c === CU()[cid] ? cid : "py"}:${cg.gi}:${i}`));
       while (q.filter(y => y.r === 2).length < 2 && drills.length) add(2, drills.shift());
       // Round 3 : une question d'examen (drill inédit, sinon une leçon difficile du grade).
-      if (!drills.some(d => add(3, d))) shuffle(cg.g.lessons.filter(l => l.quiz && l.lv >= 6)).some(l => add(3, "l:" + l.id));
+      // v8.2 (revue du 2026-12-13 : 2 Combats du jour perdus sur 4 avec des questions de niveaux pas encore vus) : uniquement ce qui est appris.
+      // Drill si le grade est fini (examen prêt), sinon la leçon réussie la plus avancée du grade, sinon une leçon réussie d'une autre voie.
+      const allDone = cg.g.lessons.every(l => !l.quiz || a.done[l.id]);
+      const learned = cg.g.lessons.filter(l => l.quiz && a.done[l.id]).sort((x, y) => (y.lv || 0) - (x.lv || 0));
+      if (!(allDone && drills.some(d => add(3, d)))) learned.slice(0, 4).some(l => add(3, "l:" + l.id));
     }
     // v3 : round 4, un cas de mission (data migration, qualité, IA, conformité), en rotation sans répétition.
     const cs = window.CASES || [];

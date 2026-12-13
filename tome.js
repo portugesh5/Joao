@@ -372,6 +372,12 @@
         <div class="t-badges">${badges.length ? badges.map(b => `<div class="t-badge" style="--vc:${b.x.color}"><b>${esc(b.g.kanji || b.x.k)}</b><span>${esc(b.x.n)}</span><em>${esc(b.g.name)}</em></div>`).join("") : `<p class="fsub">Pas encore de grade. Le premier est à portée : ${ready.length ? esc(ready[0].n) + " " + esc(ready[0].g) : "termine les 30 leçons d'une voie"}.</p>`}</div></section>
       <section class="t-card"><h3>D'où vient ta puissance</h3><p class="fsub small">Elle ne monte que sur preuve : grade, livrable publié, ligne de CV, réponse d'entretien. 100 leçons ne valent pas un examen.</p>
         ${P.list.length ? P.list.map(x => `<p class="t-proof"><b>+${x.p}</b>${esc(x.t)}</p>`).join("") : `<p class="fsub">Rien encore : ton premier grade sera ta première preuve.</p>`}</section>
+      ${(() => { // v8.2 (revue du 2026-12-13) : l'entretien en anglais n'avait plus d'entrée dans le Tome (1 réponse en 2 semaines).
+        const iv = S.interview || {}, did = !!iv[T], fb = (S.status || {}).interviewFeedback, n = Object.keys(iv).length;
+        return `<section class="t-card"><h3>🎙 Entretien en anglais · ${n} réponse${n > 1 ? "s" : ""}</h3>
+          <p class="fsub small">Une question par jour, 3 phrases suffisent. Le dimanche, Claude te renvoie une version plus forte. +40 de puissance par réponse.</p>
+          ${fb && fb.t ? `<details class="t-mission"><summary>Retour de Claude · ${esc(fb.d || "")}</summary><p>${esc(fb.t)}</p></details>` : ""}
+          <button class="btn ${did ? "ghost" : ""}" id="tiv" style="width:100%;margin-top:8px">${did ? "✓ Répondu aujourd'hui · relire" : "Répondre à la question du jour"}</button></section>`; })()}
       <details class="t-more" id="tport"><summary>己 Ton portrait par Claude (forces, faiblesses, quête)</summary><div id="tportbox"></div></details>
       <details class="t-more" id="tcar"><summary>履 Carrière, CV et lien avec Claude (synchro)</summary><div id="tcarbox"></div></details>
       <details class="t-more" id="taiki"><summary>合 Aïkido : techniques, carnet, vidéos</summary><div id="taikibox"></div></details>
@@ -392,6 +398,7 @@
     });
     if (S.tomeMe === "career") { S.tomeMe = ""; const d = v.querySelector("#tcar"); d.open = true; d.ontoggle(); }
     v.querySelectorAll("[data-voie]").forEach(b => b.onclick = () => window.ARENA.openVoie(b.dataset.voie));
+    const tiv = v.querySelector("#tiv"); if (tiv) tiv.onclick = () => D && D.interview && D.interview();
     v.querySelector("#tkiosk").onclick = () => { location.hash = "kiosque"; kiosque(); };
     v.querySelector("#ttheme").onclick = () => { const k = Object.keys(THEMES); S.theme = k[(k.indexOf(thName()) + 1) % k.length]; APP.save(); theme(); moi(); toast(THEMES[S.theme]); };
     v.querySelector("#tmusic").onclick = () => { const m = document.querySelector("#music"); if (m) { m.click(); toast(m.classList.contains("on") ? "Musique ✓" : "Musique coupée"); } };
@@ -435,6 +442,7 @@
     if (!R.length) { APP.open(`<div class="t-qk"><p class="stype">⚡ Combat rapide</p><h3>Pas encore de questions</h3><p class="fsub">Le combat rapide reprend ce que tu as déjà appris. Fais une première leçon dans une île de l'onglet Combat.</p></div>`); return; }
     const go = cid => { APP.close(); setTimeout(() => I.battle(cid), 120); };
     APP.open(`<div class="t-qk"><p class="stype">⚡ Combat rapide</p><h3>Quel domaine ?</h3><p class="fsub">Un monstre sauvage, tes questions déjà apprises : ryō, niveau du compagnon, et ça compte comme révision.</p>
+      ${(() => { const h = R.filter(x => x.due).sort((x, y) => y.due - x.due)[0]; return h ? `<button class="btn big" data-q="${h.cid}" style="width:100%;margin:10px 0 0">🎯 Là où ça presse : ${esc(h.n)} · ${h.due} à revoir</button>` : ""; })()}
       <button class="btn big" data-q="*" style="width:100%;margin:10px 0">🎲 Au hasard</button>
       <div class="t-qgrid">${R.map(x => `<button class="t-qb" data-q="${x.cid}"><b>${esc(x.k)}</b><span>${esc(x.n)}</span><small>${x.n2} question${x.n2 > 1 ? "s" : ""}${x.due ? ` · ${x.due} à revoir` : ""}</small></button>`).join("")}</div></div>`);
     document.querySelectorAll("#sheet-body [data-q]").forEach(b => b.onclick = () => { const q = b.dataset.q; go(q === "*" ? R[Math.floor(Math.random() * R.length)].cid : q); });
