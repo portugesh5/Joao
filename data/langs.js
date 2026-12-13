@@ -64,7 +64,9 @@ window.LANGS = {
     { w: "投票", r: "tōhyō", f: "le vote, le scrutin", t: "Actu" },
     { w: "数独", r: "sūdoku", f: "le sudoku (« chiffre seul »)", t: "Culture" },
     { w: "筆", r: "fude", f: "le pinceau (celui du kanji de l'année, tracé à Kiyomizu-dera)", t: "Culture" },
-    { w: "炬燵", r: "kotatsu", f: "la table basse chauffante couverte d'une couette, star de l'hiver japonais", t: "Hiver" }
+    { w: "炬燵", r: "kotatsu", f: "la table basse chauffante couverte d'une couette, star de l'hiver japonais", t: "Hiver" },
+    { w: "呼吸", r: "kokyū", f: "la respiration, le souffle (kokyū-hō : l'exercice assis de fin de cours en aïkido)", t: "Aïkido" },
+    { w: "選挙", r: "senkyo", f: "l'élection", t: "Société" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -148,6 +150,8 @@ window.LANGS = {
     { w: "de onderhandelingen", f: "les négociations (ex. sur le budget fédéral)", t: "Actu" },
     { w: "de uitzondering", f: "l'exception, le cas particulier (une ligne qui sort des règles)", t: "Réunion data" },
     { w: "het perron", f: "le quai de gare (« Op welk perron vertrekt de trein? »)", t: "Mobilité" },
-    { w: "de rangschikking", f: "le classement (ex. le rang d'une ligne dans un top)", t: "Réunion data" }
+    { w: "de rangschikking", f: "le classement (ex. le rang d'une ligne dans un top)", t: "Réunion data" },
+    { w: "het ontslag", f: "la démission (« De regering heeft haar ontslag ingediend. »)", t: "Actualité" },
+    { w: "de lopende zaken", f: "les affaires courantes (un gouvernement démissionnaire qui gère le quotidien)", t: "Actualité" }
   ]
 };

@@ -845,6 +845,50 @@ window.CURSUS.sql = {
      ],
      "answer": 0,
      "explain": "EXISTS répond juste oui ou non pour chaque client : Bob a 2 sinistres mais n'apparaît qu'une fois. Une jointure, elle, aurait doublé Bob. C'est pour ça qu'on préfère EXISTS pour filtrer sans dupliquer."
+    },
+    {
+     "code": "CREATE TABLE a(id INT);\nCREATE TABLE b(id INT);\nINSERT INTO a VALUES (1),(2);\nINSERT INTO b VALUES (2),(3);\n\nSELECT (SELECT COUNT(*) FROM (SELECT id FROM a UNION SELECT id FROM b)), (SELECT COUNT(*) FROM (SELECT id FROM a UNION ALL SELECT id FROM b));",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "3 | 4",
+      "4 | 4",
+      "3 | 3"
+     ],
+     "answer": 0,
+     "explain": "UNION colle les deux listes puis retire les doublons (le 2 n'est gardé qu'une fois : 3 lignes). UNION ALL colle tout, sans trier ni dédoublonner (4 lignes). Pour compter des lignes chargées en migration, c'est UNION ALL, sinon tu caches des doublons."
+    },
+    {
+     "code": "CREATE TABLE m(mois INT, ventes INT);\nINSERT INTO m VALUES (1,10),(2,30),(3,20);\n\nSELECT mois, SUM(ventes) OVER (ORDER BY mois) FROM m ORDER BY mois;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "1 | 10\n2 | 40\n3 | 60",
+      "1 | 60\n2 | 60\n3 | 60",
+      "1 | 10\n2 | 30\n3 | 20"
+     ],
+     "answer": 0,
+     "explain": "Avec ORDER BY dans le OVER, SUM devient un cumul : chaque mois additionne tous les mois d'avant. Sans ORDER BY, chaque ligne aurait le total général (60). Sans OVER, tu aurais une seule ligne."
+    },
+    {
+     "code": "CREATE TABLE polices(id INT, prime INT);\nCREATE TABLE sinistres(police_id INT);\nINSERT INTO polices VALUES (1,100),(2,200);\nINSERT INTO sinistres VALUES (1),(1),(2);\n\nSELECT SUM(p.prime)\nFROM polices p JOIN sinistres s ON s.police_id = p.id;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "400",
+      "300",
+      "200"
+     ],
+     "answer": 0,
+     "explain": "La police 1 a deux sinistres : la jointure la répète deux fois, et sa prime est comptée deux fois (100 + 100 + 200 = 400 au lieu de 300). C'est le piège n°1 d'un contrôle de totaux après migration : additionne AVANT de joindre, ou filtre avec EXISTS."
+    },
+    {
+     "code": "SELECT date('2024-01-31', '+1 day'), julianday('2024-03-01') - julianday('2024-02-01');",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "2024-02-01 | 29.0",
+      "2024-01-32 | 29.0",
+      "2024-02-01 | 28.0"
+     ],
+     "answer": 0,
+     "explain": "date() sait passer au mois suivant tout seul. Et 2024 est bissextile : février a 29 jours. julianday transforme une date en nombre de jours, donc la soustraction donne un écart en jours (un décimal, ici 29.0). Pratique pour mesurer un délai de traitement de sinistre."
     }
    ]
   },

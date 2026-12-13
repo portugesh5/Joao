@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-12",
+  updated: "2026-12-13",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -34,13 +34,13 @@ window.CONTENT = {
       ],
       note: "Sources : bambuhub.net/articles/ams-2-pro-feeder-replacement et makers101.com." },
     { id: "aiki", label: "Aïkido", sfx: "シュッ", icon: "合", color: "--aiki",
-      title: "Kangeiko : s'entraîner au plus froid de l'hiver",
-      teaser: "寒稽古, dix jours de tatami quand il gèle.",
+      title: "Suwari kokyū-hō : pourquoi on finit assis",
+      teaser: "座り呼吸法, l'exercice de fin de cours qui entraîne ton centre.",
       items: [
-        { h: "Le mot", p: "Kan (寒) = le froid, keiko (稽古) = l'entraînement. Le kangeiko est une période spéciale d'entraînement pendant les jours les plus froids de l'hiver, à l'origine un test d'endurance et de discipline, lié aux rituels de purification comme le misogi, que Morihei Ueshiba pratiquait lui-même. (source : guillaumeerard.com, Kangeiko 2012 au Hombu Dojo)" },
-        { h: "Au Hombu Dojo", p: "À l'Aikikai de Tokyo, il dure 10 jours fin janvier (du 23 janvier au 1er février en 2012, 115 participants). On vient au moins une fois par jour, et à la fin on reçoit un certificat et un tenugui imprimé au motif de l'année. L'été, son pendant s'appelle shochugeiko." },
-        { h: "Au Kodokan", p: "En judo, le kangeiko existe depuis 1884 : 10 jours consécutifs en janvier, de 5 h 30 à 7 h 30 du matin, avant le travail. Le 9e jour, on fête le Kagami Biraki par un randori traditionnel. (source : IJF, Inside judo's toughest course)" },
-        { h: "Ton kangeiko", p: "Pas besoin d'aller à Tokyo : choisis 10 jours en janvier et fais chaque matin 10 minutes de suburi au bokken ou au jo, puis note-les dans ton carnet d'aïkido. Le vrai test, c'est la régularité, comme pour tes voies du code." }
+        { h: "L'exercice", p: "Assis face à face en seiza, uke saisit tes deux poignets. Toi (tori), tu le fais basculer sur le côté et tu le contrôles, sans force de bras. On l'appelle aussi kokyū dōsa. (source : Stefan Stenudd, 7e dan Aikikai, stenudd.com)" },
+        { h: "Pourquoi à la fin", p: "Il est très courant de terminer chaque cours par cet exercice. Le but : développer le centre (tanden) et la « puissance du souffle », kokyū ryoku. Tori s'entraîne à être imparable, uke à être inamovible, chacun depuis son centre. (source : stenudd.com)" },
+        { h: "La version d'Iwama", p: "Morihiro Saito Sensei enseignait la forme de base de suwari waza kokyū-hō telle qu'O-Sensei la pratiquait juste après la guerre : un exercice de kokyū qui développe la puissance interne et sert de base à d'autres techniques. (source : Aikido Warrior Dojo, Brisbane, notes d'entraînement)" },
+        { h: "Ton geste", p: "Au prochain cours, choisis UN détail : coudes vers le bas, doigts ouverts, et le mouvement qui part des hanches, pas des épaules. Note ensuite dans l'appli si uke a bougé plus facilement." }
       ]},
     { id: "fin", label: "Finance", sfx: "チャリン", icon: "金", color: "--fin",
       title: "Inflation à 4 % : ce qu'elle fait à ton épargne",
