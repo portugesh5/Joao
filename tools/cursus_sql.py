@@ -552,6 +552,20 @@ xd("", "SELECT date('2024-01-31', '+1 day'), julianday('2024-03-01') - julianday
    ["2024-02-01 | 29.0", "2024-01-32 | 29.0", "2024-02-01 | 28.0"], 0,
    "date() sait passer au mois suivant tout seul. Et 2024 est bissextile : février a 29 jours. julianday transforme une date en nombre de jours, donc la soustraction donne un écart en jours (un décimal, ici 29.0). Pratique pour mesurer un délai de traitement de sinistre.")
 
+# Renfort du 2026-12-14 (rematch vsql1 toujours en attente) : moyenne avec des NULL, tri de nombres stockés en texte.
+xd("""
+CREATE TABLE primes(id INT, montant INT);
+INSERT INTO primes VALUES (1,100),(2,NULL),(3,200);
+""", "SELECT AVG(montant), SUM(montant) / COUNT(*) FROM primes;",
+   ["150.0 | 100", "100.0 | 100", "150.0 | 150"], 0,
+   "AVG ignore le NULL : (100 + 200) / 2 = 150.0. Mais SUM / COUNT(*) divise par les 3 lignes, NULL compris : 300 / 3 = 100. Deux « moyennes » pour la même colonne : en contrôle qualité, dis toujours si les vides comptent.")
+xd("""
+CREATE TABLE codes(c TEXT);
+INSERT INTO codes VALUES ('9'),('10'),('2');
+""", "SELECT c FROM codes ORDER BY c;",
+   ["10\n2\n9", "2\n9\n10", "9\n10\n2"], 0,
+   "Stockés en TEXT, les nombres se trient comme des mots, caractère par caractère : '1' passe avant '2' et '9', donc '10' arrive en premier. ORDER BY CAST(c AS INT) donnerait 2, 9, 10. Un classique après une migration où un code numérique est devenu texte.")
+
 # ---------------- Grade 2 : compléter ----------------
 LV2 = ["Dompter les NULL", "Jointures fines", "Agrégats conditionnels", "Sous-requêtes corrélées", "CTE au travail",
        "Fenêtres : partitionner", "Fenêtres : LAG, LEAD et cadres", "Textes et dates", "Opérations d'ensemble", "Contrôles de migration"]

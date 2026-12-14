@@ -66,7 +66,9 @@ window.LANGS = {
     { w: "筆", r: "fude", f: "le pinceau (celui du kanji de l'année, tracé à Kiyomizu-dera)", t: "Culture" },
     { w: "炬燵", r: "kotatsu", f: "la table basse chauffante couverte d'une couette, star de l'hiver japonais", t: "Hiver" },
     { w: "呼吸", r: "kokyū", f: "la respiration, le souffle (kokyū-hō : l'exercice assis de fin de cours en aïkido)", t: "Aïkido" },
-    { w: "選挙", r: "senkyo", f: "l'élection", t: "Société" }
+    { w: "選挙", r: "senkyo", f: "l'élection", t: "Société" },
+    { w: "道の駅", r: "michi no eki", f: "la station routière (produits et plats locaux, plus de 1 200 au Japon)", t: "Voyage" },
+    { w: "お化け", r: "obake", f: "le fantôme, le monstre (les fantômes de Pac-Man sont des obake)", t: "Culture" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -152,6 +154,8 @@ window.LANGS = {
     { w: "het perron", f: "le quai de gare (« Op welk perron vertrekt de trein? »)", t: "Mobilité" },
     { w: "de rangschikking", f: "le classement (ex. le rang d'une ligne dans un top)", t: "Réunion data" },
     { w: "het ontslag", f: "la démission (« De regering heeft haar ontslag ingediend. »)", t: "Actualité" },
-    { w: "de lopende zaken", f: "les affaires courantes (un gouvernement démissionnaire qui gère le quotidien)", t: "Actualité" }
+    { w: "de lopende zaken", f: "les affaires courantes (un gouvernement démissionnaire qui gère le quotidien)", t: "Actualité" },
+    { w: "de ontbinding", f: "la dissolution (« De ontbinding van de Kamer opent de weg naar verkiezingen. »)", t: "Actualité" },
+    { w: "de beurstaks", f: "la taxe sur les opérations de bourse (TOB)", t: "Finance" }
   ]
 };

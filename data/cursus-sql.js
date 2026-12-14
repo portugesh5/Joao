@@ -889,6 +889,28 @@ window.CURSUS.sql = {
      ],
      "answer": 0,
      "explain": "date() sait passer au mois suivant tout seul. Et 2024 est bissextile : février a 29 jours. julianday transforme une date en nombre de jours, donc la soustraction donne un écart en jours (un décimal, ici 29.0). Pratique pour mesurer un délai de traitement de sinistre."
+    },
+    {
+     "code": "CREATE TABLE primes(id INT, montant INT);\nINSERT INTO primes VALUES (1,100),(2,NULL),(3,200);\n\nSELECT AVG(montant), SUM(montant) / COUNT(*) FROM primes;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "150.0 | 100",
+      "100.0 | 100",
+      "150.0 | 150"
+     ],
+     "answer": 0,
+     "explain": "AVG ignore le NULL : (100 + 200) / 2 = 150.0. Mais SUM / COUNT(*) divise par les 3 lignes, NULL compris : 300 / 3 = 100. Deux « moyennes » pour la même colonne : en contrôle qualité, dis toujours si les vides comptent."
+    },
+    {
+     "code": "CREATE TABLE codes(c TEXT);\nINSERT INTO codes VALUES ('9'),('10'),('2');\n\nSELECT c FROM codes ORDER BY c;",
+     "q": "Que renvoie cette requête ?",
+     "options": [
+      "10\n2\n9",
+      "2\n9\n10",
+      "9\n10\n2"
+     ],
+     "answer": 0,
+     "explain": "Stockés en TEXT, les nombres se trient comme des mots, caractère par caractère : '1' passe avant '2' et '9', donc '10' arrive en premier. ORDER BY CAST(c AS INT) donnerait 2, 9, 10. Un classique après une migration où un code numérique est devenu texte."
     }
    ]
   },
