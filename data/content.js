@@ -1,17 +1,17 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-14",
+  updated: "2026-12-15",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
-      title: "Assurance : les agents IA passent en production",
-      teaser: "Sinistres, souscription, onboarding : où ils sont déjà.",
+      title: "Agents IA : la donnée décide, l'humain valide",
+      teaser: "Trois enquêtes, un même goulot : la qualité et le contrôle.",
       items: [
-        { h: "Où ils travaillent", p: "Capgemini (World Cloud Report in Financial Services 2026, plus de 1 000 répondants, cité par Computer Weekly) : chez les assureurs, les agents servent d'abord au service client (70 %), à la souscription (68 %), aux sinistres (65 %) et à l'onboarding (58 %)." },
-        { h: "Mais rarement à grande échelle", p: "Selon la même étude, seulement 10 % des banques et assureurs déploient des agents à grande échelle, et 48 % des banques créent des rôles pour superviser l'IA. Le goulot, ce n'est pas le modèle : c'est la donnée et le contrôle." },
-        { h: "Les leaders accélèrent", p: "CIO Dive (6 novembre 2026) : Allstate dit que 97 % de ses employés sont certifiés IA et prépare son propre agent pour 2027 ; Manulife vise 1 milliard de dollars de valeur IA d'ici 2027 et a donné Copilot à plus de 30 000 personnes." },
-        { h: "Pour toi", p: "Un agent qui traite un sinistre lit des données migrées : si la police, le client ou la garantie sont mal mappés, il se trompe en série. Ta phrase d'entretien : « I make insurance data reliable enough for AI agents to act on it »." }
+        { h: "Chez les assureurs", p: "Geneva Association (rapport du 10 décembre 2026, 53 assureurs et réassureurs interrogés de mai à août) : environ 6 sur 10 ont des agents IA en production ou en déploiement, mais 71 % restent en semi-autonome, avec une validation humaine à des points de contrôle fixés." },
+        { h: "Le frein numéro un", p: "The Modern Data Company (enquête relayée par IT Brief, 21 août 2026, plus de 540 réponses) : 75,9 % des responsables data placent la qualité et la confiance dans la donnée parmi leurs 3 premiers freins aux agents en production, et seuls 8,4 % jugent leurs données assez fiables." },
+        { h: "Le coût caché", p: "Collibra et Harris Poll (CIO Dive, 17 septembre 2026) : 72 % des décideurs IA disent qu'un échec de projet IA vient d'une base de données mal tenue, et plus de la moitié voient leurs équipes passer des heures à relire à la main ce que produisent les agents." },
+        { h: "Pour toi", p: "Les points de contrôle humains, c'est ton métier depuis toujours : règles de réconciliation, seuils, recette. Ta phrase d'entretien : « I design the checkpoints that let an AI agent act on migrated data safely »." }
       ]},
     { id: "psy", label: "Psycho", sfx: "ピカッ", icon: "心", color: "--psy",
       title: "Mélanger les exercices : plus dur, mais ça reste",

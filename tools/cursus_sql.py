@@ -971,6 +971,27 @@ FROM ancien a LEFT JOIN mapping m ON m.ancien = a.code
 ORDER BY a.code;
 """, "A | AUTO\nB | VIE\nZ | NON MAPPÉ", ["'NON MAPPÉ'", "m.ancien", "a.code"], 0)
 
+# Entraînement du grade 2 (ajouté le 2026-12-15, vsql1 obtenu le 14 : le rythme passe sur vsql2).
+XD2 = []
+def xd2(setup, query, want, options, answer, explain):
+    XD2.append(dict(setup=D(setup), query=D(query), want=D(want), options=options, answer=answer, explain=explain))
+xd2("""
+CREATE TABLE contacts(id INT, tel TEXT);
+INSERT INTO contacts VALUES (1,'0470'),(2,NULL),(3,'0471');
+""", "SELECT ___ FROM contacts;", "2", ["COUNT(tel)", "COUNT(*)", "COUNT(id)"], 0,
+   "COUNT(colonne) saute les NULL : 2 téléphones remplis. COUNT(*) et COUNT(id) comptent les 3 lignes. Le taux de complétude d'un champ, c'est COUNT(champ) / COUNT(*).")
+xd2("""
+CREATE TABLE clients(id INT);
+CREATE TABLE polices(id INT, client_id INT);
+INSERT INTO clients VALUES (1),(2),(3);
+INSERT INTO polices VALUES (10,1),(11,1),(12,3);
+""", """
+SELECT c.id, COUNT(p.id)
+FROM clients c ___ polices p ON p.client_id = c.id
+GROUP BY c.id ORDER BY c.id;
+""", "1 | 2\n2 | 0\n3 | 1", ["LEFT JOIN", "JOIN", "CROSS JOIN"], 0,
+   "Seul le LEFT JOIN garde le client 2 sans police, avec COUNT(p.id) = 0 (le NULL n'est pas compté). JOIN et CROSS JOIN ... ON le font disparaître du rapport : un client sans contrat devient invisible.")
+
 # ---------------- Grade 3 : écrire ----------------
 # Tables propres à la voie (noms distincts de SQL_SEED : anime, impressions, clients_src, clients_cible).
 SEED_CLI = D("""
@@ -1308,10 +1329,13 @@ def walk(o):
     elif isinstance(o, list):
         for v in o: yield from walk(v)
 for i, x in enumerate(XD): check_read(x, f"entraînement {i + 1}")
+for i, x in enumerate(XD2): check_fill(x, f"entraînement compléter {i + 1}")
+for x in XD2:
+    if any(x["query"] == y["query"] and x["setup"] == y["setup"] for y in XC + C): errors.append("entraînement 2 non inédit")
 assert len(XD) >= 12, len(XD)
 for x in XD:
     if any(x["query"] == y["query"] and x["setup"] == y["setup"] for y in XR + R): errors.append("entraînement non inédit")
-for s in walk([R, XR, XD, C, XC, W, XW, LV1, LV2, LV3]):
+for s in walk([R, XR, XD, XD2, C, XC, W, XW, LV1, LV2, LV3]):
     if "—" in s or "–" in s:
         errors.append(f"tiret long dans : {s[:60]!r}")
 if errors:
@@ -1334,7 +1358,8 @@ grade1 = dict(n=1, key="vsql1", name="Débutant", verb="Lire la requête", kanji
 grade2 = dict(n=2, key="vsql2", name="Intermédiaire", verb="Compléter la requête", kanji="中", color="--ai", levels=LV2,
               intro="La requête a un trou ___ : tu choisis le morceau qui donne le résultat attendu. Chaque option a été exécutée : les mauvaises donnent un autre résultat ou une erreur. Examen final : 12 trous inédits, 10 bonnes réponses pour passer.",
               lessons=[dict(id=x["id"], lv=x["lv"], title=x["title"], quiz=True, base=x["base"], code=code_of(x), want=x["want"], q="Que mets-tu à la place de ___ ?", options=x["options"], answer=x["answer"], explain=x["explain"]) for x in C],
-              exam=dict(kind="quiz", pass_=10, items=[dict(code=code_of(x), want=x["want"], q="Que mets-tu à la place de ___ ?", options=x["options"], answer=x["answer"]) for x in XC]))
+              exam=dict(kind="quiz", pass_=10, items=[dict(code=code_of(x), want=x["want"], q="Que mets-tu à la place de ___ ?", options=x["options"], answer=x["answer"]) for x in XC]),
+              drill=[dict(code=code_of(x), want=x["want"], q="Que mets-tu à la place de ___ ?", options=x["options"], answer=x["answer"], explain=x["explain"]) for x in XD2])
 grade3 = dict(n=3, key="vsql3", name="Master", verb="Écrire la requête", kanji="上", color="--accent", levels=LV3, runner="sql",
               intro="C'est toi qui écris, sur des tables de migration réalistes (bouton « Voir les tables »). Ta requête doit renvoyer les mêmes lignes que la référence. Examen final : 3 scripts de travail, réconciliation, chargement dédoublonné et rapport de qualité, sans indice. Les réussir = diplôme de maître.",
               lessons=[dict(id=x["id"], lv=x["lv"], title=x["title"], base=x["base"], task=x["task"], starter=x["starter"], hint=x["hint"], solution=x["solution"], seed=x["seed"], **({"ordered": True} if x["ordered"] else {})) for x in W],

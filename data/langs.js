@@ -68,7 +68,9 @@ window.LANGS = {
     { w: "呼吸", r: "kokyū", f: "la respiration, le souffle (kokyū-hō : l'exercice assis de fin de cours en aïkido)", t: "Aïkido" },
     { w: "選挙", r: "senkyo", f: "l'élection", t: "Société" },
     { w: "道の駅", r: "michi no eki", f: "la station routière (produits et plats locaux, plus de 1 200 au Japon)", t: "Voyage" },
-    { w: "お化け", r: "obake", f: "le fantôme, le monstre (les fantômes de Pac-Man sont des obake)", t: "Culture" }
+    { w: "お化け", r: "obake", f: "le fantôme, le monstre (les fantômes de Pac-Man sont des obake)", t: "Culture" },
+    { w: "嵐", r: "arashi", f: "la tempête (le kanji de l'année 2026 au Japon)", t: "Culture" },
+    { w: "卵", r: "tamago", f: "l'œuf (le « tama » de Tamagotchi)", t: "Cuisine" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -156,6 +158,8 @@ window.LANGS = {
     { w: "het ontslag", f: "la démission (« De regering heeft haar ontslag ingediend. »)", t: "Actualité" },
     { w: "de lopende zaken", f: "les affaires courantes (un gouvernement démissionnaire qui gère le quotidien)", t: "Actualité" },
     { w: "de ontbinding", f: "la dissolution (« De ontbinding van de Kamer opent de weg naar verkiezingen. »)", t: "Actualité" },
-    { w: "de beurstaks", f: "la taxe sur les opérations de bourse (TOB)", t: "Finance" }
+    { w: "de beurstaks", f: "la taxe sur les opérations de bourse (TOB)", t: "Finance" },
+    { w: "de voorlopige twaalfden", f: "les douzièmes provisoires (« Het land start 2027 met voorlopige twaalfden. »)", t: "Actualité" },
+    { w: "vervroegde verkiezingen", f: "des élections anticipées", t: "Actualité" }
   ]
 };

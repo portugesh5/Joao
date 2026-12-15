@@ -1583,7 +1583,33 @@ window.CURSUS.sql = {
      }
     ],
     "pass": 10
-   }
+   },
+   "drill": [
+    {
+     "code": "CREATE TABLE contacts(id INT, tel TEXT);\nINSERT INTO contacts VALUES (1,'0470'),(2,NULL),(3,'0471');\n\nSELECT ___ FROM contacts;",
+     "want": "2",
+     "q": "Que mets-tu à la place de ___ ?",
+     "options": [
+      "COUNT(tel)",
+      "COUNT(*)",
+      "COUNT(id)"
+     ],
+     "answer": 0,
+     "explain": "COUNT(colonne) saute les NULL : 2 téléphones remplis. COUNT(*) et COUNT(id) comptent les 3 lignes. Le taux de complétude d'un champ, c'est COUNT(champ) / COUNT(*)."
+    },
+    {
+     "code": "CREATE TABLE clients(id INT);\nCREATE TABLE polices(id INT, client_id INT);\nINSERT INTO clients VALUES (1),(2),(3);\nINSERT INTO polices VALUES (10,1),(11,1),(12,3);\n\nSELECT c.id, COUNT(p.id)\nFROM clients c ___ polices p ON p.client_id = c.id\nGROUP BY c.id ORDER BY c.id;",
+     "want": "1 | 2\n2 | 0\n3 | 1",
+     "q": "Que mets-tu à la place de ___ ?",
+     "options": [
+      "LEFT JOIN",
+      "JOIN",
+      "CROSS JOIN"
+     ],
+     "answer": 0,
+     "explain": "Seul le LEFT JOIN garde le client 2 sans police, avec COUNT(p.id) = 0 (le NULL n'est pas compté). JOIN et CROSS JOIN ... ON le font disparaître du rapport : un client sans contrat devient invisible."
+    }
+   ]
   },
   {
    "n": 3,
