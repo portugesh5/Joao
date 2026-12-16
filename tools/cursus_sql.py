@@ -991,6 +991,13 @@ FROM clients c ___ polices p ON p.client_id = c.id
 GROUP BY c.id ORDER BY c.id;
 """, "1 | 2\n2 | 0\n3 | 1", ["LEFT JOIN", "JOIN", "CROSS JOIN"], 0,
    "Seul le LEFT JOIN garde le client 2 sans police, avec COUNT(p.id) = 0 (le NULL n'est pas compté). JOIN et CROSS JOIN ... ON le font disparaître du rapport : un client sans contrat devient invisible.")
+# Ajouté le 2026-12-16 : une adresse « vide » n'est pas toujours NULL (cas fréquent en migration).
+xd2("""
+CREATE TABLE clients(id INT, adresse TEXT);
+INSERT INTO clients VALUES (1,'Rue A 1'),(2,''),(3,NULL),(4,'   ');
+""", "SELECT COUNT(___) FROM clients;", "1",
+   ["NULLIF(TRIM(adresse), '')", "adresse", "TRIM(adresse)"], 0,
+   "COUNT saute seulement les NULL. Une chaîne vide '' ou des espaces ne sont pas NULL : COUNT(adresse) en voit 3. TRIM enlève les espaces, puis NULLIF(x, '') change le vide en NULL : il ne reste qu'une vraie adresse. En migration, c'est ce test qu'il faut avant d'appliquer une valeur par défaut.")
 
 # ---------------- Grade 3 : écrire ----------------
 # Tables propres à la voie (noms distincts de SQL_SEED : anime, impressions, clients_src, clients_cible).

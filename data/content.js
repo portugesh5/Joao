@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-15",
+  updated: "2026-12-16",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -14,13 +14,13 @@ window.CONTENT = {
         { h: "Pour toi", p: "Les points de contrôle humains, c'est ton métier depuis toujours : règles de réconciliation, seuils, recette. Ta phrase d'entretien : « I design the checkpoints that let an AI agent act on migrated data safely »." }
       ]},
     { id: "psy", label: "Psycho", sfx: "ピカッ", icon: "心", color: "--psy",
-      title: "Mélanger les exercices : plus dur, mais ça reste",
-      teaser: "Pourquoi 30 leçons d'affilée sur un seul thème trompent ton cerveau.",
+      title: "Te tester bat relire, même si ça fait moins plaisir",
+      teaser: "Le groupe qui relisait se croyait le meilleur. Une semaine après, il était le pire.",
       items: [
-        { h: "L'expérience", p: "Rohrer et Taylor (Instructional Science, 2007) : des étudiants s'entraînent à calculer le volume de plusieurs sortes de solides, soit par blocs (une sorte à la fois), soit mélangés. Pendant l'entraînement, les « blocs » réussissent 89 %, les « mélangés » 60 %." },
-        { h: "Le renversement", p: "Une semaine plus tard, au test : 63 % pour les mélangés, 20 % pour les blocs. Les blocs se sentaient forts parce qu'ils savaient déjà quelle méthode employer. Le mélange oblige à reconnaître le type de problème, et c'est ça qu'un examen demande." },
-        { h: "Ce que ça veut dire pour toi", p: "Quand tu enchaînes 30 leçons SQL d'un coup, tu réussis parce que la notion est dans ta tête depuis 2 minutes. L'examen, lui, mélange NULL, jointures, fenêtres et dates sans prévenir. L'entraînement d'examen SQL (🥋 dans l'île) mélange justement 12 pièges inédits." },
-        { h: "Le geste simple", p: "Le combat sauvage de l'Archipel et le Combat du jour mélangent déjà les voies. Avant de retenter un examen, fais un entraînement mélangé à 10/12 : si ça passe à froid, c'est acquis." }
+        { h: "L'expérience", p: "Roediger et Karpicke (Psychological Science, 2006) : 180 étudiants apprennent un texte. Un groupe le lit 4 fois (SSSS), un autre le lit 3 fois puis se teste une fois (SSST), le dernier le lit une seule fois puis se teste 3 fois de mémoire (STTT), sans aucune correction." },
+        { h: "Le renversement", p: "Après 5 minutes, ceux qui relisaient gagnent : 83 % contre 71 %. Après une semaine, tout s'inverse : 61 % pour STTT, 56 % pour SSST, 40 % pour SSSS. Et c'est le groupe qui relisait qui prédisait le mieux retenir (4,8 sur 7 contre 4,0)." },
+        { h: "Pourquoi ça trompe", p: "Relire donne une impression de facilité : le texte semble familier, donc on croit le savoir. Aller le chercher dans sa mémoire est plus pénible, mais c'est cet effort qui l'ancre. Le confort du moment n'est pas un bon indicateur de ce qui restera." },
+        { h: "Le geste simple", p: "Avant de relire une fiche du Cours, ferme-la et écris de tête ce que tu en retiens, puis compare. Les combats de révision font exactement ça : une question ratée vaut plus qu'une fiche relue trois fois." }
       ],
       note: "Infos générales sur l'apprentissage, pas un avis médical." },
     { id: "kiz", label: "Kizuna", sfx: "ガチャ", icon: "絆", color: "--kiz",

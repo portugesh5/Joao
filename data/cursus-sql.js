@@ -1608,6 +1608,18 @@ window.CURSUS.sql = {
      ],
      "answer": 0,
      "explain": "Seul le LEFT JOIN garde le client 2 sans police, avec COUNT(p.id) = 0 (le NULL n'est pas compté). JOIN et CROSS JOIN ... ON le font disparaître du rapport : un client sans contrat devient invisible."
+    },
+    {
+     "code": "CREATE TABLE clients(id INT, adresse TEXT);\nINSERT INTO clients VALUES (1,'Rue A 1'),(2,''),(3,NULL),(4,'   ');\n\nSELECT COUNT(___) FROM clients;",
+     "want": "1",
+     "q": "Que mets-tu à la place de ___ ?",
+     "options": [
+      "NULLIF(TRIM(adresse), '')",
+      "adresse",
+      "TRIM(adresse)"
+     ],
+     "answer": 0,
+     "explain": "COUNT saute seulement les NULL. Une chaîne vide '' ou des espaces ne sont pas NULL : COUNT(adresse) en voit 3. TRIM enlève les espaces, puis NULLIF(x, '') change le vide en NULL : il ne reste qu'une vraie adresse. En migration, c'est ce test qu'il faut avant d'appliquer une valeur par défaut."
     }
    ]
   },
