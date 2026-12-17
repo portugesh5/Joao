@@ -998,6 +998,16 @@ INSERT INTO clients VALUES (1,'Rue A 1'),(2,''),(3,NULL),(4,'   ');
 """, "SELECT COUNT(___) FROM clients;", "1",
    ["NULLIF(TRIM(adresse), '')", "adresse", "TRIM(adresse)"], 0,
    "COUNT saute seulement les NULL. Une chaîne vide '' ou des espaces ne sont pas NULL : COUNT(adresse) en voit 3. TRIM enlève les espaces, puis NULLIF(x, '') change le vide en NULL : il ne reste qu'une vraie adresse. En migration, c'est ce test qu'il faut avant d'appliquer une valeur par défaut.")
+# Ajouté le 2026-12-17 : repérer les doublons de clé avant un chargement (HAVING, pas WHERE).
+xd2("""
+CREATE TABLE clients_src(num TEXT, nom TEXT);
+INSERT INTO clients_src VALUES ('C1','Dupont'),('C2','Peeters'),('C1','Dupond'),('C3','Maes'),('C2','Peters');
+""", """
+SELECT num, COUNT(*) FROM clients_src
+GROUP BY num ___
+ORDER BY num;
+""", "C1 | 2\nC2 | 2", ["HAVING COUNT(*) > 1", "HAVING COUNT(*) = 1", "WHERE COUNT(*) > 1"], 0,
+   "HAVING filtre APRÈS le regroupement : il ne garde que les numéros vus plus d'une fois, les doublons qui casseraient une clé primaire au chargement. WHERE agit avant le GROUP BY et ne peut pas utiliser COUNT : erreur. = 1 donnerait l'inverse, les clés propres (C3). Note : Dupont et Dupond sous C1, c'est aussi un signal qualité sur le nom.")
 
 # ---------------- Grade 3 : écrire ----------------
 # Tables propres à la voie (noms distincts de SQL_SEED : anime, impressions, clients_src, clients_cible).

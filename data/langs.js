@@ -72,7 +72,9 @@ window.LANGS = {
     { w: "嵐", r: "arashi", f: "la tempête (le kanji de l'année 2026 au Japon)", t: "Culture" },
     { w: "卵", r: "tamago", f: "l'œuf (le « tama » de Tamagotchi)", t: "Cuisine" },
     { w: "カラオケ", r: "karaoke", f: "le karaoké (kara = vide, oke = orchestre)", t: "Culture" },
-    { w: "四方投げ", r: "shihōnage", f: "la projection dans les quatre directions (shi = quatre, hō = direction, nage = projection)", t: "Aïkido" }
+    { w: "四方投げ", r: "shihōnage", f: "la projection dans les quatre directions (shi = quatre, hō = direction, nage = projection)", t: "Aïkido" },
+    { w: "データ漏洩", r: "dēta rōei", f: "la fuite de données (漏 « fuir » est 4e au vote du kanji de l'année 2026)", t: "Travail" },
+    { w: "七分", r: "nanafun", f: "sept minutes (le temps pour nettoyer un Shinkansen à Tokyo)", t: "Voyage" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -164,6 +166,8 @@ window.LANGS = {
     { w: "de voorlopige twaalfden", f: "les douzièmes provisoires (« Het land start 2027 met voorlopige twaalfden. »)", t: "Actualité" },
     { w: "vervroegde verkiezingen", f: "des élections anticipées", t: "Actualité" },
     { w: "de spilindex", f: "l'indice pivot (« De spilindex wordt in december overschreden. »)", t: "Actualité" },
-    { w: "de lege waarde", f: "la valeur vide (« Een lege string is geen NULL. »)", t: "Réunion data" }
+    { w: "de lege waarde", f: "la valeur vide (« Een lege string is geen NULL. »)", t: "Réunion data" },
+    { w: "de koeltekaart", f: "la carte des endroits frais en canicule (mot de l'année 2026 de Van Dale)", t: "Actualité" },
+    { w: "het treinabonnement", f: "l'abonnement de train (« Het treinabonnement wordt op 1 februari duurder. »)", t: "Actualité" }
   ]
 };

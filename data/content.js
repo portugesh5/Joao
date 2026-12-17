@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-16",
+  updated: "2026-12-17",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -53,13 +53,13 @@ window.CONTENT = {
       ],
       note: "Infos éducatives, pas un conseil financier." },
     { id: "fun", label: "Fun fact", sfx: "ワクワク", icon: "楽", color: "--fun",
-      title: "Nintendo vendait des cartes à jouer en 1889",
-      teaser: "Trois géants japonais et l'histoire de leur nom.",
+      title: "Trois mots pour résumer 2026",
+      teaser: "Une tempête au Japon, une carte au frais en Flandre, une aura en France.",
       items: [
-        { h: "Nintendo, 1889", p: "Avant Mario, Nintendo fabriquait des hanafuda, des cartes à jouer japonaises, à Kyoto.", more: "Fusajiro Yamauchi lance la fabrication en 1889. En 1902, l'entreprise fait les premières cartes occidentales du Japon, en 1959 des cartes Disney, et ne prend son nom actuel qu'en 1963. Les premières consoles de salon arrivent en 1977, la Famicom en 1983. Source : nintendo.co.jp, Company History." },
-        { h: "Toyoda devient Toyota", p: "En 1936, la marque perd son « d » pour un « t ». Raison : le son et le nombre de traits.", more: "Après un concours public de logo en 1936, Toyoda devient Toyota : le « ta » sonne plus net que le « da », et トヨタ s'écrit en exactement 8 traits, un nombre associé à la prospérité au Japon. La famille fondatrice, elle, s'appelle toujours Toyoda. Source : global.toyota, l'histoire de l'emblème." },
-        { h: "Sony = son + fiston", p: "Le nom mélange le latin « sonus » (le son) et « sonny », l'argot américain des années 50 pour un gamin.", more: "L'entreprise de Masaru Ibuka et Akio Morita s'appelait Tokyo Tsushin Kogyo : trop long pour l'export. Le nom Sony apparaît en 1955 sur la radio à transistors TR-55, puis devient le nom de la société en 1958. Source : Wikipédia, Sony." },
-        { h: "Pour toi", p: "Un nom court et prononçable partout vaut de l'or. Kizuna_3D l'a déjà : garde-le identique partout.", more: "Sony a changé de nom pour vendre à l'étranger, Toyota pour un son plus net. Pour ta marque : le même nom, le même logo et la même photo de profil sur MakerWorld, Instagram et Vinted. C'est aussi une règle de qualité des données : une seule clé pour une même entité, sinon les doublons arrivent." }
+        { h: "Japon : 嵐 (arashi)", p: "Le kanji de l'année 2026 est « tempête », dévoilé le 14 décembre au Kiyomizu-dera de Kyoto.", more: "Il a gagné le vote national organisé depuis octobre par la fondation du test de kanji, et le grand prêtre Seihan Mori l'a tracé au pinceau géant. Il renvoie à la fin des activités du groupe Arashi en mai et aux pluies torrentielles de Chiba en août. Derrière : 高 (haut, les prix), 雨 (pluie), puis 漏 (fuite, les fuites de données). Source : Nippon.com (Jiji Press), 14 décembre 2026." },
+        { h: "Belgique et Pays-Bas : koeltekaart", p: "Van Dale a élu « koeltekaart », la carte des endroits frais où s'abriter pendant une canicule.", more: "Annoncé le 15 décembre, après l'été le plus chaud jamais mesuré dans les deux pays. Van Dale souligne que le mot parle de trouver ou de garder la fraîcheur plutôt que de combattre la chaleur : on s'adapte. Le mot se lit tout seul : koel (frais) + kaart (carte). Source : Belgium Now, d'après De Standaard et HLN, 15 décembre 2026." },
+        { h: "France : aura", p: "Le Robert a retenu « aura », choisi à partir de ce que les gens cherchent dans son dictionnaire en ligne.", more: "La sélection s'appuie sur 33 millions de pages consultées du 1er janvier au 1er décembre 2026. Le mot vit une seconde jeunesse chez les plus jeunes, pour parler du charisme ou du style de quelqu'un. Source : Belgium Now, 15 décembre 2026." },
+        { h: "Pour toi", p: "Trois méthodes : un vote, un jury d'éditeurs, des logs de consultation. Même question, trois façons de mesurer.", more: "C'est une bonne question d'entretien data déguisée : « comment mesurer ce qui compte ? ». Le vote dit ce que les gens déclarent, les logs disent ce qu'ils font, le jury ajoute du jugement. En qualité de données, c'est pareil : un indicateur dit toujours d'où il vient. Et ton appli fait comme Le Robert : elle apprend de ton usage réel, pas de ce que tu dis vouloir faire." }
       ]}
   ],
 
