@@ -13,6 +13,7 @@
   addEventListener("pointerdown", e => { tap = { x: e.clientX, y: e.clientY, t: Date.now() }; }, true);
 
   const css = `
+::view-transition{pointer-events:none}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.34s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
 html.vv-fwd::view-transition-old(root){animation-name:vvOutL}html.vv-fwd::view-transition-new(root){animation-name:vvInR}
 html.vv-back::view-transition-old(root){animation-name:vvOutR}html.vv-back::view-transition-new(root){animation-name:vvInL}
@@ -73,11 +74,15 @@ html.vv-back::view-transition-old(root){animation-name:vvOutR}html.vv-back::view
       const h = document.documentElement; h.classList.remove("vv-fwd", "vv-back"); h.classList.add(b >= a ? "vv-fwd" : "vv-back");
       try {
         // la cascade part dans la même image que le nouveau contenu (sinon : affiché, effacé, puis cascade = saut)
-        const vt = document.startViewTransition(() => { run(); cascade(); });
-        vt.finished.finally(() => { h.classList.remove("vv-fwd", "vv-back"); });
+        if (window.__vvT) try { window.__vvT.skipTransition(); } catch (e) {}
+        const vt = window.__vvT = document.startViewTransition(() => { run(); cascade(); });
+        vt.finished.finally(() => { if (window.__vvT === vt) window.__vvT = null; h.classList.remove("vv-fwd", "vv-back"); });
       } catch (e) { run(); cascade(); }
     };
-    wrapped._vv = 1; APP.goTab = wrapped; return true;
+    wrapped._vv = 1; APP.goTab = wrapped;
+    // un toucher pendant l'animation la termine tout de suite : le 2e toucher n'est jamais perdu
+    document.addEventListener("pointerdown", () => { const t = window.__vvT; if (t) try { t.skipTransition(); } catch (e) {} }, true);
+    return true;
   }
   if (!wrapGoTab()) addEventListener("load", wrapGoTab);
   setTimeout(() => { wrapGoTab(); cascade(); }, 900);
