@@ -176,13 +176,14 @@ html.vv-back::view-transition-old(root){animation-name:vvOutR}html.vv-back::view
       if (r.type === "attributes") {
         const t = r.target;
         if (r.attributeName === "hidden" && t.id === "sheet" && t.hidden) unzoom();
-        if (r.attributeName === "class" && t.classList.contains("hit") && !(r.oldValue || "").split(" ").includes("hit") && t.id !== "pkf" && t.id !== "pkm") hit(t, true);
-        if (r.attributeName === "style" && t.parentElement && t.parentElement.classList.contains("pk-hp") && t.style.width === "0%" && t.closest(".pk-box.foe")) setTimeout(ko, 250);
+        // classe « hit » seule (sans .hitfx) : on attend une image pour voir si un .hitfx arrive, sinon on joue l'effet (jamais deux fois)
+        if (r.attributeName === "class" && t.classList.contains("hit") && !(r.oldValue || "").split(" ").includes("hit") && t.id !== "pkf" && t.id !== "pkm") requestAnimationFrame(() => { if (!t.querySelector(".hitfx") && Date.now() - (t._vvHit || 0) > 300) hit(t, true); });
+        if (r.attributeName === "style" && t.parentElement && t.style.width === "0%" && (t.parentElement.classList.contains("pk-hp") && t.closest(".pk-box.foe") || t.parentElement.classList.contains("hp") && t.closest("#dfoe"))) setTimeout(ko, 250);
         continue;
       }
       r.addedNodes.forEach(n => {
         if (n.nodeType !== 1) return;
-        if (n.classList.contains("hitfx")) { const t = n.parentElement; if (t) hit(t, t.id === "pkf"); }
+        if (n.classList.contains("hitfx")) { const t = n.parentElement; if (t && Date.now() - (t._vvHit || 0) > 300) { t._vvHit = Date.now(); hit(t, t.id === "pkf" || t.id === "dfoe"); } }
         if (n.classList.contains("isl-art")) decorateMap(n); else if (n.querySelector) { const m = n.querySelector(".isl-art"); if (m) decorateMap(m); }
       });
     }

@@ -52,7 +52,7 @@ body.tome.th-kit.th-neo .sheet-panel{background:rgba(248,249,253,.94)!important;
 body.tome.th-kit.th-neo .sheet-grip{background:rgba(31,43,74,.18)!important;width:44px}
 body.tome.th-kit.th-neo .sheet-close{background:rgba(31,43,74,.07)!important;border:0!important;box-shadow:none!important}
 /* Barre du bas : verre flottant, bouton central en dégradé qui respire */
-body.tome.th-kit.th-neo .t-nav{background:rgba(255,255,255,.72)!important;border:1px solid rgba(255,255,255,.8)!important;border-radius:28px!important;box-shadow:0 18px 40px -14px rgba(22,32,58,.4),inset 0 1px 0 #fff!important;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}
+body.tome.th-kit.th-neo .t-nav{background:rgba(255,255,255,.72)!important;border:1px solid rgba(255,255,255,.8)!important;border-radius:28px!important;box-shadow:0 18px 40px -14px rgba(22,32,58,.4),inset 0 1px 0 #fff!important;backdrop-filter:blur(22px) saturate(1.6)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6)!important}
 body.tome.th-kit.th-neo .t-nav button:not(.t-kiai){color:#7a8299!important;font-family:Inter,sans-serif!important}
 body.tome.th-kit.th-neo .t-nav button:not(.t-kiai) b{color:#7a8299!important;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 body.tome.th-kit.th-neo .t-nav button.on:not(.t-kiai){background:rgba(79,92,255,.1)!important;color:#4f5cff!important;border-radius:18px!important}
