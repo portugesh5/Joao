@@ -1,0 +1,80 @@
+/* v8.4 « Néo » (2026-12-18, demandé par João : « vraiment moderne ») : thème par défaut, posé sur la structure du Kit
+   (body.th-kit + body.th-neo). Verre dépoli, ombres douces, plus de gros contours, ciel aurore qui suit l'heure (vivid.js → --s1/--s2/--s3). */
+body.tome.th-kit.th-neo{--neo-g:linear-gradient(135deg,#ff9142,#ff5e62);--neo-b:linear-gradient(135deg,#4f7cff,#7b5cff);--neo-glass:rgba(255,255,255,.66);--neo-line:rgba(31,43,74,.09);
+  --neo-sh:0 1px 2px rgba(31,43,74,.06),0 10px 30px -12px rgba(31,43,74,.22);--neo-sh2:0 2px 4px rgba(31,43,74,.06),0 22px 48px -18px rgba(31,43,74,.35);
+  --s1:#ffd7b8;--s2:#c9d8ff;--s3:#f5d0ff;--k-navy:#16203a;--t-mut:#5b6478;--r:20px;color:#16203a;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+/* Ciel aurore animé */
+body.tome.th-kit.th-neo #app:before{background:radial-gradient(60% 45% at 12% 8%,var(--s1),transparent 70%),radial-gradient(55% 40% at 92% 22%,var(--s2),transparent 70%),radial-gradient(60% 45% at 40% 95%,var(--s3),transparent 70%),linear-gradient(180deg,#f7f8fc,#eef1f8)!important;background-size:140% 140%,140% 140%,140% 140%,100% 100%!important;animation:neoSky 26s ease-in-out infinite alternate;transition:background-color 2s}
+@keyframes neoSky{0%{background-position:0% 0%,100% 0%,50% 100%,0 0}50%{background-position:30% 20%,70% 30%,20% 80%,0 0}100%{background-position:10% 40%,90% 10%,70% 90%,0 0}}
+/* Bandeau du haut : dégradé bleu-violet lumineux, texte normal (plus de majuscules partout) */
+body.tome.th-kit.th-neo .t-top{background:var(--neo-b)!important;border:0!important;border-radius:24px!important;box-shadow:0 14px 34px -14px rgba(79,92,255,.6)!important;padding:16px 18px!important;position:relative;overflow:hidden}
+body.tome.th-kit.th-neo .t-top:after{content:"";position:absolute;inset:0;background:radial-gradient(120px 80px at 85% 0,rgba(255,255,255,.35),transparent 70%);pointer-events:none}
+body.tome.th-kit.th-neo .t-top h1{font:800 28px/1.05 Outfit,Inter,sans-serif!important;text-transform:none!important;letter-spacing:-.02em}
+body.tome.th-kit.th-neo .t-top small{color:rgba(255,255,255,.78)!important;font-weight:600}
+body.tome.th-kit.th-neo .t-vol{background:rgba(255,255,255,.2)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:none!important}
+/* Cartes en verre */
+body.tome.th-kit.th-neo .t-pn,body.tome.th-kit.th-neo .t-card,body.tome.th-kit.th-neo .t-more,body.tome.th-kit.th-neo .t-suivre,body.tome.th-kit.th-neo .t-arc,body.tome.th-kit.th-neo .t-voie,body.tome.th-kit.th-neo .t-stats div,body.tome.th-kit.th-neo .t-power,body.tome.th-kit.th-neo .t-settings button,body.tome.th-kit.th-neo .t-col,body.tome.th-kit.th-neo .crow,body.tome.th-kit.th-neo .aikiprog,body.tome.th-kit.th-neo .arena,body.tome.th-kit.th-neo .base,body.tome.th-kit.th-neo .bopt,body.tome.th-kit.th-neo .care,body.tome.th-kit.th-neo .carnet,body.tome.th-kit.th-neo .ccard,body.tome.th-kit.th-neo .claudebox,body.tome.th-kit.th-neo .cvweek,body.tome.th-kit.th-neo .daily,body.tome.th-kit.th-neo .dexc,body.tome.th-kit.th-neo .dexset,body.tome.th-kit.th-neo .dfight,body.tome.th-kit.th-neo .fighter,body.tome.th-kit.th-neo .foecard,body.tome.th-kit.th-neo .hnote,body.tome.th-kit.th-neo .hp,body.tome.th-kit.th-neo .power,body.tome.th-kit.th-neo .pstep,body.tome.th-kit.th-neo .rank,body.tome.th-kit.th-neo .result,body.tome.th-kit.th-neo .reveal,body.tome.th-kit.th-neo .rival,body.tome.th-kit.th-neo .row,body.tome.th-kit.th-neo .say,body.tome.th-kit.th-neo .shopit,body.tome.th-kit.th-neo .skill,body.tome.th-kit.th-neo .skillpick,body.tome.th-kit.th-neo .streak,body.tome.th-kit.th-neo .tech,body.tome.th-kit.th-neo .tile,body.tome.th-kit.th-neo .topo,body.tome.th-kit.th-neo .trait,body.tome.th-kit.th-neo .wbtn,body.tome.th-kit.th-neo .k-card,body.tome.th-kit.th-neo .news,body.tome.th-kit.th-neo .opt,body.tome.th-kit.th-neo details.extra,body.tome.th-kit.th-neo .pcard,body.tome.th-kit.th-neo .phero,body.tome.th-kit.th-neo .pstats,body.tome.th-kit.th-neo .ppitch,body.tome.th-kit.th-neo .k-widget,body.tome.th-kit.th-neo .k-task,body.tome.th-kit.th-neo .k-col,body.tome.th-kit.th-neo .k-capture,body.tome.th-kit.th-neo .k-mokuso,body.tome.th-kit.th-neo .t-qb{background:var(--neo-glass)!important;border:1px solid rgba(255,255,255,.75)!important;outline:1px solid var(--neo-line);outline-offset:-1px;border-radius:var(--r)!important;box-shadow:var(--neo-sh)!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);color:#16203a!important}
+body.tome.th-kit.th-neo .t-pn.done{background:linear-gradient(160deg,rgba(255,226,200,.85),var(--neo-glass) 60%)!important}
+body.tome.th-kit.th-neo .t-pn.b2.done{background:linear-gradient(160deg,rgba(210,225,255,.9),var(--neo-glass) 60%)!important}
+body.tome.th-kit.th-neo .t-pn.b3.done{background:linear-gradient(160deg,rgba(255,215,235,.9),var(--neo-glass) 60%)!important}
+body.tome.th-kit.th-neo .t-arc{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,240,228,.7))!important}
+body.tome.th-kit.th-neo .t-pn h3,body.tome.th-kit.th-neo .t-card h3,body.tome.th-kit.th-neo .t-arc h2,body.tome.th-kit.th-neo #sheet-body h3,body.tome.th-kit.th-neo h3.lvl,body.tome.th-kit.th-neo .k-card h3{font-family:Outfit,Inter,sans-serif!important;font-weight:800!important;text-transform:none!important;letter-spacing:-.015em;font-style:normal!important}
+body.tome.th-kit.th-neo .t-lab{color:#4f5cff!important;letter-spacing:.08em}body.tome.th-kit.th-neo .t-lab b{color:#ff6a3d}
+body.tome.th-kit.th-neo h2.section,body.tome.th-kit.th-neo .k-eyebrow{color:#6b74a0!important;letter-spacing:.1em;font-size:12px}
+/* Barres : fines, dégradées, avec un reflet qui passe */
+body.tome.th-kit.th-neo .t-hp,body.tome.th-kit.th-neo .t-bar,body.tome.th-kit.th-neo .t-vbar,body.tome.th-kit.th-neo .xpbar,body.tome.th-kit.th-neo .sbar,body.tome.th-kit.th-neo .mini,body.tome.th-kit.th-neo .isp-tag>i{background:rgba(31,43,74,.08)!important;border:0!important;height:8px!important;border-radius:99px!important;overflow:hidden}
+body.tome.th-kit.th-neo .t-hp i,body.tome.th-kit.th-neo .t-bar i,body.tome.th-kit.th-neo .t-vbar i,body.tome.th-kit.th-neo .mini i,body.tome.th-kit.th-neo .isp-tag>i>i{background:var(--neo-g)!important;border-radius:99px;position:relative;box-shadow:0 0 12px rgba(255,110,70,.45)}
+body.tome.th-kit.th-neo .t-hp i:after,body.tome.th-kit.th-neo .t-bar i:after,body.tome.th-kit.th-neo .t-vbar i:after,body.tome.th-kit.th-neo .mini i:after,body.tome.th-kit.th-neo .isp-tag>i>i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%) 0 0/200% 100%;animation:neoShine 2.6s linear infinite}
+@keyframes neoShine{from{background-position:150% 0}to{background-position:-50% 0}}
+/* Bulles */
+body.tome.th-kit.th-neo .t-bub,body.tome.th-kit.th-neo .t-narr{background:rgba(255,255,255,.82)!important;border:0!important;border-radius:20px 20px 20px 6px!important;box-shadow:var(--neo-sh)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.tome.th-kit.th-neo .t-bub small{color:#ff6a3d!important}
+/* Boutons */
+body.tome.th-kit.th-neo .t-cta,body.tome.th-kit.th-neo .btn:not(.ghost),body.tome.th-kit.th-neo .t-field .t-cta{background:var(--neo-g)!important;border:0!important;border-radius:16px!important;box-shadow:0 10px 24px -10px rgba(255,94,98,.75),inset 0 1px 0 rgba(255,255,255,.35)!important;font:700 15px Outfit,Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+body.tome.th-kit.th-neo .t-cta:active,body.tome.th-kit.th-neo .btn:active{transform:scale(.96)!important;box-shadow:0 4px 12px -6px rgba(255,94,98,.7)!important}
+body.tome.th-kit.th-neo .t-ghost,body.tome.th-kit.th-neo .btn.ghost{background:rgba(255,255,255,.7)!important;border:1px solid var(--neo-line)!important;border-radius:16px!important;box-shadow:0 2px 8px -4px rgba(31,43,74,.2)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body.tome.th-kit.th-neo .chip,body.tome.th-kit.th-neo .pill,body.tome.th-kit.th-neo .npill,body.tome.th-kit.th-neo .ntabs button,body.tome.th-kit.th-neo .gtabs button,body.tome.th-kit.th-neo .segs button,body.tome.th-kit.th-neo .k-filter button,body.tome.th-kit.th-neo .nvolets span,body.tome.th-kit.th-neo .t-moods button,body.tome.th-kit.th-neo .t-chip{background:rgba(31,43,74,.06)!important;border:0!important;box-shadow:none!important;border-radius:999px!important;color:#16203a!important}
+body.tome.th-kit.th-neo .ntabs button.on,body.tome.th-kit.th-neo .gtabs button.on,body.tome.th-kit.th-neo .segs button.on,body.tome.th-kit.th-neo .chip.on,body.tome.th-kit.th-neo .pill.on,body.tome.th-kit.th-neo .k-filter button.on,body.tome.th-kit.th-neo .chip.sel,body.tome.th-kit.th-neo .pill.sel,body.tome.th-kit.th-neo .t-moods button.on{background:var(--neo-b)!important;color:#fff!important;box-shadow:0 6px 16px -8px rgba(79,92,255,.8)!important}
+body.tome.th-kit.th-neo .t-moods button{border-radius:16px!important;background:rgba(255,255,255,.7)!important}
+body.tome.th-kit.th-neo .t-moods button.on{background:var(--neo-g)!important}
+/* Réponses */
+body.tome.th-kit.th-neo .opt.ok{background:linear-gradient(135deg,#34d17a,#16b364)!important;color:#fff!important;box-shadow:0 10px 24px -12px rgba(22,179,100,.8)!important}
+body.tome.th-kit.th-neo .opt.ko{background:linear-gradient(135deg,#ff6b6b,#e5484d)!important;color:#fff!important;box-shadow:0 10px 24px -12px rgba(229,72,77,.8)!important}
+body.tome.th-kit.th-neo pre.mono,body.tome.th-kit.th-neo .codeblk{background:#141a2e!important;border:0!important;border-radius:16px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--neo-sh)!important}
+body.tome.th-kit.th-neo input:not([type=checkbox]):not([type=radio]),body.tome.th-kit.th-neo textarea{background:rgba(255,255,255,.8)!important;border:1px solid var(--neo-line)!important;border-radius:14px!important;transition:box-shadow .2s}
+body.tome.th-kit.th-neo input:focus,body.tome.th-kit.th-neo textarea:focus{box-shadow:0 0 0 4px rgba(79,92,255,.18)!important;outline:0}
+/* Héros et illustrations */
+body.tome.th-kit.th-neo .t-hero:has(.t-art),body.tome.th-kit.th-neo .t-foe:has(.t-art),body.tome.th-kit.th-neo .t-sheet-art{border:0!important;border-radius:22px!important;box-shadow:var(--neo-sh2)!important;overflow:hidden}
+body.tome.th-kit.th-neo .t-stats b,body.tome.th-kit.th-neo .t-power b{background:var(--neo-b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* Feuilles du bas */
+body.tome.th-kit.th-neo .sheet-backdrop{background:rgba(22,32,58,.32)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.tome.th-kit.th-neo .sheet-panel{background:rgba(248,249,253,.94)!important;border:0!important;border-radius:30px 30px 0 0!important;box-shadow:0 -20px 60px -20px rgba(22,32,58,.45)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+body.tome.th-kit.th-neo .sheet-grip{background:rgba(31,43,74,.18)!important;width:44px}
+body.tome.th-kit.th-neo .sheet-close{background:rgba(31,43,74,.07)!important;border:0!important;box-shadow:none!important}
+/* Barre du bas : verre flottant, bouton central en dégradé qui respire */
+body.tome.th-kit.th-neo .t-nav{background:rgba(255,255,255,.72)!important;border:1px solid rgba(255,255,255,.8)!important;border-radius:28px!important;box-shadow:0 18px 40px -14px rgba(22,32,58,.4),inset 0 1px 0 #fff!important;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}
+body.tome.th-kit.th-neo .t-nav button:not(.t-kiai){color:#7a8299!important;font-family:Inter,sans-serif!important}
+body.tome.th-kit.th-neo .t-nav button:not(.t-kiai) b{color:#7a8299!important;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+body.tome.th-kit.th-neo .t-nav button.on:not(.t-kiai){background:rgba(79,92,255,.1)!important;color:#4f5cff!important;border-radius:18px!important}
+body.tome.th-kit.th-neo .t-nav button.on:not(.t-kiai) b{color:#4f5cff!important;transform:translateY(-2px) scale(1.12)}
+body.tome.th-kit.th-neo .t-nav .t-kiai{background:conic-gradient(from 0deg,#ff9142,#ff5e62,#7b5cff,#4f7cff,#ff9142)!important;border:0!important;box-shadow:0 12px 28px -8px rgba(255,94,98,.7)!important;animation:neoBreath 3.2s ease-in-out infinite}
+body.tome.th-kit.th-neo .t-nav .t-kiai span{background:linear-gradient(135deg,#ff9142,#ff5e62)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+@keyframes neoBreath{0%,100%{box-shadow:0 12px 28px -8px rgba(255,94,98,.7),0 0 0 0 rgba(255,94,98,.35)}50%{box-shadow:0 12px 28px -8px rgba(255,94,98,.7),0 0 0 10px rgba(255,94,98,0)}}
+body.tome.th-kit.th-neo .t-mic{border:0!important;box-shadow:0 12px 28px -10px rgba(255,94,98,.7)!important}
+body.tome.th-kit.th-neo .t-col{border-top:4px solid var(--kc)!important}
+body.tome.th-kit.th-neo .k-del,body.tome.th-kit.th-neo .k-check{border-radius:10px!important}
+body.tome.th-kit.th-neo .isp-tag{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:0!important;border-radius:14px!important;box-shadow:0 8px 20px -10px rgba(0,0,0,.45)!important}
+body.tome.th-kit.th-neo .t-toast{background:rgba(22,32,58,.88)!important;color:#fff!important;border:0!important;border-radius:16px!important;backdrop-filter:blur(12px);box-shadow:var(--neo-sh2)!important}
+@media (prefers-reduced-motion:reduce){body.tome.th-kit.th-neo #app:before,body.tome.th-kit.th-neo .t-nav .t-kiai,body.tome.th-kit.th-neo .t-hp i:after,body.tome.th-kit.th-neo .t-bar i:after,body.tome.th-kit.th-neo .t-vbar i:after,body.tome.th-kit.th-neo .mini i:after,body.tome.th-kit.th-neo .isp-tag>i>i:after{animation:none!important}}
+/* Segments (Cours / Pratique, Ma fiche / Mon tome) : une piste, la pastille glisse (motion.js) */
+body.tome.th-kit.th-neo .cr-mode{background:rgba(31,43,74,.07);padding:4px;border-radius:16px;gap:4px}
+body.tome.th-kit.th-neo .cr-mode button{border:0!important;opacity:1;color:#6b7390;border-radius:12px;background:none;font-family:Outfit,Inter,sans-serif;font-weight:700}
+body.tome.th-kit.th-neo .cr-mode button.on{background:#fff;color:#16203a;box-shadow:0 4px 14px -6px rgba(31,43,74,.35)}
+body.tome.th-kit.th-neo .cr-tabs button,body.tome.th-kit.th-neo .cr-f,body.tome.th-kit.th-neo .cr-idea,body.tome.th-kit.th-neo .cr-pont,body.tome.th-kit.th-neo .cr-ex,body.tome.th-kit.th-neo .cr-note,body.tome.th-kit.th-neo .cr-hint{background:var(--neo-glass)!important;border:1px solid rgba(255,255,255,.75)!important;outline:1px solid var(--neo-line);outline-offset:-1px;box-shadow:var(--neo-sh)!important;border-radius:18px!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.tome.th-kit.th-neo .cr-tabs button.on{background:linear-gradient(160deg,#fff,#ffe9da)!important;outline:2px solid #ff7a3d}
+body.tome.th-kit.th-neo .cr-f i{background:var(--neo-g);color:#fff;box-shadow:0 6px 14px -6px rgba(255,94,98,.8)}
+body.tome.th-kit.th-neo .cr-f.seen i{background:var(--neo-b)}
+body.tome.th-kit.th-neo .cr-f{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+body.tome.th-kit.th-neo .cr-f:active{transform:scale(.97)}
+body.tome.th-kit.th-neo .isl-art{border:0;border-radius:28px;box-shadow:0 24px 50px -20px rgba(22,60,120,.55),inset 0 0 0 1px rgba(255,255,255,.4)}
+body.tome.th-kit.th-neo .t-nav{background:rgba(255,255,255,.86)!important}

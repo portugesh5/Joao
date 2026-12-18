@@ -6,7 +6,7 @@
   "use strict";
   const CFG = {
     navs: [{ sel: ".tabbar", btn: "button" }, { sel: ".t-nav", btn: "button", skip: ".t-kiai" },
-      { sel: ".gtabs,.qtabs,.cr-tabs,.ntabs,.wtabs", btn: "button" }],
+      { sel: ".gtabs,.qtabs,.cr-tabs,.ntabs,.wtabs,.cr-mode", btn: "button" }],
     hold: [{ sel: ".k-del" }], holdText: "Maintiens pour supprimer",
     magnet: ".btn.big,.t-kiai",
     pops: [{ watch: "#sheet", panel: ".sheet-panel" }],

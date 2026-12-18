@@ -473,14 +473,17 @@
   }
   // Thème : « Shōnen 90 » par défaut (demandé par João : look manga des années 90, original), « Encre » = sombre.
   // v6 : 3 thèmes. « kit » (défaut, d'après la planche de styles Gemini), « shonen » (v5.1), « encre » (sombre).
-  const THEMES = { kit: "Thème Kit", shonen: "Thème Shōnen 90", encre: "Thème Encre" };
-  const thName = () => THEMES[S.theme] ? S.theme : "kit";
+  // v8.4 (demandé par João : « vraiment moderne ») : « Néo » devient le défaut (structure du Kit + verre, ciel aurore). Les 3 autres restent au choix.
+  const THEMES = { neo: "Thème Néo", kit: "Thème Kit", shonen: "Thème Shōnen 90", encre: "Thème Encre" };
+  const thName = () => THEMES[S.theme] ? S.theme : "neo";
   function theme() {
     if (!S.themeV6) { S.themeV6 = 1; S.theme = "kit"; APP.save(); } // une fois : tout le monde passe au nouveau style
+    if (!S.themeV8) { S.themeV8 = 1; S.theme = "neo"; APP.save(); } // une fois : passage au thème Néo
     const t = thName();
-    document.body.classList.toggle("th-kit", t === "kit");
+    document.body.classList.toggle("th-kit", t === "kit" || t === "neo");
+    document.body.classList.toggle("th-neo", t === "neo");
     document.body.classList.toggle("th-sh", t === "shonen");
-    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "kit" ? "#2f5fa7" : t === "shonen" ? "#ff8a1e" : "#0a0a0e";
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "neo" ? "#eef1f8" : t === "kit" ? "#2f5fa7" : t === "shonen" ? "#ff8a1e" : "#0a0a0e";
   }
 
   window.TOME = { on, init, show, quick, rerender, page, combat, tome, moi, kiai, kiosque, exitKiosque, cases, score, toast, get cur() { return cur; } };
