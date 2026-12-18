@@ -84,7 +84,7 @@ ${CFG.css || ""}`;
     const f = document.createElement("span"); f.className = "m-fill"; el.appendChild(f);
     const a = anim(f, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: HOLD_MS, easing: "linear", fill: "forwards" });
     const done = () => {
-      if (!holding || holding.el !== el) return; holding = null; buzz([12, 40, 18]); squash(el);
+      if (!holding || holding.el !== el) return; holding = null; buzz([12, 40, 18]); squash(el); swallowAt = Date.now();
       el._mOk = h.n; const c0 = window.confirm; window.confirm = () => true; // le geste remplace la boîte « Es-tu sûr ? »
       try { for (let i = 0; i < h.n && el.isConnected; i++) el.click(); } finally { setTimeout(() => { window.confirm = c0; }, 0); el._mOk = 0; }
       setTimeout(() => f.remove(), 200);
@@ -98,6 +98,9 @@ ${CFG.css || ""}`;
   };
   ["pointerup", "pointercancel", "pointerleave"].forEach(ev => document.addEventListener(ev, e => { if (holding && (ev !== "pointerleave" || e.target === holding.el)) cancelHold(); }, true));
   document.addEventListener("contextmenu", e => { if (holdRule(e.target)) e.preventDefault(); }, true);
+  // le clic natif qui suit le relâchement d'un maintien réussi est avalé, où qu'il tombe (le bouton a pu changer de taille)
+  let swallowAt = 0;
+  document.addEventListener("click", e => { if (e.isTrusted && Date.now() - swallowAt < 600) { swallowAt = 0; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener("click", e => {
     const h = holdRule(e.target); if (!h || h.el._mOk) return;
     if (e.detail === 0 && !e.isTrusted) return; // clic de script
