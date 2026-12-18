@@ -74,7 +74,9 @@ window.LANGS = {
     { w: "カラオケ", r: "karaoke", f: "le karaoké (kara = vide, oke = orchestre)", t: "Culture" },
     { w: "四方投げ", r: "shihōnage", f: "la projection dans les quatre directions (shi = quatre, hō = direction, nage = projection)", t: "Aïkido" },
     { w: "データ漏洩", r: "dēta rōei", f: "la fuite de données (漏 « fuir » est 4e au vote du kanji de l'année 2026)", t: "Travail" },
-    { w: "七分", r: "nanafun", f: "sept minutes (le temps pour nettoyer un Shinkansen à Tokyo)", t: "Voyage" }
+    { w: "七分", r: "nanafun", f: "sept minutes (le temps pour nettoyer un Shinkansen à Tokyo)", t: "Voyage" },
+    { w: "夜行列車", r: "yakō ressha", f: "le train de nuit (yoru = nuit, kō = aller, ressha = train)", t: "Voyage" },
+    { w: "新年会", r: "shinnenkai", f: "la fête du Nouvel An entre collègues (le pendant de 忘年会 bōnenkai)", t: "Culture" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -168,6 +170,8 @@ window.LANGS = {
     { w: "de spilindex", f: "l'indice pivot (« De spilindex wordt in december overschreden. »)", t: "Actualité" },
     { w: "de lege waarde", f: "la valeur vide (« Een lege string is geen NULL. »)", t: "Réunion data" },
     { w: "de koeltekaart", f: "la carte des endroits frais en canicule (mot de l'année 2026 de Van Dale)", t: "Actualité" },
-    { w: "het treinabonnement", f: "l'abonnement de train (« Het treinabonnement wordt op 1 februari duurder. »)", t: "Actualité" }
+    { w: "het treinabonnement", f: "l'abonnement de train (« Het treinabonnement wordt op 1 februari duurder. »)", t: "Actualité" },
+    { w: "het vervroegd pensioen", f: "la pension anticipée (« Mypension.be toont de vroegste datum zonder malus. »)", t: "Actualité" },
+    { w: "de volmacht", f: "la procuration (« Er werden valse volmachten toegevoegd. »)", t: "Actualité" }
   ]
 };

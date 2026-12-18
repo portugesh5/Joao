@@ -1009,6 +1009,16 @@ ORDER BY num;
 """, "C1 | 2\nC2 | 2", ["HAVING COUNT(*) > 1", "HAVING COUNT(*) = 1", "WHERE COUNT(*) > 1"], 0,
    "HAVING filtre APRÈS le regroupement : il ne garde que les numéros vus plus d'une fois, les doublons qui casseraient une clé primaire au chargement. WHERE agit avant le GROUP BY et ne peut pas utiliser COUNT : erreur. = 1 donnerait l'inverse, les clés propres (C3). Note : Dupont et Dupond sous C1, c'est aussi un signal qualité sur le nom.")
 
+# Ajouté le 2026-12-18 : des clés avec zéros devant ('001' contre '1'), classique entre deux systèmes.
+xd2("""
+CREATE TABLE src(num TEXT);
+CREATE TABLE cible(num TEXT);
+INSERT INTO src VALUES ('001'),('002'),('010');
+INSERT INTO cible VALUES ('1'),('10'),('3');
+""", "SELECT COUNT(*) FROM src s JOIN cible c ON ___;", "2",
+   ["CAST(s.num AS INTEGER) = CAST(c.num AS INTEGER)", "s.num = c.num", "TRIM(s.num) = TRIM(c.num)"], 0,
+   "En texte, '001' et '1' sont deux valeurs différentes : la jointure directe ne trouve rien, et TRIM n'enlève que les espaces, pas les zéros. En convertissant les deux côtés en nombre, 001 = 1 et 010 = 10 : 2 correspondances. En migration, c'est la première chose à vérifier quand une jointure entre l'ancien et le nouveau système « perd » des lignes. Attention : la conversion enlève aussi un vrai zéro métier (code postal, numéro de compte), à décider avec le métier.")
+
 # ---------------- Grade 3 : écrire ----------------
 # Tables propres à la voie (noms distincts de SQL_SEED : anime, impressions, clients_src, clients_cible).
 SEED_CLI = D("""

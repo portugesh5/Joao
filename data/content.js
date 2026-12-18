@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-17",
+  updated: "2026-12-18",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -24,15 +24,15 @@ window.CONTENT = {
       ],
       note: "Infos générales sur l'apprentissage, pas un avis médical." },
     { id: "kiz", label: "Kizuna", sfx: "ガチャ", icon: "絆", color: "--kiz",
-      title: "AMS 2 Pro : tes 4 moteurs d'alimentation sont-ils du lot ?",
-      teaser: "Bambu remplace gratuitement des pièces mal graissées. Vérifie avant le rush de Noël.",
+      title: "Le filament marge plus que la machine",
+      teaser: "Les comptes de Creality montrent où se fait l'argent de l'impression 3D.",
       items: [
-        { h: "Le problème", p: "Bambu Lab a publié le 27 octobre 2026 un avis de service : des unités d'alimentation (feeder units) de l'AMS 2 Pro fabriquées de mai à juillet 2026 ont reçu trop peu de graisse, et leurs engrenages s'usent vite (source : BambuHub, article mis à jour le 19 novembre 2026)." },
-        { h: "Comment vérifier", p: "Le numéro de série est sur le cadre de l'AMS et sur l'écran de l'imprimante. Tu le saisis dans le formulaire d'enregistrement lié depuis la FAQ du wiki Bambu : le résultat est définitif, et un numéro ne s'enregistre qu'une fois. La date d'achat ne compte pas." },
-        { h: "Ce que Bambu envoie", p: "Si ton AMS est concerné : les 4 unités remplacées, pièces et port payés, plus un code de réduction de 20 $ et 3 mois de garantie sur les nouvelles pièces. Envoi par lots en 3 à 5 semaines, sans date limite, et tu gardes les anciennes (source : Makers101, mis à jour le 2 décembre 2026)." },
-        { h: "Pour Kizuna", p: "Bambu n'a pas confirmé si les AMS livrés avec un P2S Combo sont dans le lot : ça prend 2 minutes de vérifier. Si c'est le cas, demande le remplacement maintenant : livré en janvier, tu changes les pièces après tes commandes de Noël, pas au milieu." }
+        { h: "Les chiffres", p: "Revue de fin d'année de 3D Printing Industry (16 décembre 2026), d'après les comptes 2025 de Creality, entrée en bourse à Hong Kong : les imprimantes ont rapporté 506,2 millions de yuans de marge brute (28,4 % de marge), les consommables 148,7 millions (35,5 %)." },
+        { h: "Ce que ça veut dire", p: "En volume, l'argent vient des machines. Mais chaque yuan de filament vendu rapporte plus que chaque yuan d'imprimante : c'est ce qui revient, achat après achat, qui paie le mieux." },
+        { h: "Le même modèle en petit", p: "Une boutique d'objets imprimés vit pareil : une pièce unique se vend une fois, une recharge, une pièce d'usure ou une série se revend. Ce qui compte, c'est la marge par gramme et par heure de machine, pas seulement le prix affiché." },
+        { h: "Pour Kizuna", p: "Prends tes 3 objets les plus vendus et calcule pour chacun : prix moins (grammes × prix du gramme) moins frais de plateforme, divisé par les heures d'impression. Celui qui rapporte le plus par heure mérite une variante ou un pack, l'autre une hausse de prix ou un arrêt." }
       ],
-      note: "Sources : bambuhub.net/articles/ams-2-pro-feeder-replacement et makers101.com." },
+      note: "Source : 3dprintingindustry.com, « Review of the year: where the money went », 16 décembre 2026." },
     { id: "aiki", label: "Aïkido", sfx: "シュッ", icon: "合", color: "--aiki",
       title: "Suwari kokyū-hō : pourquoi on finit assis",
       teaser: "座り呼吸法, l'exercice de fin de cours qui entraîne ton centre.",

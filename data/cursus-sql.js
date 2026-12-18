@@ -1632,6 +1632,18 @@ window.CURSUS.sql = {
      ],
      "answer": 0,
      "explain": "HAVING filtre APRÈS le regroupement : il ne garde que les numéros vus plus d'une fois, les doublons qui casseraient une clé primaire au chargement. WHERE agit avant le GROUP BY et ne peut pas utiliser COUNT : erreur. = 1 donnerait l'inverse, les clés propres (C3). Note : Dupont et Dupond sous C1, c'est aussi un signal qualité sur le nom."
+    },
+    {
+     "code": "CREATE TABLE src(num TEXT);\nCREATE TABLE cible(num TEXT);\nINSERT INTO src VALUES ('001'),('002'),('010');\nINSERT INTO cible VALUES ('1'),('10'),('3');\n\nSELECT COUNT(*) FROM src s JOIN cible c ON ___;",
+     "want": "2",
+     "q": "Que mets-tu à la place de ___ ?",
+     "options": [
+      "CAST(s.num AS INTEGER) = CAST(c.num AS INTEGER)",
+      "s.num = c.num",
+      "TRIM(s.num) = TRIM(c.num)"
+     ],
+     "answer": 0,
+     "explain": "En texte, '001' et '1' sont deux valeurs différentes : la jointure directe ne trouve rien, et TRIM n'enlève que les espaces, pas les zéros. En convertissant les deux côtés en nombre, 001 = 1 et 010 = 10 : 2 correspondances. En migration, c'est la première chose à vérifier quand une jointure entre l'ancien et le nouveau système « perd » des lignes. Attention : la conversion enlève aussi un vrai zéro métier (code postal, numéro de compte), à décider avec le métier."
     }
    ]
   },
