@@ -72,8 +72,9 @@ html.vv-back::view-transition-old(root){animation-name:vvOutR}html.vv-back::view
       if (RM || same || !document.startViewTransition || document.hidden) { run(); cascadeUntil = Date.now() + 400; requestAnimationFrame(cascade); return; }
       const h = document.documentElement; h.classList.remove("vv-fwd", "vv-back"); h.classList.add(b >= a ? "vv-fwd" : "vv-back");
       try {
-        const vt = document.startViewTransition(run);
-        vt.finished.finally(() => { h.classList.remove("vv-fwd", "vv-back"); cascade(); });
+        // la cascade part dans la même image que le nouveau contenu (sinon : affiché, effacé, puis cascade = saut)
+        const vt = document.startViewTransition(() => { run(); cascade(); });
+        vt.finished.finally(() => { h.classList.remove("vv-fwd", "vv-back"); });
       } catch (e) { run(); cascade(); }
     };
     wrapped._vv = 1; APP.goTab = wrapped; return true;
