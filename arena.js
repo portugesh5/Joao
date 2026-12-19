@@ -603,7 +603,7 @@
   }
   function openVoie(cid, root, gsel, opt) {
     const a = A(), c = CU[cid];
-    if (cid === "py" || cid === "sql") preload(cid); // v8.6 : le moteur se prépare pendant que tu lis
+    if (cid === "py" || cid === "sql") preload(cid); // v8.7 : le moteur se prépare pendant que tu lis
     const st = c.grades.map(g => gradeState(a, g));
     const gi = gsel != null ? gsel : Math.max(0, st.findIndex(s => !s.passed) < 0 ? c.grades.length - 1 : st.findIndex(s => !s.passed));
     const g = c.grades[gi], s = st[gi], t = L[g.key];
@@ -988,7 +988,7 @@
   // ---------- Moteurs ----------
   const loadScript = src => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => ko(new Error("script " + src)); document.head.appendChild(s); });
   let SQL;
-  // v8.6 « Lois UX » (seuil de Doherty) : un seul chargement par moteur (promesse partagée entre le préchargement et le clic),
+  // v8.7 « Lois UX » (seuil de Doherty) : un seul chargement par moteur (promesse partagée entre le préchargement et le clic),
   // état lisible (idle, loading, ready, error) pour montrer tout de suite « Python se prépare… » au lieu d'un bouton figé.
   const ENG = { py: { st: window._py ? "ready" : "idle", p: null, t0: 0 }, sql: { st: "idle", p: null, t0: 0 } };
   function loadEngine(k) {

@@ -222,7 +222,7 @@
         const good = +b.dataset.o === l.answer; const hb2 = document.querySelector("#sheet-body #dhint"); if (hb2) hb2.remove();
         document.querySelectorAll("#sheet-body [data-o]").forEach(x => { x.disabled = true; if (+x.dataset.o === l.answer) x.classList.add("ok"); else if (x === b) x.classList.add("ko"); });
         const gain = reward(R, it, good, a);
-        { const xg = /\+(\d+) XP/.exec(gain || ""); if (xg) D.xp = (D.xp || 0) + +xg[1]; } // v8.6 : pour le récap (affichage seul)
+        { const xg = /\+(\d+) XP/.exec(gain || ""); if (xg) D.xp = (D.xp || 0) + +xg[1]; } // v8.7 : pour le récap (affichage seul)
         D.ok[D.i] = good; D.i++; APP().save();
         const hp2 = hpBars(D), tgt = document.querySelector(good ? "#sheet-body #dfoe" : "#sheet-body #dme");
         document.querySelector("#sheet-body #dfoe .hp i").style.width = hp2.foeHp + "%";
@@ -240,7 +240,7 @@
       APP().markDone("code"); APP().track("daily:" + (win ? "win" : "lose")); APP().save();
       if (win && window.MOSHO) window.MOSHO.fx("win", "Victoire !", `${hits}/${D.q.length} · ${foeOf(D).n} est battu`);
       const AR = window.ART || {}, pose = AR[win ? "win" : "lose"] ? `<img class="art-pose" src="img/${AR[win ? "win" : "lose"]}" alt="" decoding="async">` : "";
-      // v8.6 « Lois UX » (règle du pic et de la fin) : la fin du combat devient un récap mémorable. Récompenses inchangées (ci-dessus).
+      // v8.7 « Lois UX » (règle du pic et de la fin) : la fin du combat devient un récap mémorable. Récompenses inchangées (ci-dessus).
       APP().open(recapHtml(D, { win, hits, pose, ryo: win ? 60 : 25, food: win ? 2 : 1, foe: foeOf(D) }), "--accent");
       wireRecap();
       wireBonus();
@@ -248,7 +248,7 @@
     };
     show();
   }
-  // ---------- v8.6 « Lois UX » : récap de fin de combat et prochain pas ----------
+  // ---------- v8.7 « Lois UX » : récap de fin de combat et prochain pas ----------
   const shortName = c => String((c && c.name) || "").replace(/^Voie (du |de l'|des |de la |de )/, "");
   // Le prochain pas, partagé par le récap et La page : examen prêt, sinon la leçon suivante de la voie de l'arc, sinon une autre voie.
   function nextStep() {

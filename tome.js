@@ -136,7 +136,7 @@
     const cat = m && K() ? K().CAT[m.cat] : null, n = Object.values(c).filter(Boolean).length;
     const foe = a ? a.arc.foe : { n: "Ombre de la routine", s: "zzz", c: "#b58cff", k: "cloud" };
     const hp = a ? Math.round(100 - a.ok / a.goals.length * 100) : 100;
-    // v8.6 « Lois UX » (effet Von Restorff) : UNE seule case en vedette, l'action la plus importante du jour.
+    // v8.7 « Lois UX » (effet Von Restorff) : UNE seule case en vedette, l'action la plus importante du jour.
     // Le Combat du jour s'il reste à faire (ou ce que l'énergie propose), sinon le prochain pas (grade, leçon) ; à défaut, la mission.
     const heroB = !!((!tr.done && tr.go) || tr.next), heroFlag = `<span class="t-heroflag">À faire maintenant</span>`;
     v.innerHTML = `

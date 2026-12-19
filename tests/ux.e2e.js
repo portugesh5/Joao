@@ -1,4 +1,4 @@
-// v8.6 « Lois UX » : récap du Combat du jour, moteur qui se prépare, case en vedette : node tests/ux.e2e.js  (serveur : python3 -m http.server 8141)
+// v8.7 « Lois UX » : récap du Combat du jour, moteur qui se prépare, case en vedette : node tests/ux.e2e.js  (serveur : python3 -m http.server 8141)
 const { chromium } = require("playwright");
 let fail=0;const ok=(c,m)=>{console.log((c?"✓ ":"✗ ")+m);if(!c)fail++};
 (async()=>{const b=await chromium.launch();

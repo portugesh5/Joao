@@ -4,7 +4,7 @@
 // - polices : cache, rafraîchi en arrière-plan ;
 // - page et données (.json) : réseau d'abord, cache en secours hors ligne.
 // Au premier lancement d'une version, l'appli et tous ses scripts sont mis en cache (hors ligne complet).
-const CACHE = "joao-v98";
+const CACHE = "joao-v99";
 const ENGINES = "joao-engines-1", FONTS = "joao-fonts-1";
 self.addEventListener("install", e => e.waitUntil((async () => {
   try {

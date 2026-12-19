@@ -5,8 +5,8 @@
   const APP = () => window.APP, D = () => window.COURS_DATA || {};
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const S = () => APP().store;
-  const ORDER = ["js", "py", "sql", "ia", "agents", "claude"]; // v7.8 : vague 3 (IA, Agents, Claude)
-  // v8.6 « Lois UX » (seuil de Doherty) : retour immédiat quand le moteur n'est pas prêt, et préchargement à l'ouverture du Cours.
+  const ORDER = ["js", "py", "sql", "ia", "agents", "claude", "donnee", "outils", "lake"]; // v7.8 : vague 3 (IA, Agents, Claude) ; v8.6 : vagues 1 (Donnée) et 2 (Outils, Lakehouse)
+  // v8.7 « Lois UX » (seuil de Doherty) : retour immédiat quand le moteur n'est pas prêt, et préchargement à l'ouverture du Cours.
   const E = () => (window.ARENA && window.ARENA.engines) || {};
   const busy = lang => E().busyLabel ? E().busyLabel(lang) : "⏳ …";
   const wait = lang => (E().ready && !E().ready(lang) && E().waitHtml) ? E().waitHtml(lang) : "";
