@@ -1,0 +1,95 @@
+/* v8.6 « Lois UX » (2026-12-19) : 3 lois appliquées, rendu prévu pour Néo (défaut), Kit, Shōnen 90 et Encre.
+   1 Pic et fin : récap du Combat du jour (.rc)   2 Seuil de Doherty : moteur qui se prépare (.eng-wait)   3 Von Restorff : une case en vedette (.t-pn.hero) */
+
+/* ---------- 1 Récap de fin de combat ---------- */
+.rc{position:relative;margin:4px 0 14px;text-align:center}
+.rc-head{position:relative;padding:8px 4px 4px;overflow:hidden;border-radius:22px}
+.rc-burst{position:absolute;inset:-40% -20% auto;height:150%;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,170,60,.22) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(circle at 50% 45%,#000 0,transparent 62%);mask:radial-gradient(circle at 50% 45%,#000 0,transparent 62%);animation:rcSpin 18s linear infinite;pointer-events:none}
+.rc.lose .rc-burst{background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(91,155,255,.2) 0 9deg,transparent 9deg 22deg)}
+.rc .art-pose{position:relative;display:block;width:min(170px,52%);margin:0 auto 6px;border-radius:18px}
+.rc-k{position:relative;margin:0;font:900 15px "Noto Sans JP","M PLUS Rounded 1c",sans-serif;letter-spacing:.3em;color:#ff7a1a;opacity:.85}
+.rc.lose .rc-k{color:#5b9bff}
+.rc-title{position:relative;margin:2px 0 4px!important;font:900 44px/1 Outfit,Inter,system-ui,sans-serif!important;letter-spacing:-.03em;background:linear-gradient(135deg,#ffb347,#ff5e62 55%,#ff7a1a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 14px rgba(255,94,98,.35));animation:rcPop .7s cubic-bezier(.2,1.5,.4,1) both}
+.rc.lose .rc-title{background:linear-gradient(135deg,#7bb6ff,#7b5cff);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 6px 14px rgba(91,120,255,.3))}
+.rc-sub{position:relative;margin:0 auto;max-width:34ch;font-size:14px;opacity:.85}
+.rc-rws{display:flex;gap:10px;justify-content:center;margin:16px 0 6px}
+.rc-rw{flex:1;max-width:120px;padding:10px 6px;border-radius:18px;background:rgba(127,127,140,.12);animation:rcUp .5s cubic-bezier(.2,1.3,.4,1) both;animation-delay:.25s}
+.rc-rw:nth-child(2){animation-delay:.38s}.rc-rw:nth-child(3){animation-delay:.51s}
+.rc-rw b{display:block;font:900 26px/1.1 Outfit,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.rc-rw small{font-size:12px;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
+.rc-rw.ryo b{color:#f0a000}.rc-rw.food b{color:#3fbf6f}.rc-rw.xp b{color:#6f7dff}
+.rc-h{margin:16px 2px 6px;text-align:left;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.rc-rounds{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:left}
+.rc-rounds li{padding:10px 12px;border-radius:16px;background:rgba(127,127,140,.1);animation:rcUp .45s ease-out both;animation-delay:calc(.45s + var(--d) * .09s)}
+.rc-rl{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.rc-sc{font-weight:900;font-variant-numeric:tabular-nums}
+.rc-what{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}
+.rc-what span{font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(127,127,140,.14);opacity:.9}
+.rc-bar{height:6px;border-radius:99px;background:rgba(127,127,140,.18);overflow:hidden}
+.rc-bar i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#ff9142,#ff5e62);transform-origin:left;animation:rcGrow .8s cubic-bezier(.3,1,.3,1) both;animation-delay:calc(.6s + var(--d) * .09s)}
+.rc.lose .rc-bar i{background:linear-gradient(90deg,#7bb6ff,#7b5cff)}
+.rc-streak{display:flex;align-items:center;gap:10px;margin:12px 0;padding:10px 14px;border-radius:16px;text-align:left;background:linear-gradient(120deg,rgba(255,145,66,.18),rgba(255,94,98,.08))}
+.rc-streak b{display:block;font-size:15px}.rc-streak small{font-size:12px;opacity:.75}
+.rc-fire{font-size:26px;animation:rcFire 1.6s ease-in-out infinite}
+.rc-next{display:flex!important;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:6px!important;min-height:60px}
+.rc-next small{font-size:11px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.08em}
+.rc-ns{margin:6px 0 0;font-size:13px;opacity:.75}
+@keyframes rcPop{0%{transform:scale(.3) rotate(-6deg);opacity:0}70%{transform:scale(1.08) rotate(1deg);opacity:1}100%{transform:none}}
+@keyframes rcUp{from{transform:translateY(12px);opacity:0}}
+@keyframes rcGrow{from{transform:scaleX(0)}}
+@keyframes rcSpin{to{transform:rotate(360deg)}}
+@keyframes rcFire{0%,100%{transform:scale(1)}50%{transform:scale(1.15) rotate(-6deg)}}
+/* Kit et Néo : fond clair */
+body.th-kit .rc-rw,body.th-kit .rc-rounds li{background:#fff;box-shadow:0 2px 10px -4px rgba(31,43,74,.25)}
+body.th-kit .rc-what span{background:rgba(31,43,74,.07)}
+body.th-kit:not(.th-neo) .rc-rw,body.th-kit:not(.th-neo) .rc-rounds li{border:2px solid var(--k-navy,#1f2b4a);box-shadow:var(--k-shadow)}
+body.th-neo .rc-rw,body.th-neo .rc-rounds li{background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* Shōnen 90 : encre épaisse, ombres décalées */
+body.th-sh .rc-title{-webkit-text-fill-color:#ff8a1e;background:none;-webkit-text-stroke:2px #111;filter:drop-shadow(3px 3px 0 #111);font-style:italic}
+body.th-sh .rc.lose .rc-title{-webkit-text-fill-color:#5b9bff}
+body.th-sh .rc-rw{border:2.5px solid #111;box-shadow:3px 3px 0 #111;border-radius:10px;background:#fff8ec;color:#111}
+body.th-sh .rc-rounds li,body.th-sh .rc-streak{border:2.5px solid #111;box-shadow:3px 3px 0 #111;border-radius:10px;background:rgba(255,255,255,.07)}
+
+/* ---------- 2 Moteur qui se prépare (Python, SQL) ---------- */
+.eng-wait{margin:10px 0;padding:12px 14px;border-radius:16px;background:rgba(127,127,140,.12)}
+.eng-wait p{margin:0 0 8px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.eng-dot{width:10px;height:10px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 0 0 rgba(255,122,26,.5);animation:engPulse 1.2s ease-out infinite;flex:none}
+.eng-bar{height:8px;border-radius:99px;background:rgba(127,127,140,.2);overflow:hidden}
+.eng-bar i{display:block;height:100%;width:92%;border-radius:99px;background:linear-gradient(90deg,#ff9142,#ff5e62,#7b5cff);transform-origin:left;animation:engFill 12s cubic-bezier(.15,.7,.25,1) both}
+.eng-bar.eng-sql i{animation-duration:4s;background:linear-gradient(90deg,#4f7cff,#7b5cff)}
+.eng-skel{display:grid;gap:6px;margin-top:10px}
+.eng-skel i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,rgba(127,127,140,.14) 25%,rgba(127,127,140,.3) 50%,rgba(127,127,140,.14) 75%) 0 0/200% 100%;animation:engShim 1.3s linear infinite}
+.eng-skel i:nth-child(2){width:78%}.eng-skel i:nth-child(3){width:52%}
+[aria-busy="true"]{cursor:progress}
+@keyframes engFill{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
+@keyframes engShim{from{background-position:150% 0}to{background-position:-50% 0}}
+@keyframes engPulse{to{box-shadow:0 0 0 10px rgba(255,122,26,0)}}
+body.th-kit .eng-wait{background:#fff;box-shadow:0 2px 10px -4px rgba(31,43,74,.25)}
+body.th-sh .eng-wait{background:#fff8ec;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+
+/* ---------- 3 Une case en vedette sur La page ---------- */
+.t-heroflag{position:relative;align-self:flex-start;display:inline-block;margin:0 0 6px;z-index:3;padding:3px 9px;border-radius:99px;font:800 10px/1.4 Inter,Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#ff9142,#ff5e62);box-shadow:0 4px 12px -4px rgba(255,94,98,.7);pointer-events:none}
+.t-nextl{margin:10px 0 0!important;font:800 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.t-nextl+.t-cta{margin-top:4px}
+.t-nexts{margin:6px 0 0!important;font-size:12px!important;opacity:.8}
+/* Encre (défaut sombre de body.tome) */
+.t-page.has-hero .t-pn.hero{outline:3px solid var(--t-or,#ff8a1e);outline-offset:-3px;box-shadow:0 0 0 1px rgba(255,138,30,.4),0 0 28px -4px rgba(255,138,30,.6);z-index:1;animation:heroGlow 2.8s ease-in-out infinite}
+.t-page.has-hero .t-pn:not(.hero){filter:saturate(.82) brightness(.93)}
+@keyframes heroGlow{0%,100%{box-shadow:0 0 0 1px rgba(255,138,30,.4),0 0 22px -6px rgba(255,138,30,.5)}50%{box-shadow:0 0 0 1px rgba(255,138,30,.55),0 0 34px -2px rgba(255,138,30,.75)}}
+/* Kit */
+body.th-kit .t-page.has-hero .t-pn.hero{outline:none;border-color:var(--k-or,#ff7a1a)!important;border-width:3px!important;box-shadow:0 0 0 4px rgba(255,122,26,.18),0 12px 28px -12px rgba(255,122,26,.6)!important;animation:none}
+body.th-kit .t-page.has-hero .t-pn:not(.hero){filter:saturate(.8);box-shadow:none!important;opacity:.96}
+/* Néo : bord dégradé lumineux, les autres cartes en verre plus discret */
+body.th-neo .t-page.has-hero .t-pn.hero{background:linear-gradient(var(--neo-glass,rgba(255,255,255,.66)),var(--neo-glass,rgba(255,255,255,.66))) padding-box,linear-gradient(135deg,#ff9142,#ff5e62 45%,#7b5cff) border-box!important;border:2.5px solid transparent!important;box-shadow:0 0 0 6px rgba(255,110,80,.1),0 22px 46px -16px rgba(255,94,98,.55)!important;animation:neoHero 3.2s ease-in-out infinite}
+body.th-neo .t-page.has-hero .t-pn.hero.done{background:linear-gradient(160deg,rgba(255,236,220,.95),rgba(255,255,255,.8) 60%) padding-box,linear-gradient(135deg,#ff9142,#ff5e62 45%,#7b5cff) border-box!important}
+body.th-neo .t-page.has-hero .t-pn:not(.hero){filter:saturate(.85);box-shadow:0 1px 2px rgba(31,43,74,.05),0 6px 18px -12px rgba(31,43,74,.18)!important}
+@keyframes neoHero{0%,100%{box-shadow:0 0 0 5px rgba(255,110,80,.08),0 22px 46px -16px rgba(255,94,98,.5)}50%{box-shadow:0 0 0 9px rgba(255,110,80,.14),0 22px 46px -16px rgba(255,94,98,.65)}}
+/* Shōnen 90 : la case vedette garde l'encre noire, avec une ombre décalée orange */
+body.th-sh .t-page.has-hero .t-pn.hero{outline:none;border-color:#111!important;box-shadow:5px 5px 0 #ff8a1e,0 0 0 3px #ff8a1e inset;animation:none;z-index:1}
+body.th-sh .t-page.has-hero .t-pn:not(.hero){filter:saturate(.8)}
+body.th-sh .t-heroflag{background:#ff8a1e;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;border-radius:4px;font-style:italic}
+
+@media (prefers-reduced-motion:reduce){
+  .rc-burst,.rc-title,.rc-rw,.rc-rounds li,.rc-bar i,.rc-fire,.eng-dot,.eng-skel i,.t-page.has-hero .t-pn.hero,body.th-neo .t-page.has-hero .t-pn.hero{animation:none!important}
+  .eng-bar i{animation:none;transform:scaleX(.6);background:repeating-linear-gradient(45deg,#ff9142 0 8px,#ff5e62 8px 16px)}
+}

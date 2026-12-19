@@ -222,6 +222,7 @@
         const good = +b.dataset.o === l.answer; const hb2 = document.querySelector("#sheet-body #dhint"); if (hb2) hb2.remove();
         document.querySelectorAll("#sheet-body [data-o]").forEach(x => { x.disabled = true; if (+x.dataset.o === l.answer) x.classList.add("ok"); else if (x === b) x.classList.add("ko"); });
         const gain = reward(R, it, good, a);
+        { const xg = /\+(\d+) XP/.exec(gain || ""); if (xg) D.xp = (D.xp || 0) + +xg[1]; } // v8.6 : pour le récap (affichage seul)
         D.ok[D.i] = good; D.i++; APP().save();
         const hp2 = hpBars(D), tgt = document.querySelector(good ? "#sheet-body #dfoe" : "#sheet-body #dme");
         document.querySelector("#sheet-body #dfoe .hp i").style.width = hp2.foeHp + "%";
@@ -239,15 +240,79 @@
       APP().markDone("code"); APP().track("daily:" + (win ? "win" : "lose")); APP().save();
       if (win && window.MOSHO) window.MOSHO.fx("win", "Victoire !", `${hits}/${D.q.length} · ${foeOf(D).n} est battu`);
       const AR = window.ART || {}, pose = AR[win ? "win" : "lose"] ? `<img class="art-pose" src="img/${AR[win ? "win" : "lose"]}" alt="" decoding="async">` : "";
-      APP().open(`<div class="result ${win ? "win" : ""}">${pose}<h3>${win ? "Victoire !" : "Défaite honorable"}</h3>
-        <p>${hits}/${D.q.length} bonnes réponses (il en fallait ${need(D)}). ${win ? "+60 ryō, +2 onigiri." : "+25 ryō, +1 onigiri. Les questions ratées reviennent demain."}</p></div>
-        ${bonusHtml()}
-        <button class="btn ghost" data-close>Fermer</button>`, "--accent");
+      // v8.6 « Lois UX » (règle du pic et de la fin) : la fin du combat devient un récap mémorable. Récompenses inchangées (ci-dessus).
+      APP().open(recapHtml(D, { win, hits, pose, ryo: win ? 60 : 25, food: win ? 2 : 1, foe: foeOf(D) }), "--accent");
+      wireRecap();
       wireBonus();
       if (after) after();
     };
     show();
   }
+  // ---------- v8.6 « Lois UX » : récap de fin de combat et prochain pas ----------
+  const shortName = c => String((c && c.name) || "").replace(/^Voie (du |de l'|des |de la |de )/, "");
+  // Le prochain pas, partagé par le récap et La page : examen prêt, sinon la leçon suivante de la voie de l'arc, sinon une autre voie.
+  function nextStep() {
+    if (!AR()) return null;
+    const a = AR()._A(), done = a.done || {}, K = window.KEIKO, ex = K && K.examReady && K.examReady();
+    if (ex) return ex.tried
+      ? { k: "🥋", t: `Entraînement d'examen · ${shortName(ex.c)} ${ex.g.name}`, s: "Le vrai examen se retente demain. Ce soir : questions inédites, avec correction.", cta: "S'entraîner", go: () => AR().openVoie(ex.cid) }
+      : { k: "🏆", t: `Passage de grade · ${shortName(ex.c)} ${ex.g.name}`, s: `${ex.g.exam.items.length} questions, il en faut ${ex.g.exam.pass}${ex.fail ? ` · dernier essai ${ex.fail.s}` : ""}.`, cta: "Passer le grade", go: () => AR().openVoie(ex.cid) };
+    const n = arcNow(), first = n.arc && !n.future && CU()[n.arc.voie] ? n.arc.voie : "py";
+    for (const cid of [first, "py", "sql", "js", "donnee", "ia", "agents", "claude", "outils", "lake"]) {
+      const cg = curGrade(cid); if (!cg) continue;
+      const l = cg.g.lessons.find(x => !done[x.id]); if (!l) continue;
+      return { k: cg.g.kanji || "道", t: `Leçon suivante · ${shortName(cg.c)} ${cg.g.name}`, s: l.title || "", cta: "Continuer la voie", go: () => AR().openVoie(cid) };
+    }
+    return window.TOME && window.TOME.quick ? { k: "⚡", t: "Combat rapide", s: "Tes voies sont à jour : un combat de révision sur ce que tu sais déjà.", cta: "Combat rapide", go: () => { APP().close(); window.TOME.quick(); } } : null;
+  }
+  function roundsOf(D) {
+    const out = [];
+    [1, 2, 3, 4, 5].forEach(r => {
+      const idx = D.q.map((x, i) => x.r === r ? i : -1).filter(i => i >= 0); if (!idx.length) return;
+      const what = [];
+      idx.forEach(i => {
+        const R = resolve(D.q[i].ref); if (!R) return;
+        const w = R.kind === "c" ? ((window.CASE_CATS || {})[R.l.cat] || "Cas de mission")
+          : R.cid === "nl" ? "Néerlandais" : R.cid === "jp" ? "Japonais"
+          : `${shortName(CU()[R.cid]) || "Voie"}${R.kind === "d" ? " · question d'examen" : R.l.title ? " · " + R.l.title : ""}`;
+        if (!what.includes(w)) what.push(w);
+      });
+      out.push({ r, label: ROUNDS[r], ok: idx.filter(i => D.ok[i]).length, n: idx.length, marks: idx.map(i => D.ok[i] ? 1 : 0), what: what.slice(0, 2) });
+    });
+    return out;
+  }
+  function recapHtml(D, o) {
+    const st = APP().streak ? APP().streak() : { n: 0 }, gift = Math.floor(st.n / 3) * 3 + 3, ns = nextStep(), xp = D.xp || 0, R = roundsOf(D);
+    const rw = (v, l, cls) => `<div class="rc-rw ${cls}"><b data-count="${v}">+${v}</b><small>${l}</small></div>`;
+    return `<div class="rc ${o.win ? "win" : "lose"}" role="group" aria-label="Récap du Combat du jour">
+      <div class="rc-head"><div class="rc-burst" aria-hidden="true"></div>${o.pose}
+        <p class="rc-k" aria-hidden="true">${o.win ? "撃破" : "根性"}</p>
+        <h2 class="rc-title">${o.win ? "Victoire !" : "Bel effort !"}</h2>
+        <p class="rc-sub">${o.hits}/${D.q.length} coups portés · il en fallait ${need(D)}. ${o.win ? `${esc(o.foe.n)} est battu.` : "Les ratés reviennent demain au round 1 : c'est là que ça rentre."}</p></div>
+      <div class="rc-rws">${rw(o.ryo, "ryō", "ryo")}${rw(o.food, "onigiri", "food")}${xp ? rw(xp, "XP", "xp") : ""}</div>
+      <p class="rc-h">Ce que tu as entraîné</p>
+      <ul class="rc-rounds">${R.map((x, i) => `<li style="--d:${i}"><div class="rc-rl"><b>${esc(x.label)}</b><span class="rc-sc">${x.ok}/${x.n}</span></div>
+        <div class="rc-what">${x.what.map(w => `<span>${esc(w)}</span>`).join("")}</div>
+        <div class="rc-bar"><i style="--w:${Math.round(x.ok / x.n * 100)}%"></i></div></li>`).join("")}</ul>
+      <div class="rc-streak"><span class="rc-fire" aria-hidden="true">🔥</span><div><b>${st.n} jour${st.n > 1 ? "s" : ""} d'affilée</b><small>${st.joker ? "Joker de la semaine utilisé · " : ""}cadeau de série à ${gift} jours${gift - st.n === 1 ? " : demain !" : ""}</small></div></div>
+      ${ns ? `<button class="btn big rc-next" id="rcnext"><small>Ton prochain pas</small>${esc(ns.k)} ${esc(ns.t)} ▸</button>${ns.s ? `<p class="rc-ns">${esc(ns.s)}</p>` : ""}` : ""}
+    </div>
+    ${bonusHtml()}
+    <button class="btn ghost" data-close>Fermer</button>`;
+  }
+  function wireRecap() {
+    const b = document.querySelector("#sheet-body"); if (!b) return;
+    const nb = b.querySelector("#rcnext"); if (nb) nb.onclick = () => { const ns = nextStep(); APP().track("recap:next"); if (ns) ns.go(); };
+    const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (RM) return;
+    b.querySelectorAll("[data-count]").forEach((el, k) => {
+      const to = +el.dataset.count, t0 = performance.now() + 380 + k * 160;
+      el.textContent = "+0";
+      const step = now => { const p = Math.max(0, Math.min(1, (now - t0) / 900)), e = 1 - Math.pow(1 - p, 3); el.textContent = "+" + Math.round(to * e); if (p < 1 && el.isConnected) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+
   function reward(R, it, good, a) {
     const t = today(), stat = (CU()[R.cid] || {}).stat;
     const addXp = n => { if (stat && a.xp[stat] != null) { a.xp[stat] += n; return `+${n} XP`; } return ""; };
@@ -367,5 +432,5 @@
     });
   }
 
-  window.DAILY = { goalAct, wireGoals, mission, aikiNudge, wireAiki, card, wireCard, run, arcNow, arcBoost, arcBanner, arcMap, power, powerCard, bonusHtml, wireBonus, interview, rival, dex, goalDone };
+  window.DAILY = { nextStep, goalAct, wireGoals, mission, aikiNudge, wireAiki, card, wireCard, run, arcNow, arcBoost, arcBanner, arcMap, power, powerCard, bonusHtml, wireBonus, interview, rival, dex, goalDone };
 })();

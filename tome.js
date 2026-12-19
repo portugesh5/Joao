@@ -111,7 +111,7 @@
     const lang = dayN % 2 ? "jp" : "nl";
     if (e === 2 && ex && !ex.tried) return { t: `Passage de grade : ${ex.c.name.replace(/^Voie (du |de l'|des |de la |de )/, "")} ${ex.g.name}`, s: `${ex.g.exam.items.length} questions · il en faut ${ex.g.exam.pass}${ex.fail ? ` · dernier essai ${ex.fail.s}` : ""}`, go: () => window.ARENA.openVoie(ex.cid), cta: "Passer le grade" };
     if (e === 0 && !dailyDone) return { t: `Révision éclair · ${lang === "nl" ? "néerlandais" : "japonais"}`, s: "5 cartes · 2 min · zéro décision", go: () => window.LANG && window.LANG.session(lang), cta: "5 cartes" };
-    if (D && D.d === T && D.done) return { t: D.win ? "Combat du jour gagné" : "Combat du jour livré", s: `${D.ok.filter(Boolean).length}/${D.q.length} coups portés${D.win ? "" : " · les ratés reviennent demain"}`, done: true };
+    if (D && D.d === T && D.done) { const nx = window.DAILY && window.DAILY.nextStep ? window.DAILY.nextStep() : null; return { t: D.win ? "Combat du jour gagné" : "Combat du jour livré", s: `${D.ok.filter(Boolean).length}/${D.q.length} coups portés${D.win ? "" : " · les ratés reviennent demain"}`, done: true, next: nx }; }
     const n = D && D.d === T ? D.q.length : 7;
     return { t: D && D.d === T && D.i ? "Reprendre le combat" : "Combat du jour", s: `${n} coups · 10 min · révisions, ta voie, un cas, une langue`, go: () => window.DAILY.run(() => rerender()), cta: D && D.i ? "Reprendre" : "Combattre" };
   }
@@ -136,22 +136,26 @@
     const cat = m && K() ? K().CAT[m.cat] : null, n = Object.values(c).filter(Boolean).length;
     const foe = a ? a.arc.foe : { n: "Ombre de la routine", s: "zzz", c: "#b58cff", k: "cloud" };
     const hp = a ? Math.round(100 - a.ok / a.goals.length * 100) : 100;
+    // v8.6 « Lois UX » (effet Von Restorff) : UNE seule case en vedette, l'action la plus importante du jour.
+    // Le Combat du jour s'il reste à faire (ou ce que l'énergie propose), sinon le prochain pas (grade, leçon) ; à défaut, la mission.
+    const heroB = !!((!tr.done && tr.go) || tr.next), heroFlag = `<span class="t-heroflag">À faire maintenant</span>`;
     v.innerHTML = `
       <div class="t-top"><div><small>${new Date().toLocaleDateString("fr-BE", { weekday: "short", day: "numeric", month: "short" })} · Tome 1 · Chap. ${chapNo(T)}</small><h1>Page ${pageNo()}</h1></div>
         ${a && !a.future ? `<button class="t-vol" data-tab="combat">Arc ${a.idx} · J${a.day}/21</button>` : ""}</div>
-      <div class="t-page">
+      <div class="t-page has-hero">
         <section class="t-pn wide ${c.a ? "done" : ""}"><div class="t-speed"></div>${pimg("a", c.a)}
           <div class="t-wake"><div class="t-hero ${e === 0 ? "low" : ""}">${hero(150)}</div><div>
             <div class="t-bub"><small>${sen.by === "Claude" ? "Ton sensei · Claude" : "Ton sensei"}</small>${esc(sen.t)}</div>
             <div class="t-moods" role="radiogroup" aria-label="Ton énergie">${MOOD.map(([ic, l], i) => `<button role="radio" aria-checked="${e === i}" class="${e === i ? "on" : ""}" data-en="${i}"><span>${ic}</span>${l}</button>`).join("")}</div>
           </div></div><span class="t-ono" style="left:8px;right:auto;font-size:42px">ハッ</span></section>
-        <section class="t-pn tall ${c.b ? "done" : ""}"><div class="t-speed"></div>${pimg("b", c.b)}
+        <section class="t-pn tall ${c.b ? "done" : ""}${heroB ? " hero" : ""}"><div class="t-speed"></div>${pimg("b", c.b)}${heroB ? heroFlag : ""}
           <p class="t-lab"><b>戦</b>L'entraînement</p><div class="t-foe">${foeSvg(foe, 78)}</div>
           <h3>${esc(tr.t)}</h3><p>${esc(tr.s)}</p>
           <p class="t-foen">${esc(foe.n)}${a ? ` · ${a.ok}/${a.goals.length} preuves` : ""}</p><div class="t-hp"><i style="width:${hp}%"></i></div>
           ${tr.done || !tr.go ? "" : `<button class="t-cta" id="tgo">${esc(tr.cta)} ▸</button>`}
+          ${tr.done && tr.next ? `<p class="t-nextl">Ton prochain pas</p><button class="t-cta" id="tnext" title="${esc(tr.next.s)}">${esc(tr.next.cta)} ▸</button><p class="t-nexts">${esc(tr.next.t)}</p>` : ""}
           <span class="t-ono">ドン</span></section>
-        <section class="t-pn tall b2 ${c.c ? "done" : ""}"><div class="t-speed"></div>${pimg("c", c.c)}
+        <section class="t-pn tall b2 ${c.c ? "done" : ""}${heroB ? "" : " hero"}"><div class="t-speed"></div>${pimg("c", c.c)}${heroB ? "" : heroFlag}
           <p class="t-lab"><b>任</b>La mission</p>
           ${m ? `<span class="t-chip" style="color:${cat.c}"><i>${cat.k}</i>${cat.n} · ${esc(K().dueLabel(m))}</span><h3>${m.src === "claude" ? "✦ " : ""}${esc(m.t)}</h3>
             ${c.c && sub(tm().mission)[T] === m.id ? "" : `<button class="t-cta" id="mdone">C'est fait</button>`}
@@ -171,8 +175,9 @@
     const q = s => v.querySelector(s);
     v.querySelectorAll("[data-en]").forEach(b => b.onclick = () => { const first = energy() == null; setEnergy(+b.dataset.en); page(); if (first) toast("Case 1 encrée · ta page est calée sur ton énergie"); checkInk(); });
     q("#tgo") && (q("#tgo").onclick = () => { APP.track("tome:train"); tr.go(); });
+    q("#tnext") && (q("#tnext").onclick = () => { APP.track("tome:next"); tr.next.go(); });
     // v7.6 : toute la case L'entraînement lance le combat d'un geste.
-    { const g = q("#tgo"), pn = g && g.closest(".t-pn"); if (pn) { pn.style.cursor = "pointer"; pn.addEventListener("click", e => { if (!e.target.closest("button,a,input")) g.click(); }); } }
+    { const g = q("#tgo") || q("#tnext"), pn = g && g.closest(".t-pn"); if (pn) { pn.style.cursor = "pointer"; pn.addEventListener("click", e => { if (!e.target.closest("button,a,input")) g.click(); }); } }
     q("#mdone") && (q("#mdone").onclick = () => { K().setTask(m.id, { done: true, doneAt: T }); tm().mission = { ...sub(tm().mission), [T]: m.id }; APP.markDone("keiko"); APP.track("task:done"); APP.save(); vib([10, 40, 10]); page(); toast(`${cat.k} Mission accomplie`); checkInk(); });
     q("#mnext") && (q("#mnext").onclick = () => { tm().skip = { [T]: (sub(tm().skip)[T] || 0) + 1 }; APP.saveLocal(); page(); });
     q("#tnews") && (q("#tnews").onclick = () => { world(); U().openNews(); });

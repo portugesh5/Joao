@@ -603,6 +603,7 @@
   }
   function openVoie(cid, root, gsel, opt) {
     const a = A(), c = CU[cid];
+    if (cid === "py" || cid === "sql") preload(cid); // v8.6 : le moteur se prépare pendant que tu lis
     const st = c.grades.map(g => gradeState(a, g));
     const gi = gsel != null ? gsel : Math.max(0, st.findIndex(s => !s.passed) < 0 ? c.grades.length - 1 : st.findIndex(s => !s.passed));
     const g = c.grades[gi], s = st[gi], t = L[g.key];
@@ -919,7 +920,7 @@
     code.addEventListener("keydown", e => { if (e.key === "Tab") { e.preventDefault(); const s = code.selectionStart; code.setRangeText("  ", s, code.selectionEnd, "end"); } });
     const tb = document.querySelector("#sheet-body #tables");
     if (tb) tb.onclick = async () => {
-      out.innerHTML = `<p class="note">Chargement…</p>`;
+      out.innerHTML = engReady("sql") ? `<p class="note">Chargement…</p>` : waitHtml("sql");
       try {
         const db = await sqlDb(l.seed);
         const names = l.seed ? [...l.seed.matchAll(/CREATE TABLE\s+(\w+)/gi)].map(m => m[1]) : ["anime", "impressions", "clients_src", "clients_cible"];
@@ -927,7 +928,7 @@
       } catch (e) { out.innerHTML = `<p class="note">Impossible de charger SQL : ${esc(e.message)}</p>`; }
     };
     document.querySelector("#sheet-body #run").onclick = async () => {
-      out.innerHTML = `<p class="note">${lang === "py" && !window._py ? "Premier lancement : Python se télécharge (~10 s)…" : "Exécution…"}</p>`;
+      out.innerHTML = engReady(lang) ? `<p class="note">Exécution…</p>` : waitHtml(lang);
       try {
         if (lang === "sql") {
           const db = await sqlDb(l.seed);
@@ -987,14 +988,52 @@
   // ---------- Moteurs ----------
   const loadScript = src => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => ko(new Error("script " + src)); document.head.appendChild(s); });
   let SQL;
+  // v8.6 « Lois UX » (seuil de Doherty) : un seul chargement par moteur (promesse partagée entre le préchargement et le clic),
+  // état lisible (idle, loading, ready, error) pour montrer tout de suite « Python se prépare… » au lieu d'un bouton figé.
+  const ENG = { py: { st: window._py ? "ready" : "idle", p: null, t0: 0 }, sql: { st: "idle", p: null, t0: 0 } };
+  function loadEngine(k) {
+    const e = ENG[k];
+    if (k === "py" && window._py) { e.st = "ready"; return Promise.resolve(window._py); }
+    if (k === "sql" && SQL) { e.st = "ready"; return Promise.resolve(SQL); }
+    if (!e.p) {
+      e.st = "loading"; e.t0 = Date.now();
+      const go = k === "py"
+        ? (async () => { if (!window.loadPyodide) await loadScript(PYO + "pyodide.js"); window._py = await window.loadPyodide({ indexURL: PYO }); return window._py; })()
+        : (async () => { if (!window.initSqlJs) await loadScript(SQLJS + "sql-wasm.js"); SQL = await window.initSqlJs({ locateFile: f => SQLJS + f }); return SQL; })();
+      e.p = go.then(v => { e.st = "ready"; return v; }, err => { e.st = "error"; e.p = null; throw err; });
+    }
+    return e.p;
+  }
   async function sqlDb(seed) {
-    if (!SQL) { await loadScript(SQLJS + "sql-wasm.js"); SQL = await window.initSqlJs({ locateFile: f => SQLJS + f }); }
+    if (!SQL) await loadEngine("sql");
     const db = new SQL.Database(); db.exec(window.SQL_SEED); if (seed) db.exec(seed); return db;
   }
   async function pyodide() {
-    if (!window._py) { await loadScript(PYO + "pyodide.js"); window._py = await window.loadPyodide({ indexURL: PYO }); }
+    if (!window._py) await loadEngine("py");
     return window._py;
   }
+  const engKind = k => (k === "py" || k === "python") ? "py" : (k === "sql" ? "sql" : null);
+  const engReady = k => { k = engKind(k); return !k || (k === "py" ? !!window._py : !!SQL); };
+  const ENG_N = { py: "Python", sql: "SQL" };
+  // Retour immédiat : barre de progression (estimée, rattrape le temps déjà passé si le préchargement a commencé) + squelette.
+  function waitHtml(k) {
+    k = engKind(k); if (!k) return "";
+    const e = ENG[k], el = e.st === "loading" ? Math.min(Date.now() - e.t0, 11000) : 0;
+    return `<div class="eng-wait" role="status" aria-live="polite"><p><span class="eng-dot"></span>${ENG_N[k]} se prépare… (une seule fois)</p>
+      <div class="eng-bar eng-${k}"><i style="animation-delay:-${el}ms"></i></div><div class="eng-skel" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
+  }
+  const busyLabel = k => engReady(k) ? "⏳ …" : `⏳ ${ENG_N[engKind(k)]} se prépare… (une seule fois)`;
+  // Préchargement discret (ouverture du Cours ou d'une voie Python/SQL) : une fois, quand le téléphone est libre, jamais en économie de données.
+  const preloaded = {};
+  function preload(k) {
+    k = engKind(k); if (!k || preloaded[k] || engReady(k)) return false;
+    const c = navigator.connection || {};
+    if (c.saveData || /(^|-)2g$/.test(c.effectiveType || "")) return false;
+    preloaded[k] = true;
+    const run = () => { loadEngine(k).catch(() => {}); }; // en cas d'échec, pas de nouvel essai discret : le clic relancera le chargement
+    if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 2500 }); else setTimeout(run, 1200);
+    return true;
+  }
 
-  window.ARENA = { engines: { sqlDb: (seed) => sqlDb(seed), pyodide: () => pyodide() }, foeSvg, dueList, level, findLesson, openLesson, openVoie: (cid, opt) => openVoie(cid, null, undefined, opt), voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, beasts: () => BEASTS.slice(), bosses: () => BOSSES.slice(), bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
+  window.ARENA = { engines: { sqlDb: (seed) => sqlDb(seed), pyodide: () => pyodide(), ready: engReady, state: k => (ENG[engKind(k)] || {}).st, preload, waitHtml, busyLabel }, foeSvg, dueList, level, findLesson, openLesson, openVoie: (cid, opt) => openVoie(cid, null, undefined, opt), voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, beasts: () => BEASTS.slice(), bosses: () => BOSSES.slice(), bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
 })();

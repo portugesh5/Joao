@@ -6,6 +6,10 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const S = () => APP().store;
   const ORDER = ["js", "py", "sql", "ia", "agents", "claude"]; // v7.8 : vague 3 (IA, Agents, Claude)
+  // v8.6 « Lois UX » (seuil de Doherty) : retour immédiat quand le moteur n'est pas prêt, et préchargement à l'ouverture du Cours.
+  const E = () => (window.ARENA && window.ARENA.engines) || {};
+  const busy = lang => E().busyLabel ? E().busyLabel(lang) : "⏳ …";
+  const wait = lang => (E().ready && !E().ready(lang) && E().waitHtml) ? E().waitHtml(lang) : "";
 
   // ---------- Affichage d'un résultat ----------
   function outHtml(o, live) {
@@ -64,6 +68,7 @@
   function view(el) {
     const st = S(), seen = st.coursSeen || {}, cid = ORDER.includes(st.coursVoie) ? st.coursVoie : "js", V = D()[cid], prat = st.coursMode === "pratique";
     if (!V) { el.innerHTML = `<p class="note">Les cours arrivent.</p>`; return; }
+    if (E().preload && (V.lang === "py" || V.lang === "sql")) E().preload(V.lang);
     el.innerHTML = `
       <div class="t-top"><div><small>${prat ? "Fais-le toi-même" : "Lis, lance, modifie"}</small><h1>${prat ? "Pratique" : "Cours"}</h1></div><span class="t-vol">${prat ? "工" : "学"}</span></div>
       <div class="cr-mode"><button class="${prat ? "" : "on"}" data-cm="cours">📖 Cours</button><button class="${prat ? "on" : ""}" data-cm="pratique">🛠 Pratique</button></div>
@@ -75,7 +80,7 @@
     el.querySelectorAll("[data-cf]").forEach(b => b.onclick = () => open(cid, +b.dataset.cf, () => view(el)));
     el.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => { st.coursMode = b.dataset.cm; APP().save(); view(el); });
     el.querySelectorAll("[data-cd]").forEach(b => b.onclick = () => defi(cid, +b.dataset.cd, () => view(el)));
-    const pr = el.querySelector("#crproj"); if (pr) pr.onclick = () => runProject(cid, el.querySelector("#crpout"));
+    const pr = el.querySelector("#crproj"); if (pr) pr.onclick = () => { const bx = el.querySelector("#crpout"); runProject(cid, bx).catch(e => { if (bx) bx.innerHTML = `<p class="note">Le moteur n'a pas pu démarrer (connexion ?) : ${esc(e.message || e)}</p>`; }); };
   }
 
   // ---------- Une fiche ----------
@@ -105,9 +110,9 @@
       ta.oninput = () => { rs.hidden = ta.value === f.ex[j].c; };
       rs.onclick = () => { ta.value = f.ex[j].c; rs.hidden = true; res.innerHTML = outHtml(f.ex[j].out, false); };
       run.onclick = async () => {
-        run.disabled = true; run.textContent = cid === "py" && !window._py ? "⏳ Python se charge (10 s la 1re fois)…" : "⏳ …";
+        run.disabled = true; run.setAttribute("aria-busy", "true"); run.textContent = busy(V.lang); { const w = wait(V.lang); if (w) res.innerHTML = w; }
         let o; try { o = await RUN[V.lang](ta.value); } catch (e) { o = { err: "Le moteur n'a pas pu démarrer (connexion ?) : " + (e.message || e) }; }
-        res.innerHTML = outHtml(o, true); run.disabled = false; run.textContent = "▶ Lancer";
+        res.innerHTML = outHtml(o, true); run.disabled = false; run.removeAttribute("aria-busy"); run.textContent = "▶ Lancer";
         APP().track("cours:run"); res.classList.remove("flash"); void res.offsetWidth; res.classList.add("flash");
       };
     });
@@ -166,9 +171,9 @@
     ta.oninput = () => { st[d.id] = { ...(st[d.id] || {}), code: ta.value }; APP().saveLocal ? APP().saveLocal() : APP().save(); };
     b.querySelector("#dreset").onclick = () => { ta.value = d.starter; st[d.id] = { ...(st[d.id] || {}), code: d.starter }; res.innerHTML = ""; };
     bt.onclick = async () => {
-      bt.disabled = true; bt.textContent = cid === "py" && !window._py ? "⏳ Python se charge (10 s la 1re fois)…" : "⏳ …";
+      bt.disabled = true; bt.setAttribute("aria-busy", "true"); bt.textContent = busy(V.lang); { const w = wait(V.lang); if (w) res.innerHTML = w; }
       let r; try { r = await check(V, d, ta.value); } catch (e) { r = { o: { err: "Le moteur n'a pas pu démarrer (connexion ?) : " + (e.message || e) }, ok: false, list: [] }; }
-      bt.disabled = false; bt.textContent = "▶ Tester";
+      bt.disabled = false; bt.removeAttribute("aria-busy"); bt.textContent = "▶ Tester";
       const m = st[d.id] = { ...(st[d.id] || {}), code: ta.value };
       const first = r.ok && !m.ok;
       if (r.ok) m.ok = m.ok || APP().today; else m.fails = (m.fails || 0) + 1;
@@ -187,7 +192,7 @@
   async function runProject(cid, box) {
     const V = D()[cid], F = V.fiches.filter(f => f.defi), st = P(); let k = 0; while (k < F.length && done(F[k].defi.id)) k++;
     if (!k || !box) return;
-    box.innerHTML = `<p class="note">⏳ ${cid === "py" && !window._py ? "Python se charge (10 s la 1re fois)…" : "Assemblage de tes pièces…"}</p>`;
+    box.innerHTML = wait(V.lang) || `<p class="note">⏳ Assemblage de tes pièces…</p>`;
     APP().track("prat:project:" + cid);
     if (V.lang === "sql") {
       const parts = [];
