@@ -5,7 +5,7 @@
   const APP = () => window.APP, D = () => window.COURS_DATA || {};
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const S = () => APP().store;
-  const ORDER = ["js", "py", "sql", "ia", "agents", "claude"]; // v7.8 : vague 3 (IA, Agents, Claude)
+  const ORDER = ["js", "py", "sql", "ia", "agents", "claude", "donnee", "outils", "lake"]; // v7.8 : vague 3 (IA, Agents, Claude) ; v8.6 : vagues 1 (Donnée) et 2 (Outils, Lakehouse)
 
   // ---------- Affichage d'un résultat ----------
   function outHtml(o, live) {

@@ -871,6 +871,10 @@ D("sql", 10, "La réconciliation finale", "Les lignes (id, nom, email) de la sou
 
 # Vague 3 (IA, Agents, Claude) : fichier à part, mêmes fonctions et mêmes vérifications.
 exec(open(os.path.join(ROOT, "tools", "cours_v3.py"), encoding="utf-8").read())
+# Vague 1 (Donnée et qualité) et vague 2 (Outils, Lakehouse) : mêmes fonctions et mêmes vérifications.
+for _v in ("cours_v1.py", "cours_v2.py"):
+    if os.path.exists(os.path.join(ROOT, "tools", _v)):
+        exec(open(os.path.join(ROOT, "tools", _v), encoding="utf-8").read())
 
 # =====================================================================================
 # Exécution et vérifications

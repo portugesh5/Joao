@@ -3251,5 +3251,1351 @@ window.COURS_DATA = {
    "demo": "print(\"=== Kit Claude Code du projet ===\")\nprint(instructions_projet(\"data quality lead\"))\nprint(citer([{\"titre\": \"AI Act\", \"url\": \"https://eur-lex.europa.eu\"}]))\nprint(entete_skill(\"controle-migration\", \"Contrôles après une migration.\"))\nprint(balise(\"consigne\", \"Compte les emails vides.\"))\nprint(plan_numerote([\"lire le schéma\", \"tester sur 10 lignes\"]))\nprint(section_md(\"Règles\", [\"Jamais de DELETE sans WHERE\"]))\nprint(\"git push ->\", decide(\"Bash(git push)\", {\"deny\": [], \"ask\": [\"Bash(git push)\"], \"allow\": []}))\nprint(\"Hook DROP TABLE ->\", hook(\"DROP TABLE clients\"))\nprint(\"Test du nettoyage :\", verifier(lambda e: e.strip().lower()))\nprint(\"Secret ?\", contient_secret(\"token = sk-abcdefgh1234\"))",
    "out": "=== Kit Claude Code du projet ===\nRéponds en français. Je suis data quality lead.\nAI Act (https://eur-lex.europa.eu)\n---\nname: controle-migration\ndescription: Contrôles après une migration.\n---\n<consigne>\nCompte les emails vides.\n</consigne>\n1. lire le schéma\n2. tester sur 10 lignes\n## Règles\n- Jamais de DELETE sans WHERE\ngit push -> ask\nHook DROP TABLE -> 2\nTest du nettoyage : True\nSecret ? True"
   }
+ },
+ "donnee": {
+  "cid": "donnee",
+  "name": "Donnée",
+  "kanji": "質",
+  "color": "--aiki",
+  "lang": "py",
+  "intro": "Ton métier, en petits morceaux de Python. Une table = une liste de lignes, une ligne = un dictionnaire {colonne: valeur}. Tu lances, tu changes une valeur, tu relances : chaque contrôle que tu fais à la main au travail devient une fonction réutilisable.",
+  "fiches": [
+   {
+    "id": "donnee1",
+    "lv": 1,
+    "t": "Le cycle d'une migration",
+    "idea": "Une migration suit toujours le même cycle : cadrage, analyse et profiling, mapping, développement, chargements à blanc, go/no-go, bascule, hypercare. Les critères de go/no-go se fixent TÔT, puis on les mesure à chaque répétition.",
+    "pont": "Comme une requête : on ne lance pas le SELECT avant d'avoir écrit le WHERE. Le cadrage, c'est le WHERE du projet.",
+    "ex": [
+     {
+      "c": "etapes = [\"cadrage\", \"profiling\", \"mapping\", \"développement\", \"chargement à blanc\", \"go/no-go\", \"bascule\", \"hypercare\"]\napres = etapes[etapes.index(\"bascule\") + 1]\nprint(\"Après la bascule vient :\", apres)\nprint(\"Nombre d'étapes :\", len(etapes))",
+      "n": "index(\"bascule\") donne sa position, + 1 la suivante : l'hypercare, le support renforcé des premiers jours en production. 8 étapes en tout.",
+      "out": {
+       "text": "Après la bascule vient : hypercare\nNombre d'étapes : 8"
+      }
+     },
+     {
+      "c": "criteres = {\"taux_charge\": 99.5, \"ecart_montants\": 0.0}\nmesures = {\"taux_charge\": 99.8, \"ecart_montants\": 0.0}\nok = mesures[\"taux_charge\"] >= criteres[\"taux_charge\"] and mesures[\"ecart_montants\"] <= criteres[\"ecart_montants\"]\nprint(\"Décision :\", \"GO\" if ok else \"NO-GO\")",
+      "n": "Les critères sont écrits avant la répétition. 99,8 % chargés (au moins 99,5 exigés) et aucun écart de montant : GO.",
+      "out": {
+       "text": "Décision : GO"
+      }
+     }
+    ],
+    "essai": "À toi : mets ecart_montants à 12.5 dans les mesures et relance. La décision bascule en NO-GO.",
+    "defi": {
+     "id": "ddonnee1",
+     "t": "La décision go/no-go",
+     "consigne": "GO seulement si CHAQUE mesure atteint son critère (mesure >= critère), sinon NO-GO.",
+     "pre": "",
+     "starter": "def go_nogo(mesures, criteres):\n    return \"GO\" if ___ else \"NO-GO\"",
+     "sol": "def go_nogo(mesures, criteres):\n    return \"GO\" if all(mesures[k] >= v for k, v in criteres.items()) else \"NO-GO\"",
+     "tests": [
+      {
+       "n": "tout est bon = GO",
+       "e": "go_nogo({'taux': 99.8, 'rejets': 100}, {'taux': 99.5, 'rejets': 100}) == 'GO'"
+      },
+      {
+       "n": "un seul raté = NO-GO",
+       "e": "go_nogo({'taux': 99.8, 'rejets': 90}, {'taux': 99.5, 'rejets': 100}) == 'NO-GO'"
+      }
+     ],
+     "indice": "all(mesures[k] >= v for k, v in criteres.items())."
+    }
+   },
+   {
+    "id": "donnee2",
+    "lv": 2,
+    "t": "Du profiling au chargement",
+    "idea": "Le profiling regarde ce que contient VRAIMENT la source avant d'écrire le mapping : valeurs les plus fréquentes, vides, formats. Une valeur trop fréquente et peu plausible (1900-01-01) est souvent un vide déguisé. La règle de mapping doit dire quoi faire des valeurs non prévues.",
+    "pont": "Le profiling, c'est GROUP BY colonne ORDER BY COUNT(*) DESC. La règle de mapping, c'est un CASE WHEN avec un ELSE écrit noir sur blanc.",
+    "ex": [
+     {
+      "c": "from collections import Counter\nnaissances = [\"1985-03-12\", \"1900-01-01\", \"1990-07-01\", \"1900-01-01\", \"1977-11-30\", \"1900-01-01\"]\ntop = Counter(naissances).most_common(1)[0]\nprint(\"Valeur la plus fréquente :\", top[0], \"x\", top[1])",
+      "n": "Counter compte chaque valeur, most_common(1) donne la championne : 1900-01-01, 3 fois sur 6. Personne n'est né ce jour-là en si grand nombre : c'est une date inconnue.",
+      "out": {
+       "text": "Valeur la plus fréquente : 1900-01-01 x 3"
+      }
+     },
+     {
+      "c": "regle = {\"A\": \"ACTIVE\", \"R\": \"CANCELLED\"}\nfor code in [\"A\", \"R\", \"S\"]:\n    print(code, \"->\", regle.get(code, \"REJET tracé\"))",
+      "n": "dict.get(code, défaut) : A et R sont prévus, S ne l'est pas et part en rejet tracé au lieu de devenir NULL en silence. Le choix du défaut, c'est le métier qui le valide.",
+      "out": {
+       "text": "A -> ACTIVE\nR -> CANCELLED\nS -> REJET tracé"
+      }
+     }
+    ],
+    "essai": "À toi : ajoute \"S\": \"SUSPENDED\" dans la règle et relance.",
+    "defi": {
+     "id": "ddonnee2",
+     "t": "La règle de mapping",
+     "consigne": "Traduis le code avec la règle ; un code non prévu donne « REJET ».",
+     "pre": "",
+     "starter": "def mapper(code, regle):\n    return ___",
+     "sol": "def mapper(code, regle):\n    return regle.get(code, \"REJET\")",
+     "tests": [
+      {
+       "n": "code prévu",
+       "e": "mapper('A', {'A': 'ACTIVE'}) == 'ACTIVE'"
+      },
+      {
+       "n": "code imprévu",
+       "e": "mapper('S', {'A': 'ACTIVE'}) == 'REJET'"
+      }
+     ],
+     "indice": "dict.get(clé, valeur_par_défaut)."
+    }
+   },
+   {
+    "id": "donnee3",
+    "lv": 3,
+    "t": "Qualité : les dimensions (1)",
+    "idea": "Trois dimensions de base. Complétude : le champ est-il rempli ? Validité : respecte-t-il le format attendu ? Exactitude : est-il VRAI (il faut une source de vérité pour le savoir) ?",
+    "pont": "Complétude = COUNT(colonne) / COUNT(*). Validité = un WHERE avec un format (LIKE, regex, liste de valeurs).",
+    "ex": [
+     {
+      "c": "clients = [{\"email\": \"ana@mail.be\"}, {\"email\": \"\"}, {\"email\": None}, {\"email\": \"bob@mail\"}]\nremplis = sum(1 for c in clients if c[\"email\"])\nprint(\"Complétude :\", 100 * remplis / len(clients), \"%\")",
+      "n": "Une chaîne vide et None comptent comme « pas rempli ». 2 emails sur 4 : complétude de 50 %.",
+      "out": {
+       "text": "Complétude : 50.0 %"
+      }
+     },
+     {
+      "c": "import re\nemails = [\"ana@mail.be\", \"bob@mail\", \"chloe@site.com\"]\nfor e in emails:\n    print(e, re.fullmatch(r\"[^@\\s]+@[^@\\s]+\\.[a-z]{2,}\", e) is not None)",
+      "n": "bob@mail est rempli (complet) mais n'a pas de domaine complet : invalide. fullmatch exige que TOUT le texte respecte le motif.",
+      "out": {
+       "text": "ana@mail.be True\nbob@mail False\nchloe@site.com True"
+      }
+     }
+    ],
+    "essai": "À toi : ajoute l'email \"dirk@mail.be\" dans le 2e exemple et relance.",
+    "defi": {
+     "id": "ddonnee3",
+     "t": "Mesurer la complétude",
+     "consigne": "Le pourcentage de lignes où le champ est rempli, arrondi à 1 décimale.",
+     "pre": "",
+     "starter": "def completude(lignes, champ):\n    remplis = ___\n    return round(100 * remplis / len(lignes), 1)",
+     "sol": "def completude(lignes, champ):\n    remplis = sum(1 for l in lignes if l.get(champ))\n    return round(100 * remplis / len(lignes), 1)",
+     "tests": [
+      {
+       "n": "2 sur 3",
+       "e": "completude([{'e': 'a'}, {'e': ''}, {'e': 'b'}], 'e') == 66.7"
+      },
+      {
+       "n": "None compte comme vide",
+       "e": "completude([{'e': None}, {'e': 'x'}], 'e') == 50.0"
+      }
+     ],
+     "indice": "sum(1 for l in lignes if l.get(champ))."
+    }
+   },
+   {
+    "id": "donnee4",
+    "lv": 4,
+    "t": "Qualité : les dimensions (2)",
+    "idea": "Trois de plus. Cohérence : des valeurs valides seules, mais impossibles ensemble. Unicité : un identifiant qui devrait être unique apparaît deux fois. Fraîcheur : les données sont justes mais trop vieilles pour décider.",
+    "pont": "Unicité = GROUP BY id HAVING COUNT(*) > 1. Cohérence = une jointure avec une condition croisée.",
+    "ex": [
+     {
+      "c": "from collections import Counter\nnums = [\"85.03.12-123.45\", \"90.07.01-222.11\", \"85.03.12-123.45\"]\ndoublons = [n for n, k in Counter(nums).items() if k > 1]\nprint(\"Doublons :\", doublons)",
+      "n": "Counter compte chaque numéro, on garde ceux vus plus d'une fois. Ce sont des CANDIDATS doublons, à analyser avant toute fusion.",
+      "out": {
+       "text": "Doublons : ['85.03.12-123.45']"
+      }
+     },
+     {
+      "c": "from datetime import date\ndernier_chargement = date(2026, 12, 14)\naujourdhui = date(2026, 12, 19)\nretard = (aujourdhui - dernier_chargement).days\nprint(\"Données vieilles de\", retard, \"jours · promesse J-1 tenue ?\", retard <= 1)",
+      "n": "Soustraire deux dates donne une durée, .days le nombre de jours : 5. Le tableau de bord promet J-1 : la fraîcheur n'est pas tenue.",
+      "out": {
+       "text": "Données vieilles de 5 jours · promesse J-1 tenue ? False"
+      }
+     }
+    ],
+    "essai": "À toi : mets le dernier chargement au 18 décembre et relance.",
+    "defi": {
+     "id": "ddonnee4",
+     "t": "Trouver les doublons",
+     "consigne": "Renvoie la liste triée des valeurs vues plus d'une fois.",
+     "pre": "",
+     "starter": "from collections import Counter\ndef doublons(valeurs):\n    return sorted(v for v, n in Counter(valeurs).items() if ___)",
+     "sol": "from collections import Counter\ndef doublons(valeurs):\n    return sorted(v for v, n in Counter(valeurs).items() if n > 1)",
+     "tests": [
+      {
+       "n": "un doublon",
+       "e": "doublons(['a', 'b', 'a']) == ['a']"
+      },
+      {
+       "n": "aucun",
+       "e": "doublons(['a', 'b']) == []"
+      },
+      {
+       "n": "triés",
+       "e": "doublons(['z', 'y', 'z', 'y']) == ['y', 'z']"
+      }
+     ],
+     "indice": "n > 1."
+    }
+   },
+   {
+    "id": "donnee5",
+    "lv": 5,
+    "t": "Contrôler et tracer",
+    "idea": "Une vraie règle de qualité a un seuil, une fréquence et un responsable. Compter les lignes ne suffit pas : une somme de contrôle sur les montants voit les valeurs mal converties. Le lignage dit d'où vient chaque colonne et ce qu'elle a subi.",
+    "pont": "La réconciliation : SELECT COUNT(*), SUM(prime) des deux côtés, et on compare les deux lignes.",
+    "ex": [
+     {
+      "c": "source = [120.0, 80.5, 99.5]\ncible = [120.0, 8050.0, 99.5]\nprint(\"Lignes :\", len(source), \"contre\", len(cible))\nprint(\"Sommes :\", sum(source), \"contre\", sum(cible))",
+      "n": "Même nombre de lignes (3 contre 3), mais 80,5 a été lu en centimes : 8050. Seule la somme de contrôle le voit (300.0 contre 8269.5).",
+      "out": {
+       "text": "Lignes : 3 contre 3\nSommes : 300.0 contre 8269.5"
+      }
+     },
+     {
+      "c": "regle = {\"nom\": \"Email valide\", \"seuil\": 98, \"frequence\": \"quotidien\", \"steward\": \"Clients\"}\nmesure = 96.4\nprint(regle[\"nom\"], \":\", mesure, \"% · OK\" if mesure >= regle[\"seuil\"] else \"% · ALERTE à \" + regle[\"steward\"])",
+      "n": "La règle dit qui prévenir. 96,4 % est sous le seuil de 98 : l'alerte part vers le steward Clients, pas dans le vide.",
+      "out": {
+       "text": "Email valide : 96.4 % · ALERTE à Clients"
+      }
+     }
+    ],
+    "essai": "À toi : remets 80.5 dans la cible du 1er exemple : les sommes redeviennent égales.",
+    "defi": {
+     "id": "ddonnee5",
+     "t": "La somme de contrôle",
+     "consigne": "Écart entre la somme de la colonne côté source et côté cible, arrondi à 2 décimales.",
+     "pre": "",
+     "starter": "def ecart_controle(src, cible, col):\n    return round(___, 2)",
+     "sol": "def ecart_controle(src, cible, col):\n    return round(sum(l[col] for l in cible) - sum(l[col] for l in src), 2)",
+     "tests": [
+      {
+       "n": "aucun écart",
+       "e": "ecart_controle([{'p': 1.5}], [{'p': 1.5}], 'p') == 0"
+      },
+      {
+       "n": "centimes lus en euros",
+       "e": "ecart_controle([{'p': 80.5}], [{'p': 8050.0}], 'p') == 7969.5"
+      }
+     ],
+     "indice": "sum(l[col] for l in cible) - sum(l[col] for l in src)."
+    }
+   },
+   {
+    "id": "donnee6",
+    "lv": 6,
+    "t": "Gouvernance et MDM",
+    "idea": "Le data owner (métier) décide des règles, le data steward les prépare et les suit. Le MDM construit un golden record par personne : une règle de survie choisit chaque champ (la plus récente, la source prioritaire). Le matching donne un score : fusion auto au-dessus d'un seuil, revue humaine dans la zone grise.",
+    "pont": "Le golden record, c'est un GROUP BY client où chaque colonne a sa propre règle d'agrégat (MAX de la date, valeur de la source prioritaire).",
+    "ex": [
+     {
+      "c": "fiches = [{\"source\": \"CRM\", \"email\": \"ana@old.be\", \"maj\": \"2022-01-10\"},\n          {\"source\": \"WEB\", \"email\": \"ana.l@mail.be\", \"maj\": \"2025-06-02\"}]\ngagnante = max(fiches, key=lambda f: f[\"maj\"])\nprint(\"Email retenu :\", gagnante[\"email\"], \"(source\", gagnante[\"source\"] + \")\")",
+      "n": "Règle de survie : la plus récente. Les dates ISO se comparent comme du texte, max garde 2025-06-02 : l'email de la fiche WEB.",
+      "out": {
+       "text": "Email retenu : ana.l@mail.be (source WEB)"
+      }
+     },
+     {
+      "c": "def decision(score):\n    if score >= 0.90:\n        return \"fusion auto\"\n    if score >= 0.70:\n        return \"revue humaine\"\n    return \"fiches distinctes\"\nfor s in [0.95, 0.78, 0.40]:\n    print(s, \"->\", decision(s))",
+      "n": "Deux seuils : 0,78 tombe dans la zone grise et part en revue. Fusionner deux personnes à tort coûte plus cher que rater un doublon.",
+      "out": {
+       "text": "0.95 -> fusion auto\n0.78 -> revue humaine\n0.4 -> fiches distinctes"
+      }
+     }
+    ],
+    "essai": "À toi : change la règle de survie pour prendre la plus ANCIENNE (min) et relance.",
+    "defi": {
+     "id": "ddonnee6",
+     "t": "La règle de survie",
+     "consigne": "Renvoie l'email de la fiche la plus récente (champ maj, date ISO).",
+     "pre": "",
+     "starter": "def survivant(fiches):\n    return ___[\"email\"]",
+     "sol": "def survivant(fiches):\n    return max(fiches, key=lambda f: f[\"maj\"])[\"email\"]",
+     "tests": [
+      {
+       "n": "la plus récente gagne",
+       "e": "survivant([{'email': 'old', 'maj': '2022-01-10'}, {'email': 'new', 'maj': '2025-06-02'}]) == 'new'"
+      },
+      {
+       "n": "l'ordre ne compte pas",
+       "e": "survivant([{'email': 'new', 'maj': '2025-06-02'}, {'email': 'old', 'maj': '2022-01-10'}]) == 'new'"
+      }
+     ],
+     "indice": "max(fiches, key=lambda f: f[\"maj\"])."
+    }
+   },
+   {
+    "id": "donnee7",
+    "lv": 7,
+    "t": "RGPD : les principes",
+    "idea": "Chaque traitement a une base légale (contrat, obligation légale, consentement…). Minimisation : on ne garde que ce qui sert la finalité. Limitation de la conservation : au-delà de la durée prévue, on purge. Une migration est le meilleur moment pour appliquer les deux (RGPD, article 5).",
+    "pont": "La minimisation, c'est un SELECT avec la liste exacte des colonnes utiles, jamais SELECT *.",
+    "ex": [
+     {
+      "c": "ligne = {\"id\": 7, \"nom\": \"Maes\", \"email\": \"maes@mail.be\", \"profession_conjoint\": \"pilote\"}\nutiles = [\"id\", \"nom\", \"email\"]\nmigree = {k: v for k, v in ligne.items() if k in utiles}\nprint(migree)",
+      "n": "On ne garde que les colonnes de la liste : profession_conjoint, sans finalité documentée, reste derrière.",
+      "out": {
+       "text": "{'id': 7, 'nom': 'Maes', 'email': 'maes@mail.be'}"
+      }
+     },
+     {
+      "c": "from datetime import date\nprospects = [(\"Claes\", date(2014, 3, 1)), (\"Peeters\", date(2025, 9, 15))]\nlimite = date(2026, 12, 19).replace(year=2026 - 3)\nfor nom, contact in prospects:\n    print(nom, \"purge\" if contact < limite else \"garde\")",
+      "n": "Politique d'exemple : 3 ans sans devenir client. La limite est le 19/12/2023 ; Claes, contacté en 2014, est purgé au lieu d'être migré.",
+      "out": {
+       "text": "Claes purge\nPeeters garde"
+      }
+     }
+    ],
+    "essai": "À toi : ajoute \"profession_conjoint\" dans utiles. Puis demande-toi quelle finalité l'écrirait dans la décision.",
+    "defi": {
+     "id": "ddonnee7",
+     "t": "Minimiser une ligne",
+     "consigne": "Garde seulement les colonnes de la liste utiles.",
+     "pre": "",
+     "starter": "def minimiser(ligne, utiles):\n    return {k: v for k, v in ligne.items() if ___}",
+     "sol": "def minimiser(ligne, utiles):\n    return {k: v for k, v in ligne.items() if k in utiles}",
+     "tests": [
+      {
+       "n": "garde l'utile",
+       "e": "minimiser({'id': 1, 'x': 2}, ['id']) == {'id': 1}"
+      },
+      {
+       "n": "rien d'inutile",
+       "e": "'x' not in minimiser({'id': 1, 'x': 2}, ['id'])"
+      }
+     ],
+     "indice": "k in utiles."
+    }
+   },
+   {
+    "id": "donnee8",
+    "lv": 8,
+    "t": "RGPD : en pratique",
+    "idea": "Droit à l'effacement : on efface, sauf ce qu'une loi oblige à garder (pièces comptables). Pseudonymiser (remplacer par un code, avec une clé gardée ailleurs) n'est PAS anonymiser : ce sont toujours des données personnelles (considérant 26). Un traitement à risque élevé demande une DPIA avant de démarrer.",
+    "pont": "L'effacement partiel, c'est un UPDATE qui met NULL partout sauf dans les colonnes à conserver légalement.",
+    "ex": [
+     {
+      "c": "client = {\"nom\": \"Willems\", \"email\": \"w@mail.be\", \"tel\": \"0470000000\", \"factures\": [\"F-2024-01\"]}\na_garder = [\"factures\"]\nefface = {k: (v if k in a_garder else None) for k, v in client.items()}\nprint(efface)",
+      "n": "Tout passe à None sauf les factures, que la loi comptable impose de garder. Ton modèle de données doit permettre cet effacement partiel.",
+      "out": {
+       "text": "{'nom': None, 'email': None, 'tel': None, 'factures': ['F-2024-01']}"
+      }
+     },
+     {
+      "c": "import hashlib\nsel = \"gardé-par-la-sécurité\"\ndef pseudo(num):\n    return hashlib.sha256((sel + num).encode()).hexdigest()[:10]\nprint(pseudo(\"85.03.12-123.45\") == pseudo(\"85.03.12-123.45\"))\nprint(len(pseudo(\"85.03.12-123.45\")), \"caractères\")",
+      "n": "Le même numéro donne toujours le même code (True) : on peut encore relier les lignes d'une personne. Avec le sel, on retrouve qui c'est : donnée pseudonymisée, donc toujours personnelle.",
+      "out": {
+       "text": "True\n10 caractères"
+      }
+     }
+    ],
+    "essai": "À toi : ajoute \"email\" dans a_garder et relance. Puis demande-toi quelle loi t'y obligerait.",
+    "defi": {
+     "id": "ddonnee8",
+     "t": "Pseudonymiser",
+     "consigne": "Hash SHA-256 du sel collé à la valeur, en gardant les 12 premiers caractères.",
+     "pre": "",
+     "starter": "import hashlib\ndef pseudonymiser(valeur, sel):\n    return hashlib.sha256(___.encode()).hexdigest()[:12]",
+     "sol": "import hashlib\ndef pseudonymiser(valeur, sel):\n    return hashlib.sha256((sel + valeur).encode()).hexdigest()[:12]",
+     "tests": [
+      {
+       "n": "12 caractères",
+       "e": "len(pseudonymiser('123', 's')) == 12"
+      },
+      {
+       "n": "stable",
+       "e": "pseudonymiser('123', 's') == pseudonymiser('123', 's')"
+      },
+      {
+       "n": "le sel change tout",
+       "e": "pseudonymiser('123', 's') != pseudonymiser('123', 't')"
+      },
+      {
+       "n": "la valeur n'apparaît plus",
+       "e": "'123' not in pseudonymiser('123', 's')"
+      }
+     ],
+     "indice": "(sel + valeur)."
+    }
+   },
+   {
+    "id": "donnee9",
+    "lv": 9,
+    "t": "Incidents et réglementation",
+    "idea": "Violation de données : notification à l'APD au plus tard 72 heures après en avoir pris connaissance, week-end compris (RGPD, article 33). NIS2 (Belgique, loi du 26 avril 2024) : alerte précoce au CCB en 24 h, notification en 72 h, rapport final en 1 mois. L'AI Act exige des données d'entraînement pertinentes et représentatives pour les systèmes à haut risque.",
+    "pont": "Les délais, c'est de l'arithmétique de dates : date_decouverte + INTERVAL '72' HOUR.",
+    "ex": [
+     {
+      "c": "from datetime import datetime, timedelta\ndecouverte = datetime(2026, 12, 14, 9, 0)\nlimite = decouverte + timedelta(hours=72)\nprint(\"Notifier l'APD avant :\", limite.strftime(\"%A %d/%m %H:%M\"))",
+      "n": "Découverte lundi 14 à 9 h, + 72 heures : jeudi 17 à 9 h. strftime met en forme (%A = jour de la semaine, en anglais ici).",
+      "out": {
+       "text": "Notifier l'APD avant : Thursday 17/12 09:00"
+      }
+     },
+     {
+      "c": "from datetime import datetime, timedelta\nincident = datetime(2026, 12, 14, 9, 0)\ndelais = {\"alerte précoce\": timedelta(hours=24), \"notification\": timedelta(hours=72), \"rapport final\": timedelta(days=30)}\nfor etape, d in delais.items():\n    print(etape, \"->\", (incident + d).strftime(\"%d/%m\"))",
+      "n": "Les trois étapes NIS2 à partir du même incident : 15/12, 17/12, puis 13/01 (un mois, compté ici 30 jours).",
+      "out": {
+       "text": "alerte précoce -> 15/12\nnotification -> 17/12\nrapport final -> 13/01"
+      }
+     }
+    ],
+    "essai": "À toi : change l'heure de découverte à 18 h un vendredi (le 18) et relance le 1er exemple.",
+    "defi": {
+     "id": "ddonnee9",
+     "t": "Le délai de notification",
+     "consigne": "Renvoie la date et l'heure limite : 72 heures après la découverte.",
+     "pre": "",
+     "starter": "from datetime import datetime, timedelta\ndef echeance(decouverte):\n    return ___",
+     "sol": "from datetime import datetime, timedelta\ndef echeance(decouverte):\n    return decouverte + timedelta(hours=72)",
+     "tests": [
+      {
+       "n": "lundi 9 h -> jeudi 9 h",
+       "e": "echeance(datetime(2026, 12, 14, 9)) == datetime(2026, 12, 17, 9)"
+      },
+      {
+       "n": "week-end compris",
+       "e": "echeance(datetime(2026, 12, 18, 18)) == datetime(2026, 12, 21, 18)"
+      }
+     ],
+     "indice": "decouverte + timedelta(hours=72)."
+    }
+   },
+   {
+    "id": "donnee10",
+    "lv": 10,
+    "t": "Sécurité au quotidien",
+    "idea": "Moindre privilège : le droit minimum, nominatif, avec une date de fin. Chiffrement : un fichier envoyé passe par un canal chiffré, la clé par un autre canal. Données de test : masquées, mais en gardant un format valide pour que les contrôles réagissent comme en production.",
+    "pont": "Le moindre privilège, c'est GRANT SELECT sur les tables utiles, pas GRANT ALL sur le schéma.",
+    "ex": [
+     {
+      "c": "droits = {\"analyste\": {\"lire\"}, \"dev\": {\"lire\", \"ecrire\"}}\ndef autorise(role, action):\n    return action in droits.get(role, set())\nprint(autorise(\"analyste\", \"lire\"), autorise(\"analyste\", \"ecrire\"), autorise(\"inconnu\", \"lire\"))",
+      "n": "L'analyste lit mais n'écrit pas, et un rôle inconnu n'a rien : droits.get(role, set()) renvoie un ensemble vide.",
+      "out": {
+       "text": "True False False"
+      }
+     },
+     {
+      "c": "iban = \"BE71096123456769\"\nmasque = iban[:4] + \"X\" * (len(iban) - 8) + iban[-4:]\nprint(masque, len(masque) == len(iban))",
+      "n": "On garde le pays et la clé (BE71) et les 4 derniers chiffres, le reste devient X. Même longueur : les écrans et les contrôles de format réagissent comme en prod.",
+      "out": {
+       "text": "BE71XXXXXXXX6769 True"
+      }
+     }
+    ],
+    "essai": "À toi : garde seulement les 2 derniers chiffres et relance.",
+    "defi": {
+     "id": "ddonnee10",
+     "t": "Masquer un IBAN de test",
+     "consigne": "Garde les 4 premiers et les 4 derniers caractères, remplace le milieu par des X (même longueur).",
+     "pre": "",
+     "starter": "def masquer_iban(iban):\n    return iban[:4] + ___ + iban[-4:]",
+     "sol": "def masquer_iban(iban):\n    return iban[:4] + \"X\" * (len(iban) - 8) + iban[-4:]",
+     "tests": [
+      {
+       "n": "le bon masque",
+       "e": "masquer_iban('BE71096123456769') == 'BE71XXXXXXXX6769'"
+      },
+      {
+       "n": "même longueur",
+       "e": "len(masquer_iban('BE71096123456769')) == 16"
+      }
+     ],
+     "indice": "\"X\" * (len(iban) - 8)."
+    }
+   }
+  ],
+  "projet": {
+   "name": "Contrôle qualité de migration",
+   "pitch": "Le rapport que tu lances après chaque chargement à blanc : complétude, doublons, mapping des codes, somme de contrôle, golden record, minimisation, pseudonymisation, délai de notification, masquage, puis la décision go/no-go.",
+   "demo": "from datetime import datetime\nprint(\"=== Contrôle qualité de migration ===\")\nsrc = [{\"id\": 1, \"email\": \"ana@mail.be\", \"prime\": 120.0}, {\"id\": 2, \"email\": \"\", \"prime\": 80.5}, {\"id\": 3, \"email\": \"ana@mail.be\", \"prime\": 99.5}]\ncible = [{\"id\": 1, \"email\": \"ana@mail.be\", \"prime\": 120.0}, {\"id\": 2, \"email\": \"\", \"prime\": 8050.0}, {\"id\": 3, \"email\": \"ana@mail.be\", \"prime\": 99.5}]\nprint(\"Statuts :\", [mapper(c, {\"A\": \"ACTIVE\", \"R\": \"CANCELLED\"}) for c in [\"A\", \"R\", \"S\"]])\nprint(\"Complétude email :\", completude(src, \"email\"), \"%\")\nprint(\"Doublons email :\", doublons([l[\"email\"] for l in src if l[\"email\"]]))\necart = ecart_controle(src, cible, \"prime\")\nprint(\"Écart sur les primes :\", ecart)\nprint(\"Golden record :\", survivant([{\"email\": \"ana@old.be\", \"maj\": \"2022-01-10\"}, {\"email\": \"ana.l@mail.be\", \"maj\": \"2025-06-02\"}]))\nprint(\"Ligne minimisée :\", minimiser({\"id\": 1, \"email\": \"a@b.be\", \"conjoint\": \"x\"}, [\"id\", \"email\"]))\nprint(\"Pseudo :\", pseudonymiser(\"85.03.12-123.45\", \"sel\"))\nprint(\"Notifier avant :\", echeance(datetime(2026, 12, 14, 9)))\nprint(\"IBAN de test :\", masquer_iban(\"BE71096123456769\"))\nprint(\"Décision :\", go_nogo({\"completude\": completude(src, \"email\"), \"ecart_ok\": 100 if ecart == 0 else 0}, {\"completude\": 60, \"ecart_ok\": 100}))",
+   "out": "=== Contrôle qualité de migration ===\nStatuts : ['ACTIVE', 'CANCELLED', 'REJET']\nComplétude email : 66.7 %\nDoublons email : ['ana@mail.be']\nÉcart sur les primes : 7969.5\nGolden record : ana.l@mail.be\nLigne minimisée : {'id': 1, 'email': 'a@b.be'}\nPseudo : 8ca5c1dfaf9d\nNotifier avant : 2026-12-17 09:00:00\nIBAN de test : BE71XXXXXXXX6769\nDécision : NO-GO"
+  }
+ },
+ "outils": {
+  "cid": "outils",
+  "name": "Outils",
+  "kanji": "具",
+  "color": "--fun",
+  "lang": "py",
+  "intro": "Les outils du quotidien d'un data lead : terminal, Git, regex, JSON, CSV, dates. Le terminal et Git ne tournent pas dans ton navigateur : on les simule en Python pour voir ce qu'ils font, et la vraie commande est dans le pont. Le reste est du vrai Python.",
+  "fiches": [
+   {
+    "id": "outils1",
+    "lv": 1,
+    "t": "Terminal : se repérer",
+    "idea": "Dans un terminal, ls liste les fichiers, cd change de dossier, .. veut dire « le dossier parent ». Le joker * remplace n'importe quelle suite de caractères : ls *.csv = tous les fichiers qui finissent par .csv.",
+    "pont": "Le joker *, c'est ton LIKE '%.csv'. La vraie commande : ls *.csv.",
+    "ex": [
+     {
+      "c": "from fnmatch import fnmatch\ndossier = [\"app.log\", \"clients.csv\", \"polices.csv\", \"notes.txt\"]\nprint([f for f in dossier if fnmatch(f, \"*.csv\")])",
+      "n": "fnmatch applique le joker comme le terminal : seuls clients.csv et polices.csv finissent par .csv.",
+      "out": {
+       "text": "['clients.csv', 'polices.csv']"
+      }
+     },
+     {
+      "c": "import posixpath\nprint(posixpath.normpath(\"export/2026/..\"))\nprint(posixpath.normpath(\"export/2026/../2025/lot1\"))",
+      "n": "normpath résout les .. comme cd : export/2026 puis on remonte d'un cran, on est dans export. Le 2e chemin redescend dans 2025/lot1.",
+      "out": {
+       "text": "export\nexport/2025/lot1"
+      }
+     }
+    ],
+    "essai": "À toi : cherche les fichiers \"*.txt\" dans le 1er exemple.",
+    "defi": {
+     "id": "doutils1",
+     "t": "Repérer les CSV",
+     "consigne": "Garde les noms qui respectent le joker *.csv.",
+     "pre": "",
+     "starter": "from fnmatch import fnmatch\ndef fichiers_csv(noms):\n    return [n for n in noms if ___]",
+     "sol": "from fnmatch import fnmatch\ndef fichiers_csv(noms):\n    return [n for n in noms if fnmatch(n, \"*.csv\")]",
+     "tests": [
+      {
+       "n": "garde les CSV",
+       "e": "fichiers_csv(['a.csv', 'b.log', 'c.csv']) == ['a.csv', 'c.csv']"
+      },
+      {
+       "n": "rien sinon",
+       "e": "fichiers_csv(['a.txt']) == []"
+      }
+     ],
+     "indice": "fnmatch(n, \"*.csv\")."
+    }
+   },
+   {
+    "id": "outils2",
+    "lv": 2,
+    "t": "Terminal : lire et chercher",
+    "idea": "head montre le début d'un fichier (instantané même sur 2 Go), wc -l compte les lignes, grep garde les lignes qui contiennent un mot, cut extrait une colonne. N'oublie jamais la ligne d'en-tête dans tes comptes.",
+    "pont": "head = LIMIT, grep = WHERE ligne LIKE '%mot%', cut -d';' -f3 = SELECT 3e colonne. wc -l moins 1 = le nombre d'enregistrements.",
+    "ex": [
+     {
+      "c": "fichier = \"id;nom;ville\\n1;Ana;Wavre\\n2;Bob;Gand\\n3;Chloé;Wavre\\n\"\nlignes = fichier.splitlines()\nprint(\"wc -l :\", len(lignes), \"· enregistrements :\", len(lignes) - 1)\nprint(\"head -n 2 :\", lignes[:2])",
+      "n": "4 lignes dont l'en-tête : 3 enregistrements. lignes[:2] = les 2 premières, en-tête compris, comme head -n 2.",
+      "out": {
+       "text": "wc -l : 4 · enregistrements : 3\nhead -n 2 : ['id;nom;ville', '1;Ana;Wavre']"
+      }
+     },
+     {
+      "c": "log = [\"08:00 INFO start\", \"08:00 ERROR db timeout\", \"08:01 INFO load\", \"08:02 ERROR api 500\"]\nprint([l for l in log if \"ERROR\" in l])\nvilles = [l.split(\";\")[2] for l in \"id;nom;ville\\n1;Ana;Wavre\\n2;Bob;Gand\".splitlines()]\nprint(villes)",
+      "n": "grep rend les lignes ENTIÈRES qui contiennent ERROR. split(\";\")[2] = cut -d';' -f3 : la 3e colonne, en-tête compris.",
+      "out": {
+       "text": "['08:00 ERROR db timeout', '08:02 ERROR api 500']\n['ville', 'Wavre', 'Gand']"
+      }
+     }
+    ],
+    "essai": "À toi : cherche \"INFO\" au lieu de \"ERROR\".",
+    "defi": {
+     "id": "doutils2",
+     "t": "Compter les erreurs",
+     "consigne": "Le nombre de lignes qui contiennent ERROR (grep ERROR | wc -l).",
+     "pre": "",
+     "starter": "def compter_erreurs(lignes):\n    return sum(1 for l in lignes if ___)",
+     "sol": "def compter_erreurs(lignes):\n    return sum(1 for l in lignes if \"ERROR\" in l)",
+     "tests": [
+      {
+       "n": "2 erreurs",
+       "e": "compter_erreurs(['INFO a', 'ERROR b', 'ERROR c']) == 2"
+      },
+      {
+       "n": "aucune",
+       "e": "compter_erreurs(['INFO a']) == 0"
+      }
+     ],
+     "indice": "\"ERROR\" in l."
+    }
+   },
+   {
+    "id": "outils3",
+    "lv": 3,
+    "t": "Pipes et redirections",
+    "idea": "Le pipe | envoie la sortie d'une commande dans la suivante : grep ERROR app.log | wc -l compte les erreurs. > écrit dans un fichier en ÉCRASANT ce qu'il y avait, >> ajoute à la fin.",
+    "pont": "Le pipe, c'est une requête imbriquée : SELECT COUNT(*) FROM (SELECT ... WHERE ...). cut | sort -u = SELECT DISTINCT ... ORDER BY.",
+    "ex": [
+     {
+      "c": "log = [\"INFO start\", \"ERROR db\", \"INFO load\", \"ERROR api\"]\nerreurs = [l for l in log if \"ERROR\" in l]\nprint(\"grep ERROR | wc -l :\", len(erreurs))\nvilles = [\"Wavre\", \"Gand\", \"Wavre\", \"Liège\"]\nprint(\"sort -u :\", sorted(set(villes)))",
+      "n": "Étape 1 garde 2 lignes, étape 2 les compte : 2. sorted(set(...)) = trier sans doublon : Gand, Liège, Wavre.",
+      "out": {
+       "text": "grep ERROR | wc -l : 2\nsort -u : ['Gand', 'Liège', 'Wavre']"
+      }
+     },
+     {
+      "c": "journal = []\njournal = [\"lot 1\"]            # echo \"lot 1\" > journal.txt\njournal = [\"lot 2\"]            # echo \"lot 2\" > journal.txt (écrase)\njournal = journal + [\"lot 3\"]  # echo \"lot 3\" >> journal.txt (ajoute)\nprint(journal)",
+      "n": "Le 2e > a remplacé lot 1 ; seul >> ajoute. Le journal ne garde que lot 2 et lot 3 : un classique pour perdre un journal de chargement.",
+      "out": {
+       "text": "['lot 2', 'lot 3']"
+      }
+     }
+    ],
+    "essai": "À toi : remplace le 2e > par un ajout (>>) et relance : lot 1 revient.",
+    "defi": {
+     "id": "doutils3",
+     "t": "Les valeurs distinctes",
+     "consigne": "Triées, sans doublon (cut | sort -u).",
+     "pre": "",
+     "starter": "def distinctes(valeurs):\n    return ___",
+     "sol": "def distinctes(valeurs):\n    return sorted(set(valeurs))",
+     "tests": [
+      {
+       "n": "trie et dédoublonne",
+       "e": "distinctes(['Wavre', 'Gand', 'Wavre']) == ['Gand', 'Wavre']"
+      }
+     ],
+     "indice": "sorted(set(valeurs))."
+    }
+   },
+   {
+    "id": "outils4",
+    "lv": 4,
+    "t": "Git : suivre ses fichiers",
+    "idea": "Git garde l'historique de tes scripts. Un fichier neuf est inconnu (?? dans git status --short). git add le PRÉPARE (A), git commit le sauvegarde avec un message. git log montre les commits, le plus récent en haut.",
+    "pont": "Un commit, c'est un INSERT dans une table d'historique qu'on ne modifie jamais. git log = SELECT message ORDER BY date DESC.",
+    "ex": [
+     {
+      "c": "prepares = set()\ndef status(fichier):\n    return (\"A \" if fichier in prepares else \"??\") + \" \" + fichier\nprint(status(\"rapport.sql\"))\nprepares.add(\"rapport.sql\")   # git add rapport.sql\nprint(status(\"rapport.sql\"))",
+      "n": "Avant git add : ?? (inconnu). Après : A (préparé). Tant que le commit n'est pas fait, rien n'est dans l'historique.",
+      "out": {
+       "text": "?? rapport.sql\nA  rapport.sql"
+      }
+     },
+     {
+      "c": "historique = []\nhistorique.append(\"Ajoute le rapport\")\nhistorique.append(\"Corrige le filtre\")\nfor message in reversed(historique):\n    print(message)",
+      "n": "On ajoute les commits dans l'ordre, git log les montre à l'envers : le plus récent en haut. Un bon message dit ce qui change.",
+      "out": {
+       "text": "Corrige le filtre\nAjoute le rapport"
+      }
+     }
+    ],
+    "essai": "À toi : ajoute un 3e commit « Ajoute le contrôle des dates » et relance.",
+    "defi": {
+     "id": "doutils4",
+     "t": "Le statut Git",
+     "consigne": "Renvoie « A » si le fichier est préparé (dans prepares), sinon « ?? ».",
+     "pre": "",
+     "starter": "def statut(fichier, prepares):\n    return ___",
+     "sol": "def statut(fichier, prepares):\n    return \"A\" if fichier in prepares else \"??\"",
+     "tests": [
+      {
+       "n": "préparé",
+       "e": "statut('r.sql', {'r.sql'}) == 'A'"
+      },
+      {
+       "n": "inconnu",
+       "e": "statut('r.sql', set()) == '??'"
+      }
+     ],
+     "indice": "\"A\" if fichier in prepares else \"??\"."
+    }
+   },
+   {
+    "id": "outils5",
+    "lv": 5,
+    "t": "Git : branches et .gitignore",
+    "idea": "Une branche = une ligne de travail à part (git switch -c fix-dates) : main reste propre jusqu'à la fusion. Si deux branches changent la même ligne, Git ne devine pas : conflit, un humain tranche. Le .gitignore liste ce que Git ne doit JAMAIS suivre : CSV clients, .env avec des secrets.",
+    "pont": "Un conflit de fusion, c'est un écart de réconciliation : deux valeurs pour la même clé, quelqu'un décide.",
+    "ex": [
+     {
+      "c": "from fnmatch import fnmatch\ngitignore = [\"*.csv\", \".env\"]\nfor f in [\".env\", \"data.csv\", \"script.py\", \".gitignore\"]:\n    ignore = any(fnmatch(f, m) for m in gitignore)\n    print(f, \"ignoré\" if ignore else \"suivi\")",
+      "n": "data.csv et .env correspondent à un motif : ignorés. script.py et le .gitignore lui-même sont suivis. Un CSV client poussé sur GitHub = une fuite RGPD.",
+      "out": {
+       "text": ".env ignoré\ndata.csv ignoré\nscript.py suivi\n.gitignore suivi"
+      }
+     },
+     {
+      "c": "base = \"taux = 0.21\"\nmain = \"taux = 0.21\"\nbranche = \"taux = 0.06\"\nif main != base and branche != base and main != branche:\n    print(\"CONFLIT\")\nelse:\n    print(\"Fusion auto :\", branche if branche != base else main)",
+      "n": "Seule la branche a changé la ligne : Git prend sa version tout seul. Change aussi main et les deux versions s'opposent : conflit.",
+      "out": {
+       "text": "Fusion auto : taux = 0.06"
+      }
+     }
+    ],
+    "essai": "À toi : mets main = \"taux = 0.12\" et relance le 2e exemple.",
+    "defi": {
+     "id": "doutils5",
+     "t": "Le .gitignore",
+     "consigne": "True si le nom correspond à au moins un motif du .gitignore.",
+     "pre": "",
+     "starter": "from fnmatch import fnmatch\ndef ignore(nom, motifs):\n    return ___",
+     "sol": "from fnmatch import fnmatch\ndef ignore(nom, motifs):\n    return any(fnmatch(nom, m) for m in motifs)",
+     "tests": [
+      {
+       "n": "CSV ignoré",
+       "e": "ignore('data.csv', ['*.csv', '.env'])"
+      },
+      {
+       "n": ".env ignoré",
+       "e": "ignore('.env', ['*.csv', '.env'])"
+      },
+      {
+       "n": "script suivi",
+       "e": "not ignore('script.py', ['*.csv', '.env'])"
+      }
+     ],
+     "indice": "any(fnmatch(nom, m) for m in motifs)."
+    }
+   },
+   {
+    "id": "outils6",
+    "lv": 6,
+    "t": "Expressions régulières",
+    "idea": "Une regex décrit un motif de texte. \\d = un chiffre, + = un ou plusieurs, {4} = exactement 4. findall trouve tout, fullmatch vérifie que le texte ENTIER respecte le motif, les parenthèses capturent un morceau.",
+    "pont": "C'est un LIKE surpuissant. fullmatch(r\"\\d{4}\", code_postal) = ta règle de validité sur un code postal belge.",
+    "ex": [
+     {
+      "c": "import re\nprint(re.findall(r\"\\d+\", \"Police 123, avenant 45\"))\nprint(bool(re.fullmatch(r\"\\d{4}\", \"1300\")), bool(re.fullmatch(r\"\\d{4}\", \"13000\")))",
+      "n": "\\d+ avale les chiffres qui se suivent : 123 et 45. 13000 contient bien 4 chiffres d'affilée, mais fullmatch veut le texte entier : False.",
+      "out": {
+       "text": "['123', '45']\nTrue False"
+      }
+     },
+     {
+      "c": "import re\nm = re.search(r\"(\\d{4})-(\\d{2})\", \"export_2026-12.csv\")\nprint(\"Année :\", m.group(1), \"· mois :\", m.group(2))",
+      "n": "Les deux paires de parenthèses capturent l'année (group 1) et le mois (group 2) dans le nom du fichier de livraison.",
+      "out": {
+       "text": "Année : 2026 · mois : 12"
+      }
+     }
+    ],
+    "essai": "À toi : teste fullmatch sur \"1300a\" dans le 1er exemple.",
+    "defi": {
+     "id": "doutils6",
+     "t": "Lire la période",
+     "consigne": "Dans le nom du fichier, renvoie « AAAA-MM » (année et mois capturés).",
+     "pre": "",
+     "starter": "import re\ndef periode(nom):\n    m = re.search(___, nom)\n    return m.group(1) + \"-\" + m.group(2)",
+     "sol": "import re\ndef periode(nom):\n    m = re.search(r\"(\\d{4})-(\\d{2})\", nom)\n    return m.group(1) + \"-\" + m.group(2)",
+     "tests": [
+      {
+       "n": "export_2026-12.csv",
+       "e": "periode('export_2026-12.csv') == '2026-12'"
+      },
+      {
+       "n": "clients_2025-03.csv",
+       "e": "periode('clients_2025-03.csv') == '2025-03'"
+      }
+     ],
+     "indice": "r\"(\\d{4})-(\\d{2})\"."
+    }
+   },
+   {
+    "id": "outils7",
+    "lv": 7,
+    "t": "JSON et API REST",
+    "idea": "Une API REST répond presque toujours en JSON : des objets {clé: valeur} et des listes imbriqués. Les paramètres d'une URL s'encodent (pas d'espace). Le code de statut dit ce qui s'est passé : 200 OK, 401 authentification manquante ou invalide, 404 introuvable, 5xx erreur du serveur (RFC 9110).",
+    "pont": "Naviguer dans un JSON, c'est suivre des jointures : client, puis ses polices, puis la 2e.",
+    "ex": [
+     {
+      "c": "import json\nd = json.loads('{\"client\": {\"nom\": \"Ana\", \"polices\": [101, 102]}}')\nprint(d[\"client\"][\"nom\"], d[\"client\"][\"polices\"][1])",
+      "n": "client, puis nom ; client, puis polices, puis la position 1 (la 2e, on compte depuis 0) : 102.",
+      "out": {
+       "text": "Ana 102"
+      }
+     },
+     {
+      "c": "from urllib.parse import urlencode\nprint(\"https://api.exemple.be/v1/clients?\" + urlencode({\"ville\": \"La Hulpe\", \"page\": 2}))\nsens = {200: \"OK\", 401: \"vérifie le token\", 404: \"mauvaise adresse\", 500: \"erreur côté serveur\"}\nprint(401, \"->\", sens[401])",
+      "n": "urlencode remplace l'espace par + et colle les paramètres avec &. Un 401 : on vérifie d'abord le token (lu dans une variable d'environnement, jamais écrit en dur).",
+      "out": {
+       "text": "https://api.exemple.be/v1/clients?ville=La+Hulpe&page=2\n401 -> vérifie le token"
+      }
+     }
+    ],
+    "essai": "À toi : ajoute le paramètre \"actif\": \"oui\" dans l'URL.",
+    "defi": {
+     "id": "doutils7",
+     "t": "Construire l'URL",
+     "consigne": "La base, un ?, puis les paramètres encodés.",
+     "pre": "",
+     "starter": "from urllib.parse import urlencode\ndef url_api(base, params):\n    return base + \"?\" + ___",
+     "sol": "from urllib.parse import urlencode\ndef url_api(base, params):\n    return base + \"?\" + urlencode(params)",
+     "tests": [
+      {
+       "n": "espaces encodés",
+       "e": "url_api('https://x.be/c', {'ville': 'La Hulpe'}) == 'https://x.be/c?ville=La+Hulpe'"
+      },
+      {
+       "n": "deux paramètres",
+       "e": "url_api('https://x.be/c', {'a': 1, 'b': 2}).endswith('a=1&b=2')"
+      }
+     ],
+     "indice": "urlencode(params)."
+    }
+   },
+   {
+    "id": "outils8",
+    "lv": 8,
+    "t": "CSV et encodages",
+    "idea": "Un CSV belge utilise souvent ; (la virgule sert aux décimales). Le lecteur CSV rend du TEXTE : 12,50 doit être converti. Encodage : de l'UTF-8 relu en Windows-1252 donne du mojibake (Liège devient LiÃ¨ge). Le BOM, un caractère invisible en tête, se retire en lisant en utf-8-sig.",
+    "pont": "Le CSV en texte, c'est une colonne VARCHAR qui contient des montants : il faut un CAST, et pour la virgule un REPLACE avant.",
+    "ex": [
+     {
+      "c": "import csv, io\ntexte = \"id;nom;montant\\n1;Ana;12,50\\n2;Bob;8,00\\n\"\nlignes = list(csv.DictReader(io.StringIO(texte), delimiter=\";\"))\ntotal = sum(float(l[\"montant\"].replace(\",\", \".\")) for l in lignes)\nprint(lignes[0][\"montant\"], \"->\", total)",
+      "n": "DictReader lit chaque ligne en dictionnaire. 12,50 arrive en texte ; on remplace la virgule par un point puis float : 12,5 + 8 = 20,5.",
+      "out": {
+       "text": "12,50 -> 20.5"
+      }
+     },
+     {
+      "c": "print(\"Liège\".encode(\"utf-8\").decode(\"cp1252\"))\nbrut = b\"\\xef\\xbb\\xbfid;nom\"\nprint(brut.decode(\"utf-8\").split(\";\")[0] == \"id\", brut.decode(\"utf-8-sig\").split(\";\")[0] == \"id\")",
+      "n": "Le è fait 2 octets en UTF-8, relus en Windows-1252 ils donnent Ã¨. Avec le BOM, la 1re colonne vaut \\ufeffid et pas id (False) ; utf-8-sig le retire (True).",
+      "out": {
+       "text": "LiÃ¨ge\nFalse True"
+      }
+     }
+    ],
+    "essai": "À toi : ajoute une ligne 3;Chloé;30,00 dans le 1er exemple.",
+    "defi": {
+     "id": "doutils8",
+     "t": "Lire un montant belge",
+     "consigne": "Transforme « 12,50 » en nombre 12.5.",
+     "pre": "",
+     "starter": "def montant(texte):\n    return float(___)",
+     "sol": "def montant(texte):\n    return float(texte.replace(\",\", \".\"))",
+     "tests": [
+      {
+       "n": "12,50",
+       "e": "montant('12,50') == 12.5"
+      },
+      {
+       "n": "8,00",
+       "e": "montant('8,00') == 8.0"
+      }
+     ],
+     "indice": "texte.replace(\",\", \".\")."
+    }
+   },
+   {
+    "id": "outils9",
+    "lv": 9,
+    "t": "Dates et fuseaux",
+    "idea": "En migration, toutes les dates passent en ISO 8601 (AAAA-MM-JJ) dès l'entrée. strptime lit une date selon un modèle : %d/%m/%Y pour le format belge. Pour l'heure, on stocke en UTC avec le fuseau explicite : Bruxelles est à UTC+1 en hiver, UTC+2 en été.",
+    "pont": "C'est un TO_DATE('04/12/2026', 'DD/MM/YYYY') : le modèle dit où est le mois. L'inverser passe inaperçu jusqu'au 13 du mois.",
+    "ex": [
+     {
+      "c": "from datetime import datetime\nd = datetime.strptime(\"04/12/2026\", \"%d/%m/%Y\")\nprint(d.date().isoformat(), \"· mois :\", d.month)\nu = datetime.strptime(\"04/12/2026\", \"%m/%d/%Y\")\nprint(\"Lu à l'américaine :\", u.date().isoformat())",
+      "n": "Avec le modèle belge, 12 est le mois : 2026-12-04. Lu à l'américaine, la même chaîne devient le 12 avril : 2026-04-12.",
+      "out": {
+       "text": "2026-12-04 · mois : 12\nLu à l'américaine : 2026-04-12"
+      }
+     },
+     {
+      "c": "from datetime import datetime, timezone, timedelta\nete = timezone(timedelta(hours=2))\nmidi = datetime(2026, 7, 1, 12, 0, tzinfo=ete)\nprint(midi.astimezone(timezone.utc).isoformat())",
+      "n": "En juillet, Bruxelles est à UTC+2 : midi chez toi = 10 h UTC. Ici le décalage est fixé à la main ; dans un vrai script, ZoneInfo(\"Europe/Brussels\") gère l'heure d'été toute seule.",
+      "out": {
+       "text": "2026-07-01T10:00:00+00:00"
+      }
+     }
+    ],
+    "essai": "À toi : passe la date du 1er exemple au 13/12/2026 et regarde ce que donne la lecture américaine.",
+    "defi": {
+     "id": "doutils9",
+     "t": "Date belge vers ISO",
+     "consigne": "Lis JJ/MM/AAAA et renvoie AAAA-MM-JJ.",
+     "pre": "",
+     "starter": "from datetime import datetime\ndef date_iso(texte):\n    return datetime.strptime(texte, ___).date().isoformat()",
+     "sol": "from datetime import datetime\ndef date_iso(texte):\n    return datetime.strptime(texte, \"%d/%m/%Y\").date().isoformat()",
+     "tests": [
+      {
+       "n": "04/12/2026",
+       "e": "date_iso('04/12/2026') == '2026-12-04'"
+      },
+      {
+       "n": "13/01/2027",
+       "e": "date_iso('13/01/2027') == '2027-01-13'"
+      }
+     ],
+     "indice": "Le modèle belge : \"%d/%m/%Y\"."
+    }
+   },
+   {
+    "id": "outils10",
+    "lv": 10,
+    "t": "DuckDB et Power Query",
+    "idea": "DuckDB lance ton SQL directement sur un fichier : SELECT ville, count(*) FROM 'clients.csv' GROUP BY ville. Power Query enregistre tes étapes de nettoyage et les REJOUE sur le fichier du mois suivant. Les deux rendent un nettoyage reproductible.",
+    "pont": "DuckDB = ton SQL tel quel sur un CSV. Power Query = un script fait de clics. On les simule ici : un GROUP BY en Python, puis une liste d'étapes rejouées.",
+    "ex": [
+     {
+      "c": "from collections import Counter\nclients = [(\"Ana\", \"Wavre\"), (\"Bob\", \"Gand\"), (\"Chloé\", \"Wavre\"), (\"Dirk\", \"Liège\")]\npar_ville = Counter(v for _, v in clients)\nprint(par_ville.most_common(1))",
+      "n": "SELECT ville, count(*) AS n ... ORDER BY n DESC LIMIT 1 : Wavre, 2 clients.",
+      "out": {
+       "text": "[('Wavre', 2)]"
+      }
+     },
+     {
+      "c": "etapes = [str.strip, str.lower, lambda t: t.replace(\" \", \"_\")]\ndef rejouer(valeur):\n    for etape in etapes:\n        valeur = etape(valeur)\n    return valeur\nprint(rejouer(\"  Date Effet \"), rejouer(\" Code Postal\"))",
+      "n": "Les 3 étapes (enlever les espaces autour, minuscules, espaces en _) sont une recette : on la rejoue sur chaque nouvelle colonne, comme Actualiser dans Power Query.",
+      "out": {
+       "text": "date_effet code_postal"
+      }
+     }
+    ],
+    "essai": "À toi : ajoute une étape qui remplace \"é\" par \"e\" et teste avec \" Numéro Police\".",
+    "defi": {
+     "id": "doutils10",
+     "t": "Rejouer les étapes",
+     "consigne": "Applique chaque étape à la valeur, dans l'ordre, et renvoie le résultat.",
+     "pre": "",
+     "starter": "def rejouer(valeur, etapes):\n    for etape in etapes:\n        valeur = ___\n    return valeur",
+     "sol": "def rejouer(valeur, etapes):\n    for etape in etapes:\n        valeur = etape(valeur)\n    return valeur",
+     "tests": [
+      {
+       "n": "strip puis lower",
+       "e": "rejouer('  ID ', [str.strip, str.lower]) == 'id'"
+      },
+      {
+       "n": "aucune étape",
+       "e": "rejouer('x', []) == 'x'"
+      }
+     ],
+     "indice": "etape(valeur)."
+    }
+   }
+  ],
+  "projet": {
+   "name": "Inspecteur de livraison",
+   "pitch": "Un fichier arrive du fournisseur : on repère les CSV, on compte les erreurs du log, on lit la période dans le nom, on lit le CSV (BOM et virgules), on convertit les dates en ISO, on prépare l'appel d'API de confirmation, sans jamais suivre dans Git ce qui ne doit pas l'être.",
+   "demo": "print(\"=== Inspecteur de livraison ===\")\ndossier = [\"clients_2026-12.csv\", \"app.log\", \".env\", \"lisez-moi.txt\"]\nlog = [\"INFO start\", \"ERROR ligne 4 : date invalide\", \"INFO fin\"]\nbrut = \"\\ufeffid;nom;ville;montant;date\\n1;Ana;Wavre;12,50;04/12/2026\\n2;Bob;Gand;8,00;05/12/2026\\n3;Chloé;Wavre;30,00;06/12/2026\\n\".encode(\"utf-8\")\nfichiers = fichiers_csv(dossier)\nprint(\"Fichiers CSV :\", fichiers)\nprint(\"Erreurs dans le log :\", compter_erreurs(log))\nprint(\"Période :\", periode(fichiers[0]))\nlignes = [l.split(\";\") for l in brut.decode(\"utf-8-sig\").splitlines()]\nprint(\"1re colonne :\", lignes[0][0])\nprint(\"Villes :\", distinctes([l[2] for l in lignes[1:]]))\nprint(\"Total :\", sum(montant(l[3]) for l in lignes[1:]))\nprint(\"Dates ISO :\", [date_iso(l[4]) for l in lignes[1:]])\nprint(\"Colonnes propres :\", [rejouer(c, [str.strip, str.lower]) for c in [\" ID\", \"Nom \"]])\nprint(\"Git :\", [(f, \"ignoré\" if ignore(f, [\"*.csv\", \".env\"]) else statut(f, set())) for f in dossier])\nprint(\"Confirmation :\", url_api(\"https://api.exemple.be/v1/livraisons\", {\"periode\": \"2026-12\", \"statut\": \"ok\"}))",
+   "out": "=== Inspecteur de livraison ===\nFichiers CSV : ['clients_2026-12.csv']\nErreurs dans le log : 1\nPériode : 2026-12\n1re colonne : id\nVilles : ['Gand', 'Wavre']\nTotal : 50.5\nDates ISO : ['2026-12-04', '2026-12-05', '2026-12-06']\nColonnes propres : ['id', 'nom']\nGit : [('clients_2026-12.csv', 'ignoré'), ('app.log', '??'), ('.env', 'ignoré'), ('lisez-moi.txt', '??')]\nConfirmation : https://api.exemple.be/v1/livraisons?periode=2026-12&statut=ok"
+  }
+ },
+ "lake": {
+  "cid": "lake",
+  "name": "Lakehouse",
+  "kanji": "湖",
+  "color": "--ai",
+  "lang": "py",
+  "intro": "Databricks, Delta, Spark : ils ne tournent pas dans ton navigateur. Alors on construit un mini-lakehouse en Python, avec des listes de lignes : tu vois POURQUOI Delta garde un journal, comment marche le time travel, ce que fait un MERGE. La vraie commande est dans le pont.",
+  "fiches": [
+   {
+    "id": "lake1",
+    "lv": 1,
+    "t": "Lake, warehouse, lakehouse",
+    "idea": "Un data lake stocke des fichiers bruts de toutes formes, pas cher, mais sans schéma ni transactions : il peut devenir un marécage. Un data warehouse impose des tables propres et typées. Le lakehouse met les garanties d'un entrepôt sur le stockage d'un lake : une seule copie des données.",
+    "pont": "Le warehouse, c'est ton monde SQL : CREATE TABLE avec des types. Le lake, c'est un dossier rempli d'exports, chacun avec ses colonnes.",
+    "ex": [
+     {
+      "c": "lake = [{\"id\": 1, \"nom\": \"Ana\"}, {\"id\": \"2\", \"name\": \"Bob\"}, {\"ID\": 3, \"nom\": \"Chloé\", \"ville\": \"Wavre\"}]\nschemas = {tuple(sorted(f)) for f in lake}\nprint(\"Fichiers :\", len(lake), \"· schémas différents :\", len(schemas))",
+      "n": "3 fichiers, 3 jeux de colonnes différents (nom ou name, id ou ID) : personne ne sait lequel est le bon. C'est le marécage.",
+      "out": {
+       "text": "Fichiers : 3 · schémas différents : 3"
+      }
+     },
+     {
+      "c": "schema = {\"id\": int, \"nom\": str}\ndef accepte(ligne):\n    return set(ligne) == set(schema) and all(isinstance(ligne[c], t) for c, t in schema.items())\nprint(accepte({\"id\": 1, \"nom\": \"Ana\"}), accepte({\"id\": \"2\", \"nom\": \"Bob\"}))",
+      "n": "L'entrepôt (et le lakehouse) vérifie colonnes ET types : id en texte (\"2\") est refusé.",
+      "out": {
+       "text": "True False"
+      }
+     }
+    ],
+    "essai": "À toi : ajoute \"ville\": str au schéma et relance.",
+    "defi": {
+     "id": "dlake1",
+     "t": "Compter les schémas du lake",
+     "consigne": "Le nombre de jeux de colonnes différents parmi les fichiers.",
+     "pre": "",
+     "starter": "def nb_schemas(fichiers):\n    return len({___ for f in fichiers})",
+     "sol": "def nb_schemas(fichiers):\n    return len({tuple(sorted(f)) for f in fichiers})",
+     "tests": [
+      {
+       "n": "2 schémas",
+       "e": "nb_schemas([{'id': 1, 'nom': 'a'}, {'id': 2, 'name': 'b'}]) == 2"
+      },
+      {
+       "n": "l'ordre des colonnes ne compte pas",
+       "e": "nb_schemas([{'id': 1, 'nom': 'a'}, {'nom': 'b', 'id': 2}]) == 1"
+      }
+     ],
+     "indice": "tuple(sorted(f)) : les noms de colonnes triés."
+    }
+   },
+   {
+    "id": "lake2",
+    "lv": 2,
+    "t": "Delta Lake",
+    "idea": "Une table Delta = des fichiers de données + un journal de transactions (_delta_log). Une écriture n'est validée qu'à la fin, dans le journal (ACID) : un chargement qui plante à 60 % ne laisse rien de visible. Par défaut, Delta refuse une écriture au mauvais schéma.",
+    "pont": "C'est BEGIN TRANSACTION ... COMMIT, posé sur des fichiers : sans COMMIT, personne ne voit rien.",
+    "ex": [
+     {
+      "c": "table = [{\"id\": 1}, {\"id\": 2}]\nlot = [{\"id\": 3}, {\"id\": 4}, {\"id\": 5}]\nbrouillon = list(table)\ntry:\n    for i, ligne in enumerate(lot):\n        if i == 2:\n            raise RuntimeError(\"le cluster tombe à 60 %\")\n        brouillon.append(ligne)\n    table = brouillon          # le commit dans le journal\nexcept RuntimeError as e:\n    print(\"Échec :\", e)\nprint(\"Le lecteur voit\", len(table), \"lignes\")",
+      "n": "Les lignes s'écrivent dans un brouillon ; la table n'est remplacée qu'au commit. Le chargement plante avant : le lecteur voit toujours les 2 lignes d'avant, jamais un demi-lot.",
+      "out": {
+       "text": "Échec : le cluster tombe à 60 %\nLe lecteur voit 2 lignes"
+      }
+     },
+     {
+      "c": "schema = {\"id\": int, \"montant\": float}\nlot = [{\"id\": 1, \"montant\": 12.5}, {\"id\": 2, \"montant\": \"8,00\"}]\nmauvais = [l for l in lot if not isinstance(l[\"montant\"], schema[\"montant\"])]\nprint(\"Écriture refusée\" if mauvais else \"Écriture acceptée\", \"·\", len(mauvais), \"ligne fautive\")",
+      "n": "Un seul montant en texte suffit : tout le lot est refusé. Mieux vaut un échec visible qu'une table corrompue en silence (pour accepter une nouvelle colonne, on le demande avec mergeSchema).",
+      "out": {
+       "text": "Écriture refusée · 1 ligne fautive"
+      }
+     }
+    ],
+    "essai": "À toi : remplace \"8,00\" par 8.0 et relance le 2e exemple.",
+    "defi": {
+     "id": "dlake2",
+     "t": "Faire respecter le schéma",
+     "consigne": "True si chaque colonne du schéma a le bon type dans la ligne.",
+     "pre": "",
+     "starter": "def valide(ligne, schema):\n    return all(___ for c, t in schema.items())",
+     "sol": "def valide(ligne, schema):\n    return all(isinstance(ligne.get(c), t) for c, t in schema.items())",
+     "tests": [
+      {
+       "n": "bons types",
+       "e": "valide({'id': 1, 'p': 1.5}, {'id': int, 'p': float})"
+      },
+      {
+       "n": "montant en texte refusé",
+       "e": "not valide({'id': 1, 'p': '1,5'}, {'id': int, 'p': float})"
+      },
+      {
+       "n": "colonne absente refusée",
+       "e": "not valide({'id': 1}, {'id': int, 'p': float})"
+      }
+     ],
+     "indice": "isinstance(ligne.get(c), t)."
+    }
+   },
+   {
+    "id": "lake3",
+    "lv": 3,
+    "t": "L'historique et le time travel",
+    "idea": "Chaque écriture crée une nouvelle version de la table. DESCRIBE HISTORY dit qui a fait quoi et quand ; VERSION AS OF lit une version passée. VACUUM supprime les vieux fichiers : avec la rétention par défaut (7 jours), on ne remonte pas au-delà avec certitude.",
+    "pont": "SELECT * FROM t VERSION AS OF 11 : l'état juste avant la version 12. Parfait pour une réconciliation avant / après.",
+    "ex": [
+     {
+      "c": "versions = []\nversions.append([{\"id\": 1, \"prime\": 100}])\nversions.append([{\"id\": 1, \"prime\": 100}, {\"id\": 2, \"prime\": 50}])\nversions.append([{\"id\": 1, \"prime\": 120}, {\"id\": 2, \"prime\": 50}])\nprint(\"Version actuelle :\", len(versions) - 1)\nprint(\"VERSION AS OF 1 :\", versions[1])",
+      "n": "3 écritures = versions 0, 1 et 2. La version 1 montre la prime de 100, avant la mise à jour qui l'a passée à 120.",
+      "out": {
+       "text": "Version actuelle : 2\nVERSION AS OF 1 : [{'id': 1, 'prime': 100}, {'id': 2, 'prime': 50}]"
+      }
+     },
+     {
+      "c": "from datetime import date, timedelta\naujourdhui = date(2026, 12, 19)\nretention = timedelta(days=7)\nfor jours in [3, 10]:\n    v = aujourdhui - timedelta(days=jours)\n    print(v, \"lisible\" if aujourdhui - v <= retention else \"peut-être effacée par VACUUM\")",
+      "n": "Avec 7 jours de rétention, la version d'il y a 3 jours est lisible, celle d'il y a 10 jours peut avoir perdu ses fichiers. Pour garder plus, on augmente delta.deletedFileRetentionDuration.",
+      "out": {
+       "text": "2026-12-16 lisible\n2026-12-09 peut-être effacée par VACUUM"
+      }
+     }
+    ],
+    "essai": "À toi : lis VERSION AS OF 0 dans le 1er exemple.",
+    "defi": {
+     "id": "dlake3",
+     "t": "Le time travel",
+     "consigne": "Renvoie la table telle qu'elle était à la version n.",
+     "pre": "",
+     "starter": "def version_as_of(versions, n):\n    return ___",
+     "sol": "def version_as_of(versions, n):\n    return versions[n]",
+     "tests": [
+      {
+       "n": "version 0",
+       "e": "version_as_of([['a'], ['a', 'b']], 0) == ['a']"
+      },
+      {
+       "n": "version 1",
+       "e": "version_as_of([['a'], ['a', 'b']], 1) == ['a', 'b']"
+      }
+     ],
+     "indice": "versions[n]."
+    }
+   },
+   {
+    "id": "lake4",
+    "lv": 4,
+    "t": "Medallion : bronze, silver, gold",
+    "idea": "Bronze = le brut tel qu'il arrive (ta preuve, on ne le nettoie pas). Silver = propre, dédoublonné, normalisé, au grain fin : là vivent tes règles de transformation. Gold = des agrégats qui répondent à une question métier.",
+    "pont": "Bronze = l'extraction source gardée intacte. Silver = tes règles de mapping. Gold = le SELECT produit, SUM(prime) GROUP BY produit.",
+    "ex": [
+     {
+      "c": "bronze = [{\"id\": 1, \"pays\": \" be\"}, {\"id\": 1, \"pays\": \" be\"}, {\"id\": 2, \"pays\": \"FR \"}]\nvus, silver = set(), []\nfor l in bronze:\n    if l[\"id\"] not in vus:\n        vus.add(l[\"id\"])\n        silver.append({\"id\": l[\"id\"], \"pays\": l[\"pays\"].strip().upper()})\nprint(silver)",
+      "n": "Silver retire le doublon de l'id 1 et normalise le code pays. Bronze, lui, garde ses 3 lignes : on peut toujours rejouer.",
+      "out": {
+       "text": "[{'id': 1, 'pays': 'BE'}, {'id': 2, 'pays': 'FR'}]"
+      }
+     },
+     {
+      "c": "from collections import defaultdict\nsilver = [{\"produit\": \"auto\", \"prime\": 300}, {\"produit\": \"habitation\", \"prime\": 200}, {\"produit\": \"auto\", \"prime\": 150}]\ngold = defaultdict(int)\nfor l in silver:\n    gold[l[\"produit\"]] += l[\"prime\"]\nprint(dict(gold))",
+      "n": "Gold = une ligne par produit avec la somme : auto 450, habitation 200. On y lit, on n'y corrige pas.",
+      "out": {
+       "text": "{'auto': 450, 'habitation': 200}"
+      }
+     }
+    ],
+    "essai": "À toi : ajoute une ligne {\"produit\": \"vie\", \"prime\": 90} en silver et relance.",
+    "defi": {
+     "id": "dlake4",
+     "t": "Passer en silver",
+     "consigne": "Garde la première ligne de chaque id, dans l'ordre d'arrivée.",
+     "pre": "",
+     "starter": "def dedoublonner(lignes):\n    vus, sortie = set(), []\n    for l in lignes:\n        if ___:\n            vus.add(l[\"id\"])\n            sortie.append(l)\n    return sortie",
+     "sol": "def dedoublonner(lignes):\n    vus, sortie = set(), []\n    for l in lignes:\n        if l[\"id\"] not in vus:\n            vus.add(l[\"id\"])\n            sortie.append(l)\n    return sortie",
+     "tests": [
+      {
+       "n": "un doublon retiré",
+       "e": "dedoublonner([{'id': 1, 'v': 'a'}, {'id': 1, 'v': 'b'}, {'id': 2, 'v': 'c'}]) == [{'id': 1, 'v': 'a'}, {'id': 2, 'v': 'c'}]"
+      }
+     ],
+     "indice": "l[\"id\"] not in vus."
+    }
+   },
+   {
+    "id": "lake5",
+    "lv": 5,
+    "t": "Unity Catalog",
+    "idea": "Unity Catalog range tout en 3 niveaux : catalogue.schéma.table (souvent un catalogue par environnement, un schéma par couche). Les droits se donnent en SQL : GRANT SELECT pour lire. Il trace aussi le lignage : d'où vient chaque colonne.",
+    "pont": "prod.silver.clients se lit comme une adresse : la base, le dossier, la table. GRANT SELECT = le moindre privilège.",
+    "ex": [
+     {
+      "c": "catalogue, schema, table = \"prod.silver.clients\".split(\".\")\nprint(\"catalogue :\", catalogue, \"· schéma :\", schema, \"· table :\", table)",
+      "n": "split(\".\") découpe le nom complet : silver est le schéma (la couche medallion), prod le catalogue (l'environnement).",
+      "out": {
+       "text": "catalogue : prod · schéma : silver · table : clients"
+      }
+     },
+     {
+      "c": "grants = {(\"analystes\", \"prod.gold.primes\"): {\"SELECT\"}}\ndef peut(groupe, table, action):\n    return action in grants.get((groupe, table), set())\nprint(peut(\"analystes\", \"prod.gold.primes\", \"SELECT\"), peut(\"analystes\", \"prod.gold.primes\", \"MODIFY\"))",
+      "n": "Les analystes ont GRANT SELECT sur la table gold : ils lisent, mais ne modifient pas. Réflexe RGPD et NIS2.",
+      "out": {
+       "text": "True False"
+      }
+     }
+    ],
+    "essai": "À toi : donne aussi \"MODIFY\" aux analystes, puis demande-toi si c'est vraiment nécessaire.",
+    "defi": {
+     "id": "dlake5",
+     "t": "Lire un nom Unity Catalog",
+     "consigne": "Renvoie {catalogue, schema, table} à partir de « a.b.c ».",
+     "pre": "",
+     "starter": "def decouper(nom):\n    return dict(zip([\"catalogue\", \"schema\", \"table\"], ___))",
+     "sol": "def decouper(nom):\n    return dict(zip([\"catalogue\", \"schema\", \"table\"], nom.split(\".\")))",
+     "tests": [
+      {
+       "n": "prod.silver.clients",
+       "e": "decouper('prod.silver.clients') == {'catalogue': 'prod', 'schema': 'silver', 'table': 'clients'}"
+      }
+     ],
+     "indice": "nom.split(\".\")."
+    }
+   },
+   {
+    "id": "lake6",
+    "lv": 6,
+    "t": "Lire du PySpark (1)",
+    "idea": "Un DataFrame Spark est paresseux : filter, withColumn préparent un plan, rien ne tourne avant une action (count, show, write). filter = WHERE, withColumn = une colonne calculée.",
+    "pont": "df.filter(df.prime > 1000) = WHERE prime > 1000. df.withColumn(\"annuelle\", F.col(\"mensuelle\") * 12) = SELECT *, mensuelle * 12 AS annuelle.",
+    "ex": [
+     {
+      "c": "plan = []\nplan.append(\"filter statut == ACTIF\")\nplan.append(\"withColumn prime_annuelle\")\nprint(\"Étapes prévues :\", len(plan), \"· lignes lues :\", 0)\ndef count(df):\n    print(\"Action ! Spark exécute :\", \" puis \".join(plan))\n    return len(df)\nprint(count([1, 2, 3]))",
+      "n": "Les deux premières lignes ne lisent rien : elles notent le plan. C'est count() qui déclenche tout, en une seule lecture.",
+      "out": {
+       "text": "Étapes prévues : 2 · lignes lues : 0\nAction ! Spark exécute : filter statut == ACTIF puis withColumn prime_annuelle\n3"
+      }
+     },
+     {
+      "c": "df = [{\"id\": 1, \"mensuelle\": 50}, {\"id\": 2, \"mensuelle\": 120}]\ngrosses = [l for l in df if l[\"mensuelle\"] > 100]\navec_annuelle = [{**l, \"annuelle\": l[\"mensuelle\"] * 12} for l in df]\nprint(grosses)\nprint(avec_annuelle[0])",
+      "n": "filter garde la ligne 2 (120 > 100). withColumn ajoute annuelle à chaque ligne : 50 × 12 = 600.",
+      "out": {
+       "text": "[{'id': 2, 'mensuelle': 120}]\n{'id': 1, 'mensuelle': 50, 'annuelle': 600}"
+      }
+     }
+    ],
+    "essai": "À toi : change le seuil à 40 dans le 2e exemple.",
+    "defi": {
+     "id": "dlake6",
+     "t": "filter, c'est WHERE",
+     "consigne": "Garde les lignes où la colonne dépasse strictement le seuil.",
+     "pre": "",
+     "starter": "def filtrer(df, col, seuil):\n    return [l for l in df if ___]",
+     "sol": "def filtrer(df, col, seuil):\n    return [l for l in df if l[col] > seuil]",
+     "tests": [
+      {
+       "n": "au-dessus du seuil",
+       "e": "filtrer([{'p': 50}, {'p': 120}], 'p', 100) == [{'p': 120}]"
+      },
+      {
+       "n": "strictement",
+       "e": "filtrer([{'p': 100}], 'p', 100) == []"
+      }
+     ],
+     "indice": "l[col] > seuil."
+    }
+   },
+   {
+    "id": "lake7",
+    "lv": 7,
+    "t": "Lire du PySpark (2)",
+    "idea": "groupBy(...).agg(...) = GROUP BY avec agrégat. Une jointure left_anti garde les lignes de gauche SANS correspondance à droite : la base d'une réconciliation. En écriture, mode(\"append\") ajoute, mode(\"overwrite\") remplace : un append relancé deux fois, ce sont des doublons.",
+    "pont": "source.join(cible, \"id\", \"left_anti\") = SELECT s.* FROM source s LEFT JOIN cible c ON c.id = s.id WHERE c.id IS NULL.",
+    "ex": [
+     {
+      "c": "source = [{\"id\": 1}, {\"id\": 2}, {\"id\": 3}, {\"id\": 5}]\ncible = [{\"id\": 1}, {\"id\": 3}]\nids_cible = {c[\"id\"] for c in cible}\nmanquants = [s for s in source if s[\"id\"] not in ids_cible]\nprint(\"Manquants :\", manquants)",
+      "n": "On met les id de la cible dans un ensemble, puis on garde ceux de la source qui n'y sont pas : 2 et 5.",
+      "out": {
+       "text": "Manquants : [{'id': 2}, {'id': 5}]"
+      }
+     },
+     {
+      "c": "table = [{\"id\": 1}]\nlot = [{\"id\": 2}]\ntable_append = table + lot + lot           # le job relancé deux fois en append\ntable_overwrite = list(lot)                # overwrite remplace tout\nprint(len(table_append), \"lignes en append,\", len(table_overwrite), \"en overwrite\")",
+      "n": "Rejoué deux fois en append, le lot se retrouve en double (3 lignes). Overwrite remplace la table par le lot (1 ligne). D'où MERGE pour les chargements incrémentaux.",
+      "out": {
+       "text": "3 lignes en append, 1 en overwrite"
+      }
+     }
+    ],
+    "essai": "À toi : ajoute {\"id\": 5} dans la cible et relance le 1er exemple.",
+    "defi": {
+     "id": "dlake7",
+     "t": "La jointure anti",
+     "consigne": "Les lignes de la source dont la clé n'existe pas dans la cible.",
+     "pre": "",
+     "starter": "def anti_jointure(source, cible, cle):\n    dans_cible = {c[cle] for c in cible}\n    return [s for s in source if ___]",
+     "sol": "def anti_jointure(source, cible, cle):\n    dans_cible = {c[cle] for c in cible}\n    return [s for s in source if s[cle] not in dans_cible]",
+     "tests": [
+      {
+       "n": "les manquants",
+       "e": "anti_jointure([{'id': 1}, {'id': 2}], [{'id': 1}], 'id') == [{'id': 2}]"
+      },
+      {
+       "n": "tout migré",
+       "e": "anti_jointure([{'id': 1}], [{'id': 1}], 'id') == []"
+      }
+     ],
+     "indice": "s[cle] not in dans_cible."
+    }
+   },
+   {
+    "id": "lake8",
+    "lv": 8,
+    "t": "Ingérer les données",
+    "idea": "Auto Loader lit un dossier où arrivent des fichiers : il ne traite que les NOUVEAUX et garde la trace de ceux déjà vus (pas de doublons si le job relance). En bronze, on garde le nom du fichier source sur chaque ligne. Une nouvelle colonne s'accepte explicitement, en le documentant.",
+    "pont": "Le fichier source sur chaque ligne, c'est ta colonne d'audit : WHERE fichier_source = 'lot_0412.csv' retrouve le lot fautif.",
+    "ex": [
+     {
+      "c": "deja_vus = {\"lot_0401.csv\", \"lot_0402.csv\"}\ndossier = [\"lot_0401.csv\", \"lot_0402.csv\", \"lot_0403.csv\"]\nnouveaux = [f for f in dossier if f not in deja_vus]\ndeja_vus.update(nouveaux)\nprint(\"À traiter :\", nouveaux, \"· vus :\", len(deja_vus))",
+      "n": "Seul lot_0403.csv est neuf. On le note comme vu : si le job relance, il ne sera pas relu.",
+      "out": {
+       "text": "À traiter : ['lot_0403.csv'] · vus : 3"
+      }
+     },
+     {
+      "c": "lignes = [{\"id\": 1, \"nom\": \"Ana\"}, {\"id\": 2, \"nom\": \"Bob\"}]\nbronze = [{**l, \"_fichier_source\": \"lot_0403.csv\"} for l in lignes]\nprint(bronze[1])",
+      "n": "Chaque ligne bronze garde le nom de son fichier : une ligne fausse se remonte en une requête jusqu'au fournisseur et au lot.",
+      "out": {
+       "text": "{'id': 2, 'nom': 'Bob', '_fichier_source': 'lot_0403.csv'}"
+      }
+     }
+    ],
+    "essai": "À toi : relance le 1er exemple avec lot_0404.csv en plus dans le dossier.",
+    "defi": {
+     "id": "dlake8",
+     "t": "Auto Loader",
+     "consigne": "Les fichiers du dossier qui n'ont pas encore été vus, dans l'ordre.",
+     "pre": "",
+     "starter": "def a_traiter(dossier, vus):\n    return ___",
+     "sol": "def a_traiter(dossier, vus):\n    return [f for f in dossier if f not in vus]",
+     "tests": [
+      {
+       "n": "seulement le neuf",
+       "e": "a_traiter(['a.csv', 'b.csv'], {'a.csv'}) == ['b.csv']"
+      },
+      {
+       "n": "rien de neuf",
+       "e": "a_traiter(['a.csv'], {'a.csv'}) == []"
+      }
+     ],
+     "indice": "[f for f in dossier if f not in vus]."
+    }
+   },
+   {
+    "id": "lake9",
+    "lv": 9,
+    "t": "La qualité dans le lakehouse",
+    "idea": "Une contrainte CHECK bloque TOUTE l'écriture si une seule ligne la viole. Les expectations d'un pipeline ont trois politiques : garder et mesurer (warn), écarter la ligne et la compter (ON VIOLATION DROP ROW), ou arrêter le pipeline (ON VIOLATION FAIL UPDATE) quand l'erreur casse tout l'aval.",
+    "pont": "CHECK (prime >= 0) comme en SQL. DROP ROW, c'est un WHERE qui compte ce qu'il jette : ton taux de rejet, mesuré tout seul.",
+    "ex": [
+     {
+      "c": "lot = [{\"id\": 1, \"prime\": 120}, {\"id\": 2, \"prime\": -50}, {\"id\": 3, \"prime\": 80}]\nregle = lambda l: l[\"prime\"] >= 0\nif all(regle(l) for l in lot):\n    print(\"CHECK : écriture acceptée\")\nelse:\n    print(\"CHECK : toute l'écriture échoue\")",
+      "n": "Une seule prime négative suffit : avec une contrainte CHECK, rien n'est écrit, même les 2 lignes correctes.",
+      "out": {
+       "text": "CHECK : toute l'écriture échoue"
+      }
+     },
+     {
+      "c": "lot = [{\"id\": 1, \"prime\": 120}, {\"id\": 2, \"prime\": -50}, {\"id\": 3, \"prime\": 80}]\ngardees = [l for l in lot if l[\"prime\"] >= 0]\nprint(\"DROP ROW :\", len(gardees), \"écrites,\", len(lot) - len(gardees), \"écartée(s) et comptée(s)\")",
+      "n": "Avec l'expectation en DROP ROW, les 2 bonnes lignes passent, la mauvaise est écartée et comptée dans les métriques du pipeline.",
+      "out": {
+       "text": "DROP ROW : 2 écrites, 1 écartée(s) et comptée(s)"
+      }
+     }
+    ],
+    "essai": "À toi : corrige la prime -50 en 50 et relance les deux exemples.",
+    "defi": {
+     "id": "dlake9",
+     "t": "Expectation DROP ROW",
+     "consigne": "Renvoie (les lignes qui respectent la règle, le nombre de lignes écartées).",
+     "pre": "",
+     "starter": "def expect_drop(lignes, regle):\n    gardees = [l for l in lignes if regle(l)]\n    return gardees, ___",
+     "sol": "def expect_drop(lignes, regle):\n    gardees = [l for l in lignes if regle(l)]\n    return gardees, len(lignes) - len(gardees)",
+     "tests": [
+      {
+       "n": "1 écartée",
+       "e": "expect_drop([{'p': 1}, {'p': -1}], lambda l: l['p'] >= 0) == ([{'p': 1}], 1)"
+      },
+      {
+       "n": "aucune",
+       "e": "expect_drop([{'p': 1}], lambda l: l['p'] >= 0)[1] == 0"
+      }
+     ],
+     "indice": "len(lignes) - len(gardees)."
+    }
+   },
+   {
+    "id": "lake10",
+    "lv": 10,
+    "t": "MERGE, CDC et performance",
+    "idea": "MERGE INTO met à jour les clients connus et insère les nouveaux en une commande : la reine des chargements incrémentaux (CDC). Pour garder l'historique (SCD type 2), on ferme l'ancienne ligne et on en ouvre une nouvelle. OPTIMIZE regroupe les petits fichiers qui ralentissent la table.",
+    "pont": "MERGE INTO cible USING maj ON cible.id = maj.id WHEN MATCHED THEN UPDATE ... WHEN NOT MATCHED THEN INSERT ...",
+    "ex": [
+     {
+      "c": "cible = {1: {\"id\": 1, \"ville\": \"Wavre\"}, 2: {\"id\": 2, \"ville\": \"Gand\"}}\nmaj = [{\"id\": 2, \"ville\": \"Liège\"}, {\"id\": 3, \"ville\": \"Namur\"}]\nfor l in maj:\n    action = \"UPDATE\" if l[\"id\"] in cible else \"INSERT\"\n    cible[l[\"id\"]] = l\n    print(action, l[\"id\"])\nprint(sorted(c[\"ville\"] for c in cible.values()))",
+      "n": "L'id 2 existe : mis à jour (Gand devient Liège). L'id 3 est nouveau : inséré. Un INSERT seul aurait créé un doublon pour l'id 2.",
+      "out": {
+       "text": "UPDATE 2\nINSERT 3\n['Liège', 'Namur', 'Wavre']"
+      }
+     },
+     {
+      "c": "histo = [{\"id\": 2, \"ville\": \"Gand\", \"debut\": \"2024-01-01\", \"fin\": None}]\nnouvelle = \"Liège\"\nouverte = next(h for h in histo if h[\"id\"] == 2 and h[\"fin\"] is None)\nouverte[\"fin\"] = \"2026-12-19\"\nhisto.append({\"id\": 2, \"ville\": nouvelle, \"debut\": \"2026-12-19\", \"fin\": None})\nfor h in histo:\n    print(h[\"ville\"], h[\"debut\"], \"->\", h[\"fin\"])",
+      "n": "SCD2 : on ne remplace pas Gand, on ferme sa ligne (fin = aujourd'hui) et on ouvre une ligne Liège. L'historique dit où vivait le client à chaque date.",
+      "out": {
+       "text": "Gand 2024-01-01 -> 2026-12-19\nLiège 2026-12-19 -> None"
+      }
+     }
+    ],
+    "essai": "À toi : ajoute dans maj une ligne {\"id\": 1, \"ville\": \"Wavre\"} (inchangée). Un vrai MERGE ajouterait une condition pour ne rien réécrire.",
+    "defi": {
+     "id": "dlake10",
+     "t": "Le MERGE",
+     "consigne": "Met à jour les lignes connues, insère les nouvelles ; résultat trié par clé.",
+     "pre": "",
+     "starter": "def merge(cible, maj, cle):\n    table = {l[cle]: l for l in cible}\n    for l in maj:\n        ___\n    return sorted(table.values(), key=lambda l: l[cle])",
+     "sol": "def merge(cible, maj, cle):\n    table = {l[cle]: l for l in cible}\n    for l in maj:\n        table[l[cle]] = l\n    return sorted(table.values(), key=lambda l: l[cle])",
+     "tests": [
+      {
+       "n": "update + insert",
+       "e": "merge([{'id': 1, 'v': 'a'}, {'id': 2, 'v': 'b'}], [{'id': 2, 'v': 'B'}, {'id': 3, 'v': 'c'}], 'id') == [{'id': 1, 'v': 'a'}, {'id': 2, 'v': 'B'}, {'id': 3, 'v': 'c'}]"
+      },
+      {
+       "n": "pas de doublon",
+       "e": "len(merge([{'id': 1}], [{'id': 1}], 'id')) == 1"
+      }
+     ],
+     "indice": "table[l[cle]] = l."
+    }
+   }
+  ],
+  "projet": {
+   "name": "Mini-lakehouse de migration",
+   "pitch": "Un lakehouse de poche : on repère les schémas du lake, on contrôle les types, on garde les versions, on passe en silver, on lit les noms Unity Catalog, on filtre comme en PySpark, on trouve les manquants, on n'ingère que les nouveaux fichiers, on écarte les lignes invalides et on finit par un MERGE.",
+   "demo": "print(\"=== Mini-lakehouse de migration ===\")\nlake = [{\"id\": 1, \"nom\": \"Ana\"}, {\"id\": 2, \"name\": \"Bob\"}]\nprint(\"Schémas dans le lake :\", nb_schemas(lake))\nprint(\"Types OK :\", valide({\"id\": 1, \"prime\": 12.5}, {\"id\": int, \"prime\": float}), valide({\"id\": 1, \"prime\": \"12,5\"}, {\"id\": int, \"prime\": float}))\nnouveaux_fichiers = a_traiter([\"lot_01.csv\", \"lot_02.csv\"], {\"lot_01.csv\"})\nprint(\"Fichiers à ingérer :\", nouveaux_fichiers)\nbronze = [{\"id\": 1, \"prime\": 120}, {\"id\": 1, \"prime\": 120}, {\"id\": 2, \"prime\": -50}, {\"id\": 3, \"prime\": 80}]\nsilver = dedoublonner(bronze)\npropres, ecartees = expect_drop(silver, lambda l: l[\"prime\"] >= 0)\nprint(\"Silver :\", len(silver), \"lignes ·\", ecartees, \"écartée(s)\")\nprint(\"Grosses primes :\", filtrer(propres, \"prime\", 100))\nversions = [[{\"id\": 1, \"prime\": 100}], propres]\nprint(\"Avant le chargement :\", version_as_of(versions, 0))\nprint(\"Manquants dans la cible :\", anti_jointure([{\"id\": 1}, {\"id\": 3}, {\"id\": 4}], [{\"id\": 1}], \"id\"))\nprint(\"Table :\", decouper(\"prod.silver.polices\"))\nprint(\"Après MERGE :\", merge(propres, [{\"id\": 3, \"prime\": 90}, {\"id\": 4, \"prime\": 60}], \"id\"))",
+   "out": "=== Mini-lakehouse de migration ===\nSchémas dans le lake : 2\nTypes OK : True False\nFichiers à ingérer : ['lot_02.csv']\nSilver : 3 lignes · 1 écartée(s)\nGrosses primes : [{'id': 1, 'prime': 120}]\nAvant le chargement : [{'id': 1, 'prime': 100}]\nManquants dans la cible : [{'id': 3}, {'id': 4}]\nTable : {'catalogue': 'prod', 'schema': 'silver', 'table': 'polices'}\nAprès MERGE : [{'id': 1, 'prime': 120}, {'id': 3, 'prime': 90}, {'id': 4, 'prime': 60}]"
+  }
  }
 };
