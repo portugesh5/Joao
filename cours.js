@@ -88,6 +88,8 @@
     const V = D()[cid], f = V && V.fiches[i]; if (!f) return;
     const st = S(); st.coursSeen = st.coursSeen || {}; if (!st.coursSeen[f.id]) { st.coursSeen[f.id] = APP().today; APP().save(); }
     APP().track("cours:" + f.id);
+    // v8.8 « Reprendre » : une fiche dont le défi reste à faire est une chose entamée (carte « ↩ Reprendre » de La page).
+    if (f.defi && !done(f.defi.id)) { st.resume = { k: "fiche", id: f.id, t: f.t, at: Date.now() }; APP().saveLocal(); }
     const prev = V.fiches[i - 1], next = V.fiches[i + 1];
     APP().open(`<div class="cr-sheet">
       <div class="tagline"><span class="kanji">学</span>${esc(V.name)} · niveau ${f.lv}</div>
@@ -156,6 +158,7 @@
   function defi(cid, i, back) {
     const V = D()[cid], f = V.fiches[i], d = f.defi, st = P(), mine = st[d.id] || {};
     APP().track("prat:open:" + d.id);
+    if (!mine.ok) { S().resume = { k: "defi", id: d.id, t: d.t, at: Date.now() }; APP().saveLocal(); }
     APP().open(`<div class="cr-sheet">
       <div class="tagline"><span class="kanji">工</span>Défi ${f.lv}/${V.fiches.length} · ${esc((V.projet || {}).name || "")}</div>
       <h3>${esc(d.t)}${mine.ok ? " ✓" : ""}</h3>
@@ -177,6 +180,7 @@
       const m = st[d.id] = { ...(st[d.id] || {}), code: ta.value };
       const first = r.ok && !m.ok;
       if (r.ok) m.ok = m.ok || APP().today; else m.fails = (m.fails || 0) + 1;
+      if (first) { const rs = S().resume; if (rs && (rs.id === d.id || rs.id === f.id)) delete S().resume; }
       if (first) { const a = window.ARENA && window.ARENA._A ? window.ARENA._A() : null; if (a) a.ryo = (a.ryo || 0) + 20; APP().track("prat:ok:" + d.id); }
       APP().save();
       const nOk = V.fiches.filter(x => x.defi && done(x.defi.id)).length;

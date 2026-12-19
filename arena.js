@@ -834,6 +834,8 @@
     const t = L[k], l = custom || t.lessons[i], review = !!(mode && mode.review);
     let out;
     window.APP.track("lesson:" + l.id);
+    // v8.8 « Reprendre » (effet Zeigarnik) : la dernière leçon de voie ouverte et pas encore réussie, pour la carte « ↩ Reprendre » de La page.
+    if (!custom && !review && !(mode && mode.exam) && t.cursus && !A().done[l.id]) { window.APP.store.resume = { k: "lesson", id: l.id, t: l.title || "", at: Date.now() }; window.APP.saveLocal(); }
     let fails = 0;
     const success = () => {
       if (mode && mode.exam) return examWriteOk(mode.exam, l.id, root, out);
@@ -856,6 +858,7 @@
         const first = !a.done[l.id];
         const isLang = a.xp[t.stat] == null;
         const boost = window.DAILY ? window.DAILY.arcBoost(t.cursus) : 1, gain = 30 * (isQuest ? 2 : 1) * boost;
+        if (first && (window.APP.store.resume || {}).id === l.id) delete window.APP.store.resume;
         if (first) { a.done[l.id] = true; if (!isLang) a.xp[t.stat] += gain; a.ryo += 10; if (!isLang) a.rev[l.id] = { due: addDays(today, 1), step: 0 }; }
         msg = first ? (isLang ? "+10 ryō. Les mots de la leçon rejoignent tes cartes." : `+${gain} XP ${statName}${boost > 1 ? " (bonus de l'arc ×" + boost + ")" : ""}, +10 ryō. Les gros gains de ryō et les onigiri se gagnent au Combat du jour.`) : "Déjà validée : c'est de l'entraînement pur.";
       }

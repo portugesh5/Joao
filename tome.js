@@ -130,6 +130,57 @@
     return "Demain, une nouvelle page. Une case suffit pour qu'elle compte.";
   }
 
+  // ---------- v8.8 « Reprendre » (effet Zeigarnik : on revient plus volontiers à ce qui est inachevé) ----------
+  // LA chose commencée et pas finie la plus récente : store.resume (écrit à l'ouverture d'une leçon de voie, d'une fiche du Cours
+  // ou d'un défi de Pratique, effacé quand c'est réussi), sinon ce que tu as ouvert ces 14 derniers jours (usage), sinon un niveau
+  // entamé ou un grade à 1-3 leçons de l'examen. Rien d'entamé = pas de carte.
+  const vName = c => c.name.replace(/^Voie (du |de l'|des |de la |de )/, "").replace(/^./, x => x.toUpperCase());
+  function resumeItem() {
+    const a = A(), done = a.done || {}, CU = window.CURSUS || {}, CD = window.COURS_DATA || {}, P = S.prat || {}, AR = window.ARENA, CO = window.COURS;
+    const lessonAt = id => { for (const [cid, c] of Object.entries(CU)) { const G = c.grades || []; for (let gi = 0; gi < G.length; gi++) { const i = (G[gi].lessons || []).findIndex(l => l.id === id); if (i >= 0) return { cid, c, g: G[gi], gi, i }; } } return null; };
+    const ficheAt = (id, defi) => { for (const [cid, V] of Object.entries(CD)) { const i = (V.fiches || []).findIndex(f => defi ? f.defi && f.defi.id === id : f.id === id); if (i >= 0) return { cid, V, i, f: V.fiches[i] }; } return null; };
+    const lesson = x => {
+      if (!x || !AR || !AR.openLesson) return null;
+      const { cid, c, g, gi, i } = x, l = g.lessons[i];
+      if (done[l.id] || (i > 0 && !done[g.lessons[i - 1].id])) return null;
+      const st = AR.voieState ? AR.voieState(cid)[gi] : null; if (st && (!st.open || st.passed)) return null;
+      const blk = l.lv ? g.lessons.filter(y => y.lv === l.lv) : g.lessons, n = blk.filter(y => done[y.id]).length, left = g.lessons.filter(y => !done[y.id]).length;
+      return { kind: "lesson", id: l.id, k: c.kanji || "道", t: c.lang ? `Leçon ${i + 1}` : (l.title || `Leçon ${i + 1}`), // en langue, le titre donne la traduction (v7.9)
+        w: `${vName(c)} ${g.name}${l.lv ? ` · niveau ${l.lv}` : ""}`, n, m: blk.length, unit: l.lv ? `du niveau ${l.lv}` : "",
+        s: left <= 3 ? `encore ${left} leçon${left > 1 ? "s" : ""} avant l'examen` : "", cta: "Reprendre la leçon", title: l.title || "", go: () => AR.openLesson(g.key, i) };
+    };
+    const proj = x => { const F = x.V.fiches.filter(f => f.defi); return { n: F.filter(f => P[f.defi.id] && P[f.defi.id].ok).length, m: F.length }; };
+    const fiche = x => { if (!x || !CO || !x.f.defi || (P[x.f.defi.id] || {}).ok) return null;
+      return { kind: "fiche", id: x.f.id, k: "学", t: x.f.t, w: `Cours ${x.V.name} · niveau ${x.f.lv}`, ...proj(x), unit: "pièces du projet", s: "le défi de ce cours t'attend", cta: "Rouvrir la fiche", go: () => CO.open(x.cid, x.i) }; };
+    const defi = x => { if (!x || !CO) return null; const me = P[x.f.defi.id] || {}; if (me.ok) return null;
+      return { kind: "defi", id: x.f.defi.id, k: "工", t: x.f.defi.t, w: `Pratique ${x.V.name} · défi ${x.f.lv}`, ...proj(x), unit: "pièces du projet", s: me.fails ? `${me.fails} essai${me.fails > 1 ? "s" : ""} déjà, tu y es presque` : "", cta: "Reprendre le défi", go: () => CO.defi(x.cid, x.i) }; };
+    const of = (k, id) => k === "lesson" ? lesson(lessonAt(id)) : k === "fiche" ? fiche(ficheAt(id)) : k === "defi" ? defi(ficheAt(id, true)) : null;
+    // 1) la mémoire (pas plus vieille que 21 jours)
+    const R = S.resume;
+    if (R && R.k && R.id && (!R.at || Date.now() - R.at < 21 * 864e5)) { const r = of(R.k, R.id); if (r) return r; }
+    // 2) ce que tu as ouvert ces 14 derniers jours (le plus récent d'abord)
+    for (let j = 0; j < 14; j++) {
+      const ks = Object.keys(sub((S.usage || {})[addD(T, -j)])).reverse();
+      for (const key of ks) {
+        let m, r = null;
+        if ((m = key.match(/^lesson:(.+)$/))) r = of("lesson", m[1]);
+        else if ((m = key.match(/^prat:open:(.+)$/))) r = of("defi", m[1]);
+        else if ((m = key.match(/^cours:(.+)$/)) && m[1] !== "run") r = of("fiche", m[1]);
+        if (r) return r;
+      }
+    }
+    // 3) un grade à 1-3 leçons de l'examen, puis un niveau (bloc de 3) entamé
+    const n0 = window.DAILY && window.DAILY.arcNow ? window.DAILY.arcNow() : {}, av = n0.arc && !n0.future ? n0.arc.voie : null;
+    const ids = [...new Set([av, "py", "sql", "js", "donnee", "ia", "agents", "claude", "outils", "lake", "nl", "jp"].filter(x => x && CU[x]))];
+    const cand = [];
+    ids.forEach(cid => { const c = CU[cid], st = AR && AR.voieState ? AR.voieState(cid) : []; const gi = st.findIndex(x => !x.passed); if (gi < 0 || !st[gi].open) return;
+      const g = c.grades[gi], i = g.lessons.findIndex(l => !done[l.id]); if (i <= 0) return;
+      const r = lesson({ cid, c, g, gi, i }); if (r) cand.push({ r, near: g.lessons.filter(l => !done[l.id]).length <= 3, part: r.n > 0 }); });
+    const pick = cand.find(x => x.near) || cand.find(x => x.part);
+    return pick ? pick.r : null;
+  }
+  const resumeBar = r => `<div class="t-rs-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${r.m}" aria-valuenow="${r.n}"><i style="width:${r.m ? Math.round(r.n / r.m * 100) : 0}%"></i></div><span class="t-rs-n">${r.n}/${r.m}${r.unit ? " " + esc(r.unit) : ""}</span>`;
+
   // ---------- 頁 La page ----------
   function page() {
     const v = $v(), c = cases(T), e = energy(), sen = sensei(), tr = training(), m = missionOfDay(), a = arc(), N = (S.status || {}).news, F = fact();
@@ -138,6 +189,9 @@
     const hp = a ? Math.round(100 - a.ok / a.goals.length * 100) : 100;
     // v8.7 « Lois UX » (effet Von Restorff) : UNE seule case en vedette, l'action la plus importante du jour.
     // Le Combat du jour s'il reste à faire (ou ce que l'énergie propose), sinon le prochain pas (grade, leçon) ; à défaut, la mission.
+    // v8.8 « Reprendre » : si la chose entamée EST le prochain pas, elle vit dans la case vedette ; sinon, une carte discrète sous les cases.
+    const rs = resumeItem(), rsIn = !!(rs && tr.done && tr.next && rs.kind === "lesson" && /^Leçon suivante/.test(tr.next.t) && tr.next.s === rs.title);
+    if (rsIn) tr.next = { ...tr.next, t: `${rs.w} · ${tr.next.s}`, cta: "↩ " + rs.cta, go: rs.go };
     const heroB = !!((!tr.done && tr.go) || tr.next), heroFlag = `<span class="t-heroflag">À faire maintenant</span>`;
     v.innerHTML = `
       <div class="t-top"><div><small>${new Date().toLocaleDateString("fr-BE", { weekday: "short", day: "numeric", month: "short" })} · Tome 1 · Chap. ${chapNo(T)}</small><h1>Page ${pageNo()}</h1></div>
@@ -153,7 +207,7 @@
           <h3>${esc(tr.t)}</h3><p>${esc(tr.s)}</p>
           <p class="t-foen">${esc(foe.n)}${a ? ` · ${a.ok}/${a.goals.length} preuves` : ""}</p><div class="t-hp"><i style="width:${hp}%"></i></div>
           ${tr.done || !tr.go ? "" : `<button class="t-cta" id="tgo">${esc(tr.cta)} ▸</button>`}
-          ${tr.done && tr.next ? `<p class="t-nextl">Ton prochain pas</p><button class="t-cta" id="tnext" title="${esc(tr.next.s)}">${esc(tr.next.cta)} ▸</button><p class="t-nexts">${esc(tr.next.t)}</p>` : ""}
+          ${tr.done && tr.next ? `<p class="t-nextl">Ton prochain pas</p><button class="t-cta" id="tnext" title="${esc(tr.next.s)}">${esc(tr.next.cta)} ▸</button><p class="t-nexts">${esc(tr.next.t)}</p>${rsIn ? `<div class="t-rs-in">${resumeBar(rs)}</div>` : ""}` : ""}
           <span class="t-ono">ドン</span></section>
         <section class="t-pn tall b2 ${c.c ? "done" : ""}${heroB ? "" : " hero"}"><div class="t-speed"></div>${pimg("c", c.c)}${heroB ? "" : heroFlag}
           <p class="t-lab"><b>任</b>La mission</p>
@@ -170,12 +224,17 @@
           <div class="t-row">${N ? `<button class="t-ghost" id="tnews">Toutes les actus ▸</button>` : ""}<button class="t-ghost" id="tsurp">Surprise du jour</button></div>
           <span class="t-ono" style="-webkit-text-stroke-color:var(--t-pk)">ピカ</span></section>
       </div>
+      ${rs && !rsIn ? `<section class="t-resume" id="tresume"><b class="k">↩</b><div class="t-rs-b"><small>Reprendre là où tu t'es arrêté</small>
+        <b class="t-rs-t">${esc(rs.t)}</b><span class="t-rs-w">${esc(rs.k)} ${esc(rs.w)}${rs.s ? " · " + esc(rs.s) : ""}</span>${resumeBar(rs)}</div>
+        <button class="t-ghost" id="tres">${esc(rs.cta)} ▸</button></section>` : ""}
       <div class="t-ink"><div class="t-bar"><i style="width:${n * 25}%"></i></div><span>${n}/4 cases encrées</span></div>
       <div class="t-suivre"><b class="k">続</b><div><b>À suivre…</b><br>${esc(suivre())}</div></div>`;
     const q = s => v.querySelector(s);
     v.querySelectorAll("[data-en]").forEach(b => b.onclick = () => { const first = energy() == null; setEnergy(+b.dataset.en); page(); if (first) toast("Case 1 encrée · ta page est calée sur ton énergie"); checkInk(); });
     q("#tgo") && (q("#tgo").onclick = () => { APP.track("tome:train"); tr.go(); });
-    q("#tnext") && (q("#tnext").onclick = () => { APP.track("tome:next"); tr.next.go(); });
+    q("#tnext") && (q("#tnext").onclick = () => { APP.track(rsIn ? "tome:resume" : "tome:next"); tr.next.go(); });
+    q("#tres") && (q("#tres").onclick = () => { APP.track("tome:resume"); rs.go(); });
+    q("#tresume") && q("#tresume").addEventListener("click", e => { if (!e.target.closest("button")) q("#tres").click(); });
     // v7.6 : toute la case L'entraînement lance le combat d'un geste.
     { const g = q("#tgo") || q("#tnext"), pn = g && g.closest(".t-pn"); if (pn) { pn.style.cursor = "pointer"; pn.addEventListener("click", e => { if (!e.target.closest("button,a,input")) g.click(); }); } }
     q("#mdone") && (q("#mdone").onclick = () => { K().setTask(m.id, { done: true, doneAt: T }); tm().mission = { ...sub(tm().mission), [T]: m.id }; APP.markDone("keiko"); APP.track("task:done"); APP.save(); vib([10, 40, 10]); page(); toast(`${cat.k} Mission accomplie`); checkInk(); });
@@ -491,5 +550,5 @@
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "neo" ? "#eef1f8" : t === "kit" ? "#2f5fa7" : t === "shonen" ? "#ff8a1e" : "#0a0a0e";
   }
 
-  window.TOME = { on, init, show, quick, rerender, page, combat, tome, moi, kiai, kiosque, exitKiosque, cases, score, toast, get cur() { return cur; } };
+  window.TOME = { on, init, show, quick, rerender, page, combat, tome, moi, kiai, kiosque, exitKiosque, cases, score, toast, resume: () => resumeItem(), get cur() { return cur; } };
 })();
