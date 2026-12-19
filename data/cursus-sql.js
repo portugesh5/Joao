@@ -1644,6 +1644,18 @@ window.CURSUS.sql = {
      ],
      "answer": 0,
      "explain": "En texte, '001' et '1' sont deux valeurs différentes : la jointure directe ne trouve rien, et TRIM n'enlève que les espaces, pas les zéros. En convertissant les deux côtés en nombre, 001 = 1 et 010 = 10 : 2 correspondances. En migration, c'est la première chose à vérifier quand une jointure entre l'ancien et le nouveau système « perd » des lignes. Attention : la conversion enlève aussi un vrai zéro métier (code postal, numéro de compte), à décider avec le métier."
+    },
+    {
+     "code": "CREATE TABLE sinistres(client TEXT, montant INT);\nINSERT INTO sinistres VALUES ('C1',100),('C1',250),('C2',80),('C3',400),('C2',30);\n\nWITH tot AS (\n  SELECT client, SUM(montant) AS total FROM sinistres GROUP BY client\n)\nSELECT client, total FROM tot\nWHERE ___\nORDER BY client;",
+     "want": "C1 | 350\nC3 | 400",
+     "q": "Que mets-tu à la place de ___ ?",
+     "options": [
+      "total > (SELECT AVG(total) FROM tot)",
+      "montant > 200",
+      "SUM(montant) > 200"
+     ],
+     "answer": 0,
+     "explain": "La CTE tot est une table temporaire avec 2 colonnes : client et total (C1 350, C2 110, C3 400). On peut la relire dans sa propre condition : la moyenne des totaux vaut 286,67, donc C1 et C3 passent. montant n'existe plus après le GROUP BY de la CTE (erreur), et SUM dans un WHERE est interdit (erreur aussi). En contrôle de migration, c'est le schéma type : une CTE qui agrège, puis une requête qui compare chaque ligne à l'ensemble."
     }
    ]
   },

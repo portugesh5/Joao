@@ -76,7 +76,9 @@ window.LANGS = {
     { w: "データ漏洩", r: "dēta rōei", f: "la fuite de données (漏 « fuir » est 4e au vote du kanji de l'année 2026)", t: "Travail" },
     { w: "七分", r: "nanafun", f: "sept minutes (le temps pour nettoyer un Shinkansen à Tokyo)", t: "Voyage" },
     { w: "夜行列車", r: "yakō ressha", f: "le train de nuit (yoru = nuit, kō = aller, ressha = train)", t: "Voyage" },
-    { w: "新年会", r: "shinnenkai", f: "la fête du Nouvel An entre collègues (le pendant de 忘年会 bōnenkai)", t: "Culture" }
+    { w: "新年会", r: "shinnenkai", f: "la fête du Nouvel An entre collègues (le pendant de 忘年会 bōnenkai)", t: "Culture" },
+    { w: "鏡開き", r: "kagami biraki", f: "l'« ouverture du miroir » : on brise le gâteau de riz de l'an neuf, et les dojos reprennent l'entraînement (11 janvier 2026 au Hombu Dojo)", t: "Aïkido" },
+    { w: "ギュられる", r: "gyurareru", f: "se faire dépasser par l'IA (de « singularity » + forme passive) : mot de l'année 2026 de Sanseidō", t: "Travail" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -172,6 +174,8 @@ window.LANGS = {
     { w: "de koeltekaart", f: "la carte des endroits frais en canicule (mot de l'année 2026 de Van Dale)", t: "Actualité" },
     { w: "het treinabonnement", f: "l'abonnement de train (« Het treinabonnement wordt op 1 februari duurder. »)", t: "Actualité" },
     { w: "het vervroegd pensioen", f: "la pension anticipée (« Mypension.be toont de vroegste datum zonder malus. »)", t: "Actualité" },
-    { w: "de volmacht", f: "la procuration (« Er werden valse volmachten toegevoegd. »)", t: "Actualité" }
+    { w: "de volmacht", f: "la procuration (« Er werden valse volmachten toegevoegd. »)", t: "Actualité" },
+    { w: "de cyberaanval", f: "la cyberattaque (« De FOD Financiën werd getroffen door een cyberaanval. »)", t: "Actualité" },
+    { w: "het rekeningnummer", f: "le numéro de compte (« Geef nooit je rekeningnummer door via een onverwacht bericht. »)", t: "Actualité" }
   ]
 };

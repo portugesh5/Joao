@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-18",
+  updated: "2026-12-19",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -34,13 +34,13 @@ window.CONTENT = {
       ],
       note: "Source : 3dprintingindustry.com, « Review of the year: where the money went », 16 décembre 2026." },
     { id: "aiki", label: "Aïkido", sfx: "シュッ", icon: "合", color: "--aiki",
-      title: "Suwari kokyū-hō : pourquoi on finit assis",
-      teaser: "座り呼吸法, l'exercice de fin de cours qui entraîne ton centre.",
+      title: "Kagami biraki : l'année du dojo commence en janvier",
+      teaser: "鏡開き, « l'ouverture du miroir », la reprise des cours au Japon.",
       items: [
-        { h: "L'exercice", p: "Assis face à face en seiza, uke saisit tes deux poignets. Toi (tori), tu le fais basculer sur le côté et tu le contrôles, sans force de bras. On l'appelle aussi kokyū dōsa. (source : Stefan Stenudd, 7e dan Aikikai, stenudd.com)" },
-        { h: "Pourquoi à la fin", p: "Il est très courant de terminer chaque cours par cet exercice. Le but : développer le centre (tanden) et la « puissance du souffle », kokyū ryoku. Tori s'entraîne à être imparable, uke à être inamovible, chacun depuis son centre. (source : stenudd.com)" },
-        { h: "La version d'Iwama", p: "Morihiro Saito Sensei enseignait la forme de base de suwari waza kokyū-hō telle qu'O-Sensei la pratiquait juste après la guerre : un exercice de kokyū qui développe la puissance interne et sert de base à d'autres techniques. (source : Aikido Warrior Dojo, Brisbane, notes d'entraînement)" },
-        { h: "Ton geste", p: "Au prochain cours, choisis UN détail : coudes vers le bas, doigts ouverts, et le mouvement qui part des hanches, pas des épaules. Note ensuite dans l'appli si uke a bougé plus facilement." }
+        { h: "Le rituel", p: "Kagami biraki veut dire « ouvrir le miroir ». On brise au maillet le kagami mochi, deux galettes de riz posées l'une sur l'autre comme un miroir rond, puis on partage les morceaux avec de l'oshiruko, une soupe sucrée aux haricots azuki. On le brise, on ne le coupe pas : un couteau, chez les samouraïs, portait malheur. (source : Guillaume Erard, 6e dan Aikikai, guillaumeerard.com)" },
+        { h: "Des arts martiaux", p: "C'était au départ une fête shinto. Jigorō Kanō l'a adoptée au Kodokan en 1884, et elle est passée au judo, au karaté puis à l'aïkido. Au Nippon Budokan, la journée réunit les démonstrations de kyūdō, kendo, judo, aïkido et d'autres écoles. (source : guillaumeerard.com)" },
+        { h: "À l'Aikikai", p: "Le 11 janvier 2026, au Hombu Dojo de Tokyo, le Doshu Moriteru Ueshiba et le Dojocho Mitsuteru Ueshiba ont fait la démonstration traditionnelle, et 1 064 pratiquants du monde entier ont été promus en dan ce jour-là. (sources : International Aikido Federation, aikido-international.org ; guillaumeerard.com)" },
+        { h: "Ton geste", p: "Ton dernier cours de 2026 approche : choisis maintenant UN objectif pour ton kagami biraki à toi, au premier cours de janvier (une technique à revoir, une arme, une chute). Note-le dans le carnet d'aïkido de l'appli après le cours." }
       ]},
     { id: "fin", label: "Finance", sfx: "チャリン", icon: "金", color: "--fin",
       title: "La taxe boursière : 0,12 % ou 1,32 %, selon une case",
