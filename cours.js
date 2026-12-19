@@ -80,6 +80,7 @@
     el.querySelectorAll("[data-cf]").forEach(b => b.onclick = () => open(cid, +b.dataset.cf, () => view(el)));
     el.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => { st.coursMode = b.dataset.cm; APP().save(); view(el); });
     el.querySelectorAll("[data-cd]").forEach(b => b.onclick = () => defi(cid, +b.dataset.cd, () => view(el)));
+    const eg = el.querySelector(".cr-proj .ep-go"); if (eg) eg.onclick = () => { APP().track("ep:prat:" + cid); open(cid, 0, () => view(el)); };
     const pr = el.querySelector("#crproj"); if (pr) pr.onclick = () => { const bx = el.querySelector("#crpout"); runProject(cid, bx).catch(e => { if (bx) bx.innerHTML = `<p class="note">Le moteur n'a pas pu démarrer (connexion ?) : ${esc(e.message || e)}</p>`; }); };
   }
 
@@ -129,11 +130,23 @@
   // ---------- 🛠 Pratique : un défi par cours, les pièces forment un projet ----------
   const P = () => { const st = S(); return st.prat = st.prat || {}; };
   const done = id => !!(P()[id] && P()[id].ok);
+  // v8.9 « Progrès offert » : le projet démarre avec un vrai pas déjà fait, le cours 1 lu (1re case cochée, barre en 11 étapes).
+  // Cours pas encore lu : la case reste vide et propose de le lire. Le compteur de pièces reste le vrai (n/10).
+  function projSteps(cid) {
+    const V = D()[cid]; if (!V) return null;
+    const F = V.fiches.filter(f => f.defi), f1 = V.fiches[0], seen = S().coursSeen || {};
+    return { gift: { t: "Cours 1 lu", ok: !!(f1 && seen[f1.id]), btn: "📖 Lire le cours 1 (5 min)" }, steps: F.map(f => done(f.defi.id)), n: F.filter(f => done(f.defi.id)).length, m: F.length };
+  }
+  function projBar(cid, V) {
+    const P = projSteps(cid), AR = window.ARENA;
+    if (!AR || !AR.ep) return `<div class="cr-bar"><i style="width:${P.n / P.m * 100}%"></i></div><p class="cr-n">${P.n}/${P.m} pièces écrites par toi</p>`;
+    return AR.ep({ gift: P.gift, steps: P.steps, aria: "Progression du projet", sub: `${P.n}/${P.m} pièces écrites par toi` });
+  }
   function practice(cid, V) {
     const F = V.fiches.filter(f => f.defi), n = F.filter(f => done(f.defi.id)).length, pj = V.projet || {};
     let prefix = 0; while (prefix < F.length && done(F[prefix].defi.id)) prefix++;
     return `<section class="t-card cr-proj"><span class="t-chip" style="color:var(--t-or)">Ton projet ${esc(V.name)}</span><h3>${esc(pj.name || "")}</h3><p class="fsub">${esc(pj.pitch || "")}</p>
-      <div class="cr-bar"><i style="width:${n / F.length * 100}%"></i></div><p class="cr-n">${n}/${F.length} pièces écrites par toi</p>
+      ${projBar(cid, V)}
       ${prefix ? `<button class="btn big" id="crproj">▶ Lancer ${n === F.length ? "mon projet complet" : `mes ${prefix} première${prefix > 1 ? "s" : ""} pièce${prefix > 1 ? "s" : ""}`}</button>` : `<p class="note">Fais le défi 1 pour poser la première pièce.</p>`}
       <div id="crpout"></div></section>
       <div class="cr-list">${F.map((f, i) => `<button class="cr-f ${done(f.defi.id) ? "seen" : ""}" data-cd="${V.fiches.indexOf(f)}"><i>${i + 1}</i><span><b>${esc(f.defi.t)}</b><small>après le cours « ${esc(f.t)} »</small></span><em>${done(f.defi.id) ? "✓" : "›"}</em></button>`).join("")}</div>
@@ -209,5 +222,5 @@
       <details class="cr-hint"><summary>Voir le code assemblé (${code.split("\n").length} lignes)</summary><pre class="cr-out">${esc(code)}</pre></details>`;
   }
 
-  window.COURS = { view, open, defi, runProject, check: (cid, i, code) => check(D()[cid], D()[cid].fiches[i].defi, code), run: (lang, code) => RUN[lang](code), ORDER };
+  window.COURS = { view, open, defi, runProject, projSteps, check: (cid, i, code) => check(D()[cid], D()[cid].fiches[i].defi, code), run: (lang, code) => RUN[lang](code), ORDER };
 })();

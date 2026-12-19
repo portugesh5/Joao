@@ -601,6 +601,27 @@
       </div>`;
     }).join("")}</div>`;
   }
+  // v8.9 « Progrès offert » (endowed progress, version HONNÊTE) : une barre neuve démarre avec un VRAI pas déjà fait
+  // (grade précédent réussi, fiche du Cours lue, voie ouverte), affiché comme 1re case cochée. Jamais de faux pourcentage :
+  // si ce pas n'est pas fait, la case reste vide et devient une action courte. Aucune récompense ni règle de grade ne change.
+  const COURS_OF = cid => (window.COURS_DATA || {})[cid];
+  function ficheSeen(cid, lv) { const V = COURS_OF(cid), seen = (window.APP.store.coursSeen || {}); if (!V) return null;
+    const F = V.fiches.filter(f => lv == null || f.lv === lv); return F.length ? { f: F[0], i: V.fiches.indexOf(F[0]), ok: F.some(f => seen[f.id]) } : null; }
+  function epBar(o) {
+    const seg = [!!o.gift.ok, ...o.steps.map(Boolean)], n = seg.filter(Boolean).length, m = seg.length;
+    return `<div class="ep${o.gift.ok ? " gifted" : ""}" role="progressbar" aria-valuemin="0" aria-valuemax="${m}" aria-valuenow="${n}" aria-label="${esc(o.aria || "Progression")}">
+      <div class="ep-seg">${seg.map((x, i) => `<i class="${x ? "on" : ""}${i === 0 ? " gift" : ""}"${i === 0 ? ` title="${esc(o.gift.t)}"` : ""}></i>`).join("")}</div>
+      <p class="ep-l"><span class="ep-gift ${o.gift.ok ? "ok" : ""}">${o.gift.ok ? "✓" : "○"} ${esc(o.gift.t)}</span><span class="ep-n">${n}/${m} ${esc(o.unit || "étapes")}${o.sub ? " · " + esc(o.sub) : ""}</span></p>
+      ${!o.gift.ok && o.gift.btn ? `<button class="btn ghost ep-go">${esc(o.gift.btn)}</button>` : ""}</div>`;
+  }
+  // Le 1er pas d'un grade : le grade d'avant (toujours réussi s'il est ouvert), sinon la fiche du Cours, sinon la voie ouverte.
+  function gradeGift(cid, gi) {
+    const c = CU[cid];
+    if (gi > 0) return { t: `Grade ${c.grades[gi - 1].name} réussi` , ok: true };
+    const fs = ficheSeen(cid);
+    if (fs) return { t: "Cours lu", ok: fs.ok, btn: "📖 Lire la 1re fiche du Cours (5 min)", go: () => window.COURS && window.COURS.open(cid, fs.i) };
+    return { t: "Voie ouverte", ok: true };
+  }
   function openVoie(cid, root, gsel, opt) {
     const a = A(), c = CU[cid];
     if (cid === "py" || cid === "sql") preload(cid); // v8.7 : le moteur se prépare pendant que tu lis
@@ -613,10 +634,11 @@
       : s.done < s.total ? `<p class="note">📜 Examen de passage : se débloque quand les ${s.total} leçons sont réussies (${s.done}/${s.total}).</p>`
       : tried && g.exam.kind === "quiz" ? `<p class="note">📜 Examen tenté aujourd'hui${(a.examFail || {})[g.key] && a.examFail[g.key].d === window.APP.today ? ` (${a.examFail[g.key].s}/${g.exam.items.length})` : ""}. Comme un vrai passage de grade, tu peux le retenter demain. En attendant, entraîne-toi ci-dessous.</p>${trapsHtml(g)}${drillBtn}${(a.retryDay || {})[g.key] !== window.APP.today ? `<button class="btn ghost" id="retry" ${a.ryo >= RETRY_PRICE ? "" : "disabled"}>🎟 Seconde chance aujourd'hui · ${RETRY_PRICE} ryō</button>` : ""}`
       : `${trapsHtml(g)}${g.exam.kind === "quiz" && !drillOk(a, g) ? `<p class="note">🧭 Conseil du sensei : passe d'abord un entraînement à ${g.exam.pass}/${g.exam.items.length} ou plus${(a.drillLog || {})[g.key] ? ` (meilleur : ${a.drillLog[g.key].best})` : ""}. Le vrai examen ensuite, à froid : c'est la preuve que tu sais, pas un coup de chance.</p>` : ""}${drillBtn}<button class="btn big" id="exam">🏆 ${g.exam.kind === "quiz" && window.ISLES ? `Défier ${esc(window.ISLES.champ(cid).n)}` : "Passer l'examen"} · ${g.exam.kind === "quiz" ? `${g.exam.pass}/${g.exam.items.length} pour réussir` : `${g.exam.items.length} scripts à réussir`}</button>`;
-    let idx = 0;
+    let idx = 0; const gift = gradeGift(cid, gi);
     window.APP.open(`<div class="tagline"><span class="kanji">${c.kanji}</span>${esc(c.name)}</div>
       <div class="gtabs">${c.grades.map((x, n) => `<button data-g="${n}" class="${n === gi ? "on" : ""}" style="--c:var(${x.color})">${st[n].passed ? "✓" : st[n].open ? x.kanji : "🔒"} ${esc(x.name)}</button>`).join("")}</div>
       <h3>${esc(g.name)} · ${esc(g.verb)}</h3><p>${esc(g.intro)}</p>
+      ${s.open ? epBar({ gift: gift, aria: `Progression du grade ${g.name}`, sub: `${s.done}/${s.total} leçons`, steps: [...g.levels.map((_, n) => g.lessons.filter(l => l.lv === n + 1).every(l => a.done[l.id])), s.passed] }) : ""}
       ${!s.open ? `<p class="note">🔒 Réussis d'abord l'examen du grade ${esc(c.grades[gi - 1].name)}.</p>` : g.levels.map((lvName, n) => {
         const ls = g.lessons.map((l, i) => ({ l, i })).filter(x => x.l.lv === n + 1);
         const ok = ls.every(x => a.done[x.l.id]);
@@ -631,6 +653,7 @@
     const cb = document.querySelector("#sheet-body #cards"); if (cb) cb.onclick = () => window.LANG.session(cid);
     const mb = document.querySelector("#sheet-body #meet"); if (mb) mb.onclick = () => window.LANG.session(cid, "Réunion data");
     const wb = document.querySelector("#sheet-body #words"); if (wb) wb.onclick = () => window.LANG.list(cid);
+    { const eg = document.querySelector("#sheet-body .ep-go"); if (eg && gift.go) eg.onclick = () => { window.APP.track("ep:" + cid); gift.go(); }; }
     document.querySelectorAll("#sheet-body [data-g]").forEach(b => b.onclick = () => openVoie(cid, root, +b.dataset.g));
     document.querySelectorAll("#sheet-body [data-l]").forEach(el => el.onclick = () => { if (!el.classList.contains("locked")) openLesson(g.key, +el.dataset.l, root); });
     const ex = document.querySelector("#sheet-body #exam");
@@ -1038,5 +1061,5 @@
     return true;
   }
 
-  window.ARENA = { engines: { sqlDb: (seed) => sqlDb(seed), pyodide: () => pyodide(), ready: engReady, state: k => (ENG[engKind(k)] || {}).st, preload, waitHtml, busyLabel }, foeSvg, dueList, level, findLesson, openLesson, openVoie: (cid, opt) => openVoie(cid, null, undefined, opt), voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, beasts: () => BEASTS.slice(), bosses: () => BOSSES.slice(), bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
+  window.ARENA = { engines: { sqlDb: (seed) => sqlDb(seed), pyodide: () => pyodide(), ready: engReady, state: k => (ENG[engKind(k)] || {}).st, preload, waitHtml, busyLabel }, foeSvg, dueList, level, findLesson, openLesson, openVoie: (cid, opt) => openVoie(cid, null, undefined, opt), ep: epBar, ficheSeen, gradeGift, voieState: cid => { const a = A(), c = CU[cid]; return c ? c.grades.map(g => gradeState(a, g)) : []; }, view, randomSql, randomPy, questInfo: () => quest(A()), _sim: (a) => { const me = stats(a), f = foe(a); return simulate(a, me, f).win; }, _A: A, beasts: () => BEASTS.slice(), bosses: () => BOSSES.slice(), bestiary: () => [...BEASTS, ...BOSSES].map(b => foeSvg(b, 110)).join("") };
 })();

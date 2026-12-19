@@ -147,9 +147,10 @@
       const blk = l.lv ? g.lessons.filter(y => y.lv === l.lv) : g.lessons, n = blk.filter(y => done[y.id]).length, left = g.lessons.filter(y => !done[y.id]).length;
       return { kind: "lesson", id: l.id, k: c.kanji || "道", t: c.lang ? `Leçon ${i + 1}` : (l.title || `Leçon ${i + 1}`), // en langue, le titre donne la traduction (v7.9)
         w: `${vName(c)} ${g.name}${l.lv ? ` · niveau ${l.lv}` : ""}`, n, m: blk.length, unit: l.lv ? `du niveau ${l.lv}` : "",
+        gift: gi === 0 && l.lv && AR.ficheSeen && (AR.ficheSeen(cid, l.lv) || {}).ok ? "fiche du Cours lue" : "", // v8.9 : un vrai pas déjà fait
         s: left <= 3 ? `encore ${left} leçon${left > 1 ? "s" : ""} avant l'examen` : "", cta: "Reprendre la leçon", title: l.title || "", go: () => AR.openLesson(g.key, i) };
     };
-    const proj = x => { const F = x.V.fiches.filter(f => f.defi); return { n: F.filter(f => P[f.defi.id] && P[f.defi.id].ok).length, m: F.length }; };
+    const proj = x => { const F = x.V.fiches.filter(f => f.defi), g = CO && CO.projSteps ? CO.projSteps(x.cid).gift : null; return { n: F.filter(f => P[f.defi.id] && P[f.defi.id].ok).length, m: F.length, gift: g && g.ok ? "cours 1 lu" : "" }; };
     const fiche = x => { if (!x || !CO || !x.f.defi || (P[x.f.defi.id] || {}).ok) return null;
       return { kind: "fiche", id: x.f.id, k: "学", t: x.f.t, w: `Cours ${x.V.name} · niveau ${x.f.lv}`, ...proj(x), unit: "pièces du projet", s: "le défi de ce cours t'attend", cta: "Rouvrir la fiche", go: () => CO.open(x.cid, x.i) }; };
     const defi = x => { if (!x || !CO) return null; const me = P[x.f.defi.id] || {}; if (me.ok) return null;
@@ -179,7 +180,10 @@
     const pick = cand.find(x => x.near) || cand.find(x => x.part);
     return pick ? pick.r : null;
   }
-  const resumeBar = r => `<div class="t-rs-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${r.m}" aria-valuenow="${r.n}"><i style="width:${r.m ? Math.round(r.n / r.m * 100) : 0}%"></i></div><span class="t-rs-n">${r.n}/${r.m}${r.unit ? " " + esc(r.unit) : ""}</span>`;
+  // v8.9 « Progrès offert » : si un vrai pas est déjà fait (fiche du Cours lue, cours 1 lu), il remplit la 1re part de la barre
+  // (n+1 sur m+1) et il est nommé ; le compteur affiché reste le vrai (n/m).
+  const resumeBar = r => { const g = r.gift ? 1 : 0, N = r.n + g, M = r.m + g;
+    return `<div class="t-rs-bar${g ? " gifted" : ""}" role="progressbar" aria-valuemin="0" aria-valuemax="${M}" aria-valuenow="${N}">${g ? `<b class="t-rs-g" style="width:${Math.round(100 / M)}%"></b>` : ""}<i style="width:${M ? Math.round(N / M * 100) : 0}%"></i></div><span class="t-rs-n">${g ? `<span class="t-rs-gift">✓ ${esc(r.gift)}</span> · ` : ""}${r.n}/${r.m}${r.unit ? " " + esc(r.unit) : ""}</span>`; };
 
   // ---------- 頁 La page ----------
   function page() {
