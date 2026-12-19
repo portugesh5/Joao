@@ -312,7 +312,7 @@
     v.innerHTML = `
       <div class="segs k-filter">${Object.entries(DOJO).map(([id, x]) => `<button data-dj="${id}" class="${id === d ? "on" : ""}">${x.k} ${x.n}</button>`).join("")}</div>
       <p class="k-why" style="margin:12px 4px">${esc(o.pitch)}</p>
-      ${items.length ? `<section class="k-card"><p class="k-eyebrow" style="color:${o.c}">報 L'actu qui te concerne</p>${items.map(n => `<div class="k-news"><p>${esc(n.t)}</p>${n.why ? `<small>Pour toi : ${esc(n.why)}</small>` : ""}${n.u ? `<a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.src || "Source")} ↗</a>` : ""}</div>`).join("")}</section>` : ""}
+      ${items.length ? `<section class="k-card"><p class="k-eyebrow" style="color:${o.c}">報 L'actu qui te concerne</p>${items.map(n => `<div class="k-news"><p>${esc(n.t)}</p>${n.why ? `<small>Pour toi : ${esc(n.why)}</small>` : ""}${/^https?:\/\//i.test(n.u || "") ? `<a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.src || "Source")} ↗</a>` : ""}</div>`).join("")}</section>` : ""}
       ${fact ? `<section class="k-card k-fact"><p class="k-eyebrow">知 Fun fact</p><h3>${esc(fact.title)}</h3><p>${esc(fact.text)}</p>${fact.more ? `<details class="more"><summary>Développe</summary>${fact.more.map(m => `<p>${esc(m)}</p>`).join("")}${fact.src ? `<p class="note">Source : <a href="${esc(fact.src.u)}" target="_blank" rel="noopener">${esc(fact.src.n)}</a></p>` : ""}</details>` : ""}</section>` : ""}
       <div id="djbody"></div>`;
     v.querySelectorAll("[data-dj]").forEach(b => b.onclick = () => { S.dojoTab = b.dataset.dj; APP.saveLocal(); APP.track("dojo:" + b.dataset.dj); dojos(); });

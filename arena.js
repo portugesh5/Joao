@@ -710,9 +710,12 @@
   function examQuiz(cid, gi, root) {
     const c = CU[cid], g = c.grades[gi], LG = c.lang;
     // v5.9 : examen varié, 12 questions tirées dans les questions d'examen ET d'entraînement, ordre et réponses mélangés.
-    const mixd = (g.exam.items.concat(g.drill || [])).map(x => x).sort(() => Math.random() - .5), items = mixd.filter((x, i) => mixd.indexOf(x) === i).slice(0, g.exam.items.length);
+    const fy = arr => { const o = arr.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; }; // mélange sans biais
+    const mixd = fy(g.exam.items.concat(g.drill || [])), items = mixd.filter((x, i) => mixd.indexOf(x) === i).slice(0, g.exam.items.length);
     let n = 0, score = 0; const log = [];
-    const a0 = A(); a0.examTry = a0.examTry || {}; a0.examTry[g.key] = window.APP.today; save();
+    // l'essai du jour ne compte qu'à la 1re réponse : ouvrir puis fermer l'examen ne le gâche pas
+    const useTry = () => { const a0 = A(); a0.examTry = a0.examTry || {}; if (a0.examTry[g.key] !== window.APP.today) { a0.examTry[g.key] = window.APP.today; save(); } };
+    let shownAt = 0;
     const show = () => {
       const IS = window.ISLES, CH = IS ? IS.champ(cid) : null, lost = n - score > items.length - g.exam.pass;
       if (n >= items.length || lost) {
@@ -723,7 +726,7 @@
         document.querySelector("#sheet-body #back").onclick = () => openVoie(cid, root, ok && gi + 1 < c.grades.length ? gi + 1 : gi);
         return;
       }
-      const l = items[n], order = l.options.map((_, j) => j).sort(() => Math.random() - .5);
+      const l = items[n], order = fy(l.options.map((_, j) => j)); shownAt = Date.now();
       window.APP.open(`<div class="tagline"><span class="kanji">${g.kanji}</span>🏆 ${CH ? `${esc(CH.n)} · ${esc(CH.t)}` : "Examen"} · ${esc(g.name)} · ${n + 1}/${items.length}</div>
         ${IS ? IS.champHead(cid, g.name, score, n - score, g.exam.pass, items.length) : `<div class="mini"><i style="width:${n / items.length * 100}%"></i></div>`}
         ${window.QCODE ? window.QCODE(l) : ""}
@@ -733,7 +736,8 @@
         <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div>
         <p class="note">Une seule réponse par question. Chaque bonne réponse frappe le champion, chaque erreur te coûte des PV. La correction complète arrive à la fin.</p>`, g.color);
       document.querySelectorAll("#sheet-body [data-sayx]").forEach(b => b.onclick = () => window.LANG && window.LANG.say(LG, b.dataset.sayx));
-      document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => { const ok = +b.dataset.o === l.answer; if (ok) score++; log.push({ l, pick: +b.dataset.o, ok }); n++; show(); });
+      // un double toucher ne répond pas à la question suivante
+      document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => { if (Date.now() - shownAt < 350) return; if (n === 0) useTry(); const ok = +b.dataset.o === l.answer; if (ok) score++; log.push({ l, pick: +b.dataset.o, ok }); n++; show(); });
     };
     show();
   }

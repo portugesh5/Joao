@@ -53,7 +53,7 @@
           </div>
         </div>
         ${P ? `<p class="ppitch">${esc(P.pitch)}</p>` : `<p class="ppitch">Ton portrait complet est dans ton dépôt privé : connecte la synchro dans le Radar pour l'afficher. En attendant, voici ce que l'appli mesure elle-même.</p>`}
-        ${stats.length ? `<div class="pstats">${stats.map(s => `<div class="pstat"><span>${esc(s.k)}</span><b>${esc(s.n)}</b><div class="pbar"><i style="width:${Math.max(4, Math.min(100, s.v))}%"></i></div><em>${s.v}</em></div>`).join("")}</div>` : ""}
+        ${stats.length ? `<div class="pstats">${stats.map(s => `<div class="pstat"><span>${esc(s.k)}</span><b>${esc(s.n)}</b><div class="pbar"><i style="width:${Math.max(4, Math.min(100, s.v))}%"></i></div><em>${esc(String(s.v))}</em></div>`).join("")}</div>` : ""}
       </section>
 
       <details class="extra hmap"><summary>熱 Le détail compétence par compétence (heatmap)</summary>

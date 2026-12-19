@@ -99,7 +99,7 @@
         <p class="ndate">${i.tag ? `<span class="ntag">${esc(i.tag)}</span>` : ""}${esc(i.d ? i.d.split("-").reverse().slice(0, 2).join("/") : "")}</p>
         <h4>${esc(i.t)}</h4>
         <p class="nsum">${esc(i.s)}</p>
-        <div class="ndet">${i.why ? `<p class="nwhy"><b>Pour toi</b>${esc(i.why)}</p>` : ""}${i.u ? `<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.src || "Source")} ↗</a>` : ""}</div>
+        <div class="ndet">${i.why ? `<p class="nwhy"><b>Pour toi</b>${esc(i.why)}</p>` : ""}${/^https?:\/\//i.test(i.u || "") ? `<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.src || "Source")} ↗</a>` : ""}</div>
         <span class="nchev">›</span>
       </div>`).join("")}</div>
       <p class="foot">Touche une actu pour le « pour toi » et la source</p></div>`;
@@ -616,4 +616,12 @@
     if (!kiosk && !tomeOn()) setTimeout(() => surprise(false), 600); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
+  // Changement de jour : toute l'appli calcule « aujourd'hui » au chargement, donc on recharge quand la date change
+  // (retour sur l'appli le matin, ou kiosque resté ouvert la nuit). Jamais au milieu d'une feuille ouverte (leçon, examen, combat).
+  const dayChanged = () => dayKey(new Date()) !== today;
+  const sheetOpen = () => { const d = document.getElementById("sheet"); return !!(d && (d.open || (!d.hidden && d.innerHTML.trim() && getComputedStyle(d).display !== "none"))); };
+  const rollover = force => { if (dayChanged() && (force || !sheetOpen())) { try { saveLocal(); } catch (e) {} location.reload(); } };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") rollover(true); });
+  window.addEventListener("focus", () => rollover(true));
+  setInterval(() => rollover(false), 60000);
 })();

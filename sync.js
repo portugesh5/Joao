@@ -25,25 +25,31 @@
     const j = await r.json();
     return { sha: j.sha, text: dec(j.content) };
   }
-  async function putFile(path, text, sha, msg) {
+  async function putFile(path, text, sha, msg, tries = 0, guard) {
     const r = await gh(path, { method: "PUT", body: JSON.stringify({ message: msg, content: enc(text), ...(sha ? { sha } : {}) }) });
-    if (r.status === 409 || r.status === 422) { const f = await getFile(path); return putFile(path, text, f && f.sha, msg); }
+    if ((r.status === 409 || r.status === 422) && tries < 2) {
+      const f = await getFile(path);
+      // la version en ligne a changé entre-temps : si elle est plus riche (autre appareil), on ne l'écrase pas
+      if (f && guard && !guard(f.text)) throw new Error("une version plus riche existe sur un autre appareil : rouvre l'appli");
+      return putFile(path, text, f && f.sha, msg, tries + 1, guard);
+    }
     if (!r.ok) throw new Error("GitHub " + r.status);
     return (await r.json()).content.sha;
   }
 
-  let timer, busy = false, sha = null;
+  let timer, busy = false, sha = null, again = false, ready = false;
   async function push() {
     const c = cfg();
-    if (!c.token || busy) return;
-    busy = true;
+    if (!c.token) return;
+    if (busy || !ready) { again = true; return; } // jamais d'envoi avant d'avoir lu la version en ligne
+    busy = true; again = false;
     try {
       if (!sha) { const f = await getFile("journal.json"); sha = f && f.sha; }
       const data = { ...S }; delete data.status;
-      sha = await putFile("journal.json", JSON.stringify(data, null, 1), sha, "journal : mise à jour depuis l'appli");
+      sha = await putFile("journal.json", JSON.stringify(data, null, 1), sha, "journal : mise à jour depuis l'appli", 0, t => { try { return weight(S) >= weight(JSON.parse(t)); } catch (e) { return true; } });
       c.last = new Date().toISOString(); delete c.err; setCfg(c);
     } catch (e) { sha = null; c.err = e.message; setCfg(c); }
-    finally { busy = false; }
+    finally { busy = false; if (again) schedule(); }
   }
   const schedule = () => { clearTimeout(timer); timer = setTimeout(push, 4000); };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && timer) { clearTimeout(timer); push(); } });
@@ -65,13 +71,16 @@
         sha = j.sha;
         const remote = JSON.parse(j.text);
         // On ne remplace jamais une progression plus riche par une plus pauvre (ex. un nouvel appareil vide).
-        if ((remote._ts || 0) > (S._ts || 0) && weight(remote) >= weight(S)) { Object.keys(S).forEach(k => delete S[k]); Object.assign(S, remote); APP.saveLocal(); APP.refresh(); }
+        // La plus riche gagne toujours ; à richesse égale, la plus récente.
+        if (weight(remote) > weight(S) || ((remote._ts || 0) > (S._ts || 0) && weight(remote) === weight(S))) { Object.keys(S).forEach(k => delete S[k]); Object.assign(S, remote); APP.saveLocal(); APP.refresh(); }
         else if (weight(S) > weight(remote)) schedule();
       }
+      ready = true; if (again) schedule();
       const st = await getFile("status.json");
       if (st) { S.status = JSON.parse(st.text); APP.saveLocal(); APP.refresh(); }
       delete c.err; setCfg(c);
     } catch (e) { c.err = e.message; setCfg(c); }
+    finally { if (!ready) { ready = true; if (again) schedule(); } }
   }
 
   // Panneau dans l'onglet Radar
