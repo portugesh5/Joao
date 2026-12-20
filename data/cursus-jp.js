@@ -1632,7 +1632,189 @@ window.CURSUS.jp = {
       "answer": 0
      }
     ]
-   }
+   },
+   "drill": [
+    {
+     "ex": "いってきます！",
+     "exr": "Ittekimasu!",
+     "q": "Quand dit-on いってきます (ittekimasu) ?",
+     "options": [
+      "En quittant la maison",
+      "En rentrant à la maison",
+      "En s'asseyant à table"
+     ],
+     "answer": 0,
+     "explain": "いってきます (ittekimasu) = j'y vais (et je reviens). Celui qui reste répond いってらっしゃい (itterasshai). En rentrant, on dit ただいま (tadaima)."
+    },
+    {
+     "ex": "おかえりなさい。",
+     "exr": "Okaerinasai.",
+     "q": "À qui dit-on おかえりなさい (okaerinasai) ?",
+     "options": [
+      "À quelqu'un qui rentre",
+      "À quelqu'un qui part",
+      "À un inconnu dans la rue"
+     ],
+     "answer": 0,
+     "explain": "おかえりなさい (okaerinasai) = bon retour. C'est la réponse à ただいま (tadaima) (me voilà)."
+    },
+    {
+     "ex": "いま、しちじ ちょうどです。",
+     "exr": "Ima, shichiji chōdo desu.",
+     "q": "Quelle heure est-il ?",
+     "options": [
+      "7 h pile",
+      "4 h pile",
+      "7 h 30"
+     ],
+     "answer": 0,
+     "explain": "しちじ (shichiji) = 7 h (heure piège, pas なな (nana)). ちょうど (chōdo) = pile. 4 h se dit よじ (yoji), et 7 h 30 serait しちじはん (shichijihan)."
+    },
+    {
+     "ex": "くじはん ごろです。",
+     "exr": "Kujihan goro desu.",
+     "q": "C'est quand ?",
+     "options": [
+      "Vers 9 h 30",
+      "Vers 4 h 30",
+      "À 9 h pile"
+     ],
+     "answer": 0,
+     "explain": "くじ (kuji) = 9 h (pas きゅうじ (kyūji)), はん (han) = et demie, ごろ (goro) = vers. Pile se dirait ちょうど (chōdo)."
+    },
+    {
+     "ex": "よんじゅうなな",
+     "exr": "yonjūnana",
+     "q": "Quel nombre est-ce ?",
+     "options": [
+      "47",
+      "74",
+      "407"
+     ],
+     "answer": 0,
+     "explain": "よんじゅう (yonjū) = 4 × 10 = 40, puis なな (nana) = 7 : 47. Pour 74, l'ordre serait ななじゅうよん (nanajūyon)."
+    },
+    {
+     "ex": "うどんを よっつ ください。",
+     "exr": "Udon o yottsu kudasai.",
+     "q": "Que commande-t-on ?",
+     "options": [
+      "Quatre bols d'udon",
+      "Huit bols d'udon",
+      "Quatre bols de soba"
+     ],
+     "answer": 0,
+     "explain": "よっつ (yottsu) = quatre objets (compteur ひとつ (hitotsu), ふたつ (futatsu), みっつ (mittsu), よっつ (yottsu)). うどん (udon) = nouilles épaisses de blé, そば (soba) = sarrasin."
+    },
+    {
+     "ex": "あれは だれの はかまですか。",
+     "exr": "Are wa dare no hakama desu ka.",
+     "q": "Que demande-t-on ?",
+     "options": [
+      "À qui est ce hakama, là-bas ?",
+      "Où est mon hakama ?",
+      "C'est ton hakama ?"
+     ],
+     "answer": 0,
+     "explain": "あれ (are) = ça, là-bas. だれの (dare no) = de qui. A の (no) B = le B de A, donc だれの はかま (dare nohakama) = le hakama de qui."
+    },
+    {
+     "ex": "らいしゅう ___ いそがしいです。",
+     "exr": "Raishū ___ isogashii desu.",
+     "q": "« La semaine prochaine aussi, je suis occupé. » Quelle particule ?",
+     "options": [
+      "も (mo)",
+      "を (o)",
+      "の (no)"
+     ],
+     "answer": 0,
+     "explain": "も (mo) = aussi, il prend la place de は (wa). を (o) marque l'objet d'une action, の (no) relie deux noms."
+    },
+    {
+     "ex": "わたしは がくせいじゃありません。",
+     "exr": "Watashi wa gakusei ja arimasen.",
+     "q": "Que veut dire cette phrase ?",
+     "options": [
+      "Je ne suis pas étudiant.",
+      "Je suis étudiant.",
+      "Tu es étudiant ?"
+     ],
+     "answer": 0,
+     "explain": "じゃありません (ja arimasen) = négation de です (desu). Une question finirait par ですか (desu ka)."
+    },
+    {
+     "ex": "でぐちは あそこです。",
+     "exr": "Deguchi wa asoko desu.",
+     "q": "Où est la sortie ?",
+     "options": [
+      "Là-bas, loin de nous deux",
+      "Ici, près de moi",
+      "Là, près de toi"
+     ],
+     "answer": 0,
+     "explain": "あそこ (asoko) = là-bas, loin des deux. ここ (koko) = ici (près de moi), そこ (soko) = là (près de toi). でぐち (deguchi) = sortie, いりぐち (iriguchi) = entrée."
+    },
+    {
+     "ex": "すわってください。もくそう。",
+     "exr": "Suwatte kudasai. Mokusō.",
+     "q": "Que demande le sensei ?",
+     "options": [
+      "De s'asseoir pour méditer",
+      "De se lever pour saluer",
+      "De regarder la technique"
+     ],
+     "answer": 0,
+     "explain": "すわってください (suwatte kudasai) = assieds-toi. もくそう (mokusō) = méditation, yeux fermés. Se lever serait たってください (tatte kudasai), regarder みてください (mite kudasai)."
+    },
+    {
+     "ex": "ゆっくり おねがいします。もういちど。",
+     "exr": "Yukkuri onegaishimasu. Mō ichido.",
+     "q": "Que demande cette personne ?",
+     "options": [
+      "De répéter plus lentement",
+      "De parler plus vite",
+      "D'attendre un instant"
+     ],
+     "answer": 0,
+     "explain": "ゆっくり (yukkuri) = lentement, もういちど (mō ichido) = encore une fois. Attendre un instant serait ちょっとまってください (chotto matte kudasai)."
+    },
+    {
+     "ex": "A：はじめまして。B：こちらこそ。",
+     "exr": "A: Hajimemashite. B: Kochira koso.",
+     "q": "Que répond B ?",
+     "options": [
+      "Moi de même",
+      "Ça fait longtemps",
+      "Porte-toi bien"
+     ],
+     "answer": 0,
+     "explain": "こちらこそ (kochira koso) = moi de même, c'est moi qui suis ravi. Ça fait longtemps = おひさしぶりです (ohisashiburi desu), porte-toi bien = おげんきで (ogenki de)."
+    },
+    {
+     "ex": "ちがいます。みぎじゃありません、ひだりです。",
+     "exr": "Chigaimasu. Migi ja arimasen, hidari desu.",
+     "q": "Où faut-il aller ?",
+     "options": [
+      "À gauche",
+      "À droite",
+      "Tout droit"
+     ],
+     "answer": 0,
+     "explain": "ちがいます (chigaimasu) = non, ce n'est pas ça. みぎじゃありません (migi ja arimasen) = pas à droite. ひだり (hidari) = gauche, まっすぐ (massugu) = tout droit."
+    },
+    {
+     "ex": "これ、おいしいですね。",
+     "exr": "Kore, oishii desu ne.",
+     "q": "Que dit-on ?",
+     "options": [
+      "C'est bon, hein ?",
+      "C'est quoi, ça ?",
+      "C'est loin, hein ?"
+     ],
+     "answer": 0,
+     "explain": "おいしい (oishii) = bon, délicieux. ね (ne) en fin de phrase = hein ? C'est quoi se dirait なんですか (nan desu ka), loin = とおい (tōi)."
+    }
+   ]
   },
   {
    "n": 2,

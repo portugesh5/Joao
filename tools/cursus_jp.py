@@ -12,7 +12,7 @@ cur = None
 
 def grade(n, name, verb, kanji, color, intro):
     global cur
-    cur = dict(n=n, key=f"vjp{n}", name=name, verb=verb, kanji=kanji, color=color, levels=[], intro=intro, lessons=[], exam=[])
+    cur = dict(n=n, key=f"vjp{n}", name=name, verb=verb, kanji=kanji, color=color, levels=[], intro=intro, lessons=[], exam=[], drill=[])
     GRADES.append(cur)
 
 def U(title):
@@ -41,6 +41,10 @@ def c(title, base, fr, target, r, explain, words, alts=()):
 
 def X(ex, exr, q, options):
     cur["exam"].append(dict(ex=ex, exr=exr, q=q, options=options, answer=0))
+
+# Entraînement d'examen (revue du 2026-12-20 : niveau 1 à 28/30 et aucun entraînement inédit, seules les leçons tournaient).
+def Dr(ex, exr, q, options, explain):
+    cur["drill"].append(dict(ex=ex, exr=exr, q=q, options=options, answer=0, explain=explain))
 
 # =====================================================================================
 # NIVEAU 1 : hiragana et survie
@@ -232,6 +236,37 @@ X("わたしも ひまです。", "Watashi mo hima desu.", "Que veut dire cette 
 X("A：コーヒーですか。B：いいえ、おちゃです。", "A: Kōhī desu ka. B: Iie, ocha desu.", "Que boit B ?", ["Du thé", "Du café", "De l'eau"])
 X("あさって、やすみです。", "Asatte, yasumi desu.", "Quand est le congé ?", ["Après-demain", "Avant-hier", "Ce soir"])
 X("いたい！びょういんは どこですか。", "Itai! Byōin wa doko desu ka.", "Que cherche cette personne ?", ["L'hôpital, elle a mal", "Le médicament le moins cher", "Le poste de police"])
+
+Dr("いってきます！", "Ittekimasu!", "Quand dit-on いってきます ?", ["En quittant la maison", "En rentrant à la maison", "En s'asseyant à table"],
+   "いってきます = j'y vais (et je reviens). Celui qui reste répond いってらっしゃい. En rentrant, on dit ただいま.")
+Dr("おかえりなさい。", "Okaerinasai.", "À qui dit-on おかえりなさい ?", ["À quelqu'un qui rentre", "À quelqu'un qui part", "À un inconnu dans la rue"],
+   "おかえりなさい = bon retour. C'est la réponse à ただいま (me voilà).")
+Dr("いま、しちじ ちょうどです。", "Ima, shichiji chōdo desu.", "Quelle heure est-il ?", ["7 h pile", "4 h pile", "7 h 30"],
+   "しちじ = 7 h (heure piège, pas なな). ちょうど = pile. 4 h se dit よじ, et 7 h 30 serait しちじはん.")
+Dr("くじはん ごろです。", "Kujihan goro desu.", "C'est quand ?", ["Vers 9 h 30", "Vers 4 h 30", "À 9 h pile"],
+   "くじ = 9 h (pas きゅうじ), はん = et demie, ごろ = vers. Pile se dirait ちょうど.")
+Dr("よんじゅうなな", "yonjūnana", "Quel nombre est-ce ?", ["47", "74", "407"],
+   "よんじゅう = 4 × 10 = 40, puis なな = 7 : 47. Pour 74, l'ordre serait ななじゅうよん.")
+Dr("うどんを よっつ ください。", "Udon o yottsu kudasai.", "Que commande-t-on ?", ["Quatre bols d'udon", "Huit bols d'udon", "Quatre bols de soba"],
+   "よっつ = quatre objets (compteur ひとつ, ふたつ, みっつ, よっつ). うどん = nouilles épaisses de blé, そば = sarrasin.")
+Dr("あれは だれの はかまですか。", "Are wa dare no hakama desu ka.", "Que demande-t-on ?", ["À qui est ce hakama, là-bas ?", "Où est mon hakama ?", "C'est ton hakama ?"],
+   "あれ = ça, là-bas. だれの = de qui. A の B = le B de A, donc だれの はかま = le hakama de qui.")
+Dr("らいしゅう ___ いそがしいです。", "Raishū ___ isogashii desu.", "« La semaine prochaine aussi, je suis occupé. » Quelle particule ?", ["も", "を", "の"],
+   "も = aussi, il prend la place de は. を marque l'objet d'une action, の relie deux noms.")
+Dr("わたしは がくせいじゃありません。", "Watashi wa gakusei ja arimasen.", "Que veut dire cette phrase ?", ["Je ne suis pas étudiant.", "Je suis étudiant.", "Tu es étudiant ?"],
+   "じゃありません = négation de です. Une question finirait par ですか.")
+Dr("でぐちは あそこです。", "Deguchi wa asoko desu.", "Où est la sortie ?", ["Là-bas, loin de nous deux", "Ici, près de moi", "Là, près de toi"],
+   "あそこ = là-bas, loin des deux. ここ = ici (près de moi), そこ = là (près de toi). でぐち = sortie, いりぐち = entrée.")
+Dr("すわってください。もくそう。", "Suwatte kudasai. Mokusō.", "Que demande le sensei ?", ["De s'asseoir pour méditer", "De se lever pour saluer", "De regarder la technique"],
+   "すわってください = assieds-toi. もくそう = méditation, yeux fermés. Se lever serait たってください, regarder みてください.")
+Dr("ゆっくり おねがいします。もういちど。", "Yukkuri onegaishimasu. Mō ichido.", "Que demande cette personne ?", ["De répéter plus lentement", "De parler plus vite", "D'attendre un instant"],
+   "ゆっくり = lentement, もういちど = encore une fois. Attendre un instant serait ちょっとまってください.")
+Dr("A：はじめまして。B：こちらこそ。", "A: Hajimemashite. B: Kochira koso.", "Que répond B ?", ["Moi de même", "Ça fait longtemps", "Porte-toi bien"],
+   "こちらこそ = moi de même, c'est moi qui suis ravi. Ça fait longtemps = おひさしぶりです, porte-toi bien = おげんきで.")
+Dr("ちがいます。みぎじゃありません、ひだりです。", "Chigaimasu. Migi ja arimasen, hidari desu.", "Où faut-il aller ?", ["À gauche", "À droite", "Tout droit"],
+   "ちがいます = non, ce n'est pas ça. みぎじゃありません = pas à droite. ひだり = gauche, まっすぐ = tout droit.")
+Dr("これ、おいしいですね。", "Kore, oishii desu ne.", "Que dit-on ?", ["C'est bon, hein ?", "C'est quoi, ça ?", "C'est loin, hein ?"],
+   "おいしい = bon, délicieux. ね en fin de phrase = hein ? C'est quoi se dirait なんですか, loin = とおい.")
 
 # =====================================================================================
 # NIVEAU 2 : katakana, verbes en -masu, adjectifs (début N5). Toujours sans kanji à l'écrit.
@@ -1175,6 +1210,19 @@ for g in GRADES:
             check_romaji(x["ex"], x["exr"], tag)
             if n <= 2 and RE_KANJI.search(x["ex"]): errors.append(f"{tag}: kanji au niveau {n}")
     if len(set(x["ex"] for x in g["exam"])) != len(g["exam"]): errors.append(f"{G}: deux items d'examen identiques")
+    exam_ex = set(x["ex"] for x in g["exam"])
+    for i, x in enumerate(g["drill"]):
+        tag = f"{G} entraînement {i + 1}"
+        if len(x["options"]) != 3 or len(set(x["options"])) != 3: errors.append(f"{tag}: il faut 3 options distinctes")
+        if not x.get("explain"): errors.append(f"{tag}: explication manquante")
+        if x["ex"] in lesson_ex or x["ex"] in exam_ex: errors.append(f"{tag}: ex identique à une leçon ou à l'examen")
+        if (x["q"], tuple(sorted(x["options"]))) in lesson_qo: errors.append(f"{tag}: question identique à une leçon")
+        if not RE_JP.match(jp_text(x["ex"])): errors.append(f"{tag}: ex contient autre chose que du japonais : {x['ex']}")
+        if not RE_ROMAJI.match(x["exr"].replace("___", "x")): errors.append(f"{tag}: exr pas en lettres latines")
+        if "___" in x["ex"] and "___" not in x["exr"]: errors.append(f"{tag}: trou absent du romaji")
+        check_romaji(x["ex"], x["exr"], tag)
+        if n <= 2 and RE_KANJI.search(x["ex"] + "".join(x["options"])): errors.append(f"{tag}: kanji au niveau {n}")
+    if len(set(x["ex"] for x in g["drill"])) != len(g["drill"]): errors.append(f"{G}: deux items d'entraînement identiques")
 
 blob = json.dumps([g for g in GRADES], ensure_ascii=False)
 if "—" in blob or "–" in blob: errors.append("tiret long ou demi-cadratin dans le contenu")
@@ -1362,7 +1410,8 @@ def exam_out(x, n):
 
 out_grades = [dict(n=g["n"], key=g["key"], name=g["name"], verb=g["verb"], kanji=g["kanji"], color=g["color"], levels=g["levels"],
                    intro=g["intro"], lessons=[lesson_out(x, g["n"]) for x in g["lessons"]],
-                   exam={"kind": "quiz", "pass": 12, "items": [exam_out(x, g["n"]) for x in g["exam"]]}) for g in GRADES]
+                   exam={"kind": "quiz", "pass": 12, "items": [exam_out(x, g["n"]) for x in g["exam"]]},
+                   **({"drill": [dict(exam_out(x, g["n"]), explain=readable(x["explain"])) for x in g["drill"]]} if g["drill"] else {})) for g in GRADES]
 cursus = dict(name="Voie du japonais", kanji="日", color="--jp", stat="lang", lang="jp", diploma="免許皆伝",
               doneMsg="Voie du japonais : tu tiens une conversation simple et polie", grades=out_grades)
 js = ("// Voie du japonais : 5 niveaux (hiragana et survie → conversation N4), 10 unités de 3 leçons (comprendre, grammaire, oral), un examen de passage par niveau.\n"

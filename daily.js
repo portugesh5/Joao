@@ -371,8 +371,26 @@
       <p class="fsub">${esc(q.fr)}</p>
       <details><summary>Une structure qui marche</summary><p>${esc(q.tip)}</p><p class="fsub">${esc(q.key)}</p></details>
       <textarea id="iqa" rows="6" placeholder="Answer in English, 4 to 6 sentences. Dictate it with the microphone of your keyboard.">${esc(prev ? prev.a : "")}</textarea>
+      <button class="btn ghost" id="iqmic" style="width:100%">🎙 Dicter en anglais</button><p class="note" id="iqmicn" hidden></p>
       <button class="btn" id="iqok" style="background:var(--ai)">Enregistrer ma réponse</button>
       <p class="note">Je relis tes réponses le dimanche et je te renvoie un retour dans le Radar (onglet Moi › Carrière).</p>`, "--ai");
+    // Revue du 2026-12-20 : 1 seule réponse d'entretien en 3 semaines, et João dicte plus qu'il ne tape.
+    // Dictée en anglais (en-GB) qui s'ajoute au texte déjà écrit ; sans reconnaissance vocale, on renvoie au micro du clavier.
+    { const R = window.SpeechRecognition || window.webkitSpeechRecognition, mb = document.querySelector("#sheet-body #iqmic"),
+        ta = document.querySelector("#sheet-body #iqa"), nt = document.querySelector("#sheet-body #iqmicn");
+      let rec = null;
+      mb.onclick = () => {
+        if (rec) { rec.stop(); return; }
+        if (!R) { nt.hidden = false; nt.textContent = "Ton navigateur ne fait pas la dictée intégrée : touche le 🎤 de ton clavier (langue anglaise) et parle."; ta.focus(); return; }
+        try {
+          const base = ta.value.trim(); rec = new R(); rec.lang = "en-GB"; rec.interimResults = true; rec.continuous = true;
+          mb.textContent = "⏹ Arrêter la dictée"; mb.classList.add("rec");
+          rec.onresult = e => { const t = [...e.results].map(x => x[0].transcript).join(" ").trim(); ta.value = (base ? base + " " : "") + t; };
+          const end = () => { rec = null; mb.textContent = "🎙 Dicter en anglais"; mb.classList.remove("rec"); };
+          rec.onend = end; rec.onerror = () => { end(); nt.hidden = false; nt.textContent = "Micro refusé : autorise-le, ou écris."; };
+          rec.start(); APP().track("interview:voice");
+        } catch { rec = null; ta.focus(); }
+      }; }
     document.querySelector("#sheet-body #iqok").onclick = () => {
       const v = document.querySelector("#sheet-body #iqa").value.trim(); if (v.length < 20) return;
       st.interview[today()] = { id: q.id, q: q.q, a: v }; APP().markDone("en"); APP().track("interview"); APP().save();
