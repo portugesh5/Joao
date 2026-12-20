@@ -211,7 +211,8 @@ ${CFG.css || ""}`;
     const ox = fresh ? Math.max(0, Math.min(r.width, last.x - r.left)) : r.width / 2;
     const oy = fresh ? Math.max(0, Math.min(r.height, last.y - r.top)) : r.height;
     const keep = panel.style.transformOrigin; panel.style.transformOrigin = `${ox}px ${oy}px`;
-    const a = anim(panel, [{ scale: ".35", opacity: 0, filter: "blur(4px)" }, { scale: "1.015", opacity: 1, filter: "blur(0)", offset: .7 }, { scale: "1", opacity: 1, filter: "none" }], { duration: 380, easing: "cubic-bezier(.2,.9,.3,1)" });
+    // v9.1 (João : « un zoom pas très agréable ») : la feuille part du doigt mais sans grossir de loin ni flouter (.94 → 1).
+    const a = anim(panel, [{ scale: ".94", opacity: 0 }, { scale: "1", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" });
     if (a) a.onfinish = () => { panel.style.transformOrigin = keep; };
   }
   function popCheck(el) { for (const p of POPS) { if (el.matches && el.matches(p.watch) && !el.hidden) popFrom(p.panel ? el.querySelector(p.panel) : el.firstElementChild || el); } }

@@ -65,10 +65,11 @@
   const sheet = $("#sheet"), body = $("#sheet-body");
   function open(html, color) {
     body.style.setProperty("--c", `var(${color || "--work"})`);
+    sheet.querySelectorAll(":scope > .pk-pop").forEach(n => n.remove()); // v9.1 : un pop-up de combat ne survit jamais à l'écran suivant
     body.innerHTML = html; sheet.hidden = false;
   }
   sheet.addEventListener("click", e => { if (e.target.closest("[data-close]")) sheet.hidden = true; });
-  const close = () => { sheet.hidden = true; };
+  const close = () => { sheet.hidden = true; sheet.querySelectorAll(":scope > .pk-pop").forEach(n => n.remove()); };
   let current = "home";
   const refresh = () => { if (sheet.hidden) { if (document.body.classList.contains("t-kiosk") && window.TOME) window.TOME.kiosque(); else if (document.body.classList.contains("k-tableau") && window.KEIKO) window.KEIKO.tableau(); else if (tabs[current]) tabs[current](); } renderStreak(); };
   window.APP = { store, save, saveLocal, today, markDone, open, close, track, refresh, streak: streakInfo };

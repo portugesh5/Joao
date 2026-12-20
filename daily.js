@@ -216,6 +216,7 @@
         <p class="task">${esc(l.q)}</p>
         <div class="opts ${l.want ? "codeopts" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div>
         ${(a.hints || 0) > 0 && l.options.length > 2 ? `<button class="btn ghost" id="dhint">💡 Utiliser un indice (${a.hints})</button>` : ""}<div id="dfb"></div>`, "--accent");
+      { const pn = document.querySelector("#sheet .sheet-panel"); if (pn) pn.scrollTop = 0; }
       const sy = document.querySelector("#sheet-body #dsay"); if (sy) sy.onclick = () => window.LANG && window.LANG.say(R.cid, l.ex);
       const hb = document.querySelector("#sheet-body #dhint");
       if (hb) hb.onclick = () => { const wrong = [...document.querySelectorAll("#sheet-body [data-o]")].filter(x => +x.dataset.o !== l.answer && !x.disabled); if (!wrong.length) return; const w = wrong[Math.floor(Math.random() * wrong.length)]; w.disabled = true; w.style.opacity = ".3"; a.hints--; APP().save(); APP().track("hint"); hb.remove(); };
@@ -229,8 +230,11 @@
         document.querySelector("#sheet-body #dfoe .hp i").style.width = hp2.foeHp + "%";
         document.querySelector("#sheet-body #dme .hp i").style.width = hp2.meHp + "%";
         if (tgt) { tgt.classList.add("hit"); tgt.insertAdjacentHTML("beforeend", `<span class="hitfx">${good ? "バキッ！" : "ドカッ！"}</span>`); }
-        document.querySelector("#sheet-body #dfb").innerHTML = `<p class="note">${good ? "✓ Coup critique !" : "✗ Il encaisse. Cette question revient demain."} ${(R.cid === "nl" || R.cid === "jp") && l.title ? `<b>${esc(l.title)}${/[.!?…]$/.test(l.title) ? "" : "."}</b> ` : ""}${esc(l.explain || "")}${gain ? ` <b>${esc(gain)}</b>` : ""}</p>${!good && window.RECALL && R.kind !== "c" ? window.RECALL.review(l, R.cid, { noBase: baseShown }) : ""}<button class="btn" id="dnext">${D.i < D.q.length ? "Question suivante" : "Fin du combat"}</button>`;
-        document.querySelector("#sheet-body #dnext").onclick = show;
+        // v9.1 (João) : le retour s'ouvre en pop-up (bonne réponse, explication, « Revoir la notion »), puis OK = question suivante.
+        const LGQ = R.cid === "nl" || R.cid === "jp", fb = { good, id: "dnext", answer: l.options[l.answer], code: !!l.want, want: l.want, title: LGQ ? l.title : "", explain: l.explain, gain,
+          sub: good ? "Coup critique !" : "Il encaisse. Cette question revient demain.", review: !good && window.RECALL && R.kind !== "c" ? window.RECALL.review(l, R.cid, { noBase: baseShown }) : "", ok: show };
+        if (window.ISLES && window.ISLES.pop) setTimeout(() => window.ISLES.pop(fb), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420);
+        else { document.querySelector("#sheet-body #dfb").innerHTML = `<p class="note">${good ? "✓" : "✗"} ${esc(l.explain || "")}</p><button class="btn" id="dnext">OK</button>`; document.querySelector("#sheet-body #dnext").onclick = show; }
       });
     };
     const finish = () => {

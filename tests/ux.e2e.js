@@ -33,7 +33,7 @@ const play=async(good)=>{
       return {a:l.answer,n:l.options.length}});
     const pick=good?ans.a:(ans.a+1)%ans.n;
     await p.click(`#sheet-body [data-o="${pick}"]`);await p.waitForTimeout(120);
-    await p.click("#sheet-body #dnext");await p.waitForTimeout(150);
+    await p.click("#sheet #dnext");await p.waitForTimeout(150);
   }
 };
 const r0=await p.evaluate(()=>{APP.store.daily=null;const a=ARENA._A();return {ryo:a.ryo,food:a.food}});

@@ -201,6 +201,34 @@
     if (W) return `<img class="isl-img wild" src="img/${esc(W)}" alt="${esc(w.n)}" style="width:${size}px;height:${size}px">`;
     return AR() ? AR().foeSvg({ n: w.n, s: "", c: w.c, k: w.k }, size) : "";
   }
+  // v9.1 (João : « un pop-up avec la réponse, puis OK, puis la question suivante ») : le retour d'un coup s'ouvre en pop-up
+  // au-dessus du combat (dans #sheet, hors du panneau qui défile) : juste ou la bonne réponse, l'explication, le résultat du code,
+  // « Revoir la notion » après une erreur, et UN bouton OK qui passe à la suite. Aucune avance minutée. Partagé avec daily.js.
+  const RMQ = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function pop(o) {
+    const sh = document.getElementById("sheet"); if (!sh) return;
+    sh.querySelectorAll(":scope > .pk-pop").forEach(n => n.remove());
+    const ans = o.answer == null ? "" : String(o.answer), code = o.code || /\n/.test(ans);
+    const el = document.createElement("div");
+    el.className = "pk-pop " + (o.good ? "good" : "bad"); el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "pkpop-h");
+    el.innerHTML = `<div class="pk-pop-c">
+      <p class="pk-pop-h" id="pkpop-h">${o.good ? "✓ Juste !" : "✗ Pas cette fois"}${o.sub ? `<small>${esc(o.sub)}</small>` : ""}</p>
+      ${ans ? `<p class="pk-pop-l">${o.good ? "Ta réponse" : "La bonne réponse était"}</p>${code ? `<pre class="codeblk pk-pop-a">${esc(ans)}</pre>` : `<p class="pk-pop-a">${esc(ans)}</p>`}` : ""}
+      ${o.title ? `<p class="pk-pop-t">${esc(o.title)}${/[.!?…]$/.test(o.title) ? "" : "."}</p>` : ""}
+      ${o.explain ? `<p class="pk-pop-x">${esc(o.explain)}</p>` : ""}
+      ${o.want ? `<p class="pk-pop-l">Résultat du code</p><pre class="codeblk want">${esc(o.want)}</pre>` : ""}
+      ${o.gain ? `<p class="pk-pop-g">${esc(o.gain)}</p>` : ""}${o.review || ""}
+      <button class="btn big pk-pop-ok" id="${esc(o.id || "pkok")}">${esc(o.label || "OK")}</button></div>`;
+    sh.appendChild(el);
+    const b = el.querySelector(".pk-pop-ok");
+    b.onclick = () => { el.remove(); if (o.ok) o.ok(); };
+    try { b.focus({ preventScroll: true }); } catch (e) {}
+    return el;
+  }
+  // Petit temps pour voir le coup porter (pas d'avance : la suite attend toujours OK). Rien en « réduire les animations ».
+  const popSoon = o => setTimeout(() => pop(o), RMQ() ? 0 : 420);
+  const topOfSheet = () => { const p = document.querySelector("#sheet .sheet-panel"); if (p) p.scrollTop = 0; };
+
   // opt.lessons (v8.1) = combat du bloc : les leçons du niveau qu'on vient de finir (+ leurs mots en langue), puis opt.next.
   function battle(cid, opt) {
     opt = opt || {};
@@ -231,6 +259,7 @@
           <p class="task">${esc(l.q)}</p></div>
         <div class="pk-moves ${l.want || order.some(j => String(l.options[j]).length > 26) ? "long" : ""}">${order.map(j => `<button class="opt" data-o="${j}">${esc(l.options[j])}</button>`).join("")}</div>
         <div id="pkfb"></div></div>`, "--accent");
+      topOfSheet();
       const sy = document.querySelector("#sheet-body #pksay"); if (sy) { sy.onclick = () => window.LANG && window.LANG.say(cid, l.ex); setTimeout(() => sy.onclick(), 300); }
       document.querySelectorAll("#sheet-body [data-o]").forEach(b => b.onclick = () => {
         const good = +b.dataset.o === l.answer; log.push({ l, ok: good }); i++;
@@ -247,8 +276,9 @@
         document.querySelector(`#sheet-body .pk-box.${good ? "foe" : "me"} .pk-hp`).className = `pk-hp ${hpc(good ? fh : me)}`;
         document.querySelector(`#sheet-body .pk-box.${good ? "foe" : "me"} .pk-hp i`).style.width = (good ? fh : me) + "%";
         vib(good ? [15, 30, 15] : 40);
-        document.querySelector("#sheet-body #pkfb").innerHTML = `<p class="note">${good ? `✓ ${esc(sp.n)} attaque ! C'est super efficace.${l._rev ? " Révision comptée : cette notion s'ancre." : ""}` : `✗ ${esc(foe.n)} riposte. Cette notion revient dans tes révisions.`} ${LGQ && l.title ? `<b>${esc(l.title)}${/[.!?…]$/.test(l.title) ? "" : "."}</b> ` : ""}${esc(l.explain || "")}</p>${!good && window.RECALL ? window.RECALL.review(l, cid) : ""}<button class="btn" id="pknext">${fh <= 0 || me <= 0 ? "Fin du combat" : "Continuer"}</button>`;
-        document.querySelector("#sheet-body #pknext").onclick = show;
+        popSoon({ good, id: "pknext", answer: l.options[l.answer], code: !!l.want, want: l.want, title: LGQ ? l.title : "", explain: l.explain,
+          sub: good ? `${sp.n} attaque ! C'est super efficace.${l._rev ? " Révision comptée : cette notion s'ancre." : ""}` : `${foe.n} riposte. Cette notion revient dans tes révisions.`,
+          review: !good && window.RECALL ? window.RECALL.review(l, cid) : "", ok: show });
       });
     };
     const end = () => {
@@ -275,5 +305,5 @@
   function ready() { const a = A(), done = a.done || {}, t = today(); return ORDER.filter(cid => (window.CURSUS || {})[cid]).map(cid => { const c = window.CURSUS[cid];
     const L = c.grades.flatMap(g => g.lessons.filter(l => done[l.id] && l.quiz && !l.speak)), due = L.filter(l => a.rev && a.rev[l.id] && a.rev[l.id].due <= t).length;
     return { cid, k: c.kanji || "", n: c.name.replace(/^Voie (du |de l'|des |de la |de )/, ""), n2: L.length, due }; }).filter(x => x.n2 > 0).sort((x, y) => y.due - x.due); }
-  window.ISLES = { ready, map, wire, open, battle, state, PAIR, CHAMPS, champ, champArt, champHead, WILD, TIER };
+  window.ISLES = { pop, ready, map, wire, open, battle, state, PAIR, CHAMPS, champ, champArt, champHead, WILD, TIER };
 })();

@@ -29,19 +29,19 @@ await shot("ctx","#sheet-body .rc-ctx");
 // Erreur : « Revoir la notion » se déplie sur place, le combat continue
 const wrong=(q1.l.answer+1)%q1.l.n;
 const ryo0=await p.evaluate(()=>ARENA._A().ryo);
-await p.click(`#sheet-body [data-o="${wrong}"]`);await p.waitForTimeout(400);
-ok(!!(await p.$("#sheet-body .rc-rev summary")),"après une erreur : bouton « 📖 Revoir la notion »");
-await p.click("#sheet-body .rc-rev summary");await p.waitForTimeout(300);
-const rv=await p.evaluate(()=>{const d=document.querySelector("#sheet-body .rc-rev");return {open:d.open,h:(d.querySelector(".rc-h")||{}).textContent||"",code:!!d.querySelector("pre.codeblk"),next:!!document.querySelector("#sheet-body #pknext"),pk:!!document.querySelector("#sheet-body .pk-field")}});
+await p.click(`#sheet-body [data-o="${wrong}"]`);await p.waitForTimeout(800);
+ok(!!(await p.$("#sheet .pk-pop .rc-rev summary")),"après une erreur : bouton « 📖 Revoir la notion »");
+await p.click("#sheet .rc-rev summary");await p.waitForTimeout(300);
+const rv=await p.evaluate(()=>{const d=document.querySelector("#sheet .rc-rev");return {open:d.open,h:(d.querySelector(".rc-h")||{}).textContent||"",code:!!d.querySelector("pre.codeblk"),next:!!document.querySelector("#sheet #pknext"),pk:!!document.querySelector("#sheet-body .pk-field")}});
 ok(rv.open&&/学 Cours ·/.test(rv.h)&&rv.code,"la notion s'ouvre : fiche du Cours du niveau, avec son exemple ("+rv.h+")");
-ok(rv.next&&rv.pk,"on reste dans le combat (bouton « Continuer » toujours là)");
+ok(rv.next&&rv.pk,"on reste dans le combat (pop-up, bouton « OK » toujours là)");
 ok(await p.evaluate(()=>!APP.store.coursSeen||!Object.keys(APP.store.coursSeen).length),"revoir la notion ne coche pas « Cours lu » (barres honnêtes)");
 ok(await p.evaluate(r=>ARENA._A().ryo===r,ryo0),"aucune récompense touchée par l'erreur");
 await shot("revoir","#sheet-body .rc-rev");
 // Bonne réponse : pas de bouton
-await p.click("#sheet-body #pknext");await p.waitForTimeout(400);
+await p.click("#sheet #pknext");await p.waitForTimeout(400);
 const q2=await p.evaluate(()=>{const h=document.querySelector("#sheet-body .pk-q h4");if(!h)return null;const t=document.querySelector("#sheet-body .pk-q .task").textContent;const l=CURSUS.sql.grades[0].lessons.find(x=>x.title===h.textContent&&x.q===t);return l?l.answer:null});
-if(q2!=null){await p.click(`#sheet-body [data-o="${q2}"]`);await p.waitForTimeout(400);ok(!(await p.$("#sheet-body .rc-rev")),"bonne réponse : pas de « Revoir la notion »")}
+if(q2!=null){await p.click(`#sheet-body [data-o="${q2}"]`);await p.waitForTimeout(800);ok(!!(await p.$("#sheet .pk-pop"))&&!(await p.$("#sheet .rc-rev")),"bonne réponse : pas de « Revoir la notion »")}
 await p.evaluate(()=>APP.close());
 
 // ---------- 2 Langue : le mot et sa phrase d'origine, jamais la traduction ----------
@@ -68,8 +68,8 @@ await p.evaluate(()=>{const a=ARENA._A();a.dretry=[];a.rev=a.rev||{};CURSUS.sql.
 const d1=await p.evaluate(()=>{const st=document.querySelector("#sheet-body .stype").textContent,c=document.querySelector("#sheet-body .rc-ctx");const it=APP.store.daily.q[APP.store.daily.i];const id=it.ref.split(":")[1];
   const l=Object.values(CURSUS).flatMap(c=>c.grades.flatMap(g=>g.lessons)).find(x=>x.id===id);return {st,c:c&&c.textContent,ans:l?l.answer:0,n:l?l.options.length:3}});
 ok(/Round 1/.test(d1.st)&&d1.c&&/Vu le 14\/12 · SQL Débutant/.test(d1.c),"Combat du jour round 1 : « "+(d1.c||"").trim()+" »");
-await p.click(`#sheet-body [data-o="${(d1.ans+1)%d1.n}"]`);await p.waitForTimeout(400);
-ok(!!(await p.$("#sheet-body .rc-rev"))&&!!(await p.$("#sheet-body #dnext")),"erreur au Combat du jour : « Revoir la notion », la suite reste là");
+await p.click(`#sheet-body [data-o="${(d1.ans+1)%d1.n}"]`);await p.waitForTimeout(800);
+ok(!!(await p.$("#sheet .pk-pop .rc-rev"))&&!!(await p.$("#sheet .pk-pop #dnext")),"erreur au Combat du jour : « Revoir la notion », la suite reste là");
 await p.evaluate(()=>APP.close());
 
 // ---------- 4 Révisions dues (🔁 Révision) ----------

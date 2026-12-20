@@ -128,24 +128,35 @@ html.vv-back::view-transition-old(root){animation-name:vvOutR}html.vv-back::view
       if (a) a.onfinish = () => s.remove(); else s.remove();
     }
   }
-  function flash(color) { if (RM) return; const f = document.createElement("div"); f.className = "vv-flash"; f.style.background = color; document.body.appendChild(f); const a = anim(f, [{ opacity: .55 }, { opacity: 0 }], { duration: 260, easing: "ease-out", fill: "forwards" }); if (a) a.onfinish = () => f.remove(); else f.remove(); }
+  function flash(color) { // gardé pour compatibilité ; plus appelé en combat (v9.1)
+    if (RM) return; const f = document.createElement("div"); f.className = "vv-flash"; f.style.background = color; document.body.appendChild(f); const a = anim(f, [{ opacity: .55 }, { opacity: 0 }], { duration: 260, easing: "ease-out", fill: "forwards" }); if (a) a.onfinish = () => f.remove(); else f.remove(); }
   function shake(el, power) {
     if (RM || !el) return; const p = power || 8;
     anim(el, [{ translate: "0 0" }, { translate: `${-p}px ${p / 2}px` }, { translate: `${p}px ${-p / 2}px` }, { translate: `${-p / 2}px ${p / 3}px` }, { translate: `${p / 3}px 0` }, { translate: "0 0" }], { duration: 340, easing: "ease-out" });
   }
+  // v9.1 (João : « des flashs en arrière-plan ») : plus aucun flash plein écran. La lueur reste sur la case touchée, douce,
+  // et c'est le terrain du combat qui tremble un peu, pas toute la feuille.
+  function glow(target, color) {
+    if (RM || !target) return; const r = target.getBoundingClientRect(); if (!r.width) return;
+    const f = document.createElement("div"); f.className = "vv-flash";
+    Object.assign(f.style, { inset: "auto", left: r.left - 12 + "px", top: r.top - 12 + "px", width: r.width + 24 + "px", height: r.height + 24 + "px", borderRadius: "50%", background: `radial-gradient(closest-side,${color},transparent)` });
+    document.body.appendChild(f);
+    const a = anim(f, [{ opacity: .45 }, { opacity: 0 }], { duration: 320, easing: "ease-out", fill: "forwards" }); if (a) a.onfinish = () => f.remove(); else f.remove();
+  }
+  const field = t => (t && t.closest && t.closest(".pk-field,.dfight,.fight")) || t;
   function hit(target, good) {
     const r = target.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    sparks(x, y, good ? ["#ffd36b", "#ff9142", "#fff"] : ["#ff5e62", "#ff9fb8", "#fff"], good ? 16 : 10);
-    shake($("#sheet .sheet-panel") || document.body, good ? 7 : 11);
-    flash(good ? "radial-gradient(circle at " + x + "px " + y + "px,rgba(255,240,200,.9),transparent 55%)" : "radial-gradient(circle,transparent 45%,rgba(229,72,77,.55))");
-    anim(target, [{ filter: "brightness(2.2) saturate(0)" }, { filter: "none" }], { duration: 260 });
+    sparks(x, y, good ? ["#ffd36b", "#ff9142", "#fff"] : ["#ff5e62", "#ff9fb8", "#fff"], good ? 14 : 8);
+    shake(field(target), good ? 4 : 5);
+    glow(target, good ? "rgba(255,236,190,.9)" : "rgba(229,72,77,.6)");
+    anim(target, [{ filter: "brightness(1.35)" }, { filter: "none" }], { duration: 260 });
   }
   function ko() {
     if (RM) return; const k = document.createElement("div"); k.className = "vv-ko"; k.textContent = "K.O.!"; document.body.appendChild(k);
-    flash("rgba(255,255,255,.9)"); shake($("#sheet .sheet-panel"), 14);
+    shake(field($("#sheet-body #pkf,#sheet-body #dfoe")) || $("#sheet .sheet-panel"), 6);
     const a = anim(k, [{ transform: "translate(-50%,-50%) scale(3) rotate(-8deg)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(.9) rotate(-4deg)", opacity: 1, offset: .25 }, { transform: "translate(-50%,-50%) scale(1) rotate(-4deg)", opacity: 1, offset: .8 }, { transform: "translate(-50%,-60%) scale(1.05) rotate(-4deg)", opacity: 0 }], { duration: 1300, easing: "ease-out", fill: "forwards" });
     if (a) a.onfinish = () => k.remove(); else k.remove();
-    const r = k.getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2, ["#ffd36b", "#ff5e62", "#7b5cff", "#fff"], 28);
+    const r = k.getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2, ["#ffd36b", "#ff5e62", "#7b5cff", "#fff"], 20);
   }
 
   /* ---------- 6 Archipel ---------- */
@@ -159,7 +170,8 @@ html.vv-back::view-transition-old(root){animation-name:vvOutR}html.vv-back::view
     const isp = e.target.closest && e.target.closest(".isl-art .isp"); if (!isp || RM) return;
     const m = isp.closest(".isl-art"), r = m.getBoundingClientRect(), ir = isp.getBoundingClientRect();
     m.style.transformOrigin = `${ir.left + ir.width / 2 - r.left}px ${ir.top + ir.height / 2 - r.top}px`;
-    zoomed = anim(m, [{ transform: "scale(1)" }, { transform: "scale(1.45)" }], { duration: 520, easing: "cubic-bezier(.3,.9,.3,1)", fill: "forwards" });
+    // v9.1 (João : « un zoom sur la case pas très agréable ») : la caméra s'approche à peine (×1,06 au lieu de ×1,45).
+    zoomed = anim(m, [{ transform: "scale(1)" }, { transform: "scale(1.06)" }], { duration: 360, easing: "cubic-bezier(.3,.9,.3,1)", fill: "forwards" });
   }, true);
   function unzoom() { if (!zoomed) return; const z = zoomed; zoomed = null; z.reverse(); z.onfinish = () => z.cancel(); }
 
