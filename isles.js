@@ -225,7 +225,7 @@
           <div class="pk-me" id="pkm">${mon(s, 110, true)}</div>
           <div class="pk-box me"><b>${esc(sp.n)}</b><span>Niv. ${s.lv}</span><i class="pk-hp ${hpc(me)}"><i style="width:${me}%"></i></i><small>${me} / 100</small></div>
         </div>
-        <div class="pk-q"><p class="stype">${i === 0 ? `${blk ? "Combat du bloc · " : ""}Un ${esc(foe.n)} sauvage apparaît ! ${foe.tier > 1 ? `(${TI.n.toLowerCase()})` : ""}` : `${blk ? "Combat du bloc · " : ""}Tour ${i + 1}`} · Que fait ${esc(sp.n)} ?</p>
+        <div class="pk-q"><p class="stype">${i === 0 ? `${blk ? "Combat du bloc · " : ""}Un ${esc(foe.n)} sauvage apparaît ! ${foe.tier > 1 ? `(${TI.n.toLowerCase()})` : ""}` : `${blk ? "Combat du bloc · " : ""}Tour ${i + 1}`} · Que fait ${esc(sp.n)} ?</p>${window.RECALL ? window.RECALL.ctx(l, cid) : ""}
           ${l.title && !LGQ ? `<h4>${esc(l.title)}</h4>` : ""}${LGQ && l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}<button class="say big" id="pksay">🔊 Écouter</button>` : ""}${window.QCODE ? window.QCODE(l) : ""}
           ${l.want ? `<p class="fsub">Résultat attendu</p><pre class="codeblk want">${esc(l.want)}</pre>` : ""}
           <p class="task">${esc(l.q)}</p></div>
@@ -247,7 +247,7 @@
         document.querySelector(`#sheet-body .pk-box.${good ? "foe" : "me"} .pk-hp`).className = `pk-hp ${hpc(good ? fh : me)}`;
         document.querySelector(`#sheet-body .pk-box.${good ? "foe" : "me"} .pk-hp i`).style.width = (good ? fh : me) + "%";
         vib(good ? [15, 30, 15] : 40);
-        document.querySelector("#sheet-body #pkfb").innerHTML = `<p class="note">${good ? `✓ ${esc(sp.n)} attaque ! C'est super efficace.${l._rev ? " Révision comptée : cette notion s'ancre." : ""}` : `✗ ${esc(foe.n)} riposte. Cette notion revient dans tes révisions.`} ${LGQ && l.title ? `<b>${esc(l.title)}${/[.!?…]$/.test(l.title) ? "" : "."}</b> ` : ""}${esc(l.explain || "")}</p><button class="btn" id="pknext">${fh <= 0 || me <= 0 ? "Fin du combat" : "Continuer"}</button>`;
+        document.querySelector("#sheet-body #pkfb").innerHTML = `<p class="note">${good ? `✓ ${esc(sp.n)} attaque ! C'est super efficace.${l._rev ? " Révision comptée : cette notion s'ancre." : ""}` : `✗ ${esc(foe.n)} riposte. Cette notion revient dans tes révisions.`} ${LGQ && l.title ? `<b>${esc(l.title)}${/[.!?…]$/.test(l.title) ? "" : "."}</b> ` : ""}${esc(l.explain || "")}</p>${!good && window.RECALL ? window.RECALL.review(l, cid) : ""}<button class="btn" id="pknext">${fh <= 0 || me <= 0 ? "Fin du combat" : "Continuer"}</button>`;
         document.querySelector("#sheet-body #pknext").onclick = show;
       });
     };

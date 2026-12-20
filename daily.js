@@ -200,12 +200,13 @@
       const it = D.q[D.i], R = resolve(it.ref);
       if (!R) { D.i++; APP().save(); return show(); }
       const l = R.l, order = shuffle(l.options.map((_, j) => j)), hp = hpBars(D);
+      const baseShown = !!(l.base && R.kind === "l" && (it.r === 2 || it.r === 5) && !a.done[l.id]);
       APP().open(`<div class="dfight">
           <div class="dside" id="dme">${(window.MOSHO.art || window.MOSHO.draw)(a, lv, 72)}<div class="hp"><i style="width:${hp.meHp}%"></i></div></div>
           <div class="vs">VS</div>
           <div class="dside" id="dfoe">${AR().foeSvg(f, 66)}<div class="hp foe"><i style="width:${hp.foeHp}%"></i></div></div>
         </div>
-        <p class="stype">${ROUNDS[it.r]} · ${D.i + 1}/${D.q.length}</p>
+        <p class="stype">${ROUNDS[it.r]} · ${D.i + 1}/${D.q.length}</p>${window.RECALL && R.kind !== "c" ? window.RECALL.ctx(l, R.cid) : ""}
         <h3>${esc(R.cid === "nl" || R.cid === "jp" ? "Langue · " + (R.cid === "nl" ? "néerlandais" : "japonais") : l.title || (R.kind === "d" ? "Question inédite" : ""))}</h3>
         ${R.kind === "c" ? `<p class="fsub">${esc((window.CASE_CATS || {})[l.cat] || "Cas")}</p><div class="base">${esc(l.sit)}</div>` : ""}
         ${l.base && R.kind === "l" && (it.r === 2 || it.r === 5) && !a.done[l.id] ? `<div class="base">${esc(l.base)}</div>` : ""}
@@ -228,7 +229,7 @@
         document.querySelector("#sheet-body #dfoe .hp i").style.width = hp2.foeHp + "%";
         document.querySelector("#sheet-body #dme .hp i").style.width = hp2.meHp + "%";
         if (tgt) { tgt.classList.add("hit"); tgt.insertAdjacentHTML("beforeend", `<span class="hitfx">${good ? "バキッ！" : "ドカッ！"}</span>`); }
-        document.querySelector("#sheet-body #dfb").innerHTML = `<p class="note">${good ? "✓ Coup critique !" : "✗ Il encaisse. Cette question revient demain."} ${(R.cid === "nl" || R.cid === "jp") && l.title ? `<b>${esc(l.title)}${/[.!?…]$/.test(l.title) ? "" : "."}</b> ` : ""}${esc(l.explain || "")}${gain ? ` <b>${esc(gain)}</b>` : ""}</p><button class="btn" id="dnext">${D.i < D.q.length ? "Question suivante" : "Fin du combat"}</button>`;
+        document.querySelector("#sheet-body #dfb").innerHTML = `<p class="note">${good ? "✓ Coup critique !" : "✗ Il encaisse. Cette question revient demain."} ${(R.cid === "nl" || R.cid === "jp") && l.title ? `<b>${esc(l.title)}${/[.!?…]$/.test(l.title) ? "" : "."}</b> ` : ""}${esc(l.explain || "")}${gain ? ` <b>${esc(gain)}</b>` : ""}</p>${!good && window.RECALL && R.kind !== "c" ? window.RECALL.review(l, R.cid, { noBase: baseShown }) : ""}<button class="btn" id="dnext">${D.i < D.q.length ? "Question suivante" : "Fin du combat"}</button>`;
         document.querySelector("#sheet-body #dnext").onclick = show;
       });
     };

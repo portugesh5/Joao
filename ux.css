@@ -161,3 +161,40 @@ body.th-sh .ep-seg i.gift.on{background:#3fbf6f}
 body.th-sh .ep-gift.ok,body.th-sh .t-rs-gift{color:#11823f;font-style:italic;font-weight:900}
 body.th-sh .t-rs-bar .t-rs-g{background:#3fbf6f;border-radius:0}
 @media (prefers-reduced-motion:reduce){.ep-seg i.gift.on{animation:none}}
+
+/* ---------- 6 v9.0 « Reconnaître » (Nielsen : reconnaître plutôt que se souvenir) : rappel de contexte + « Revoir la notion » ---------- */
+.rc-ctx{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin:4px 0 6px!important;padding:4px 10px;border-radius:99px;width:fit-content;max-width:100%;font-size:12px;line-height:1.35;background:rgba(127,127,140,.12);opacity:.92}
+.rc-ctx .rc-k{font-size:11px}
+.rc-ctx .rc-t{font-weight:700;font-variant-numeric:tabular-nums}
+.rc-ctx .rc-t i{font-weight:500;opacity:.75}
+.rc-ctx .rc-ex{flex-basis:100%;font-weight:500;opacity:.85}
+.rc-ctx .rc-ex small{opacity:.75}
+.rc-ctx:has(.rc-ex){border-radius:12px}
+.rc-rev{margin:8px 0;border-radius:14px;background:rgba(127,127,140,.1)}
+.rc-rev summary{cursor:pointer;list-style:none;padding:10px 12px;font-weight:800;font-size:14px}
+.rc-rev summary::-webkit-details-marker{display:none}
+.rc-rev summary::after{content:"▾";float:right;opacity:.6;transition:transform .2s}
+.rc-rev[open] summary::after{transform:rotate(180deg)}
+.rc-body{padding:0 12px 10px;font-size:14px;animation:rcIn .25s ease-out both}
+.rc-body>div{margin:6px 0}
+.rc-body .rc-h{font-weight:800;font-size:12.5px;letter-spacing:.02em;opacity:.8}
+.rc-body pre.codeblk{margin:6px 0;font-size:12px;max-height:180px;overflow:auto}
+@keyframes rcIn{from{opacity:0;transform:translateY(-4px)}}
+/* Encre (sombre) */
+body:not(.th-kit):not(.th-sh) .rc-ctx{background:rgba(160,175,220,.14);color:#dfe4f5}
+body:not(.th-kit):not(.th-sh) .rc-rev{background:rgba(160,175,220,.1);color:#e6e9f5}
+/* Kit */
+body.th-kit .rc-ctx{background:rgba(31,43,74,.07);color:var(--k-navy,#1f2b4a)}
+body.th-kit .rc-rev{background:#fff;color:var(--k-navy,#1f2b4a);border:2px solid var(--k-navy,#1f2b4a);box-shadow:var(--k-shadow)}
+/* Néo : verre dépoli, pastille douce */
+body.th-kit.th-neo .rc-ctx{background:rgba(79,124,255,.1);color:#26335c;border:1px solid rgba(79,124,255,.18)}
+body.th-kit.th-neo .rc-rev{background:var(--neo-glass,rgba(255,255,255,.66));color:#16203a;border:1px solid rgba(255,255,255,.75);outline:1px solid var(--neo-line,rgba(31,43,74,.09));outline-offset:-1px;box-shadow:var(--neo-sh);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+body.th-kit.th-neo .rc-rev summary{color:#4f5cff}
+/* Shōnen 90 : encre noire, cases carrées */
+body.th-sh .rc-ctx{background:#fff;color:#111;border:2px solid #111;border-radius:6px;box-shadow:2px 2px 0 #111;opacity:1}
+body.th-sh .rc-ctx .rc-t{font-style:italic;font-weight:900}
+body.th-sh .rc-rev{background:#fff8ec;color:#111;border:2.5px solid #111;border-radius:8px;box-shadow:3px 3px 0 #111}
+body.th-sh .rc-rev summary{font-style:italic;font-weight:900}
+@media (prefers-reduced-motion:reduce){.rc-body{animation:none}}
+/* Shōnen 90 : la case de question du combat est blanche dans une feuille sombre, son texte reste à l'encre (lisible pour reconnaître) */
+body.th-sh #sheet-body .pk-q :is(h4,p:not(.stype),.fsub,.word,td:not(.nul)),body.th-sh #sheet-body .pk-q{color:#111}

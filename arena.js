@@ -904,7 +904,7 @@
       fails++;
       if (review && fails === 1) { const a = A(); a.rev[l.id] = { due: addDays(window.APP.today, 1), step: 0 }; save(); msg += " (Cette notion reviendra demain.)"; }
       out.innerHTML = `<div class="result"><h3>Pas encore</h3><p class="mono">${esc(msg)}</p>
-        ${fails >= 1 && l.hint && !(mode && mode.exam) ? `<details><summary>Indice</summary><p class="mono">${esc(l.hint)}</p></details>` : ""}</div>`;
+        ${fails >= 1 && l.hint && !(mode && mode.exam) ? `<details><summary>Indice</summary><p class="mono">${esc(l.hint)}</p></details>` : ""}</div>${review && window.RECALL ? window.RECALL.review(l, t.cursus, { noBase: !!l.base }) : ""}`;
     };
 
     if (l.speak) { speakLesson(t, l, i, success); out = document.querySelector("#sheet-body #out"); return; }
@@ -912,7 +912,7 @@
       const LG = t.lang;
       const order = l.options.map((_, j) => j).sort(() => Math.random() - .5);
       window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${review ? "🔁 Révision · " + esc(t.name) : custom ? "Défi aléatoire" : `${t.name} · ${i + 1}/${t.lessons.length}`}</div>
-        <h3>${LG ? `Leçon ${i + 1}` : esc(l.title)}</h3>
+        <h3>${LG ? `Leçon ${i + 1}` : esc(l.title)}</h3>${review && window.RECALL ? window.RECALL.ctx(l, t.cursus) : ""}
         ${l.base ? `<div class="base">${esc(l.base)}</div>` : ""}
         ${window.QCODE ? window.QCODE(l) : ""}
         ${l.ex ? `<p class="word lx">${esc(l.ex)}</p>${l.exr ? `<p class="fsub" style="text-align:center">${esc(l.exr)}</p>` : ""}${LG ? `<button class="say big" data-sayx="${esc(l.ex)}">🔊 Écouter</button>` : ""}` : ""}
@@ -934,7 +934,7 @@
 
     const lang = t.runner || k;
     window.APP.open(`<div class="tagline"><span class="kanji">${t.kanji}</span>${mode && mode.exam ? "📜 Examen de passage · " + esc(t.name) : review ? "🔁 Révision · " + esc(t.name) : custom ? "Défi aléatoire" : `${t.name} · ${i + 1}/${t.lessons.length}`}</div>
-      <h3>${esc(l.title)}</h3>
+      <h3>${esc(l.title)}</h3>${review && !(mode && mode.exam) && window.RECALL ? window.RECALL.ctx(l, t.cursus) : ""}
       ${l.base ? `<div class="base">${esc(l.base).replace(/\n/g, "<br>")}</div>` : ""}
       <p class="task"><b>Mission :</b> ${esc(l.task)}</p>
       <textarea id="code" class="code" rows="9" spellcheck="false" autocapitalize="off" autocorrect="off">${esc(l.starter)}</textarea>
