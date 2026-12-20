@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-19",
+  updated: "2026-12-20",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -43,13 +43,13 @@ window.CONTENT = {
         { h: "Ton geste", p: "Ton dernier cours de 2026 approche : choisis maintenant UN objectif pour ton kagami biraki à toi, au premier cours de janvier (une technique à revoir, une arme, une chute). Note-le dans le carnet d'aïkido de l'appli après le cours." }
       ]},
     { id: "fin", label: "Finance", sfx: "チャリン", icon: "金", color: "--fin",
-      title: "La taxe boursière : 0,12 % ou 1,32 %, selon une case",
-      teaser: "La TOB, le petit frais belge qui change selon le type de fonds.",
+      title: "Gouvernement tombé : ce qui continue, ce qui gèle",
+      teaser: "Affaires courantes et douzièmes provisoires, expliqués simplement.",
       items: [
-        { h: "C'est quoi", p: "En Belgique, chaque achat et chaque vente en bourse paie la taxe sur les opérations de bourse (TOB). Le taux dépend de ce que tu achètes : 0,35 % pour une action, 0,12 % pour la plupart des ETF, 1,32 % pour certains fonds de capitalisation. Plafonds par opération : 1 300 €, 1 600 € et 4 000 €. (sources : Curvo, guide TOB du 3 novembre 2026 ; KBC, aperçu des taxes boursières, juillet 2026)" },
-        { h: "Le piège de la case", p: "Pour un ETF de capitalisation, tout dépend de son enregistrement : enregistré dans un autre pays de l'EEE, c'est 0,12 % ; enregistré en Belgique, 1,32 %. Sur 3 000 €, ça fait 3,60 € ou 39,60 €, à chaque achat et à chaque vente. Même produit en apparence, un champ de métadonnée différent : c'est du data quality appliqué à ton argent." },
-        { h: "Courtier étranger", p: "Les courtiers belges retiennent et déclarent la TOB eux-mêmes. Avec certains courtiers étrangers, c'est à toi de la déclarer et de la payer, avant le dernier jour ouvrable du 2e mois qui suit l'opération (source : Curvo). Les règles peuvent changer : vérifie toujours sur le site du SPF Finances." },
-        { h: "Ton geste", p: "Si tu investis déjà, regarde un relevé d'opération et trouve la ligne TOB : quel taux, et est-ce que ton courtier l'a payée pour toi ? Juste pour comprendre ta facture, la décision reste la tienne." }
+        { h: "Ce qui s'est passé", p: "Le 12 décembre 2026, le Roi a accepté la démission du gouvernement De Wever, faute d'accord sur le budget 2027 (objectif : environ 10 milliards d'économies d'ici 2029). Le gouvernement reste en place « en affaires courantes ». Des élections anticipées demandent un vote de dissolution à la Chambre (au moins 76 députés sur 150), puis un scrutin dans les 40 jours. (sources : L'Avenir/Belga, 12 décembre ; Les Frontaliers, 14 décembre 2026)" },
+        { h: "Affaires courantes", p: "Ce statut n'est écrit dans aucune loi, c'est une coutume. Le gouvernement gère le quotidien, les dossiers déjà en cours et les urgences, mais ne lance rien de neuf qui engage l'État durablement. Sur la table des ministres, 52 points ont été gelés d'un coup. (source : RTBF, 13 décembre 2026)" },
+        { h: "Les douzièmes provisoires", p: "Sans budget voté, l'État dépense chaque mois un douzième du dernier budget validé, à partir de janvier, pour janvier à mars 2027 d'abord. Salaires des fonctionnaires, pensions, soins de santé et allocations continuent, les impôts existants sont toujours perçus, mais pas de nouvelles dépenses. Les projets de gel de l'indexation et de hausse de la TVA (21 à 22 %) ont été abandonnés pendant les négociations. (sources : RTBF ; VRT NWS, 5 novembre ; L'Avenir/Belga)" },
+        { h: "Ton geste", p: "C'est un cas réel de « mode dégradé » : le système tourne sur la dernière version validée en attendant la suivante, comme une migration qui garde l'ancien système en lecture. Pour ton argent, rien ne bouge tout seul : quand une mesure te concerne (pension, impôt), vérifie si elle a été VOTÉE ou seulement annoncée avant d'y croire." }
       ],
       note: "Infos éducatives, pas un conseil financier." },
     { id: "fun", label: "Fun fact", sfx: "ワクワク", icon: "楽", color: "--fun",

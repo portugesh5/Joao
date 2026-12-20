@@ -78,7 +78,9 @@ window.LANGS = {
     { w: "夜行列車", r: "yakō ressha", f: "le train de nuit (yoru = nuit, kō = aller, ressha = train)", t: "Voyage" },
     { w: "新年会", r: "shinnenkai", f: "la fête du Nouvel An entre collègues (le pendant de 忘年会 bōnenkai)", t: "Culture" },
     { w: "鏡開き", r: "kagami biraki", f: "l'« ouverture du miroir » : on brise le gâteau de riz de l'an neuf, et les dojos reprennent l'entraînement (11 janvier 2026 au Hombu Dojo)", t: "Aïkido" },
-    { w: "ギュられる", r: "gyurareru", f: "se faire dépasser par l'IA (de « singularity » + forme passive) : mot de l'année 2026 de Sanseidō", t: "Travail" }
+    { w: "ギュられる", r: "gyurareru", f: "se faire dépasser par l'IA (de « singularity » + forme passive) : mot de l'année 2026 de Sanseidō", t: "Travail" },
+    { w: "冬至", r: "tōji", f: "le solstice d'hiver (le 22 décembre 2026 au Japon), le jour le plus court de l'année", t: "Saison" },
+    { w: "柚子湯", r: "yuzuyu", f: "le bain au yuzu, qu'on prend le jour du solstice d'hiver pour bien passer l'hiver", t: "Saison" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -176,6 +178,8 @@ window.LANGS = {
     { w: "het vervroegd pensioen", f: "la pension anticipée (« Mypension.be toont de vroegste datum zonder malus. »)", t: "Actualité" },
     { w: "de volmacht", f: "la procuration (« Er werden valse volmachten toegevoegd. »)", t: "Actualité" },
     { w: "de cyberaanval", f: "la cyberattaque (« De FOD Financiën werd getroffen door een cyberaanval. »)", t: "Actualité" },
-    { w: "het rekeningnummer", f: "le numéro de compte (« Geef nooit je rekeningnummer door via een onverwacht bericht. »)", t: "Actualité" }
+    { w: "het rekeningnummer", f: "le numéro de compte (« Geef nooit je rekeningnummer door via een onverwacht bericht. »)", t: "Actualité" },
+    { w: "de winterzonnewende", f: "le solstice d'hiver (« Op 21 december is het winterzonnewende: de kortste dag van het jaar. »)", t: "Actualité" },
+    { w: "de eindejaarspremie", f: "la prime de fin d'année (« De eindejaarspremie wordt in december uitbetaald. »)", t: "Travail" }
   ]
 };
