@@ -33,5 +33,8 @@ window.INTERVIEW = [
   { id: "i15", cat: "Closing", q: "Do you have any questions for us?", fr: "As-tu des questions pour nous ?",
     tip: "Always yes. Ask about the biggest data challenge of the next 6 months and how success is measured.", key: "Mots utiles : what would success look like, the biggest challenge, how the team works." },
   { id: "i16", cat: "Technical", q: "How would you check that a SQL transformation did not lose rows?", fr: "Comment vérifierais-tu qu'une transformation SQL n'a pas perdu de lignes ?",
-    tip: "Counts before and after, an anti-join to find the missing keys, then explain each gap.", key: "Mots utiles : row count, anti-join, LEFT JOIN ... WHERE ... IS NULL, explained differences." }
+    tip: "Counts before and after, an anti-join to find the missing keys, then explain each gap.", key: "Mots utiles : row count, anti-join, LEFT JOIN ... WHERE ... IS NULL, explained differences." },
+  // Revue du 2026-12-20 : Collibra, Soda ou Great Expectations et les data contracts reviennent dans les offres Data Quality en Belgique.
+  { id: "i17", cat: "Data quality", q: "How would you set up data quality rules and ownership for a new data platform?", fr: "Comment mettrais-tu en place les règles de qualité et leurs propriétaires sur une nouvelle plateforme data ?",
+    tip: "Start from the critical data elements, one rule per dimension (completeness, validity, uniqueness), a threshold, an owner, and where it runs (catalog or pipeline checks).", key: "Mots utiles : critical data elements, data owner, data steward, threshold, data contract, Collibra, Soda, Great Expectations." }
 ];
