@@ -68,7 +68,7 @@ Cap (ordre des voies prioritaires, dans `data/cap.js`, remplace `data/arcs.js`) 
 | Boost du jour | `boostCard`, `openBoost` dans `app.js` (garder `data/boosts.js` dans le dépôt, il n'est plus chargé) |
 | Training IA du jour (Claude Academy), cercles d'habitudes | `play()`, `habits`, `openHabit("ai")` dans `app.js` |
 
-Conserver sans y toucher : `vitrine.html` et `CV.html` (pages publiques indépendantes, plus liées depuis l'appli), les anciens fichiers `data/lessons*.js` (historique), tous les générateurs `tools/cursus_*.py`.
+Conserver sans y toucher : `vitrine.html` (page publique indépendante), les anciens fichiers `data/lessons*.js` (historique), tous les générateurs `tools/cursus_*.py`.
 
 ## 5. Données : ne rien perdre
 

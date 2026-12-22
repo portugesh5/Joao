@@ -116,7 +116,7 @@ Claude construit et entretient cette appli pour João. Elle doit le surprendre c
 
 ## Règles
 - Ne jamais supprimer une fonctionnalité ou un contenu existant. Proposer la suppression dans `status.json` (proposals) et attendre la réponse dans `journal.json` (answers) : "Oui" = appliquer, "Non" = abandonner, "Plus tard" = reposer dans un mois.
-- Rien de personnel dans ce dépôt public (employeur, salaire, santé, proches, CV) : tout ça va dans joao-data.
+- Rien de personnel dans ce dépôt public (employeur, salaire, santé, proches, CV) : tout ça va dans joao-data. L'ancien CV et les certificats sont dans joao-data `cv-archive/` depuis le 2026-12-22 (décision de João) : ne jamais les remettre ici.
 - Pas de personnages, logos ou images protégés (Dragon Ball etc.) : références en texte uniquement, faits vérifiés, aucune citation d'œuvre.
 - Finance : éducatif uniquement, jamais de conseil d'achat personnalisé.
 - Style : français, tutoiement, direct et chaleureux, pas de tirets longs. Design sombre et sobre, accents orange et bleu, kanji discrets.
