@@ -145,3 +145,21 @@ body.tome.th-kit.th-neo.th-nu .t-th:not(.none):not(.today) small{color:inherit!i
 body.tome.th-kit.th-neo.th-nu .cr-essai b{color:var(--n-act)!important}
 body.tome.th-kit.th-neo.th-nu .nbrief b{color:var(--n-ink)}
 body.tome.th-kit.th-neo.th-nu .pk-q .rc-ctx{background:var(--n-card3)}
+/* v10.1 Couverture (choisie par João) : lui en grand, fondu dans la carte, à la place de « Page N » */
+body.tome.th-kit.th-neo.th-nu .t-pn.t-cover{display:block!important;padding:0 16px 16px!important;border-radius:28px!important;overflow:hidden;position:relative}
+body.th-nu .t-cimg{height:min(300px,36vh);margin:0 -16px;overflow:hidden}
+body.th-nu .t-cimg :is(img,svg){display:block;width:100%;height:100%;object-fit:cover;object-position:50% 10%;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none;transform:none!important;-webkit-mask-image:linear-gradient(#000 52%,transparent 98%);mask-image:linear-gradient(#000 52%,transparent 98%)}
+body.th-nu .t-cimg.low img{opacity:.75}
+body.th-nu .t-cover .t-tr{position:absolute;top:12px;left:12px;right:12px;z-index:2;justify-content:space-between}
+body.tome.th-kit.th-neo.th-nu .t-cover :is(.t-vol,.t-sun){background:var(--n-card2)!important}
+body.th-nu .t-ctx{position:relative;margin-top:-78px}
+body.tome.th-kit.th-neo.th-nu .t-ctx small{display:block;font:600 13px Inter,sans-serif;color:var(--n-ink)!important}
+body.tome.th-kit.th-neo.th-nu .t-ctx h1{margin:3px 0 6px;font:800 38px/1 Outfit,Inter,sans-serif!important;letter-spacing:-.045em!important;color:var(--n-ink)!important;-webkit-text-stroke:0;text-shadow:none;text-transform:none}
+body.tome.th-kit.th-neo.th-nu .t-ctx p{margin:0 0 14px;font-size:15px;line-height:1.4;color:var(--n-ink)!important}
+body.th-nu .t-cover .t-moods{margin:0}
+body.th-nu .t-week{display:flex;gap:6px;width:100%;margin-top:10px;padding:0;border:0;background:none;min-height:44px;align-items:center;cursor:pointer}
+body.th-nu .t-week i{flex:1;height:34px;border-radius:11px;display:grid;place-items:center;font:700 13px Inter,sans-serif;background:var(--n-card2);color:var(--n-mut)}
+body.th-nu .t-week .part{background:color-mix(in srgb,var(--n-ac) 26%,var(--n-card2));color:var(--n-ink)}
+body.th-nu .t-week .ok{background:var(--n-ac);color:#160803}
+body.th-nu .t-week .now{box-shadow:inset 0 0 0 2px var(--n-ac)}
+body.th-nu .t-week .now:not(.ok){color:var(--n-ink)}

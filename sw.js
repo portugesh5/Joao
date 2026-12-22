@@ -5,7 +5,7 @@
 // - polices : cache, rafraîchi en arrière-plan ;
 // - page et données (.json) : réseau d'abord, cache en secours hors ligne.
 // Au premier lancement d'une version, l'appli et tous ses scripts sont mis en cache (hors ligne complet).
-const CACHE = "joao-v108";
+const CACHE = "joao-v109";
 const ENGINES = "joao-engines-1", FONTS = "joao-fonts-1";
 /* Images : cache à part (IMG), gardé d'une version à l'autre. Une fois par version, on compare juste la taille
    en ligne (HEAD, quelques octets) : l'image n'est retéléchargée que si elle a vraiment changé.

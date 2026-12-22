@@ -197,15 +197,26 @@
     const rs = resumeItem(), rsIn = !!(rs && tr.done && tr.next && rs.kind === "lesson" && /^Leçon suivante/.test(tr.next.t) && tr.next.s === rs.title);
     if (rsIn) tr.next = { ...tr.next, t: `${rs.w} · ${tr.next.s}`, cta: "↩ " + rs.cta, go: rs.go };
     const heroB = !!((!tr.done && tr.go) || tr.next), heroFlag = `<span class="t-heroflag">À faire maintenant</span>`;
+    // v10.1 (choisi par João) : en Nuit et Papier, la couverture remplace « Page N » : lui en grand, ce qui reste à faire, son énergie, sa semaine.
+    const nu = thName() === "nuit" || thName() === "papier", hr = new Date().getHours();
+    const left = [!c.b && "ton entraînement", !c.c && (m ? "une mission" : "vider ta tête"), !c.d && "l'actu du matin"].filter(Boolean);
+    const line = sen.by === "Claude" ? sen.t : left.length ? `Il te reste ${left.length > 1 ? left.slice(0, -1).join(", ") + " et " + left[left.length - 1] : left[0]}.` : e == null ? "Il ne manque que ton énergie du jour." : "Page encrée. Tout est fait, profite de ta soirée.";
+    const mon = addD(T, -((new Date(T + "T12:00:00").getDay() + 6) % 7));
+    const week = ["L", "M", "M", "J", "V", "S", "D"].map((l, i) => { const d = addD(mon, i), k = d <= T ? score(d) : 0; return `<i class="${k >= 4 ? "ok" : k ? "part" : ""}${d === T ? " now" : ""}" aria-label="${d.slice(8)}/${d.slice(5, 7)} : ${d > T ? "à venir" : k + " cases sur 4"}">${l}</i>`; }).join("");
+    const moods = `<div class="t-moods" role="radiogroup" aria-label="Ton énergie">${MOOD.map(([ic, l], i) => `<button role="radio" aria-checked="${e === i}" class="${e === i ? "on" : ""}" data-en="${i}"><span>${ic}</span>${l}</button>`).join("")}</div>`;
+    const tr2 = `<div class="t-tr">${a && !a.future ? `<button class="t-vol" data-tab="combat">Arc ${a.idx} · J${a.day}/21</button>` : ""}<button class="t-sun" id="tsun" aria-label="${thName() === "papier" ? "Passer en Nuit" : "Passer en Papier, plus lisible au soleil"}">${thName() === "papier" ? "☾" : "☀"}</button></div>`;
+    const cover = `<section class="t-pn wide t-cover ${c.a ? "done" : ""}">${tr2}<div class="t-cimg ${e === 0 ? "low" : ""}">${hero(320)}</div>
+          <div class="t-ctx"><small>${new Date().toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long" })} · page ${pageNo()}</small><h1>${hr < 18 && hr >= 5 ? "Bonjour" : "Bonsoir"} João</h1><p>${esc(line)}</p></div>
+          ${moods}<button class="t-week" id="tweek" aria-label="Ta semaine, ouvrir le tome">${week}</button></section>`;
     v.innerHTML = `
-      <div class="t-top"><div><small>${new Date().toLocaleDateString("fr-BE", { weekday: "short", day: "numeric", month: "short" })} · Tome 1 · Chap. ${chapNo(T)}</small><h1>Page ${pageNo()}</h1></div>
-        <div class="t-tr">${a && !a.future ? `<button class="t-vol" data-tab="combat">Arc ${a.idx} · J${a.day}/21</button>` : ""}<button class="t-sun" id="tsun" aria-label="${thName() === "papier" ? "Passer en Nuit" : "Passer en Papier, plus lisible au soleil"}">${thName() === "papier" ? "☾" : "☀"}</button></div></div>
+      ${nu ? "" : `<div class="t-top"><div><small>${new Date().toLocaleDateString("fr-BE", { weekday: "short", day: "numeric", month: "short" })} · Tome 1 · Chap. ${chapNo(T)}</small><h1>Page ${pageNo()}</h1></div>
+        ${tr2}</div>`}
       <div class="t-page has-hero">
-        <section class="t-pn wide ${c.a ? "done" : ""}"><div class="t-speed"></div>${pimg("a", c.a)}
+        ${nu ? cover : `<section class="t-pn wide ${c.a ? "done" : ""}"><div class="t-speed"></div>${pimg("a", c.a)}
           <div class="t-wake"><div class="t-hero ${e === 0 ? "low" : ""}">${hero(150)}</div><div>
             <div class="t-bub"><small>${sen.by === "Claude" ? "Ton sensei · Claude" : "Ton sensei"}</small>${esc(sen.t)}</div>
-            <div class="t-moods" role="radiogroup" aria-label="Ton énergie">${MOOD.map(([ic, l], i) => `<button role="radio" aria-checked="${e === i}" class="${e === i ? "on" : ""}" data-en="${i}"><span>${ic}</span>${l}</button>`).join("")}</div>
-          </div></div><span class="t-ono" style="left:8px;right:auto;font-size:42px">ハッ</span></section>
+            ${moods}
+          </div></div><span class="t-ono" style="left:8px;right:auto;font-size:42px">ハッ</span></section>`}
         <section class="t-pn tall ${c.b ? "done" : ""}${heroB ? " hero" : ""}"><div class="t-speed"></div>${pimg("b", c.b)}${heroB ? heroFlag : ""}
           <p class="t-lab"><b>戦</b>L'entraînement</p><div class="t-foe">${foeSvg(foe, 78)}</div>
           <h3>${esc(tr.t)}</h3><p>${esc(tr.s)}</p>
@@ -235,6 +246,7 @@
       <div class="t-suivre"><b class="k">続</b><div><b>À suivre…</b><br>${esc(suivre())}</div></div>`;
     const q = s => v.querySelector(s);
     v.querySelectorAll("[data-en]").forEach(b => b.onclick = () => { const first = energy() == null; setEnergy(+b.dataset.en); page(); if (first) toast("Case 1 encrée · ta page est calée sur ton énergie"); checkInk(); });
+    q("#tweek") && (q("#tweek").onclick = () => { APP.track("tome:week"); show("tome"); });
     q("#tsun").onclick = () => { S.theme = thName() === "papier" ? "nuit" : "papier"; APP.save(); theme(); page(); APP.track("theme:" + S.theme); };
     q("#tgo") && (q("#tgo").onclick = () => { APP.track("tome:train"); tr.go(); });
     q("#tnext") && (q("#tnext").onclick = () => { APP.track(rsIn ? "tome:resume" : "tome:next"); tr.next.go(); });
