@@ -29,8 +29,8 @@ html.vv-back::view-transition-old(root){animation-name:vvOutR}html.vv-back::view
 .vv-flash{position:fixed;inset:0;z-index:99997;pointer-events:none}
 .vv-ko{position:fixed;left:50%;top:42%;z-index:99999;pointer-events:none;font:900 84px/1 Outfit,Impact,sans-serif;color:#fff;-webkit-text-stroke:3px #16203a;text-shadow:6px 6px 0 #ff5e62,0 0 40px rgba(255,94,98,.7);transform:translate(-50%,-50%);letter-spacing:-.04em}
 .isl-art{overflow:hidden}
-.vv-sea{position:absolute;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(170deg,rgba(255,255,255,0) 0 22px,rgba(255,255,255,.09) 22px 24px);background-size:100% 240px;animation:vvSea 9s linear infinite;mix-blend-mode:screen}
-@keyframes vvSea{to{background-position:0 240px}}
+.vv-sea{position:absolute;inset:-240px 0 0;pointer-events:none;z-index:0;background:repeating-linear-gradient(170deg,rgba(255,255,255,0) 0 22px,rgba(255,255,255,.09) 22px 24px);background-size:100% 240px;animation:vvSea 9s linear infinite}
+@keyframes vvSea{to{transform:translate3d(0,240px,0)}}
 .vv-cloud{position:absolute;pointer-events:none;z-index:3;width:46%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));filter:blur(4px);animation:vvCloud linear infinite}
 @keyframes vvCloud{from{transform:translateX(-120%)}to{transform:translateX(260%)}}
 .isl-art .isp{z-index:2}

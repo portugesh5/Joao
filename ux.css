@@ -32,7 +32,7 @@
 .rc-streak b{display:block;font-size:15px}.rc-streak small{font-size:12px;opacity:.75}
 .rc-fire{font-size:26px;animation:rcFire 1.6s ease-in-out infinite}
 .rc-next{display:flex!important;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:6px!important;min-height:60px}
-.rc-next small{font-size:11px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.08em}
+.rc-next small{font-size:11.5px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.08em}
 .rc-ns{margin:6px 0 0;font-size:13px;opacity:.75}
 @keyframes rcPop{0%{transform:scale(.3) rotate(-6deg);opacity:0}70%{transform:scale(1.08) rotate(1deg);opacity:1}100%{transform:none}}
 @keyframes rcUp{from{transform:translateY(12px);opacity:0}}
@@ -68,8 +68,8 @@ body.th-kit .eng-wait{background:#fff;box-shadow:0 2px 10px -4px rgba(31,43,74,.
 body.th-sh .eng-wait{background:#fff8ec;color:#111;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
 
 /* ---------- 3 Une case en vedette sur La page ---------- */
-.t-heroflag{position:relative;align-self:flex-start;display:inline-block;margin:0 0 6px;z-index:3;padding:3px 9px;border-radius:99px;font:800 10px/1.4 Inter,Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#ff9142,#ff5e62);box-shadow:0 4px 12px -4px rgba(255,94,98,.7);pointer-events:none}
-.t-nextl{margin:10px 0 0!important;font:800 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.t-heroflag{position:relative;align-self:flex-start;display:inline-block;margin:0 0 6px;z-index:3;padding:3px 9px;border-radius:99px;font:800 11.5px/1.4 Inter,Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#ff9142,#ff5e62);box-shadow:0 4px 12px -4px rgba(255,94,98,.7);pointer-events:none}
+.t-nextl{margin:10px 0 0!important;font:800 11.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 .t-nextl+.t-cta{margin-top:4px}
 .t-nexts{margin:6px 0 0!important;font-size:12px!important;opacity:.8}
 /* Encre (défaut sombre de body.tome) */
@@ -80,10 +80,9 @@ body.th-sh .eng-wait{background:#fff8ec;color:#111;border:2.5px solid #111;box-s
 body.th-kit .t-page.has-hero .t-pn.hero{outline:none;border-color:var(--k-or,#ff7a1a)!important;border-width:3px!important;box-shadow:0 0 0 4px rgba(255,122,26,.18),0 12px 28px -12px rgba(255,122,26,.6)!important;animation:none}
 body.th-kit .t-page.has-hero .t-pn:not(.hero){filter:saturate(.8);box-shadow:none!important;opacity:.96}
 /* Néo : bord dégradé lumineux, les autres cartes en verre plus discret */
-body.th-neo .t-page.has-hero .t-pn.hero{background:linear-gradient(var(--neo-glass,rgba(255,255,255,.66)),var(--neo-glass,rgba(255,255,255,.66))) padding-box,linear-gradient(135deg,#ff9142,#ff5e62 45%,#7b5cff) border-box!important;border:2.5px solid transparent!important;box-shadow:0 0 0 6px rgba(255,110,80,.1),0 22px 46px -16px rgba(255,94,98,.55)!important;animation:neoHero 3.2s ease-in-out infinite}
+body.th-neo .t-page.has-hero .t-pn.hero{background:linear-gradient(var(--neo-glass,rgba(255,255,255,.66)),var(--neo-glass,rgba(255,255,255,.66))) padding-box,linear-gradient(135deg,#ff9142,#ff5e62 45%,#7b5cff) border-box!important;border:2.5px solid transparent!important;box-shadow:0 0 0 6px rgba(255,110,80,.1),0 22px 46px -16px rgba(255,94,98,.55)!important}
 body.th-neo .t-page.has-hero .t-pn.hero.done{background:linear-gradient(160deg,rgba(255,236,220,.95),rgba(255,255,255,.8) 60%) padding-box,linear-gradient(135deg,#ff9142,#ff5e62 45%,#7b5cff) border-box!important}
 body.th-neo .t-page.has-hero .t-pn:not(.hero){filter:saturate(.85);box-shadow:0 1px 2px rgba(31,43,74,.05),0 6px 18px -12px rgba(31,43,74,.18)!important}
-@keyframes neoHero{0%,100%{box-shadow:0 0 0 5px rgba(255,110,80,.08),0 22px 46px -16px rgba(255,94,98,.5)}50%{box-shadow:0 0 0 9px rgba(255,110,80,.14),0 22px 46px -16px rgba(255,94,98,.65)}}
 /* Shōnen 90 : la case vedette garde l'encre noire, avec une ombre décalée orange */
 body.th-sh .t-page.has-hero .t-pn.hero{outline:none;border-color:#111!important;box-shadow:5px 5px 0 #ff8a1e,0 0 0 3px #ff8a1e inset;animation:none;z-index:1}
 body.th-sh .t-page.has-hero .t-pn:not(.hero){filter:saturate(.8)}
@@ -98,12 +97,12 @@ body.th-sh .t-heroflag{background:#ff8a1e;color:#111;border:2px solid #111;box-s
 .t-resume{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:16px;border:1.5px solid rgba(243,239,230,.18);background:rgba(255,255,255,.04);color:var(--t-line,#f3efe6);cursor:pointer;animation:rsIn .45s ease-out both}
 .t-resume b.k{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:900 18px/1 Inter,sans-serif;color:var(--t-or2,#ffb066);background:rgba(255,138,30,.12)}
 .t-rs-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.t-rs-b small{font:800 10px/1.3 Inter,Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.t-rs-b small{font:800 11.5px/1.3 Inter,Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
 .t-rs-t{font:800 14px/1.25 Inter,Outfit,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .t-rs-w{font-size:12px;line-height:1.3;opacity:.7}
 .t-rs-bar{height:5px;margin-top:5px;border-radius:99px;background:rgba(127,127,140,.22);overflow:hidden}
 .t-rs-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff9142,#ff5e62);min-width:6px}
-.t-rs-n{font-size:11px;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums}
+.t-rs-n{font-size:11.5px;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums}
 .t-resume .t-ghost{flex:none;max-width:108px;padding:8px 12px;font-size:12.5px;line-height:1.2;text-align:center;white-space:normal}
 .t-rs-in{position:relative;z-index:2;margin-top:6px}
 .t-rs-in .t-rs-bar{margin-top:0}
@@ -164,7 +163,7 @@ body.th-sh .t-rs-bar .t-rs-g{background:#3fbf6f;border-radius:0}
 
 /* ---------- 6 v9.0 « Reconnaître » (Nielsen : reconnaître plutôt que se souvenir) : rappel de contexte + « Revoir la notion » ---------- */
 .rc-ctx{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin:4px 0 6px!important;padding:4px 10px;border-radius:99px;width:fit-content;max-width:100%;font-size:12px;line-height:1.35;background:rgba(127,127,140,.12);opacity:.92}
-.rc-ctx .rc-k{font-size:11px}
+.rc-ctx .rc-k{font-size:11.5px}
 .rc-ctx .rc-t{font-weight:700;font-variant-numeric:tabular-nums}
 .rc-ctx .rc-t i{font-weight:500;opacity:.75}
 .rc-ctx .rc-ex{flex-basis:100%;font-weight:500;opacity:.85}
@@ -239,3 +238,6 @@ body.th-sh .pk-pop-h{font-style:italic;font-weight:900;text-transform:uppercase}
 body.th-sh .pk-pop.good .pk-pop-h{color:#11823f}body.th-sh .pk-pop.bad .pk-pop-h{color:#c8102e}
 body.th-sh p.pk-pop-a{background:#fff;border:2.5px solid #111;border-radius:6px;box-shadow:2px 2px 0 #111;color:#111}
 body.th-sh .pk-pop-ok{box-shadow:3px 3px 0 #111,0 -12px 16px -6px #fff8ec}
+
+/* case vedette : le nom de la case ne passe pas sous le monstre du jour */
+body .t-pn.hero .t-lab{letter-spacing:0;font-size:11px!important}
