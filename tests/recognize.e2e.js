@@ -94,7 +94,7 @@ ok(await p.evaluate(b=>{const k=Object.keys(APP.store).filter(k=>/^rc/.test(k));
 
 // ---------- 6 Rendus des 4 thèmes ----------
 await p.evaluate(()=>ISLES.battle("sql"));await p.waitForTimeout(400);
-for(const th of ["neo","shonen","kit","encre"]){await theme(th);
+for(const th of ["nuit","neo","shonen","kit","encre"]){await theme(th==="nuit"?"neo":th);await p.evaluate(n=>document.body.classList.toggle("th-nu",n),th==="nuit");
   const s=await p.evaluate(()=>{const c=document.querySelector("#sheet-body .rc-ctx"),r=c.getBoundingClientRect(),cs=getComputedStyle(c),q=getComputedStyle(c.closest(".pk-q")||document.body);return {h:r.height,w:r.width,bg:cs.backgroundColor,fg:cs.color,qbg:q.backgroundColor,bd:parseFloat(cs.borderTopWidth)}});
   ok(s.h>14&&s.h<80&&s.w>120&&(s.bg!==s.qbg||s.bd>=1)&&s.fg!==s.bg,`thème ${th} : rappel rendu (${Math.round(s.w)}×${Math.round(s.h)} px, fond distinct)`);
 }

@@ -199,7 +199,7 @@
     const heroB = !!((!tr.done && tr.go) || tr.next), heroFlag = `<span class="t-heroflag">À faire maintenant</span>`;
     v.innerHTML = `
       <div class="t-top"><div><small>${new Date().toLocaleDateString("fr-BE", { weekday: "short", day: "numeric", month: "short" })} · Tome 1 · Chap. ${chapNo(T)}</small><h1>Page ${pageNo()}</h1></div>
-        ${a && !a.future ? `<button class="t-vol" data-tab="combat">Arc ${a.idx} · J${a.day}/21</button>` : ""}</div>
+        <div class="t-tr">${a && !a.future ? `<button class="t-vol" data-tab="combat">Arc ${a.idx} · J${a.day}/21</button>` : ""}<button class="t-sun" id="tsun" aria-label="${thName() === "papier" ? "Passer en Nuit" : "Passer en Papier, plus lisible au soleil"}">${thName() === "papier" ? "☾" : "☀"}</button></div></div>
       <div class="t-page has-hero">
         <section class="t-pn wide ${c.a ? "done" : ""}"><div class="t-speed"></div>${pimg("a", c.a)}
           <div class="t-wake"><div class="t-hero ${e === 0 ? "low" : ""}">${hero(150)}</div><div>
@@ -235,6 +235,7 @@
       <div class="t-suivre"><b class="k">続</b><div><b>À suivre…</b><br>${esc(suivre())}</div></div>`;
     const q = s => v.querySelector(s);
     v.querySelectorAll("[data-en]").forEach(b => b.onclick = () => { const first = energy() == null; setEnergy(+b.dataset.en); page(); if (first) toast("Case 1 encrée · ta page est calée sur ton énergie"); checkInk(); });
+    q("#tsun").onclick = () => { S.theme = thName() === "papier" ? "nuit" : "papier"; APP.save(); theme(); page(); APP.track("theme:" + S.theme); };
     q("#tgo") && (q("#tgo").onclick = () => { APP.track("tome:train"); tr.go(); });
     q("#tnext") && (q("#tnext").onclick = () => { APP.track(rsIn ? "tome:resume" : "tome:next"); tr.next.go(); });
     q("#tres") && (q("#tres").onclick = () => { APP.track("tome:resume"); rs.go(); });
@@ -542,16 +543,20 @@
   // Thème : « Shōnen 90 » par défaut (demandé par João : look manga des années 90, original), « Encre » = sombre.
   // v6 : 3 thèmes. « kit » (défaut, d'après la planche de styles Gemini), « shonen » (v5.1), « encre » (sombre).
   // v8.4 (demandé par João : « vraiment moderne ») : « Néo » devient le défaut (structure du Kit + verre, ciel aurore). Les 3 autres restent au choix.
-  const THEMES = { neo: "Thème Néo", kit: "Thème Kit", shonen: "Thème Shōnen 90", encre: "Thème Encre" };
-  const thName = () => THEMES[S.theme] ? S.theme : "neo";
+  // v10 (choisis par João sur maquettes) : « Nuit » par défaut, « Papier » pour le plein jour (nuit.css). Bascule ☀/☾ en haut de La page.
+  const THEMES = { nuit: "Thème Nuit", papier: "Thème Papier", neo: "Thème Néo", kit: "Thème Kit", shonen: "Thème Shōnen 90", encre: "Thème Encre" };
+  const thName = () => THEMES[S.theme] ? S.theme : "nuit";
   function theme() {
     if (!S.themeV6) { S.themeV6 = 1; S.theme = "kit"; APP.save(); } // une fois : tout le monde passe au nouveau style
     if (!S.themeV8) { S.themeV8 = 1; S.theme = "neo"; APP.save(); } // une fois : passage au thème Néo
-    const t = thName();
-    document.body.classList.toggle("th-kit", t === "kit" || t === "neo");
-    document.body.classList.toggle("th-neo", t === "neo");
+    if (!S.themeV10) { S.themeV10 = 1; S.theme = "nuit"; APP.save(); } // une fois : passage au thème Nuit
+    const t = thName(), nu = t === "nuit" || t === "papier";
+    document.body.classList.toggle("th-nu", nu);
+    document.body.classList.toggle("th-day", t === "papier");
+    document.body.classList.toggle("th-kit", t === "kit" || t === "neo" || nu);
+    document.body.classList.toggle("th-neo", t === "neo" || nu);
     document.body.classList.toggle("th-sh", t === "shonen");
-    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "neo" ? "#eef1f8" : t === "kit" ? "#2f5fa7" : t === "shonen" ? "#ff8a1e" : "#0a0a0e";
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "nuit" ? "#0d0e12" : t === "papier" ? "#f4f1ea" : t === "neo" ? "#eef1f8" : t === "kit" ? "#2f5fa7" : t === "shonen" ? "#ff8a1e" : "#0a0a0e";
   }
 
   window.TOME = { on, init, show, quick, rerender, page, combat, tome, moi, kiai, kiosque, exitKiosque, cases, score, toast, resume: () => resumeItem(), get cur() { return cur; } };

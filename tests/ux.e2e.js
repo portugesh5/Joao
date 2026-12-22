@@ -15,7 +15,7 @@ let h=await p.evaluate(()=>({n:document.querySelectorAll(".t-pn.hero").length,go
 ok(h.n===1,"La page : exactement une case en vedette ("+h.n+")");
 ok(h.go&&h.flag,"avant le combat, la vedette = l'entraînement (Combat du jour) avec « À faire maintenant »");
 for(const th of ["neo","kit","shonen","encre"]){
-  const r=await p.evaluate(t=>{const B=document.body.classList;B.toggle("th-kit",t==="kit"||t==="neo");B.toggle("th-neo",t==="neo");B.toggle("th-sh",t==="shonen");
+  const r=await p.evaluate(t=>{const B=document.body.classList;B.remove("th-nu","th-day");B.toggle("th-kit",t==="kit"||t==="neo");B.toggle("th-neo",t==="neo");B.toggle("th-sh",t==="shonen");
     const hero=document.querySelector(".t-pn.hero"),other=document.querySelector(".t-pn:not(.hero)"),cs=getComputedStyle(hero),co=getComputedStyle(other);
     return {n:document.querySelectorAll(".t-pn.hero").length,diff:(cs.boxShadow+cs.outlineStyle+cs.borderColor)!==(co.boxShadow+co.outlineStyle+co.borderColor),calm:co.filter!=="none"}},th);
   ok(r.n===1&&r.diff&&r.calm,`thème ${th} : la vedette se distingue, les autres cases sont plus calmes`);
