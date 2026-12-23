@@ -64,11 +64,13 @@
     // Langues : leurs mots vont dans les cartes, pas dans les révisions : l'ancrage y est compté comme acquis.
     const rev = a.rev || {}, anch = gs => { const L = gs.flatMap(x => x.lessons.filter(l => done[l.id])); return { n: L.filter(l => lang || !rev[l.id] || (rev[l.id].step || 0) >= 2).length, t: Math.max(1, gs.reduce((k, x) => k + x.lessons.length, 0)) }; };
     const A1 = anch(c.grades.slice(0, 1)), A2 = anch(c.grades.slice(0, need2)), AL = anch(c.grades);
-    const ok1 = passed >= 1 && A1.n / A1.t >= .5, ok2 = passed >= need2 && A2.n / A2.t >= .6;
+    // v10.3 (João : Iwamo encore bébé avec 2 grades SQL) : le grade SUIVANT réussi vaut l'ancrage, c'est une preuve plus forte que des révisions.
+    const ok1 = passed >= 2 || (passed >= 1 && A1.n / A1.t >= .5), ok2 = passed > need2 || (passed >= need2 && A2.n / A2.t >= .6);
     // Une forme atteinte ne se perd jamais (les formes gagnées avant la v7.2, à l'ancienne règle, sont gardées).
     a.isle = a.isle || {}; const IS = a.isle[cid] = a.isle[cid] || { w: 0 };
     if (IS.fm == null) IS.fm = passed >= need2 ? 2 : passed >= 1 ? 1 : 0;
     const form = Math.max(IS.fm, ok2 ? 2 : ok1 ? 1 : 0), master = !g && AL.n / AL.t >= .7;
+    if (form > IS.fm) IS.ev = 1; // à annoncer à la prochaine ouverture de l'île
     IS.fm = form;
     const anchor = form === 0 ? { ...A1, need: Math.ceil(A1.t * .5) } : form === 1 ? { ...A2, need: Math.ceil(A2.t * .6) } : { ...AL, need: Math.ceil(AL.t * .7) };
     // stade 0-6 pour le dessin SVG : bébé 0-1, évolution 2-4, finale 5-6 (formOf de mosho.js)
@@ -127,10 +129,14 @@
     (root || document).querySelectorAll("[data-isle]").forEach(b => b.onclick = () => { APP().track("isle:" + b.dataset.isle); open(b.dataset.isle); });
   }
 
+  // Ce qu'il manque pour la forme suivante : même texte dans la fiche de l'île et après un combat.
+  function nextText(s) {
+    const gNeed = s.form === 0 ? 1 : s.form === 1 ? s.need2 : s.c.grades.length, gOk = s.passed >= gNeed, aOk = s.anchor.n >= s.anchor.need;
+    return s.master ? "Légendaire : rien au-dessus." : `Pour ${s.form === 2 ? "la forme légendaire" : s.form === 1 ? "la forme finale" : "la 2e forme"} : ${gOk ? "✓ grade" : `grade ${esc((s.c.grades[gNeed - 1] || {}).name || "")}`} · ${aOk ? "✓ ancrage" : `ancrage ${s.anchor.n}/${s.anchor.need} notions (révisées 2 fois : révisions du jour ou combats sauvages)${gOk && s.c.grades[gNeed] ? `, ou le grade ${esc(s.c.grades[gNeed].name)}` : ""}`}.`;
+  }
   function open(cid) {
     const s = state(cid), sp = SP(s.sp) || { n: "?", type: "", k: "" };
-    const gNeed = s.form === 0 ? 1 : s.form === 1 ? s.need2 : s.c.grades.length, gOk = s.passed >= gNeed, aOk = s.anchor.n >= s.anchor.need;
-    const nextForm = s.master ? "Légendaire : rien au-dessus." : `Pour ${s.form === 2 ? "la forme légendaire" : s.form === 1 ? "la forme finale" : "la 2e forme"} : ${gOk ? "✓ grade" : `grade ${esc((s.c.grades[gNeed - 1] || {}).name || "")}`} · ${aOk ? "✓ ancrage" : `ancrage ${s.anchor.n}/${s.anchor.need} notions (révisées 2 fois : révisions du jour ou combats sauvages)`}.`;
+    const nextForm = nextText(s);
     APP().open(`<div class="isl-sheet" style="--vc:${s.c.color || "#ffb066"}">
       <p class="stype">${esc(s.c.kanji || "")} Île ${esc(short(s.c))}</p>
       <div class="isl-big">${mon(s, 170)}</div>
@@ -144,6 +150,7 @@
       <button class="btn ghost" id="iwild">⚔ Combat de révision</button></div>`, "--accent");
     document.querySelector("#sheet-body #iwild").onclick = () => battle(cid);
     const ic = document.querySelector("#sheet-body #icours"); if (ic) ic.onclick = () => { APP().store.coursVoie = cid; APP().close(); APP().goTab && APP().goTab("cours"); };
+    const IS = A().isle[cid]; if (IS.ev) { delete IS.ev; APP().save(); if (window.MOSHO && window.MOSHO.fx) window.MOSHO.fx("evolve", "Évolution !", `${sp.n} : ${FORMS[s.form].toLowerCase()}`); }
     document.querySelector("#sheet-body #ivoie").onclick = () => { AR().openVoie(cid, s.ready ? { exam: true } : null); const u = () => open(cid); u.isle = u; APP().up = u; };
   }
 
@@ -292,7 +299,7 @@
       APP().open(`<div class="result ${win ? "win" : ""}"><div class="isl-big">${mon(s2, 130)}</div>
         <h3>${win ? `${esc(foe.n)} est K.O. !` : `${esc(sp.n)} est K.O.…`}</h3>
         <p>${log.filter(x => x.ok).length}/${log.length} bonnes réponses. ${win ? (paid < 3 ? `+${TI.ryo} ryō. ` : "") + (lvUp ? `${esc(sp.n)} passe niveau ${s2.lv} !` : "") : "Les notions ratées reviennent dans tes révisions du jour."}</p>
-        <p class="fsub">Pour faire évoluer ${esc(sp.n)} : ${s2.master ? "il est déjà légendaire." : `décroche le grade ${esc(s2.g ? s2.g.name : "")} de cette voie.`}</p></div>
+        <p class="fsub">${nextText(s2)}</p></div>
         ${opt.next ? `<button class="btn big" id="pknextl">📖 ${esc(opt.nextLabel || "Leçon suivante")}</button><button class="btn ghost" id="pkagain">⚔ Refaire le combat du bloc</button>`
           : `<button class="btn" id="pkagain">⚔ Encore un combat</button>`}<button class="btn ghost" data-close>Retour à l'archipel</button>`, "--accent");
       document.querySelector("#sheet-body #pkagain").onclick = () => battle(cid, opt);
