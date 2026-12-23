@@ -144,7 +144,7 @@
       <button class="btn ghost" id="iwild">⚔ Combat de révision</button></div>`, "--accent");
     document.querySelector("#sheet-body #iwild").onclick = () => battle(cid);
     const ic = document.querySelector("#sheet-body #icours"); if (ic) ic.onclick = () => { APP().store.coursVoie = cid; APP().close(); APP().goTab && APP().goTab("cours"); };
-    document.querySelector("#sheet-body #ivoie").onclick = () => AR().openVoie(cid, s.ready ? { exam: true } : null);
+    document.querySelector("#sheet-body #ivoie").onclick = () => { AR().openVoie(cid, s.ready ? { exam: true } : null); const u = () => open(cid); u.isle = u; APP().up = u; };
   }
 
   // ---------- Combat sauvage ----------

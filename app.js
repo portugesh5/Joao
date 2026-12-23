@@ -66,6 +66,7 @@
   function open(html, color) {
     body.style.setProperty("--c", `var(${color || "--work"})`);
     sheet.querySelectorAll(":scope > .pk-pop").forEach(n => n.remove()); // v9.1 : un pop-up de combat ne survit jamais à l'écran suivant
+    window.APP.up = null; // écran « au-dessus » pour le bouton précédent (retour.js), posé par qui ouvre un sous-écran
     body.innerHTML = html; sheet.hidden = false;
   }
   sheet.addEventListener("click", e => { if (e.target.closest("[data-close]")) sheet.hidden = true; });
@@ -512,6 +513,25 @@
   }
   document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => goTab(b.dataset.tab));
   window.APP.goTab = goTab;
+
+  // ---------- Bouton « précédent » du téléphone (retour.js) ----------
+  if (window.RETOUR) {
+    const T = () => tomeOn() && window.TOME, q = s => document.querySelector(s), kio = () => document.body.classList.contains("t-kiosk") || document.body.classList.contains("k-tableau"), fx = () => q(".mfx, .t-inked");
+    const fight = () => !sheet.hidden && body.querySelector(".pk-field, .dfight") && !body.querySelector(".result, #back, #pkagain, [data-close]");
+    setTimeout(() => window.RETOUR.init({
+      get home() { return T() ? "page" : "home"; },
+      id: () => T() ? (T().cur === "moi" ? "moi:" + (store.moiMode || "fiche") : T().cur) : current,
+      go: id => { const [n, m] = id.split(":"); if (m) store.moiMode = m; goTab(n); },
+      layers: () => (fx() ? 1 : 0) + (sheet.hidden ? 0 : 1 + (body.querySelector("#back") || window.APP.up ? 1 : 0)) + (kio() ? 1 : 0),
+      busy: () => !fx() && fight() ? "Encore une fois pour quitter le combat" : "",
+      up: () => {
+        if (fx()) return fx().click();
+        if (!sheet.hidden) { const b = body.querySelector("#back"), u = window.APP.up; if (b) return b.click(); if (u) return u(); sheet.querySelector(".sheet-close").click(); return close(); }
+        const x = q("#texit"); if (document.body.classList.contains("k-tableau") && x) return x.click();
+        if (window.TOME) window.TOME.exitKiosque(); goTab("moi");
+      }
+    }), 0);
+  }
 
   // ---------- Boost du jour : une mini-mission utile pour João (data/boosts.js) ----------
   function boostOfDay() {

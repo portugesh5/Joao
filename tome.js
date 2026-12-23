@@ -480,7 +480,7 @@
     if (S.tomeMe === "career") { S.tomeMe = ""; const d = v.querySelector("#tcar"); d.open = true; d.ontoggle(); }
     v.querySelectorAll("[data-voie]").forEach(b => b.onclick = () => window.ARENA.openVoie(b.dataset.voie));
     const tiv = v.querySelector("#tiv"); if (tiv) tiv.onclick = () => D && D.interview && D.interview();
-    v.querySelector("#tkiosk").onclick = () => { location.hash = "kiosque"; kiosque(); };
+    v.querySelector("#tkiosk").onclick = () => { history.replaceState(history.state, "", "#kiosque"); kiosque(); };
     v.querySelector("#ttheme").onclick = () => { const k = Object.keys(THEMES); S.theme = k[(k.indexOf(thName()) + 1) % k.length]; APP.save(); theme(); moi(); toast(THEMES[S.theme]); };
     v.querySelector("#tmusic").onclick = () => { const m = document.querySelector("#music"); if (m) { m.click(); toast(m.classList.contains("on") ? "Musique ✓" : "Musique coupée"); } };
     v.querySelector("#tclassic").onclick = () => setClassic(true);
@@ -503,7 +503,7 @@
     try { if (!lock && navigator.wakeLock) navigator.wakeLock.request("screen").then(l => { lock = l; }).catch(() => {}); } catch {}
     if (!kTimer) { let i = 0; kTimer = setInterval(() => { if (!document.body.classList.contains("t-kiosk")) { clearInterval(kTimer); kTimer = null; return; } if (++i % 15 === 0 && window.SYNC) window.SYNC.start(); kiosque(); }, 60000); }
   }
-  function exitKiosque() { document.body.classList.remove("t-kiosk"); if (location.hash) history.replaceState(null, "", location.pathname + location.search); try { lock && lock.release(); } catch {} lock = null; APP.goTab("page"); }
+  function exitKiosque() { document.body.classList.remove("t-kiosk"); if (location.hash) history.replaceState(history.state, "", location.pathname + location.search); try { lock && lock.release(); } catch {} lock = null; APP.goTab("page"); }
 
   // ---------- Navigation ----------
   let cur = "page";

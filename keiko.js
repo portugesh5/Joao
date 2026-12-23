@@ -222,7 +222,7 @@
     v.querySelectorAll("[data-win]").forEach(b => b.onclick = () => { const r = randori().find(x => x.id === b.dataset.win); APP.track("randori:" + r.id); r.act(); });
     v.querySelectorAll("[data-go]").forEach(b => b.onclick = () => APP.goTab(b.dataset.go));
     q("#moku") && (q("#moku").onclick = mokuso);
-    q("#tabl") && (q("#tabl").onclick = () => { location.hash = "tableau"; tableau(); });
+    q("#tabl") && (q("#tabl").onclick = () => { history.replaceState(history.state, "", "#tableau"); tableau(); });
     q("#cvgo") && (q("#cvgo").onclick = () => ui.openCvWeek());
     q("#dayref") && (q("#dayref").onclick = () => ui.surprise(true));
     q("#offquick") && (q("#offquick").onclick = () => ui.offerQuick());
@@ -271,7 +271,7 @@
     form.onsubmit = ev => { ev.preventDefault(); const r = addTask(inp.value); if (r) { lastAdd = r; carnet(); setTimeout(() => { const i = document.querySelector("#kin"); i && i.focus(); }, 30); } };
     v.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; carnet(); });
     wireRows(v, carnet);
-    v.querySelector("#tabl").onclick = () => { location.hash = "tableau"; tableau(); };
+    v.querySelector("#tabl").onclick = () => { history.replaceState(history.state, "", "#tableau"); tableau(); };
   }
   const taskRow = x => `<div class="k-task ${x.done ? "done" : ""} ${rank(x) === 0 && !x.done ? "late" : ""}" style="--kc:${CAT[x.cat].c}">
       <button class="k-check" data-tdone="${x.id}" aria-label="${x.done ? "Rouvrir" : "Marquer comme fait"}">${x.done ? "✓" : ""}</button>
@@ -363,7 +363,7 @@
       ${N.brief ? `<section class="k-card"><p class="k-eyebrow">報 L'essentiel</p><p class="k-why">${esc(N.brief)}</p>${tops.map(x => `<p class="fsub" style="margin-top:8px"><b>${esc(x.k || "")}</b> ${esc(x.t)}</p>`).join("")}</section>` : ""}
       ${fact ? `<section class="k-card k-fact"><p class="k-eyebrow">知 Fun fact</p><h3>${esc(fact.title)}</h3><p>${esc(fact.text)}</p></section>` : ""}
       <button class="k-ghost k-exit" id="texit">Quitter le mode tableau</button></div>`;
-    v.querySelector("#texit").onclick = () => { history.replaceState(null, "", location.pathname + location.search); exitTableau(); APP.goTab("home"); };
+    v.querySelector("#texit").onclick = () => { history.replaceState(history.state, "", location.pathname + location.search); exitTableau(); APP.goTab("home"); };
     keepAwake();
     clearInterval(tTimer);
     let n = 0;

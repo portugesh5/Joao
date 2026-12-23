@@ -857,7 +857,13 @@
     });
   }
 
+  // Bouton « précédent » : une leçon de voie revient à sa voie, pas à l'accueil.
   function openLesson(k, i, root, custom, mode) {
+    const isle = window.APP.up && window.APP.up.isle, t = L[k]; // la voie avait été ouverte depuis une île : on garde le chemin
+    openLesson0(k, i, root, custom, mode);
+    if (t && t.cursus && !(mode && mode.review)) { const u = () => { openVoie(t.cursus, root, mode && mode.exam ? mode.exam.gi : undefined); if (isle) window.APP.up = isle; }; u.isle = isle; window.APP.up = u; }
+  }
+  function openLesson0(k, i, root, custom, mode) {
     const t = L[k], l = custom || t.lessons[i], review = !!(mode && mode.review);
     let out;
     window.APP.track("lesson:" + l.id);
