@@ -81,6 +81,9 @@ window.LANGS = {
     { w: "ギュられる", r: "gyurareru", f: "se faire dépasser par l'IA (de « singularity » + forme passive) : mot de l'année 2026 de Sanseidō", t: "Travail" },
     { w: "冬至", r: "tōji", f: "le solstice d'hiver (le 22 décembre 2026 au Japon), le jour le plus court de l'année", t: "Saison" },
     { w: "柚子湯", r: "yuzuyu", f: "le bain au yuzu, qu'on prend le jour du solstice d'hiver pour bien passer l'hiver", t: "Saison" }
+,
+    { w: "稽古納め", r: "keiko osame", f: "le dernier entraînement de l'année au dojo (avant le 稽古始め keiko hajime de janvier)", t: "Aïkido" },
+    { w: "おせち料理", r: "osechi ryōri", f: "les plats du Nouvel An, préparés à l'avance et rangés dans des boîtes laquées", t: "Saison" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -180,6 +183,8 @@ window.LANGS = {
     { w: "de cyberaanval", f: "la cyberattaque (« De FOD Financiën werd getroffen door een cyberaanval. »)", t: "Actualité" },
     { w: "het rekeningnummer", f: "le numéro de compte (« Geef nooit je rekeningnummer door via een onverwacht bericht. »)", t: "Actualité" },
     { w: "de winterzonnewende", f: "le solstice d'hiver (« Op 21 december is het winterzonnewende: de kortste dag van het jaar. »)", t: "Actualité" },
-    { w: "de eindejaarspremie", f: "la prime de fin d'année (« De eindejaarspremie wordt in december uitbetaald. »)", t: "Travail" }
+    { w: "de eindejaarspremie", f: "la prime de fin d'année (« De eindejaarspremie wordt in december uitbetaald. »)", t: "Travail" },
+    { w: "de veldlengte", f: "la longueur de champ (« Controleer de maximale veldlengte vóór de migratie. »)", t: "Réunion data" },
+    { w: "de kerstvakantie", f: "les vacances de Noël (« Tijdens de kerstvakantie is het rustig op kantoor. »)", t: "Actualité" }
   ]
 };

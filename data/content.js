@@ -1,17 +1,17 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-20",
+  updated: "2026-12-23",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
-      title: "Agents IA : la donnée décide, l'humain valide",
-      teaser: "Trois enquêtes, un même goulot : la qualité et le contrôle.",
+      title: "Banques et assureurs : la gouvernance avant l'agent",
+      teaser: "Deux analyses de la semaine disent la même chose : l'agent vaut ce que vaut l'accès aux données.",
       items: [
-        { h: "Chez les assureurs", p: "Geneva Association (rapport du 10 décembre 2026, 53 assureurs et réassureurs interrogés de mai à août) : environ 6 sur 10 ont des agents IA en production ou en déploiement, mais 71 % restent en semi-autonome, avec une validation humaine à des points de contrôle fixés." },
-        { h: "Le frein numéro un", p: "The Modern Data Company (enquête relayée par IT Brief, 21 août 2026, plus de 540 réponses) : 75,9 % des responsables data placent la qualité et la confiance dans la donnée parmi leurs 3 premiers freins aux agents en production, et seuls 8,4 % jugent leurs données assez fiables." },
-        { h: "Le coût caché", p: "Collibra et Harris Poll (CIO Dive, 17 septembre 2026) : 72 % des décideurs IA disent qu'un échec de projet IA vient d'une base de données mal tenue, et plus de la moitié voient leurs équipes passer des heures à relire à la main ce que produisent les agents." },
-        { h: "Pour toi", p: "Les points de contrôle humains, c'est ton métier depuis toujours : règles de réconciliation, seuils, recette. Ta phrase d'entretien : « I design the checkpoints that let an AI agent act on migrated data safely »." }
+        { h: "Chez les banques", p: "EY (« Five hallmarks of effective AI strategies in banking », 22 décembre 2026) : selon son enquête Responsible AI Pulse de mai 2025, 52 % des banques citent la gouvernance comme premier frein à l'IA, et seules 44 % investissent dans la technologie qui encadre son usage. Hallucinations, mauvaise qualité des données et fuites restent les obstacles au passage à l'échelle." },
+        { h: "Chez les assureurs", p: "Le CTO d'EnterpriseDB (Digital Insurance, 17 décembre 2026) : pour bien gouverner ses agents IA, un assureur doit d'abord bien gouverner ses bases (qui lit quoi, avec quelle trace). Il prévient que le secteur devra arbitrer entre gouvernance et vitesse." },
+        { h: "Le rappel belge", p: "La fuite au SPF Finances (L'Echo, 21 décembre 2026 : environ 600 000 personnes, numéros de compte pour environ 27 000) montre l'autre face : chaque copie de données en plus est une surface d'attaque. Minimiser ce qu'on garde et ce qu'un agent peut lire, c'est la même règle." },
+        { h: "Pour toi", p: "EY cite le lignage et l'auditabilité comme ce que les agents doivent préserver : c'est ton quotidien de migration (mapping documenté, contrôles, recette). Ta phrase d'entretien : « Before an agent touches production data, I make sure we know where every field comes from and who may read it »." }
       ]},
     { id: "psy", label: "Psycho", sfx: "ピカッ", icon: "心", color: "--psy",
       title: "Te tester bat relire, même si ça fait moins plaisir",
