@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-23",
+  updated: "2026-12-24",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -14,15 +14,15 @@ window.CONTENT = {
         { h: "Pour toi", p: "EY cite le lignage et l'auditabilité comme ce que les agents doivent préserver : c'est ton quotidien de migration (mapping documenté, contrôles, recette). Ta phrase d'entretien : « Before an agent touches production data, I make sure we know where every field comes from and who may read it »." }
       ]},
     { id: "psy", label: "Psycho", sfx: "ピカッ", icon: "心", color: "--psy",
-      title: "Te tester bat relire, même si ça fait moins plaisir",
-      teaser: "Le groupe qui relisait se croyait le meilleur. Une semaine après, il était le pire.",
+      title: "L'effet nouveau départ : le 1er janvier n'est pas magique, il est utile",
+      teaser: "Les débuts de semaine, de mois ou d'année font redémarrer les objectifs. À toi d'en choisir.",
       items: [
-        { h: "L'expérience", p: "Roediger et Karpicke (Psychological Science, 2006) : 180 étudiants apprennent un texte. Un groupe le lit 4 fois (SSSS), un autre le lit 3 fois puis se teste une fois (SSST), le dernier le lit une seule fois puis se teste 3 fois de mémoire (STTT), sans aucune correction." },
-        { h: "Le renversement", p: "Après 5 minutes, ceux qui relisaient gagnent : 83 % contre 71 %. Après une semaine, tout s'inverse : 61 % pour STTT, 56 % pour SSST, 40 % pour SSSS. Et c'est le groupe qui relisait qui prédisait le mieux retenir (4,8 sur 7 contre 4,0)." },
-        { h: "Pourquoi ça trompe", p: "Relire donne une impression de facilité : le texte semble familier, donc on croit le savoir. Aller le chercher dans sa mémoire est plus pénible, mais c'est cet effort qui l'ancre. Le confort du moment n'est pas un bon indicateur de ce qui restera." },
-        { h: "Le geste simple", p: "Avant de relire une fiche du Cours, ferme-la et écris de tête ce que tu en retiens, puis compare. Les combats de révision font exactement ça : une question ratée vaut plus qu'une fiche relue trois fois." }
+        { h: "L'étude", p: "Dai, Milkman et Riis (Management Science, 2014) ont regardé trois choses : les recherches Google du mot « diet », la fréquentation d'une salle de sport universitaire et les engagements pris sur un site de contrats d'objectifs. Les trois montent juste après des « repères temporels » : début de semaine, de mois, d'année, de semestre, anniversaire, jour férié." },
+        { h: "Les chiffres", p: "Les recherches « diet » augmentent de 14,4 % en début de semaine, et les engagements à poursuivre un objectif de 62,9 % en début de semaine. Les étudiants vont plus à la salle en début de semaine, de mois et de semestre, et dans le mois qui suit un anniversaire." },
+        { h: "Pourquoi", p: "Selon les auteurs, ces dates découpent le temps en « périodes comptables » mentales : les ratés passent dans l'ancienne période, et on regarde sa vie de plus haut. Une étude suivante (Dai et al., 2015) montre que présenter un jour ordinaire comme un début (le premier jour du printemps) suffit à donner plus envie de démarrer." },
+        { h: "Le geste simple", p: "N'attends pas le 1er janvier pour tout : choisis UN objectif pour lundi prochain, déjà découpé (par exemple : la première leçon de SQL Master). Et si une semaine déraille, le lundi suivant est un nouveau départ, pas un échec à rattraper." }
       ],
-      note: "Infos générales sur l'apprentissage, pas un avis médical." },
+      note: "Infos générales sur la motivation, pas un avis médical. Source : Dai, Milkman, Riis, Management Science 60(10), 2014." },
     { id: "kiz", label: "Kizuna", sfx: "ガチャ", icon: "絆", color: "--kiz",
       title: "Le filament marge plus que la machine",
       teaser: "Les comptes de Creality montrent où se fait l'argent de l'impression 3D.",

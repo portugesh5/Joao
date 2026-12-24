@@ -83,7 +83,9 @@ window.LANGS = {
     { w: "柚子湯", r: "yuzuyu", f: "le bain au yuzu, qu'on prend le jour du solstice d'hiver pour bien passer l'hiver", t: "Saison" }
 ,
     { w: "稽古納め", r: "keiko osame", f: "le dernier entraînement de l'année au dojo (avant le 稽古始め keiko hajime de janvier)", t: "Aïkido" },
-    { w: "おせち料理", r: "osechi ryōri", f: "les plats du Nouvel An, préparés à l'avance et rangés dans des boîtes laquées", t: "Saison" }
+    { w: "おせち料理", r: "osechi ryōri", f: "les plats du Nouvel An, préparés à l'avance et rangés dans des boîtes laquées", t: "Saison" },
+    { w: "クリスマスイブ", r: "kurisumasu ibu", f: "la veille de Noël, le 24 décembre (au Japon, une soirée entre amis ou en couple, souvent avec du poulet frit et un gâteau)", t: "Saison" },
+    { w: "個人情報", r: "kojin jōhō", f: "les données personnelles (個人 kojin = individu, 情報 jōhō = information)", t: "Travail" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -185,6 +187,8 @@ window.LANGS = {
     { w: "de winterzonnewende", f: "le solstice d'hiver (« Op 21 december is het winterzonnewende: de kortste dag van het jaar. »)", t: "Actualité" },
     { w: "de eindejaarspremie", f: "la prime de fin d'année (« De eindejaarspremie wordt in december uitbetaald. »)", t: "Travail" },
     { w: "de veldlengte", f: "la longueur de champ (« Controleer de maximale veldlengte vóór de migratie. »)", t: "Réunion data" },
-    { w: "de kerstvakantie", f: "les vacances de Noël (« Tijdens de kerstvakantie is het rustig op kantoor. »)", t: "Actualité" }
+    { w: "de kerstvakantie", f: "les vacances de Noël (« Tijdens de kerstvakantie is het rustig op kantoor. »)", t: "Actualité" },
+    { w: "de kerstavond", f: "le réveillon de Noël, le 24 au soir (« Op kerstavond eten we met de hele familie. »)", t: "Actualité" },
+    { w: "ontdubbelen", f: "dédoublonner (« We moeten de klantenlijst ontdubbelen vóór de migratie. »)", t: "Réunion data" }
   ]
 };
