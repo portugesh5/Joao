@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-24",
+  updated: "2026-12-25",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -24,15 +24,15 @@ window.CONTENT = {
       ],
       note: "Infos générales sur la motivation, pas un avis médical. Source : Dai, Milkman, Riis, Management Science 60(10), 2014." },
     { id: "kiz", label: "Kizuna", sfx: "ガチャ", icon: "絆", color: "--kiz",
-      title: "Le filament marge plus que la machine",
-      teaser: "Les comptes de Creality montrent où se fait l'argent de l'impression 3D.",
+      title: "Sur Etsy, seul ton propre design se vend",
+      teaser: "Depuis juin 2025, un fichier téléchargé, même payé, ne suffit plus pour vendre une impression.",
       items: [
-        { h: "Les chiffres", p: "Revue de fin d'année de 3D Printing Industry (16 décembre 2026), d'après les comptes 2025 de Creality, entrée en bourse à Hong Kong : les imprimantes ont rapporté 506,2 millions de yuans de marge brute (28,4 % de marge), les consommables 148,7 millions (35,5 %)." },
-        { h: "Ce que ça veut dire", p: "En volume, l'argent vient des machines. Mais chaque yuan de filament vendu rapporte plus que chaque yuan d'imprimante : c'est ce qui revient, achat après achat, qui paie le mieux." },
-        { h: "Le même modèle en petit", p: "Une boutique d'objets imprimés vit pareil : une pièce unique se vend une fois, une recharge, une pièce d'usure ou une série se revend. Ce qui compte, c'est la marge par gramme et par heure de machine, pas seulement le prix affiché." },
-        { h: "Pour Kizuna", p: "Prends tes 3 objets les plus vendus et calcule pour chacun : prix moins (grammes × prix du gramme) moins frais de plateforme, divisé par les heures d'impression. Celui qui rapporte le plus par heure mérite une variante ou un pack, l'autre une hausse de prix ou un arrêt." }
+        { h: "La règle", p: "Le 10 juin 2025, Etsy a changé ses « Creativity Standards » sans annonce. Avant, un objet fait avec un outil informatique (imprimante 3D, laser) pouvait partir d'un design du vendeur OU d'un modèle conçu par quelqu'un d'autre. Depuis, il doit être produit « à partir du design original du vendeur »." },
+        { h: "Ce qui tombe", p: "La clause qui couvrait les fichiers achetés avec licence commerciale sur des plateformes de modèles a disparu. Les photos doivent être les tiennes, de l'objet fini : les images fournies par le créateur du fichier sont interdites, et pour un objet personnalisé, la 1re image montre le produit terminé, pas un gabarit vide." },
+        { h: "Pourquoi c'est une chance", p: "La règle vide le marché des copies du même dragon articulé vendu par mille boutiques. Ce qui reste visible, c'est ce que personne d'autre ne peut proposer : un objet dessiné par toi." },
+        { h: "Pour Kizuna", p: "Fais la liste de tes objets en vente et coche ceux que tu as dessinés toi-même. Pour les autres, deux options : les vendre ailleurs, là où la licence du fichier le permet (lis-la), ou en faire une version à toi. Tes porte-clés kanji sont exactement le bon type d'objet : simples à dessiner, impossibles à confondre." }
       ],
-      note: "Source : 3dprintingindustry.com, « Review of the year: where the money went », 16 décembre 2026." },
+      note: "Sources : Value Added Resource, « Etsy Creativity Standards Update June 10, 2025 » (13 juin 2025) ; 3D Printing Industry, « Etsy's new 3D printing rules: original designs only » (16 juin 2025). Vérifie les règles actuelles d'Etsy avant de mettre en vente." },
     { id: "aiki", label: "Aïkido", sfx: "シュッ", icon: "合", color: "--aiki",
       title: "Kagami biraki : l'année du dojo commence en janvier",
       teaser: "鏡開き, « l'ouverture du miroir », la reprise des cours au Japon.",

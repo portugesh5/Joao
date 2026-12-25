@@ -85,7 +85,9 @@ window.LANGS = {
     { w: "稽古納め", r: "keiko osame", f: "le dernier entraînement de l'année au dojo (avant le 稽古始め keiko hajime de janvier)", t: "Aïkido" },
     { w: "おせち料理", r: "osechi ryōri", f: "les plats du Nouvel An, préparés à l'avance et rangés dans des boîtes laquées", t: "Saison" },
     { w: "クリスマスイブ", r: "kurisumasu ibu", f: "la veille de Noël, le 24 décembre (au Japon, une soirée entre amis ou en couple, souvent avec du poulet frit et un gâteau)", t: "Saison" },
-    { w: "個人情報", r: "kojin jōhō", f: "les données personnelles (個人 kojin = individu, 情報 jōhō = information)", t: "Travail" }
+    { w: "個人情報", r: "kojin jōhō", f: "les données personnelles (個人 kojin = individu, 情報 jōhō = information)", t: "Travail" },
+    { w: "年越しそば", r: "toshikoshi soba", f: "les nouilles de sarrasin du 31 décembre (年越し toshikoshi = passer l'année), longues comme une vie qu'on souhaite longue", t: "Saison" },
+    { w: "除夜の鐘", r: "joya no kane", f: "les 108 coups de cloche des temples bouddhistes dans la nuit du 31 décembre", t: "Saison" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -189,6 +191,8 @@ window.LANGS = {
     { w: "de veldlengte", f: "la longueur de champ (« Controleer de maximale veldlengte vóór de migratie. »)", t: "Réunion data" },
     { w: "de kerstvakantie", f: "les vacances de Noël (« Tijdens de kerstvakantie is het rustig op kantoor. »)", t: "Actualité" },
     { w: "de kerstavond", f: "le réveillon de Noël, le 24 au soir (« Op kerstavond eten we met de hele familie. »)", t: "Actualité" },
-    { w: "ontdubbelen", f: "dédoublonner (« We moeten de klantenlijst ontdubbelen vóór de migratie. »)", t: "Réunion data" }
+    { w: "ontdubbelen", f: "dédoublonner (« We moeten de klantenlijst ontdubbelen vóór de migratie. »)", t: "Réunion data" },
+    { w: "de nieuwjaarsreceptie", f: "la réception de Nouvel An au bureau, rituel de janvier en Flandre (« De nieuwjaarsreceptie is op 8 januari om vier uur. »)", t: "Travail" },
+    { w: "de kolomnaam", f: "le nom de colonne (« De kolomnaam verschilt tussen bron en doel. »)", t: "Réunion data" }
   ]
 };
