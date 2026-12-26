@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-25",
+  updated: "2026-12-26",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -34,13 +34,13 @@ window.CONTENT = {
       ],
       note: "Sources : Value Added Resource, « Etsy Creativity Standards Update June 10, 2025 » (13 juin 2025) ; 3D Printing Industry, « Etsy's new 3D printing rules: original designs only » (16 juin 2025). Vérifie les règles actuelles d'Etsy avant de mettre en vente." },
     { id: "aiki", label: "Aïkido", sfx: "シュッ", icon: "合", color: "--aiki",
-      title: "Kagami biraki : l'année du dojo commence en janvier",
-      teaser: "鏡開き, « l'ouverture du miroir », la reprise des cours au Japon.",
+      title: "Les plis du hakama : une leçon dans le vêtement",
+      teaser: "袴, la jupe-pantalon du budō, porte des vertus dans ses plis.",
       items: [
-        { h: "Le rituel", p: "Kagami biraki veut dire « ouvrir le miroir ». On brise au maillet le kagami mochi, deux galettes de riz posées l'une sur l'autre comme un miroir rond, puis on partage les morceaux avec de l'oshiruko, une soupe sucrée aux haricots azuki. On le brise, on ne le coupe pas : un couteau, chez les samouraïs, portait malheur. (source : Guillaume Erard, 6e dan Aikikai, guillaumeerard.com)" },
-        { h: "Des arts martiaux", p: "C'était au départ une fête shinto. Jigorō Kanō l'a adoptée au Kodokan en 1884, et elle est passée au judo, au karaté puis à l'aïkido. Au Nippon Budokan, la journée réunit les démonstrations de kyūdō, kendo, judo, aïkido et d'autres écoles. (source : guillaumeerard.com)" },
-        { h: "À l'Aikikai", p: "Le 11 janvier 2026, au Hombu Dojo de Tokyo, le Doshu Moriteru Ueshiba et le Dojocho Mitsuteru Ueshiba ont fait la démonstration traditionnelle, et 1 064 pratiquants du monde entier ont été promus en dan ce jour-là. (sources : International Aikido Federation, aikido-international.org ; guillaumeerard.com)" },
-        { h: "Ton geste", p: "Ton dernier cours de 2026 approche : choisis maintenant UN objectif pour ton kagami biraki à toi, au premier cours de janvier (une technique à revoir, une arme, une chute). Note-le dans le carnet d'aïkido de l'appli après le cours." }
+        { h: "Ce qu'on raconte", p: "Le hakama a sept plis : cinq devant, deux derrière. Mitsugi Saotome, ancien uchi deshi, raconte dans « The Principles of Aikido » qu'un jour où il avait oublié son hakama, Ō-Sensei a expliqué à ses élèves que chaque pli représente une vertu du budō. (source : Aikido of Ashland, d'après Saotome)" },
+        { h: "Les sept vertus", p: "Jin (la bienveillance), gi (l'honneur, la justice), rei (la courtoisie, l'étiquette), chi (la sagesse), shin (la sincérité), chū (la loyauté) et kō (la piété). Une autre fiche d'aïkido (scnf.org) note qu'il existe d'autres lectures, dont une à cinq vertus seulement : c'est une tradition transmise, pas une règle écrite. (sources : aikidoofashland.net ; scnf.org)" },
+        { h: "Qui le porte", p: "Aikido Journal rappelle qu'à l'Aikikai, le hakama était officiellement réservé aux hommes à partir du 1er dan et aux femmes à partir du 3e kyu, et que les règles varient beaucoup selon les styles, les dojos et les professeurs. Au début il était obligatoire pour tous ; pendant et après la guerre, son prix l'a rendu facultatif. (source : aikidojournal.com, « Hakama 101 »)" },
+        { h: "Ton geste", p: "Au prochain cours, quand tu plies ton keikogi ou ton hakama, choisis UNE des sept vertus pour ta séance (rei, par exemple : saluer chaque partenaire en le regardant). Après le cours, note dans le carnet d'aïkido si tu l'as tenue : c'est un objectif simple pour ton premier keiko de 2027." }
       ]},
     { id: "fin", label: "Finance", sfx: "チャリン", icon: "金", color: "--fin",
       title: "Gouvernement tombé : ce qui continue, ce qui gèle",
