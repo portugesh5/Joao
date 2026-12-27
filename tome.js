@@ -113,7 +113,7 @@
     if (e === 0 && !dailyDone) return { t: `Révision éclair · ${lang === "nl" ? "néerlandais" : "japonais"}`, s: "5 cartes · 2 min · zéro décision", go: () => window.LANG && window.LANG.session(lang), cta: "5 cartes" };
     if (D && D.d === T && D.done) { const nx = window.DAILY && window.DAILY.nextStep ? window.DAILY.nextStep() : null; return { t: D.win ? "Combat du jour gagné" : "Combat du jour livré", s: `${D.ok.filter(Boolean).length}/${D.q.length} coups portés${D.win ? "" : " · les ratés reviennent demain"}`, done: true, next: nx }; }
     const n = D && D.d === T ? D.q.length : 7;
-    return { t: D && D.d === T && D.i ? "Reprendre le combat" : "Combat du jour", s: `${n} coups · 10 min · révisions, ta voie, un cas, une langue`, go: () => window.DAILY.run(() => rerender()), cta: D && D.i ? "Reprendre" : "Combattre" };
+    return { t: D && D.d === T && D.i ? "Reprendre le combat" : "Combat du jour", s: D && D.d === T && D.ex ? `Reprise express · ${n} coups · 3 min, pour relancer après ${D.ex} jours de pause` : `${n} coups · 10 min · révisions, ta voie, un cas, une langue`, go: () => window.DAILY.run(() => rerender()), cta: D && D.i ? "Reprendre" : "Combattre" };
   }
 
   // ---------- Case 4 : le monde ----------

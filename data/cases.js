@@ -1418,5 +1418,33 @@ window.CASES = [
 ],
 "answer": 0,
 "explain": "Moindre privilège et traçabilité sont la base de la sécurité des données. Les comptes partagés rendent impossible de savoir qui a fait quoi."
+},
+{
+"id": "cas49",
+"cat": "dora",
+"title": "Incident majeur en pleine bascule",
+"sit": "Pendant la bascule, le nouveau système de contrats tombe et l'assureur classe l'incident TIC comme majeur.",
+"q": "Sous quel délai DORA demande-t-il la notification initiale ?",
+"options": [
+"4 heures après la classification, et au plus tard 24 heures après la détection",
+"72 heures, comme le RGPD",
+"Un mois, avec le rapport final"
+],
+"answer": 0,
+"explain": "Règlement délégué (UE) 2025/301, art. 5 : notification initiale sous 4 h après la classification comme majeur (au plus tard 24 h après en avoir pris connaissance), rapport intermédiaire sous 72 h, rapport final sous un mois. Ton journal de bascule (heures, volumes, erreurs) nourrit ces rapports."
+},
+{
+"id": "cas50",
+"cat": "qualite",
+"title": "Solvency II et provisions techniques",
+"sit": "Tu migres les polices vie qui servent au calcul des provisions techniques.",
+"q": "Quels trois critères de qualité Solvency II exige-t-il pour ces données ?",
+"options": [
+"Caractère approprié, exhaustivité, exactitude",
+"Rapidité, volume, coût",
+"Fraîcheur, format, chiffrement"
+],
+"answer": 0,
+"explain": "Directive Solvency II, art. 82 : l'assureur doit avoir des processus internes qui garantissent le caractère approprié, l'exhaustivité et l'exactitude des données des provisions techniques. Tes contrôles de migration (comptages, sommes de contrôle, règles de qualité) en sont la preuve."
 }
 ];

@@ -13,6 +13,11 @@
 #     https://eur-lex.europa.eu/eli/dir/2022/2555/oj
 #   DORA (UE 2022/2554) : applicable depuis le 17 janvier 2025 aux entités financières (banques, assureurs).
 #     https://eur-lex.europa.eu/eli/reg/2022/2554/oj
+#   DORA, règlement délégué (UE) 2025/301, art. 5 : incident TIC majeur = notification initiale sous 4 h après la classification
+#     et au plus tard 24 h après en avoir pris connaissance, rapport intermédiaire sous 72 h, rapport final sous 1 mois.
+#     https://eur-lex.europa.eu/eli/reg_del/2025/301/oj (ajouté par la revue du 2026-12-27 : DORA et Solvency II dans les offres assurance)
+#   Solvency II (directive 2009/138/CE), art. 82 : processus internes garantissant le caractère approprié, l'exhaustivité et
+#     l'exactitude des données utilisées pour calculer les provisions techniques. https://eur-lex.europa.eu/eli/dir/2009/138/oj
 # Usage : python3 tools/cases.py
 import json, os, re, sqlite3, subprocess, sys, textwrap
 
@@ -279,6 +284,14 @@ case("secu", "Plan de retour arrière", "La bascule échoue à 3 h du matin.",
 case("secu", "Accès aux données", "Toute l'équipe projet demande un accès complet à la base de production.",
   "Que recommandes-tu ?", ["Le moindre privilège : accès limité au besoin, tracé, retiré en fin de projet", "Un compte partagé pour aller plus vite", "Accès complet pour tous, c'est un projet temporaire"], 0,
   "Moindre privilège et traçabilité sont la base de la sécurité des données. Les comptes partagés rendent impossible de savoir qui a fait quoi.")
+
+# Revue du 2026-12-27 : 2 offres d'assurance à Bruxelles citent Solvency II et DORA (Data Migration Engineer, Data Steward).
+case("dora", "Incident majeur en pleine bascule", "Pendant la bascule, le nouveau système de contrats tombe et l'assureur classe l'incident TIC comme majeur.",
+  "Sous quel délai DORA demande-t-il la notification initiale ?", ["4 heures après la classification, et au plus tard 24 heures après la détection", "72 heures, comme le RGPD", "Un mois, avec le rapport final"], 0,
+  "Règlement délégué (UE) 2025/301, art. 5 : notification initiale sous 4 h après la classification comme majeur (au plus tard 24 h après en avoir pris connaissance), rapport intermédiaire sous 72 h, rapport final sous un mois. Ton journal de bascule (heures, volumes, erreurs) nourrit ces rapports.")
+case("qualite", "Solvency II et provisions techniques", "Tu migres les polices vie qui servent au calcul des provisions techniques.",
+  "Quels trois critères de qualité Solvency II exige-t-il pour ces données ?", ["Caractère approprié, exhaustivité, exactitude", "Rapidité, volume, coût", "Fraîcheur, format, chiffrement"], 0,
+  "Directive Solvency II, art. 82 : l'assureur doit avoir des processus internes qui garantissent le caractère approprié, l'exhaustivité et l'exactitude des données des provisions techniques. Tes contrôles de migration (comptages, sommes de contrôle, règles de qualité) en sont la preuve.")
 
 if errors:
     print("ÉCHEC :", *errors, sep="\n  "); sys.exit(1)

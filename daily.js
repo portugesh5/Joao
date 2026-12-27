@@ -132,11 +132,21 @@
     if (p[0] === "d") { const c = CU()[p[1]], g = c && c.grades[+p[2]], l = g && (g.drill || [])[+p[3]]; return l ? { kind: "d", l, t: window.LESSONS[g.key], cid: p[1], gi: +p[2], k: g.key } : null; }
     return null;
   }
+  // v10.4 (revue du 2026-12-27 : après 2 grades le 23/12, l'appli ouverte 3 jours sans une action, et le Combat du jour du 25 lâché à la question 1) :
+  // après au moins 2 jours sans rien faire, le Combat du jour devient une « Reprise express » de 4 questions (révision, voie, cas, langue).
+  // Récompenses et règle de victoire (60 %) inchangées : le but est juste de remettre le pied à l'étrier.
+  function lastActive() {
+    const st = APP().store, t = today(), ds = st.days || {}, us = st.usage || {};
+    const a = Object.keys(ds).filter(d => d < t && (ds[d] || []).length);
+    const b = Object.keys(us).filter(d => d < t && Object.keys(us[d] || {}).some(k => /^(lesson:|daily:|isle:fight|exam:|cours:|prat)/.test(k)));
+    return a.concat(b).sort().pop() || null;
+  }
   function build() {
     const a = AR()._A(), t = today(), n = arcNow(), cid = (n.arc && !n.future && CU()[n.arc.voie]) ? n.arc.voie : "py";
+    const la = lastActive(), gap = la ? diff(la, t) : 0, ex = gap >= 3, R2 = ex ? 1 : 2;
     const q = [], used = new Set(), add = (r, ref) => { if (!used.has(ref) && resolve(ref)) { used.add(ref); q.push({ r, ref }); return true; } return false; };
     // Round 1 : les questions ratées qui reviennent, puis les révisions en retard, puis des rappels de la voie.
-    const R1 = 2;
+    const R1 = ex ? 1 : 2;
     (a.dretry || []).filter(x => x.due <= t).forEach(x => q.filter(y => y.r === 1).length < R1 && add(1, x.ref));
     AR().dueList(a).forEach(id => q.filter(y => y.r === 1).length < R1 && add(1, "l:" + id));
     const cg = curGrade(cid) || curGrade("py");
@@ -145,15 +155,15 @@
     // Round 2 : la suite de la voie de l'arc (2 leçons), ou l'entraînement d'examen si le grade est fini.
     if (cg) {
       const next = cg.g.lessons.filter(l => !a.done[l.id]);
-      if (next.length && next[0].quiz) next.slice(0, 2).forEach(l => add(2, "l:" + l.id));
+      if (next.length && next[0].quiz) next.slice(0, R2).forEach(l => add(2, "l:" + l.id));
       const drills = shuffle((cg.g.drill || []).map((_, i) => `d:${cg.c === CU()[cid] ? cid : "py"}:${cg.gi}:${i}`));
-      while (q.filter(y => y.r === 2).length < 2 && drills.length) add(2, drills.shift());
+      while (q.filter(y => y.r === 2).length < R2 && drills.length) add(2, drills.shift());
       // Round 3 : une question d'examen (drill inédit, sinon une leçon difficile du grade).
       // v8.2 (revue du 2026-12-13 : 2 Combats du jour perdus sur 4 avec des questions de niveaux pas encore vus) : uniquement ce qui est appris.
       // Drill si le grade est fini (examen prêt), sinon la leçon réussie la plus avancée du grade, sinon une leçon réussie d'une autre voie.
       const allDone = cg.g.lessons.every(l => !l.quiz || a.done[l.id]);
       const learned = cg.g.lessons.filter(l => l.quiz && a.done[l.id]).sort((x, y) => (y.lv || 0) - (x.lv || 0));
-      if (!(allDone && drills.some(d => add(3, d)))) learned.slice(0, 4).some(l => add(3, "l:" + l.id));
+      if (!ex && !(allDone && drills.some(d => add(3, d)))) learned.slice(0, 4).some(l => add(3, "l:" + l.id));
     }
     // v3 : round 4, un cas de mission (data migration, qualité, IA, conformité), en rotation sans répétition.
     const cs = window.CASES || [];
@@ -162,7 +172,7 @@
     const lg = (Math.floor(new Date(t).getTime() / 864e5) % 2) ? "jp" : "nl", lc = curGrade(lg);
     if (lc) { const nx = lc.g.lessons.find(l => l.quiz && !l.speak && !a.done[l.id]) || shuffle(lc.g.lessons.filter(l => l.quiz && !l.speak))[0]; if (nx) add(5, "l:" + nx.id); }
     if (q.length < 3) shuffle(Object.values(window.LESSONS || {}).filter(x => x.cursus && !x.lang).flatMap(x => x.lessons.filter(l => l.quiz && a.done[l.id]))).forEach(l => q.length < 5 && add(q.length < 3 ? 1 : 3, "l:" + l.id));
-    return { d: t, arc: n.arc && !n.future ? n.arc.id : null, cid, q, i: 0, ok: [], done: false };
+    return { d: t, arc: n.arc && !n.future ? n.arc.id : null, cid, q, i: 0, ok: [], done: false, ...(ex ? { ex: gap - 1 } : {}) };
   }
   function state() {
     const st = APP().store;
@@ -182,7 +192,7 @@
     const hits = D.ok.filter(Boolean).length;
     const body = !n ? `<p class="fsub">Pas encore de questions : fais une première leçon dans le Voyage.</p>`
       : D.done ? `<p class="dres ${D.win ? "win" : ""}">${D.win ? "Victoire" : "Défaite honorable"} · ${hits}/${n} ${D.win ? "✓" : ""}</p><p class="fsub">${D.win ? "Reviens demain : un nouveau monstre t'attend." : "Les questions ratées reviennent demain au round 1."}</p>`
-      : `<p class="fsub">${D.i ? `Reprendre · question ${D.i + 1}/${n}` : `${n} questions · 10 min · ${[1, 2, 3, 4, 5].map(r => D.q.filter(x => x.r === r).length).filter(Boolean).join(" + ")} par round`}</p><button class="btn big" id="dgo">⚔ ${D.i ? "Reprendre le combat" : "Lancer le combat du jour"}</button>`;
+      : `<p class="fsub">${D.i ? `Reprendre · question ${D.i + 1}/${n}` : `${D.ex ? `Reprise express après ${D.ex} jours de pause · ${n} questions · 3 min` : `${n} questions · 10 min · ${[1, 2, 3, 4, 5].map(r => D.q.filter(x => x.r === r).length).filter(Boolean).join(" + ")} par round`}`}</p><button class="btn big" id="dgo">⚔ ${D.i ? "Reprendre le combat" : "Lancer le combat du jour"}</button>`;
     return `<div class="dcard ${D.done ? "done" : ""}"><div class="dfoe">${AR().foeSvg(f, 70)}</div><div style="flex:1"><p class="stype">闘 Combat du jour</p><h3>${esc(f.n)}</h3>${body}</div></div>`;
   }
   function wireCard(root, after) { const b = root.querySelector("#dgo"); if (b) b.onclick = () => run(after); }
