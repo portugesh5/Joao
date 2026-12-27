@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-26",
+  updated: "2026-12-27",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -43,13 +43,13 @@ window.CONTENT = {
         { h: "Ton geste", p: "Au prochain cours, quand tu plies ton keikogi ou ton hakama, choisis UNE des sept vertus pour ta séance (rei, par exemple : saluer chaque partenaire en le regardant). Après le cours, note dans le carnet d'aïkido si tu l'as tenue : c'est un objectif simple pour ton premier keiko de 2027." }
       ]},
     { id: "fin", label: "Finance", sfx: "チャリン", icon: "金", color: "--fin",
-      title: "Gouvernement tombé : ce qui continue, ce qui gèle",
-      teaser: "Affaires courantes et douzièmes provisoires, expliqués simplement.",
+      title: "Inflation à 5,15 % : comment lire ce chiffre",
+      teaser: "L'indice-pivot est dépassé. Ce qui augmente, quand, et pour qui.",
       items: [
-        { h: "Ce qui s'est passé", p: "Le 12 décembre 2026, le Roi a accepté la démission du gouvernement De Wever, faute d'accord sur le budget 2027 (objectif : environ 10 milliards d'économies d'ici 2029). Le gouvernement reste en place « en affaires courantes ». Des élections anticipées demandent un vote de dissolution à la Chambre (au moins 76 députés sur 150), puis un scrutin dans les 40 jours. (sources : L'Avenir/Belga, 12 décembre ; Les Frontaliers, 14 décembre 2026)" },
-        { h: "Affaires courantes", p: "Ce statut n'est écrit dans aucune loi, c'est une coutume. Le gouvernement gère le quotidien, les dossiers déjà en cours et les urgences, mais ne lance rien de neuf qui engage l'État durablement. Sur la table des ministres, 52 points ont été gelés d'un coup. (source : RTBF, 13 décembre 2026)" },
-        { h: "Les douzièmes provisoires", p: "Sans budget voté, l'État dépense chaque mois un douzième du dernier budget validé, à partir de janvier, pour janvier à mars 2027 d'abord. Salaires des fonctionnaires, pensions, soins de santé et allocations continuent, les impôts existants sont toujours perçus, mais pas de nouvelles dépenses. Les projets de gel de l'indexation et de hausse de la TVA (21 à 22 %) ont été abandonnés pendant les négociations. (sources : RTBF ; VRT NWS, 5 novembre ; L'Avenir/Belga)" },
-        { h: "Ton geste", p: "C'est un cas réel de « mode dégradé » : le système tourne sur la dernière version validée en attendant la suivante, comme une migration qui garde l'ancien système en lecture. Pour ton argent, rien ne bouge tout seul : quand une mesure te concerne (pension, impôt), vérifie si elle a été VOTÉE ou seulement annoncée avant d'y croire." }
+        { h: "Le chiffre", p: "Statbel a publié le 23 décembre 2026 une inflation de 5,15 % sur un an. Mais l'inflation « sous-jacente » (sans énergie ni alimentation fraîche) n'est que de 2,38 %, en baisse. La différence vient presque toute de l'énergie : +35 % sur un an, avec l'électricité à +32,6 % et le gaz à +65 %. (source : La Libre, dépêche Belga du 23 décembre 2026)" },
+        { h: "L'indice-pivot", p: "La Belgique indexe automatiquement certains revenus. On suit l'« indice santé lissé » (moyenne de 4 mois, sans tabac, alcool ni carburants) : quand il dépasse un seuil, l'indice-pivot, les allocations sociales, les pensions et les salaires de la fonction publique montent de 2 %. Il vaut 102,81 pour un pivot à 102,29 : la hausse arrive en mars 2027, et le prochain pivot est fixé à 104,34. (source : La Libre / Belga)" },
+        { h: "Et ton salaire ?", p: "Dans le privé, l'indice-pivot ne joue pas directement : c'est ta commission paritaire qui fixe quand et comment ton salaire est indexé (souvent une fois par an, en janvier pour beaucoup d'employés). Le projet de réforme qui voulait plafonner l'indexation des hauts salaires dépend d'un gouvernement qui est tombé le 12 décembre : rien n'est voté." },
+        { h: "Ton geste", p: "Lis le chiffre comme un data analyst : une moyenne de 5,15 % cache un poste à +35 % et le reste vers 2 %. Ton action utile n'est donc pas « tout est cher » mais « regarde ta facture d'énergie » : compare ton contrat sur le comparateur de la CWaPE, et vérifie sur ta fiche de paie de janvier si l'indexation de ta commission paritaire est passée." }
       ],
       note: "Infos éducatives, pas un conseil financier." },
     { id: "fun", label: "Fun fact", sfx: "ワクワク", icon: "楽", color: "--fun",

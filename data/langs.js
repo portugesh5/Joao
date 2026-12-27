@@ -89,7 +89,9 @@ window.LANGS = {
     { w: "年越しそば", r: "toshikoshi soba", f: "les nouilles de sarrasin du 31 décembre (年越し toshikoshi = passer l'année), longues comme une vie qu'on souhaite longue", t: "Saison" },
     { w: "除夜の鐘", r: "joya no kane", f: "les 108 coups de cloche des temples bouddhistes dans la nuit du 31 décembre", t: "Saison" },
     { w: "仕事納め", r: "shigoto osame", f: "le dernier jour de travail de l'année au bureau, fin décembre (納め osame = clôturer, comme dans 稽古納め)", t: "Travail" },
-    { w: "初日の出", r: "hatsuhinode", f: "le premier lever de soleil de l'année, qu'on va regarder le 1er janvier au matin", t: "Saison" }
+    { w: "初日の出", r: "hatsuhinode", f: "le premier lever de soleil de l'année, qu'on va regarder le 1er janvier au matin", t: "Saison" },
+    { w: "大晦日", r: "ōmisoka", f: "le 31 décembre, dernier jour de l'année (on y mange les toshikoshi soba et on écoute les cloches du temple)", t: "Saison" },
+    { w: "物価", r: "bukka", f: "les prix, le coût de la vie (物価が上がる bukka ga agaru = les prix montent)", t: "Actualité" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -197,6 +199,8 @@ window.LANGS = {
     { w: "de nieuwjaarsreceptie", f: "la réception de Nouvel An au bureau, rituel de janvier en Flandre (« De nieuwjaarsreceptie is op 8 januari om vier uur. »)", t: "Travail" },
     { w: "de kolomnaam", f: "le nom de colonne (« De kolomnaam verschilt tussen bron en doel. »)", t: "Réunion data" },
     { w: "de eindejaarsperiode", f: "la période des fêtes de fin d'année, mot très flamand (« Tijdens de eindejaarsperiode zijn veel collega's met verlof. »)", t: "Actualité" },
-    { w: "de nulmeting", f: "la mesure de départ, la référence avant un changement (« We doen eerst een nulmeting van de datakwaliteit. »)", t: "Réunion data" }
+    { w: "de nulmeting", f: "la mesure de départ, la référence avant un changement (« We doen eerst een nulmeting van de datakwaliteit. »)", t: "Réunion data" },
+    { w: "de energiefactuur", f: "la facture d'énergie, mot très belge (« Door de inflatie stijgt de energiefactuur. »)", t: "Actualité" },
+    { w: "de controlesom", f: "la somme de contrôle, le total qu'on compare entre source et cible (« De controlesom van de bron en het doel klopt niet. »)", t: "Réunion data" }
   ]
 };
