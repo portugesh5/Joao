@@ -1,7 +1,7 @@
 // Contenu de l'appli. Mis à jour par Claude.
 // Rien de personnel ici : le dépôt est public. Les notes perso restent sur le téléphone.
 window.CONTENT = {
-  updated: "2026-12-27",
+  updated: "2026-12-28",
 
   home: [
     { id: "work", label: "Travail", sfx: "ドン", icon: "仕", color: "--work",
@@ -53,13 +53,13 @@ window.CONTENT = {
       ],
       note: "Infos éducatives, pas un conseil financier." },
     { id: "fun", label: "Fun fact", sfx: "ワクワク", icon: "楽", color: "--fun",
-      title: "Trois mots pour résumer 2026",
-      teaser: "Une tempête au Japon, une carte au frais en Flandre, une aura en France.",
+      title: "Le Nouvel An japonais, mode d'emploi",
+      teaser: "Un mouton, deux dates interdites et des cartes qui arrivent toutes le même matin.",
       items: [
-        { h: "Japon : 嵐 (arashi)", p: "Le kanji de l'année 2026 est « tempête », dévoilé le 14 décembre au Kiyomizu-dera de Kyoto.", more: "Il a gagné le vote national organisé depuis octobre par la fondation du test de kanji, et le grand prêtre Seihan Mori l'a tracé au pinceau géant. Il renvoie à la fin des activités du groupe Arashi en mai et aux pluies torrentielles de Chiba en août. Derrière : 高 (haut, les prix), 雨 (pluie), puis 漏 (fuite, les fuites de données). Source : Nippon.com (Jiji Press), 14 décembre 2026." },
-        { h: "Belgique et Pays-Bas : koeltekaart", p: "Van Dale a élu « koeltekaart », la carte des endroits frais où s'abriter pendant une canicule.", more: "Annoncé le 15 décembre, après l'été le plus chaud jamais mesuré dans les deux pays. Van Dale souligne que le mot parle de trouver ou de garder la fraîcheur plutôt que de combattre la chaleur : on s'adapte. Le mot se lit tout seul : koel (frais) + kaart (carte). Source : Belgium Now, d'après De Standaard et HLN, 15 décembre 2026." },
-        { h: "France : aura", p: "Le Robert a retenu « aura », choisi à partir de ce que les gens cherchent dans son dictionnaire en ligne.", more: "La sélection s'appuie sur 33 millions de pages consultées du 1er janvier au 1er décembre 2026. Le mot vit une seconde jeunesse chez les plus jeunes, pour parler du charisme ou du style de quelqu'un. Source : Belgium Now, 15 décembre 2026." },
-        { h: "Pour toi", p: "Trois méthodes : un vote, un jury d'éditeurs, des logs de consultation. Même question, trois façons de mesurer.", more: "C'est une bonne question d'entretien data déguisée : « comment mesurer ce qui compte ? ». Le vote dit ce que les gens déclarent, les logs disent ce qu'ils font, le jury ajoute du jugement. En qualité de données, c'est pareil : un indicateur dit toujours d'où il vient. Et ton appli fait comme Le Robert : elle apprend de ton usage réel, pas de ce que tu dis vouloir faire." }
+        { h: "2027, année du mouton 未", p: "Au Japon, le nouveau signe du zodiaque démarre le 1er janvier : 2027 est l'année du mouton, hitsuji.", more: "Le Japon fête le Nouvel An au calendrier solaire depuis 1873, donc le signe change le 1er janvier et pas au Nouvel An lunaire comme en Chine. Le kanji 未 (hitsuji) s'écrit sur les cartes et les porte-bonheur des sanctuaires, et le mouton évoque la douceur et la famille. Les trois premiers jours, des millions de gens font le hatsumōde, la première visite de l'année au sanctuaire ou au temple." },
+        { h: "Jamais le 29, jamais le 31", p: "On installe les décorations du Nouvel An (kadomatsu, shimekazari) avant le 29 décembre, et surtout pas le 31.", more: "Le 29 se lit ni-jū-ku, et ku sonne comme 苦, la souffrance. Le 31, c'est l'ichiya kazari, « la décoration d'une seule nuit » : préparer l'accueil du dieu de l'année la veille au soir passe pour un manque de respect, comme on bâclerait un rendez-vous. Le 28 est le jour préféré, car 8 (hachi) évoque l'éventail qui s'ouvre, signe de prospérité." },
+        { h: "Les cartes arrivent toutes le 1er janvier", p: "Les nengajō, cartes de vœux, sont gardées par la poste et distribuées ensemble le matin du 1er janvier.", more: "C'est un service unique : on poste fin décembre et tout le monde reçoit ses cartes le même matin. Les cartes officielles sont aussi des billets de loterie. Mais la tradition recule : selon Japan Today, Japan Post a raccourci la période de dépôt et repoussé la date conseillée pour une livraison le 1er janvier du 25 au 27 décembre, parce que la demande baisse." },
+        { h: "Pour toi", p: "Une seule date de livraison pour des millions de cartes : c'est une bascule de migration, version postale.", more: "Japan Post accepte tout en avance, stocke, trie, puis livre tout d'un coup à une date fixe : exactement le principe d'un « big bang » de migration, avec une date limite de chargement (le 27) avant le jour J. Et en aïkido, le premier cours de l'année, le keiko hajime, suit la même logique : on prépare avant, on commence ensemble." }
       ]}
   ],
 

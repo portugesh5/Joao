@@ -547,7 +547,7 @@
       <p class="stype">⚡ Ton boost du jour · ${esc(cat)} · ${b.min} min</p>
       <h3><span class="kanji" style="--c:var(--accent)">${esc(b.k)}</span>${esc(b.t)}</h3>
       <p>${esc(b.s)}</p>
-      <p class="btodo"><b>À faire :</b> ${esc(b.todo)}</p>
+      <p class="btodo"><b>À faire :</b> ${esc(b.todo).replace(/\n/g, "<br>")}</p>
       ${b.reveal ? `<pre id="brv" class="reveal mono">${esc(b.reveal)}</pre><p class="note">Touche le flou pour voir une solution.</p>` : ""}
       ${done ? `<p class="bok">✓ Fait aujourd'hui. Bien joué !</p>` : `<button class="btn" id="bdone">C'est fait ✓ · +15 ryō</button>`}
     </div>`;

@@ -92,6 +92,9 @@ window.LANGS = {
     { w: "初日の出", r: "hatsuhinode", f: "le premier lever de soleil de l'année, qu'on va regarder le 1er janvier au matin", t: "Saison" },
     { w: "大晦日", r: "ōmisoka", f: "le 31 décembre, dernier jour de l'année (on y mange les toshikoshi soba et on écoute les cloches du temple)", t: "Saison" },
     { w: "物価", r: "bukka", f: "les prix, le coût de la vie (物価が上がる bukka ga agaru = les prix montent)", t: "Actualité" }
+,
+    { w: "年賀状", r: "nengajō", f: "la carte de vœux du Nouvel An, distribuée par la poste le matin du 1er janvier", t: "Saison" },
+    { w: "門松", r: "kadomatsu", f: "la décoration de bambou et de pin posée devant l'entrée pour accueillir le dieu de l'année (jamais installée le 31)", t: "Saison" }
   ],
   nl: [
     { w: "de mapping", f: "le mapping (correspondance source → cible)", t: "Réunion data" },
@@ -201,6 +204,8 @@ window.LANGS = {
     { w: "de eindejaarsperiode", f: "la période des fêtes de fin d'année, mot très flamand (« Tijdens de eindejaarsperiode zijn veel collega's met verlof. »)", t: "Actualité" },
     { w: "de nulmeting", f: "la mesure de départ, la référence avant un changement (« We doen eerst een nulmeting van de datakwaliteit. »)", t: "Réunion data" },
     { w: "de energiefactuur", f: "la facture d'énergie, mot très belge (« Door de inflatie stijgt de energiefactuur. »)", t: "Actualité" },
-    { w: "de controlesom", f: "la somme de contrôle, le total qu'on compare entre source et cible (« De controlesom van de bron en het doel klopt niet. »)", t: "Réunion data" }
+    { w: "de controlesom", f: "la somme de contrôle, le total qu'on compare entre source et cible (« De controlesom van de bron en het doel klopt niet. »)", t: "Réunion data" },
+    { w: "de oudejaarsavond", f: "la soirée du réveillon, le 31 décembre (« Wat doe jij op oudejaarsavond? »)", t: "Actualité" },
+    { w: "de phishingmail", f: "le mail d'hameçonnage (« Na het datalek krijgen de leden phishingmails: klik niet op de link. »)", t: "Travail" }
   ]
 };
