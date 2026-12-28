@@ -452,6 +452,7 @@
   const FEEL = ["😣", "😕", "🙂", "😃", "🔥"];
   function aikiNudge() {
     const st = APP().store, t = today(), log = ((st.aiki || {}).log || []);
+    if (!st.showAiki) return ""; // v10.5 (João, 2026-12-28) : l'aïkido sort de cette appli (future appli du club)
     if (st.aikiAsk === t || log.some(e => e.d === t)) return "";
     return `<div class="dayref aikin"><span class="kanji" style="--c:var(--aiki)">合</span><div style="flex:1"><p class="fsub">Aïkido · 1 geste</p><h4>Cours aujourd'hui ? Ton ressenti :</h4>
       <div class="feelrow">${FEEL.map((f, i) => `<button class="opt feel" data-feel="${i}">${f}</button>`).join("")}<button class="opt feel" data-feel="-1">Pas de cours</button></div></div></div>`;

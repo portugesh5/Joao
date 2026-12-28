@@ -15,14 +15,16 @@ window.ARCS = [
       { t: "Raconter ta semaine au taf (3 questions, j'en fais une ligne de CV)", kind: "cv" },
       { t: "Mission : nettoyer le fichier clients (5 cas, 4 justes)", kind: "mission", cats: ["py", "qualite"], tag: "mission-arc1" }
     ] },
-  { id: "arc2", n: "La forteresse SQL", k: "城", start: "2026-12-29", end: "2027-01-18", voie: "sql",
-    foe: { n: "Tour des Jointures", s: "JOIN", c: "#6b9bff", k: "tower", t: "Chaque étage est une table. Oublie une clé et tout s'écroule." },
-    rule: "Règle spéciale : les leçons de la Voie du SQL rapportent l'XP ×2.", boost: { sql: 2 },
-    mission: { client: "Mutuelle régionale (fictive)", brief: "Les adhérents passent d'une vieille base à un nouveau CRM. Ta mission : écrire les requêtes de réconciliation (volumes, lignes manquantes, doublons, totaux) qui prouvent que rien n'a été perdu.", livrable: "Un kit de 5 requêtes de réconciliation commentées, publié sur ta vitrine" },
+  // v10.5 (audit du 2026-12-28 validé par João) : la Donnée au premier plan, « La grande migration » prend le créneau du 29/12 ;
+  // La forteresse SQL (3 objectifs déjà faits) passe au 09/02 avec un 4e objectif, le grade SQL Master (proposition p-20261227-1, Oui).
+  { id: "arc4", n: "La grande migration", k: "移", start: "2026-12-29", end: "2027-01-18", voie: "donnee",
+    foe: { n: "Chimère du Mapping", s: "A→B", c: "#ff7aa8", k: "chimera", t: "Deux têtes, deux systèmes : elle mélange les champs dès qu'on ne documente pas." },
+    rule: "Règle spéciale : les leçons de la Voie de la donnée rapportent l'XP ×2.", boost: { donnee: 2 },
+    mission: { client: "Assureur vie (fictif)", brief: "Bascule complète d'un portefeuille de contrats vers un nouveau système, avec données personnelles. Ta mission : le plan de migration (approche, mapping, rejets, critères de go/no-go, RGPD, plan de retour arrière).", livrable: "Un plan de migration d'une page, publié sur ta vitrine : ta pièce maîtresse d'entretien" },
     goals: [
-      { t: "Grade SQL Débutant", kind: "exam", key: "vsql1" },
-      { t: "Grade SQL Intermédiaire", kind: "exam", key: "vsql2" },
-      { t: "Mission : réconcilier les adhérents (5 cas, 4 justes)", kind: "mission", cats: ["sql", "migration"], tag: "vitrine" }
+      { t: "Grade Donnée Débutant", kind: "exam", key: "vdo1" },
+      { t: "Grade Donnée Intermédiaire", kind: "exam", key: "vdo2" },
+      { t: "Mission : préparer la bascule (5 cas, 4 justes)", kind: "mission", cats: ["migration", "rgpd"], tag: "mission-arc4" }
     ] },
   { id: "arc3", n: "Le lac des données", k: "湖", start: "2027-01-19", end: "2027-02-08", voie: "lake",
     foe: { n: "Kappa du Lakehouse", s: "Δ", c: "#4fd1d9", k: "kappa", t: "Il garde le lac : une table Delta sans contrôle et il la fait déborder." },
@@ -33,14 +35,15 @@ window.ARCS = [
       { t: "Grade Python Intermédiaire", kind: "exam", key: "vpy2" },
       { t: "Mission : fiabiliser le lac (5 cas, 4 justes)", kind: "mission", cats: ["qualite", "ia"], tag: "mission-arc3" }
     ] },
-  { id: "arc4", n: "La grande migration", k: "移", start: "2027-02-09", end: "2027-03-01", voie: "donnee",
-    foe: { n: "Chimère du Mapping", s: "A→B", c: "#ff7aa8", k: "chimera", t: "Deux têtes, deux systèmes : elle mélange les champs dès qu'on ne documente pas." },
-    rule: "Règle spéciale : les leçons de la Voie de la donnée rapportent l'XP ×2.", boost: { donnee: 2 },
-    mission: { client: "Assureur vie (fictif)", brief: "Bascule complète d'un portefeuille de contrats vers un nouveau système, avec données personnelles. Ta mission : le plan de migration (approche, mapping, rejets, critères de go/no-go, RGPD, plan de retour arrière).", livrable: "Un plan de migration d'une page, publié sur ta vitrine : ta pièce maîtresse d'entretien" },
+  { id: "arc2", n: "La forteresse SQL", k: "城", start: "2027-02-09", end: "2027-03-01", voie: "sql",
+    foe: { n: "Tour des Jointures", s: "JOIN", c: "#6b9bff", k: "tower", t: "Chaque étage est une table. Oublie une clé et tout s'écroule." },
+    rule: "Règle spéciale : les leçons de la Voie du SQL rapportent l'XP ×2.", boost: { sql: 2 },
+    mission: { client: "Mutuelle régionale (fictive)", brief: "Les adhérents passent d'une vieille base à un nouveau CRM. Ta mission : écrire les requêtes de réconciliation (volumes, lignes manquantes, doublons, totaux) qui prouvent que rien n'a été perdu.", livrable: "Un kit de 5 requêtes de réconciliation commentées, publié sur ta vitrine" },
     goals: [
-      { t: "Grade Donnée Débutant", kind: "exam", key: "vdo1" },
-      { t: "Grade Donnée Intermédiaire", kind: "exam", key: "vdo2" },
-      { t: "Mission : préparer la bascule (5 cas, 4 justes)", kind: "mission", cats: ["migration", "rgpd"], tag: "mission-arc4" }
+      { t: "Grade SQL Débutant", kind: "exam", key: "vsql1" },
+      { t: "Grade SQL Intermédiaire", kind: "exam", key: "vsql2" },
+      { t: "Mission : réconcilier les adhérents (5 cas, 4 justes)", kind: "mission", cats: ["sql", "migration"], tag: "vitrine" },
+      { t: "Grade SQL Master (tu écris tes requêtes)", kind: "exam", key: "vsql3" }
     ] }
 ];
 window.ARC_FINAL = { n: "Le grand entretien", k: "鬼", t: "Le boss final : l'entretien pour le poste que tu vises. Chaque arc t'en rapproche, chaque preuve compte." };

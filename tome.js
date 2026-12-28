@@ -31,7 +31,7 @@
     return {
       a: (S.energy || {})[d] != null,
       b: keys.some(k => /^(lesson|daily|drill|exam|lang):/.test(k)) || days.some(x => ["code", "nl", "jp", "ai"].includes(x)) || !!(S.daily && S.daily.d === d && S.daily.done),
-      c: tasksDone || !!sub(tm().mission)[d],
+      c: tasksDone || !!sub(tm().mission)[d] || keys.some(k => /^(prat:ok|prat:project|interview)/.test(k)),
       d: keys.some(k => /^(news|surprise)/.test(k)) || !!sub(tm().world)[d]
     };
   }
@@ -104,6 +104,16 @@
     if (!L.length) return null;
     return L[(sub(tm().skip)[T] || 0) % L.length];
   }
+
+  // ---------- v10.5 (audit du 2026-12-28 validé par João) : la case 3 = le défi Pratique du jour (tu écris du code) ----------
+  // Dans la voie de l'arc si elle a un Cours (la Donnée en ce moment), sinon la 1re voie du Cours avec un défi pas fait.
+  function defiOfDay() {
+    const CD = window.COURS_DATA || {}, P = S.prat || {}, a = arc(), order = (window.COURS && window.COURS.ORDER) || Object.keys(CD);
+    const list = [a && a.arc && a.arc.voie, ...order].filter((x, i, l) => x && CD[x] && l.indexOf(x) === i);
+    for (const cid of list) { const V = CD[cid], i = V.fiches.findIndex(f => f.defi && !(P[f.defi.id] || {}).ok); if (i >= 0) return { cid, i, V, f: V.fiches[i], d: V.fiches[i].defi }; }
+    return null;
+  }
+  const defiDone = () => Object.keys(sub((S.usage || {})[T])).find(k => /^prat:ok:/.test(k));
 
   // ---------- Case 2 : l'entraînement, choisi selon l'énergie ----------
   function training() {
@@ -199,7 +209,7 @@
     const heroB = !!((!tr.done && tr.go) || tr.next), heroFlag = `<span class="t-heroflag">À faire maintenant</span>`;
     // v10.1 (choisi par João) : en Nuit et Papier, la couverture remplace « Page N » : lui en grand, ce qui reste à faire, son énergie, sa semaine.
     const nu = thName() === "nuit" || thName() === "papier", hr = new Date().getHours();
-    const left = [!c.b && "ton entraînement", !c.c && (m ? "une mission" : "vider ta tête"), !c.d && "l'actu du matin"].filter(Boolean);
+    const left = [!c.b && "ton entraînement", !c.c && "ton défi du jour", !c.d && "l'actu du matin"].filter(Boolean);
     const line = sen.by === "Claude" ? sen.t : left.length ? `Il te reste ${left.length > 1 ? left.slice(0, -1).join(", ") + " et " + left[left.length - 1] : left[0]}.` : e == null ? "Il ne manque que ton énergie du jour." : "Page encrée. Tout est fait, profite de ta soirée.";
     const mon = addD(T, -((new Date(T + "T12:00:00").getDay() + 6) % 7));
     const week = ["L", "M", "M", "J", "V", "S", "D"].map((l, i) => { const d = addD(mon, i), k = d <= T ? score(d) : 0; return `<i class="${k >= 4 ? "ok" : k ? "part" : ""}${d === T ? " now" : ""}" aria-label="${d.slice(8)}/${d.slice(5, 7)} : ${d > T ? "à venir" : k + " cases sur 4"}">${l}</i>`; }).join("");
@@ -225,17 +235,17 @@
           ${tr.done && tr.next ? `<p class="t-nextl">Ton prochain pas</p><button class="t-cta" id="tnext" title="${esc(tr.next.s)}">${esc(tr.next.cta)} ▸</button><p class="t-nexts">${esc(tr.next.t)}</p>${rsIn ? `<div class="t-rs-in">${resumeBar(rs)}</div>` : ""}` : ""}
           <span class="t-ono">ドン</span></section>
         <section class="t-pn tall b2 ${c.c ? "done" : ""}${heroB ? "" : " hero"}"><div class="t-speed"></div>${pimg("c", c.c)}${heroB ? "" : heroFlag}
-          <p class="t-lab"><b>任</b>La mission</p>
-          ${m ? `<span class="t-chip" style="color:${cat.c}"><i>${cat.k}</i>${cat.n} · ${esc(K().dueLabel(m))}</span><h3>${m.src === "claude" ? "✦ " : ""}${esc(m.t)}</h3>
-            ${c.c && sub(tm().mission)[T] === m.id ? "" : `<button class="t-cta" id="mdone">C'est fait</button>`}
-            <div class="t-row"><button class="t-ghost" id="mnext">Une autre</button><button class="t-ghost" data-kiai>＋</button></div>`
-          : c.c ? `<h3>Mission accomplie.</h3><p>Ta tête est vide, c'est le but.</p><button class="t-ghost" data-kiai>＋ Une autre</button>`
-          : `<h3>Vide ta tête</h3><p>Dicte ce que tu as à faire : travail, privé, Kizuna. L'appli range et date.</p><button class="t-cta" data-kiai>声 Dicter</button>`}
+          <p class="t-lab"><b>工</b>Le défi du jour</p>
+          ${(() => { const df = defiOfDay(), dn = defiDone();
+            if (dn) return `<h3>Défi écrit.</h3><p>Tu as écrit ton code aujourd'hui : c'est ça qui compte pour un recruteur.</p>${df ? `<button class="t-ghost" id="tdefi">Un autre défi ▸</button>` : ""}`;
+            if (!df) return `<h3>Tous les défis sont faits.</h3><p>Lance un projet complet dans 学 Cours › Pratique.</p>`;
+            return `<span class="t-chip">${esc(df.V.name)} · défi ${df.f.lv}/${df.V.fiches.length} · 5 min</span><h3>${esc(df.d.t)}</h3><p>${esc(df.d.consigne)}</p><button class="t-cta" id="tdefi">Écrire le code ▸</button>`; })()}
+          ${m ? `<p class="t-nexts">✦ Tâche : ${esc(m.t)} <button class="k-link" id="mdone">fait</button></p>` : ""}
           <span class="t-ono" style="-webkit-text-stroke-color:var(--t-bl)">ズバッ</span></section>
         <section class="t-pn wide b3 ${c.d ? "done" : ""}"><div class="t-speed"></div>${pimg("d", c.d)}
           <p class="t-lab"><b>世</b>Le monde, ce matin</p>
           ${N && N.brief ? `<div class="t-narr"><small>L'essentiel${N.updated === T ? "" : " · " + esc((N.updated || "").split("-").reverse().slice(0, 2).join("/"))}</small>${esc(N.brief)}</div>` : ""}
-          ${F ? `<div class="t-narr warm" id="tfact"><small>Le savais-tu ?</small><b>${esc(F.title)}</b> ${esc(F.text)}</div>` : ""}
+          ${F && S.showFact ? `<div class="t-narr warm" id="tfact"><small>Le savais-tu ?</small><b>${esc(F.title)}</b> ${esc(F.text)}</div>` : ""}
           <div class="t-row">${N ? `<button class="t-ghost" id="tnews">Toutes les actus ▸</button>` : ""}<button class="t-ghost" id="tsurp">Surprise du jour</button></div>
           <span class="t-ono" style="-webkit-text-stroke-color:var(--t-pk)">ピカ</span></section>
       </div>
@@ -255,6 +265,7 @@
     // v7.6 : toute la case L'entraînement lance le combat d'un geste.
     { const g = q("#tgo") || q("#tnext"), pn = g && g.closest(".t-pn"); if (pn) { pn.style.cursor = "pointer"; pn.addEventListener("click", e => { if (!e.target.closest("button,a,input")) g.click(); }); } }
     q("#mdone") && (q("#mdone").onclick = () => { K().setTask(m.id, { done: true, doneAt: T }); tm().mission = { ...sub(tm().mission), [T]: m.id }; APP.markDone("keiko"); APP.track("task:done"); APP.save(); vib([10, 40, 10]); page(); toast(`${cat.k} Mission accomplie`); checkInk(); });
+    q("#tdefi") && (q("#tdefi").onclick = () => { const df = defiOfDay(); if (df && window.COURS) { APP.track("tome:defi"); window.COURS.defi(df.cid, df.i, () => page()); } });
     q("#mnext") && (q("#mnext").onclick = () => { tm().skip = { [T]: (sub(tm().skip)[T] || 0) + 1 }; APP.saveLocal(); page(); });
     q("#tnews") && (q("#tnews").onclick = () => { world(); U().openNews(); });
     q("#tsurp") && (q("#tsurp").onclick = () => { world(); U().surprise(true); });
@@ -461,17 +472,17 @@
           <button class="btn ${did ? "ghost" : ""}" id="tiv" style="width:100%;margin-top:8px">${did ? "✓ Répondu aujourd'hui · relire" : "Répondre à la question du jour"}</button></section>`; })()}
       <details class="t-more" id="tport"><summary>己 Ton portrait par Claude (forces, faiblesses, quête)</summary><div id="tportbox"></div></details>
       <details class="t-more" id="tcar"><summary>履 Carrière, CV et lien avec Claude (synchro)</summary><div id="tcarbox"></div></details>
-      <details class="t-more" id="taiki"><summary>合 Aïkido : techniques, carnet, vidéos</summary><div id="taikibox"></div></details>
+      ${S.showAiki ? `<details class="t-more" id="taiki"><summary>合 Aïkido : techniques, carnet, vidéos</summary><div id="taikibox"></div></details>` : ""}
       <div class="t-settings">
         <button id="ttheme">色 ${THEMES[thName()]}</button>
         <button id="tmusic">楽 Musique</button>
         <button id="tkiosk">板 Kiosque</button>
-        <button id="tclassic">旧 Version classique</button>
+        <button id="ttasks">帳 Mes tâches</button>
       </div>`;
     const lazy = (id, box, fn) => { const d = v.querySelector(id); d.ontoggle = () => { if (d.open && !d.dataset.ok) { d.dataset.ok = 1; fn(v.querySelector(box)); APP.track("me:" + id.slice(2)); } }; };
     lazy("#tport", "#tportbox", el => window.PORTRAIT && window.PORTRAIT.view(el));
     lazy("#tcar", "#tcarbox", el => U().radar && U().radar(el));
-    lazy("#taiki", "#taikibox", el => {
+    v.querySelector("#taiki") && lazy("#taiki", "#taikibox", el => {
       if (!window.AIKI) return;
       el.innerHTML = `<div class="gtabs"><button class="on" data-ak="taijutsu">体 Techniques</button><button data-ak="armes">剣 Armes</button></div><div id="takv"></div>`;
       const show = k => { el.querySelectorAll("[data-ak]").forEach(b => b.classList.toggle("on", b.dataset.ak === k)); window.AIKI.view(el.querySelector("#takv"), k); };
@@ -481,9 +492,10 @@
     v.querySelectorAll("[data-voie]").forEach(b => b.onclick = () => window.ARENA.openVoie(b.dataset.voie));
     const tiv = v.querySelector("#tiv"); if (tiv) tiv.onclick = () => D && D.interview && D.interview();
     v.querySelector("#tkiosk").onclick = () => { history.replaceState(history.state, "", "#kiosque"); kiosque(); };
-    v.querySelector("#ttheme").onclick = () => { const k = Object.keys(THEMES); S.theme = k[(k.indexOf(thName()) + 1) % k.length]; APP.save(); theme(); moi(); toast(THEMES[S.theme]); };
+    v.querySelector("#ttheme").onclick = () => { const k = THEME_PICK; S.theme = k[(k.indexOf(thName()) + 1) % k.length]; APP.save(); theme(); moi(); toast(THEMES[S.theme]); };
     v.querySelector("#tmusic").onclick = () => { const m = document.querySelector("#music"); if (m) { m.click(); toast(m.classList.contains("on") ? "Musique ✓" : "Musique coupée"); } };
-    v.querySelector("#tclassic").onclick = () => setClassic(true);
+    v.querySelector("#ttasks").onclick = () => kiai(false); // v10.5 : les tâches quittent La page (0 en 20 jours), elles restent ici
+    // v10.5 : la version classique et l'aïkido sont rangés (aïkido : future appli du club). setClassic et AIKI restent dans le code.
   }
 
   // ---------- 板 Mode kiosque (tablette) ----------
@@ -558,10 +570,13 @@
   // v10 (choisis par João sur maquettes) : « Nuit » par défaut, « Papier » pour le plein jour (nuit.css). Bascule ☀/☾ en haut de La page.
   const THEMES = { nuit: "Thème Nuit", papier: "Thème Papier", neo: "Thème Néo", kit: "Thème Kit", shonen: "Thème Shōnen 90", encre: "Thème Encre" };
   const thName = () => THEMES[S.theme] ? S.theme : "nuit";
+  // v10.5 (audit du 2026-12-28 validé par João) : au choix, Nuit et Papier seulement. Néo, Kit, Shōnen 90 et Encre restent dans le code (rangés).
+  const THEME_PICK = ["nuit", "papier"];
   function theme() {
     if (!S.themeV6) { S.themeV6 = 1; S.theme = "kit"; APP.save(); } // une fois : tout le monde passe au nouveau style
     if (!S.themeV8) { S.themeV8 = 1; S.theme = "neo"; APP.save(); } // une fois : passage au thème Néo
     if (!S.themeV10) { S.themeV10 = 1; S.theme = "nuit"; APP.save(); } // une fois : passage au thème Nuit
+    if (!S.themeV11) { S.themeV11 = 1; if (!THEME_PICK.includes(S.theme)) S.theme = "nuit"; APP.save(); } // v10.5 : thèmes rangés
     const t = thName(), nu = t === "nuit" || t === "papier";
     document.body.classList.toggle("th-nu", nu);
     document.body.classList.toggle("th-day", t === "papier");
