@@ -212,16 +212,23 @@ print("IBAN de test :", masquer_iban("BE71096123456769"))
 print("Décision :", go_nogo({"completude": completude(src, "email"), "ecart_ok": 100 if ecart == 0 else 0}, {"completude": 60, "ecart_ok": 100}))
 """, "Décision : NO-GO")
 
-D("donnee", 1, "La décision go/no-go", "GO seulement si CHAQUE mesure atteint son critère (mesure >= critère), sinon NO-GO.",
+D("donnee", 1, "La décision go/no-go", "On passe chaque critère en revue : dès qu'UNE mesure est sous son critère, c'est NO-GO. Si aucune ne rate, GO. Complète la ligne du raté.",
 r"""
 def go_nogo(mesures, criteres):
-    return "GO" if ___ else "NO-GO"
+    for k, v in criteres.items():
+        if mesures[k] < v:
+            return ___
+    return "GO"
 """, r"""
 def go_nogo(mesures, criteres):
-    return "GO" if all(mesures[k] >= v for k, v in criteres.items()) else "NO-GO"
+    for k, v in criteres.items():
+        if mesures[k] < v:
+            return "NO-GO"
+    return "GO"
 """, [("tout est bon = GO", "go_nogo({'taux': 99.8, 'rejets': 100}, {'taux': 99.5, 'rejets': 100}) == 'GO'"),
-      ("un seul raté = NO-GO", "go_nogo({'taux': 99.8, 'rejets': 90}, {'taux': 99.5, 'rejets': 100}) == 'NO-GO'")],
-  indice="all(mesures[k] >= v for k, v in criteres.items()).")
+      ("un seul raté = NO-GO", "go_nogo({'taux': 99.8, 'rejets': 90}, {'taux': 99.5, 'rejets': 100}) == 'NO-GO'"),
+      ("pile sur le critère = GO", "go_nogo({'taux': 99.5}, {'taux': 99.5}) == 'GO'")],
+  indice="Un seul raté suffit : la fonction renvoie le texte \"NO-GO\", entre guillemets.")
 D("donnee", 2, "La règle de mapping", "Traduis le code avec la règle ; un code non prévu donne « REJET ».",
 r"""
 def mapper(code, regle):
@@ -231,18 +238,24 @@ def mapper(code, regle):
     return regle.get(code, "REJET")
 """, [("code prévu", "mapper('A', {'A': 'ACTIVE'}) == 'ACTIVE'"), ("code imprévu", "mapper('S', {'A': 'ACTIVE'}) == 'REJET'")],
   indice="dict.get(clé, valeur_par_défaut).")
-D("donnee", 3, "Mesurer la complétude", "Le pourcentage de lignes où le champ est rempli, arrondi à 1 décimale.",
+D("donnee", 3, "Mesurer la complétude", "Compte les lignes où le champ est rempli (un texte vide ou None ne compte pas), puis le pourcentage arrondi à 1 décimale. Complète le compteur.",
 r"""
 def completude(lignes, champ):
-    remplis = ___
+    remplis = 0
+    for l in lignes:
+        if l.get(champ):
+            remplis = ___
     return round(100 * remplis / len(lignes), 1)
 """, r"""
 def completude(lignes, champ):
-    remplis = sum(1 for l in lignes if l.get(champ))
+    remplis = 0
+    for l in lignes:
+        if l.get(champ):
+            remplis = remplis + 1
     return round(100 * remplis / len(lignes), 1)
 """, [("2 sur 3", "completude([{'e': 'a'}, {'e': ''}, {'e': 'b'}], 'e') == 66.7"),
       ("None compte comme vide", "completude([{'e': None}, {'e': 'x'}], 'e') == 50.0")],
-  indice="sum(1 for l in lignes if l.get(champ)).")
+  indice="Une ligne remplie de plus : remplis + 1.")
 D("donnee", 4, "Trouver les doublons", "Renvoie la liste triée des valeurs vues plus d'une fois.",
 r"""
 from collections import Counter

@@ -3286,10 +3286,10 @@ window.COURS_DATA = {
     "defi": {
      "id": "ddonnee1",
      "t": "La décision go/no-go",
-     "consigne": "GO seulement si CHAQUE mesure atteint son critère (mesure >= critère), sinon NO-GO.",
+     "consigne": "On passe chaque critère en revue : dès qu'UNE mesure est sous son critère, c'est NO-GO. Si aucune ne rate, GO. Complète la ligne du raté.",
      "pre": "",
-     "starter": "def go_nogo(mesures, criteres):\n    return \"GO\" if ___ else \"NO-GO\"",
-     "sol": "def go_nogo(mesures, criteres):\n    return \"GO\" if all(mesures[k] >= v for k, v in criteres.items()) else \"NO-GO\"",
+     "starter": "def go_nogo(mesures, criteres):\n    for k, v in criteres.items():\n        if mesures[k] < v:\n            return ___\n    return \"GO\"",
+     "sol": "def go_nogo(mesures, criteres):\n    for k, v in criteres.items():\n        if mesures[k] < v:\n            return \"NO-GO\"\n    return \"GO\"",
      "tests": [
       {
        "n": "tout est bon = GO",
@@ -3298,9 +3298,13 @@ window.COURS_DATA = {
       {
        "n": "un seul raté = NO-GO",
        "e": "go_nogo({'taux': 99.8, 'rejets': 90}, {'taux': 99.5, 'rejets': 100}) == 'NO-GO'"
+      },
+      {
+       "n": "pile sur le critère = GO",
+       "e": "go_nogo({'taux': 99.5}, {'taux': 99.5}) == 'GO'"
       }
      ],
-     "indice": "all(mesures[k] >= v for k, v in criteres.items())."
+     "indice": "Un seul raté suffit : la fonction renvoie le texte \"NO-GO\", entre guillemets."
     }
    },
    {
@@ -3372,10 +3376,10 @@ window.COURS_DATA = {
     "defi": {
      "id": "ddonnee3",
      "t": "Mesurer la complétude",
-     "consigne": "Le pourcentage de lignes où le champ est rempli, arrondi à 1 décimale.",
+     "consigne": "Compte les lignes où le champ est rempli (un texte vide ou None ne compte pas), puis le pourcentage arrondi à 1 décimale. Complète le compteur.",
      "pre": "",
-     "starter": "def completude(lignes, champ):\n    remplis = ___\n    return round(100 * remplis / len(lignes), 1)",
-     "sol": "def completude(lignes, champ):\n    remplis = sum(1 for l in lignes if l.get(champ))\n    return round(100 * remplis / len(lignes), 1)",
+     "starter": "def completude(lignes, champ):\n    remplis = 0\n    for l in lignes:\n        if l.get(champ):\n            remplis = ___\n    return round(100 * remplis / len(lignes), 1)",
+     "sol": "def completude(lignes, champ):\n    remplis = 0\n    for l in lignes:\n        if l.get(champ):\n            remplis = remplis + 1\n    return round(100 * remplis / len(lignes), 1)",
      "tests": [
       {
        "n": "2 sur 3",
@@ -3386,7 +3390,7 @@ window.COURS_DATA = {
        "e": "completude([{'e': None}, {'e': 'x'}], 'e') == 50.0"
       }
      ],
-     "indice": "sum(1 for l in lignes if l.get(champ))."
+     "indice": "Une ligne remplie de plus : remplis + 1."
     }
    },
    {
