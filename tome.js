@@ -470,6 +470,13 @@
           <p class="fsub small">Une question par jour, 3 phrases suffisent. Le dimanche, Claude te renvoie une version plus forte. +40 de puissance par réponse.</p>
           ${fb && fb.t ? `<details class="t-mission"><summary>Retour de Claude · ${esc(fb.d || "")}</summary><p>${esc(fb.t)}</p></details>` : ""}
           <button class="btn ${did ? "ghost" : ""}" id="tiv" style="width:100%;margin-top:8px">${did ? "✓ Répondu aujourd'hui · relire" : "Répondre à la question du jour"}</button></section>`; })()}
+      ${(() => { // v10.6 : Mes lectures (contenu PRIVÉ, status.json → books ; ici, seulement l'affichage)
+        const L = ((S.status || {}).books || {}).list || []; if (!L.length) return "";
+        const all = L.flatMap(b => (b.ideas || []).map(i => ({ b, i }))), day = Math.floor(Date.parse(T) / 864e5), o = all[(day * 7) % all.length];
+        const idea = i => `<strong style="display:block;margin-top:14px">${esc(i.t)}</strong><p>${esc(i.p)}</p>${i.g ? `<p class="fsub">👉 ${esc(i.g)}</p>` : ""}`;
+        return `<details class="t-more" id="tbooks"><summary>書 Mes lectures (${L.length} livre${L.length > 1 ? "s" : ""}, une idée par jour)</summary><div class="t-books">
+          ${o ? `<section class="t-card"><h3>L'idée du jour</h3>${idea(o.i)}<p class="fsub small">${esc(o.b.t)}, ${esc(o.b.a)}</p></section>` : ""}
+          ${L.map(b => `<details class="t-mission"><summary>${esc(b.k || "書")} ${esc(b.t)} · ${esc(b.a)}</summary>${(b.ideas || []).map(idea).join("")}${b.crit ? `<p class="fsub small"><b>Regard critique.</b> ${esc(b.crit)}</p>` : ""}</details>`).join("")}</div></details>`; })()}
       <details class="t-more" id="tport"><summary>己 Ton portrait par Claude (forces, faiblesses, quête)</summary><div id="tportbox"></div></details>
       <details class="t-more" id="tcar"><summary>履 Carrière, CV et lien avec Claude (synchro)</summary><div id="tcarbox"></div></details>
       ${S.showAiki ? `<details class="t-more" id="taiki"><summary>合 Aïkido : techniques, carnet, vidéos</summary><div id="taikibox"></div></details>` : ""}
@@ -481,6 +488,7 @@
       </div>`;
     const lazy = (id, box, fn) => { const d = v.querySelector(id); d.ontoggle = () => { if (d.open && !d.dataset.ok) { d.dataset.ok = 1; fn(v.querySelector(box)); APP.track("me:" + id.slice(2)); } }; };
     lazy("#tport", "#tportbox", el => window.PORTRAIT && window.PORTRAIT.view(el));
+    const tb = v.querySelector("#tbooks"); if (tb) tb.ontoggle = () => { if (tb.open && !tb.dataset.ok) { tb.dataset.ok = 1; APP.track("me:books"); } };
     lazy("#tcar", "#tcarbox", el => U().radar && U().radar(el));
     v.querySelector("#taiki") && lazy("#taiki", "#taikibox", el => {
       if (!window.AIKI) return;
