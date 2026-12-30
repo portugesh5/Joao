@@ -35,6 +35,10 @@ h2{font:600 22px/1.2 Outfit,system-ui,sans-serif;margin:44px 0 14px}
 .card p{color:#d9d7d2;font-size:15px;margin-top:8px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags span{font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.card.wide{grid-column:1/-1}
+pre.run{background:#0b0d12;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#cfe3ff;overflow-x:auto;white-space:pre}
+pre.run .ng{color:var(--acc);font-weight:700}
+.card ol{padding-left:20px;color:#d9d7d2;font-size:15px;margin-top:8px}
 ul{padding-left:20px;color:#d9d7d2}li{margin:6px 0}
 a{color:#7fb0ff}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
@@ -69,6 +73,34 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:v
       <h3>A small family app, synced between phones</h3>
       <p>A rewards app with an evolving mascot, built with an AI assistant and installed on two phones with real-time sync. Built quickly, now in daily use.</p>
       <div class="tags"><span>PWA</span><span>Firebase</span><span>Built with Claude</span></div>
+    </div>
+    <div class="card wide" id="migration-qc">
+      <h3>Migration quality control: the report I run after every dry run</h3>
+      <p>A small Python tool, built piece by piece in my practice app: ten checks, each one a short function with automated tests, assembled into one report that ends with a go/no-go decision. Same order I follow on a real migration.</p>
+      <ol>
+        <li>Code mapping with a reject value for any unplanned code.</li>
+        <li>Completeness per field, in percent.</li>
+        <li>Duplicate detection on a business key.</li>
+        <li>Control totals, source against target.</li>
+        <li>Golden record: the most recently updated value survives.</li>
+        <li>Data minimisation and pseudonymisation (GDPR art. 5 and 4(5)).</li>
+        <li>Breach notification deadline: 72 hours after discovery (GDPR art. 33).</li>
+        <li>Masked IBANs for test data, same length so format checks still behave.</li>
+        <li>Go/no-go: one failed criterion is enough to stop.</li>
+      </ol>
+      <pre class="run">=== Migration quality control (dry run) ===
+Status mapping : ['ACTIVE', 'CANCELLED', 'REJECT']
+Email completeness : 66.7 %
+Duplicate emails : ['ana@mail.be']
+Premium control total gap : 7969.5
+Golden record email : ana.l@mail.be
+Minimised row : {'id': 1, 'email': 'a@b.be'}
+Pseudonymised ID : b5431c6e7ad3
+Notify authority by : 2026-12-17 09:00:00
+Test IBAN : BE71XXXXXXXX6769
+<span class="ng">Decision : NO-GO</span></pre>
+      <p>Sample output on fictitious data. The gap of 7,969.50 is a classic: a premium of 80.50 loaded as 8050 because the decimal separator was lost. The counts match, the control total does not, so the load is stopped.</p>
+      <div class="tags"><span>Python</span><span>Data quality</span><span>Reconciliation</span><span>GDPR</span><span>Automated tests</span></div>
     </div>
     <div class="card">
       <h3>Data migration practice, as playable cases</h3>
