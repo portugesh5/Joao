@@ -470,6 +470,13 @@
           <p class="fsub small">Une question par jour, 3 phrases suffisent. Le dimanche, Claude te renvoie une version plus forte. +40 de puissance par réponse.</p>
           ${fb && fb.t ? `<details class="t-mission"><summary>Retour de Claude · ${esc(fb.d || "")}</summary><p>${esc(fb.t)}</p></details>` : ""}
           <button class="btn ${did ? "ghost" : ""}" id="tiv" style="width:100%;margin-top:8px">${did ? "✓ Répondu aujourd'hui · relire" : "Répondre à la question du jour"}</button></section>`; })()}
+      ${(() => { // v10.8 (lot 2 de l'audit) : posts LinkedIn prêts à copier, écrits par Claude dans status.json → posts [{id, d, t, n}] (privé)
+        const L = ((S.status || {}).posts || []).filter(p => p && p.t); if (!L.length) return "";
+        const p = L[L.length - 1], cp = (S.postCopied || {})[p.id];
+        return `<section class="t-card" id="tpost"><h3>📣 Prêt à poster sur LinkedIn</h3>
+          <p class="fsub small">${esc(p.n || "Relis, change ce qui ne sonne pas comme toi, puis colle-le. Un post honnête sur ce que tu apprends vaut mieux qu'un post parfait.")}</p>
+          <details class="t-mission"><summary>Lire le post (${esc(p.d || "")})</summary><p style="white-space:pre-line">${esc(p.t)}</p></details>
+          <button class="btn ${cp ? "ghost" : ""}" id="tpostcp" style="width:100%;margin-top:8px">${cp ? "✓ Copié le " + esc(cp) + " · recopier" : "Copier le post"}</button></section>`; })()}
       ${(() => { // v10.6 : Mes lectures (contenu PRIVÉ, status.json → books ; ici, seulement l'affichage)
         const BK = (S.status || {}).books || {}, L = BK.list || []; if (!L.length) return "";
         const all = L.flatMap(b => (b.ideas || []).map(i => ({ b, i }))), day = Math.floor(Date.parse(T) / 864e5), o = all[(day * 7) % all.length];
@@ -500,6 +507,13 @@
     if (S.tomeMe === "career") { S.tomeMe = ""; const d = v.querySelector("#tcar"); d.open = true; d.ontoggle(); }
     v.querySelectorAll("[data-voie]").forEach(b => b.onclick = () => window.ARENA.openVoie(b.dataset.voie));
     const tiv = v.querySelector("#tiv"); if (tiv) tiv.onclick = () => D && D.interview && D.interview();
+    const tpc = v.querySelector("#tpostcp"); if (tpc) tpc.onclick = async () => {
+      const L = ((S.status || {}).posts || []).filter(p => p && p.t), p = L[L.length - 1];
+      let ok = false; try { await navigator.clipboard.writeText(p.t); ok = true; } catch (e) { }
+      if (!ok) { const ta = document.createElement("textarea"); ta.value = p.t; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch (e) { } ta.remove(); }
+      if (ok) { S.postCopied = Object.assign({}, S.postCopied, { [p.id]: T }); APP.track("me:post:copy"); APP.save(); moi(); }
+      toast(ok ? "Post copié : colle-le dans LinkedIn" : "Copie impossible : ouvre « Lire le post » et sélectionne le texte");
+    };
     v.querySelector("#tkiosk").onclick = () => { history.replaceState(history.state, "", "#kiosque"); kiosque(); };
     v.querySelector("#ttheme").onclick = () => { const k = THEME_PICK; S.theme = k[(k.indexOf(thName()) + 1) % k.length]; APP.save(); theme(); moi(); toast(THEMES[S.theme]); };
     v.querySelector("#tmusic").onclick = () => { const m = document.querySelector("#music"); if (m) { m.click(); toast(m.classList.contains("on") ? "Musique ✓" : "Musique coupée"); } };
