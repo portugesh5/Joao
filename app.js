@@ -42,9 +42,12 @@
     save(); renderStreak();
   };
   // Série souple (refonte 2026-12-08) : 10 min suffisent, et 1 joker de repos par semaine (lundi → dimanche).
-  const active = d => (store.days[dayKey(d)] || []).length > 0;
+  // v11.0 « Joker de reprise » : un jour racheté en ryō (store.jokerBuy) compte pour la série, jamais pour le reste (pages, tome, usage).
+  let simKeys = null;
+  const active = d => { const k = dayKey(d); return (store.days[k] || []).length > 0 || !!(store.jokerBuy || {})[k] || !!(simKeys && simKeys.includes(k)); };
   const wk = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return dayKey(x); };
-  function streakInfo() {
+  function streakInfo(sim) {
+    simKeys = sim || null;
     let n = 0; const used = {}, d = new Date(now);
     if (!active(d)) d.setDate(d.getDate() - 1);
     for (let g = 0; g < 800; g++) {
@@ -56,6 +59,7 @@
       }
       d.setDate(d.getDate() - 1);
     }
+    simKeys = null;
     return { n, joker: used[wk(now)] || null };
   }
   const streakCount = () => streakInfo().n;

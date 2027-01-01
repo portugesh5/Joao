@@ -196,6 +196,23 @@
     return `<div class="t-rs-bar${g ? " gifted" : ""}" role="progressbar" aria-valuemin="0" aria-valuemax="${M}" aria-valuenow="${N}">${g ? `<b class="t-rs-g" style="width:${Math.round(100 / M)}%"></b>` : ""}<i style="width:${M ? Math.round(N / M * 100) : 0}%"></i></div><span class="t-rs-n">${g ? `<span class="t-rs-gift">✓ ${esc(r.gift)}</span> · ` : ""}${r.n}/${r.m}${r.unit ? " " + esc(r.unit) : ""}</span>`; };
 
   // ---------- 頁 La page ----------
+  // v11.0 « Joker de reprise » (lot 3 de l'audit : des ryō qui achètent ce qui compte). Seulement APRÈS une vraie action aujourd'hui :
+  // les 1 à 3 jours manqués juste avant peuvent être rachetés (100 ryō le jour) pour relier la série d'avant. Le moins cher qui donne la meilleure série.
+  const JOKER_PRICE = 100;
+  function jokerOffer() {
+    const act = d => (S.days[d] || []).length > 0, bought = S.jokerBuy || {};
+    if (!act(T) || !APP.streak || (S.jokerSkip || {})[T]) return null;
+    const miss = []; let d = addD(T, -1);
+    while (miss.length < 4 && !act(d) && !bought[d]) { miss.push(d); d = addD(d, -1); }
+    if (!miss.length || miss.length > 3 || !(act(d) || bought[d])) return null;
+    const now = APP.streak().n; let best = null;
+    for (let m = 1; m < 1 << miss.length; m++) {
+      const ks = miss.filter((_, i) => m & (1 << i)), n = APP.streak(ks).n;
+      const real = n - ks.length; // jours vraiment joués reliés : à égalité, le moins de jours rachetés
+      if (n > now && real > now && (!best || real > best.real || (real === best.real && ks.length < best.days.length))) best = { days: ks, after: n, real };
+    }
+    return best && { ...best, now, cost: best.days.length * JOKER_PRICE };
+  }
   function page() {
     const v = $v(), c = cases(T), e = energy(), sen = sensei(), tr = training(), m = missionOfDay(), a = arc(), N = (S.status || {}).news, F = fact();
     const cat = m && K() ? K().CAT[m.cat] : null, n = Object.values(c).filter(Boolean).length;
@@ -249,6 +266,10 @@
           <div class="t-row">${N ? `<button class="t-ghost" id="tnews">Toutes les actus ▸</button>` : ""}<button class="t-ghost" id="tsurp">Surprise du jour</button></div>
           <span class="t-ono" style="-webkit-text-stroke-color:var(--t-pk)">ピカ</span></section>
       </div>
+      ${(() => { const jk = jokerOffer(); if (!jk) return ""; const ry = (A().ryo || 0), ok = ry >= jk.cost, nd = jk.days.length;
+        return `<section class="t-resume t-joker" id="tjoker"><b class="k">🃏</b><div class="t-rs-b"><small>Joker de reprise</small>
+        <b class="t-rs-t">Ta série repasse de ${jk.now} à ${jk.after} jours</b><span class="t-rs-w">Tu es revenu : rachète ${nd > 1 ? `les ${nd} jours manqués` : "le jour manqué"} · ${jk.cost} ryō (tu en as ${ry})</span>
+        <button class="k-link" id="tjokno" style="align-self:flex-start;text-align:left;padding:2px 0;margin-top:2px">Non merci</button></div><button class="t-ghost" id="tjok" ${ok ? "" : "disabled"}>${ok ? "Racheter ▸" : "Pas assez de ryō"}</button></section>`; })()}
       ${rs && !rsIn ? `<section class="t-resume" id="tresume"><b class="k">↩</b><div class="t-rs-b"><small>Reprendre là où tu t'es arrêté</small>
         <b class="t-rs-t">${esc(rs.t)}</b><span class="t-rs-w">${esc(rs.k)} ${esc(rs.w)}${rs.s ? " · " + esc(rs.s) : ""}</span>${resumeBar(rs)}</div>
         <button class="t-ghost" id="tres">${esc(rs.cta)} ▸</button></section>` : ""}
@@ -260,6 +281,11 @@
     q("#tsun").onclick = () => { S.theme = thName() === "papier" ? "nuit" : "papier"; APP.save(); theme(); page(); APP.track("theme:" + S.theme); };
     q("#tgo") && (q("#tgo").onclick = () => { APP.track("tome:train"); tr.go(); });
     q("#tnext") && (q("#tnext").onclick = () => { APP.track(rsIn ? "tome:resume" : "tome:next"); tr.next.go(); });
+    q("#tjok") && (q("#tjok").onclick = () => { const jk = jokerOffer(), a = A(); if (!jk || (a.ryo || 0) < jk.cost) return;
+      a.ryo -= jk.cost; S.jokerBuy = Object.assign({}, S.jokerBuy); jk.days.forEach(k => S.jokerBuy[k] = T);
+      S.streakGift = Math.floor(jk.after / 3) * 3; // pas de cadeau de série pour des jours rachetés
+      APP.track("streak:joker:" + jk.days.length); APP.save(); vib([10, 30, 10]); page(); toast(`🃏 Série reliée : ${jk.after} jours. −${jk.cost} ryō`); });
+    q("#tjokno") && (q("#tjokno").onclick = () => { S.jokerSkip = { [T]: 1 }; APP.saveLocal(); page(); });
     q("#tres") && (q("#tres").onclick = () => { APP.track("tome:resume"); rs.go(); });
     q("#tresume") && q("#tresume").addEventListener("click", e => { if (!e.target.closest("button")) q("#tres").click(); });
     // v7.6 : toute la case L'entraînement lance le combat d'un geste.
@@ -609,5 +635,5 @@
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "nuit" ? "#0d0e12" : t === "papier" ? "#f4f1ea" : t === "neo" ? "#eef1f8" : t === "kit" ? "#2f5fa7" : t === "shonen" ? "#ff8a1e" : "#0a0a0e";
   }
 
-  window.TOME = { on, init, show, quick, rerender, page, combat, tome, moi, kiai, kiosque, exitKiosque, cases, score, toast, resume: () => resumeItem(), get cur() { return cur; } };
+  window.TOME = { on, init, show, quick, rerender, page, combat, tome, moi, kiai, kiosque, exitKiosque, cases, score, toast, resume: () => resumeItem(), joker: () => jokerOffer(), get cur() { return cur; } };
 })();

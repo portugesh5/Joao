@@ -1,0 +1,28 @@
+// v11.0 Joker de reprise : node tests/joker.e2e.js  (serveur : python3 -m http.server 8151)
+const { chromium } = require("playwright");
+let fail=0;const ok=(c,m)=>{console.log((c?"✓ ":"✗ ")+m);if(!c)fail++};
+(async()=>{const b=await chromium.launch(),ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:"block"}),p=await ctx.newPage(),errs=[];p.on("pageerror",e=>errs.push(e.message));
+await p.route(u=>!/localhost/.test(u.host),r=>r.abort());
+await p.goto("http://localhost:8151/");await p.waitForTimeout(2500);
+const setup=async today=>p.evaluate(today=>{const T=APP.today,add=n=>{const [y,m,d]=T.split("-").map(Number),x=new Date(y,m-1,d+n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+ APP.store.days={};[-9,-8,-7,-6,-5,-4].forEach(n=>APP.store.days[add(n)]=["code"]);if(today)APP.store.days[T]=["code"];APP.store.jokerBuy={};APP.store.jokerSkip={};
+ APP.store.dailyPop=T;(APP.store.arena=APP.store.arena||{}).ryo=1000;APP.close();TOME.show("page")},today);
+await setup(false);await p.waitForTimeout(500);
+ok(await p.evaluate(()=>!document.querySelector("#tjoker")),"sans action aujourd'hui : pas de joker");
+await setup(true);await p.waitForTimeout(500);
+const jk=await p.evaluate(()=>TOME.joker());
+ok(jk&&jk.after>jk.now&&jk.days.length>=1&&jk.days.length<=3,"offre calculée "+JSON.stringify(jk));
+ok(await p.evaluate(()=>!!document.querySelector("#tjoker #tjok:not([disabled])")),"carte affichée, bouton actif");
+await p.screenshot({path:"/tmp/joker-nuit.png"});
+const ryo0=await p.evaluate(()=>ARENA._A().ryo);
+await p.evaluate(()=>document.querySelector("#tjok").click());await p.waitForTimeout(500);
+ok(await p.evaluate(()=>APP.streak().n)===jk.after,"série reliée à "+jk.after);
+ok(await p.evaluate(()=>ARENA._A().ryo)===ryo0-jk.cost,"ryō débités de "+jk.cost);
+ok(await p.evaluate(()=>!document.querySelector("#tjoker")),"carte disparue après achat");
+await setup(true);await p.evaluate(()=>{ARENA._A().ryo=10;TOME.show("page")});await p.waitForTimeout(400);
+ok(await p.evaluate(()=>!!document.querySelector("#tjok[disabled]")),"pas assez de ryō : bouton désactivé");
+await p.evaluate(()=>document.querySelector("#tjokno").click());await p.waitForTimeout(300);
+ok(await p.evaluate(()=>!document.querySelector("#tjoker")),"Non merci : cachée pour la journée");
+await setup(true);await p.evaluate(()=>{APP.store.theme="papier";TOME.init();TOME.show("page")});await p.waitForTimeout(500);
+await p.evaluate(()=>document.querySelector("#tjoker").scrollIntoView());await p.screenshot({path:"/tmp/joker-papier.png"});
+ok(!errs.length,"aucune erreur de page "+errs.join(" | "));await b.close();process.exit(fail?1:0)})();
