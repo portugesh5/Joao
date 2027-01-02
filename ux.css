@@ -241,3 +241,9 @@ body.th-sh .pk-pop-ok{box-shadow:3px 3px 0 #111,0 -12px 16px -6px #fff8ec}
 
 /* case vedette : le nom de la case ne passe pas sous le monstre du jour */
 body .t-pn.hero .t-lab{letter-spacing:0;font-size:11px!important}
+
+/* v11.1 « Vendredi pro » : 2 gestes côte à côte dans la carte (tous thèmes, couleurs héritées) */
+.t-pro{cursor:default}
+.t-pro-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.t-resume .t-pro-b .t-ghost{max-width:none;flex:1 1 130px}
+.t-pro-b .t-ghost.ok{opacity:.55}

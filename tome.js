@@ -213,6 +213,17 @@
     }
     return best && { ...best, now, cost: best.days.length * JOKER_PRICE };
   }
+  // v11.1 « Vendredi pro » (lot 3 de l'audit) : le vendredi, 2 gestes pour la carrière sur La page, rattrapables le week-end.
+  // Bilan du taf (openWorkReview → notes, puis ligne de CV en anglais au passage suivant) + entretien oral (DAILY.interview, dictée en-GB).
+  // Chaque geste est coché pour la semaine (S.cvweek = lundi, S.interview daté) ; la carte disparaît le week-end quand les 2 sont faits.
+  function proWeek() {
+    const dow = new Date(T + "T12:00:00").getDay(); if (dow !== 5 && dow !== 6 && dow !== 0) return null;
+    const mon = addD(T, -((dow + 6) % 7)), sun = addD(mon, 6);
+    if ((S.proSkip || {})[mon]) return null;
+    const work = S.cvweek === mon, iv = Object.keys(S.interview || {}).some(d => d >= mon && d <= sun);
+    if (work && iv) return null;
+    return { mon, work, iv, late: dow !== 5 };
+  }
   function page() {
     const v = $v(), c = cases(T), e = energy(), sen = sensei(), tr = training(), m = missionOfDay(), a = arc(), N = (S.status || {}).news, F = fact();
     const cat = m && K() ? K().CAT[m.cat] : null, n = Object.values(c).filter(Boolean).length;
@@ -266,6 +277,11 @@
           <div class="t-row">${N ? `<button class="t-ghost" id="tnews">Toutes les actus ▸</button>` : ""}<button class="t-ghost" id="tsurp">Surprise du jour</button></div>
           <span class="t-ono" style="-webkit-text-stroke-color:var(--t-pk)">ピカ</span></section>
       </div>
+      ${(() => { const pr = proWeek(); if (!pr) return ""; const n = (pr.work ? 1 : 0) + (pr.iv ? 1 : 0);
+        return `<section class="t-resume t-pro" id="tpro"><b class="k">💼</b><div class="t-rs-b"><small>Vendredi pro${pr.late ? " · rattrapage" : ""} · ${n}/2</small>
+        <b class="t-rs-t">2 gestes pour ta carrière · 6 min</b><span class="t-rs-w">Ton bilan du taf devient une ligne de CV en anglais, ta réponse orale prépare ton prochain entretien.</span>
+        <div class="t-pro-b"><button class="t-ghost${pr.work ? " ok" : ""}" id="tprow">${pr.work ? "✓ Bilan fait" : "✍️ Bilan du taf · 3 min"}</button><button class="t-ghost${pr.iv ? " ok" : ""}" id="tproi">${pr.iv ? "✓ Entretien fait" : "🎙 Entretien oral · 3 min"}</button></div>
+        <button class="k-link" id="tprono" style="align-self:flex-start;text-align:left;padding:2px 0;margin-top:2px">Pas cette semaine</button></div></section>`; })()}
       ${(() => { const jk = jokerOffer(); if (!jk) return ""; const ry = (A().ryo || 0), ok = ry >= jk.cost, nd = jk.days.length;
         return `<section class="t-resume t-joker" id="tjoker"><b class="k">🃏</b><div class="t-rs-b"><small>Joker de reprise</small>
         <b class="t-rs-t">Ta série repasse de ${jk.now} à ${jk.after} jours</b><span class="t-rs-w">Tu es revenu : rachète ${nd > 1 ? `les ${nd} jours manqués` : "le jour manqué"} · ${jk.cost} ryō (tu en as ${ry})</span>
@@ -285,6 +301,9 @@
       a.ryo -= jk.cost; S.jokerBuy = Object.assign({}, S.jokerBuy); jk.days.forEach(k => S.jokerBuy[k] = T);
       S.streakGift = Math.floor(jk.after / 3) * 3; // pas de cadeau de série pour des jours rachetés
       APP.track("streak:joker:" + jk.days.length); APP.save(); vib([10, 30, 10]); page(); toast(`🃏 Série reliée : ${jk.after} jours. −${jk.cost} ryō`); });
+    q("#tprow") && (q("#tprow").onclick = () => { APP.track("pro:work"); U() && U().openWorkReview && U().openWorkReview(); });
+    q("#tproi") && (q("#tproi").onclick = () => { APP.track("pro:iv"); window.DAILY && window.DAILY.interview && window.DAILY.interview(); });
+    q("#tprono") && (q("#tprono").onclick = () => { const pr = proWeek(); if (pr) { S.proSkip = { [pr.mon]: 1 }; APP.saveLocal(); page(); } });
     q("#tjokno") && (q("#tjokno").onclick = () => { S.jokerSkip = { [T]: 1 }; APP.saveLocal(); page(); });
     q("#tres") && (q("#tres").onclick = () => { APP.track("tome:resume"); rs.go(); });
     q("#tresume") && q("#tresume").addEventListener("click", e => { if (!e.target.closest("button")) q("#tres").click(); });
@@ -635,5 +654,5 @@
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "nuit" ? "#0d0e12" : t === "papier" ? "#f4f1ea" : t === "neo" ? "#eef1f8" : t === "kit" ? "#2f5fa7" : t === "shonen" ? "#ff8a1e" : "#0a0a0e";
   }
 
-  window.TOME = { on, init, show, quick, rerender, page, combat, tome, moi, kiai, kiosque, exitKiosque, cases, score, toast, resume: () => resumeItem(), joker: () => jokerOffer(), get cur() { return cur; } };
+  window.TOME = { on, init, show, quick, rerender, page, combat, tome, moi, kiai, kiosque, exitKiosque, cases, score, toast, resume: () => resumeItem(), joker: () => jokerOffer(), pro: () => proWeek(), get cur() { return cur; } };
 })();
